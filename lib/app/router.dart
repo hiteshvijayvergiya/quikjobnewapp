@@ -5,6 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../core/ui/qj_icon.dart';
 import '../core/ui/widgets.dart';
 import '../features/account/account_screen.dart';
+import '../features/account/contact_screen.dart';
+import '../features/account/delete_account_screen.dart';
+import '../features/account/password_screen.dart';
+import '../features/account/preferences_screen.dart';
+import '../features/account/profile_screen.dart';
+import '../features/account/rewards_screen.dart';
+import '../features/account/sessions_screen.dart';
 import '../features/ads/ad_detail_screen.dart';
 import '../features/ads/ads_list_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
@@ -167,19 +174,17 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/account',
                 builder: (_, _) => const AccountScreen(),
                 routes: [
-                  for (final (p, t) in [
-                    ('notifications', 'Notifications'),
-                    ('password', 'Password'),
-                    ('sessions', 'Signed-in devices'),
-                    ('privacy', 'Privacy'),
-                    ('contact', 'Contact details'),
-                    ('delete', 'Delete account'),
+                  for (final (path, screen) in <(String, Widget Function(GoRouterState s))>[
+                    ('profile', (_) => const ProfileScreen()),
+                    ('contact', (s) => ContactScreen(next: s.uri.queryParameters['next'])),
+                    ('password', (_) => const PasswordScreen()),
+                    ('sessions', (_) => const SessionsScreen()),
+                    ('notifications', (_) => const NotificationSettingsScreen()),
+                    ('privacy', (_) => const PrivacySettingsScreen()),
+                    ('delete', (_) => const DeleteAccountScreen()),
+                    ('rewards', (s) => RewardsScreen(tab: s.uri.queryParameters['tab'])),
                   ])
-                    GoRoute(
-                      path: p,
-                      parentNavigatorKey: _rootKey,
-                      builder: (_, _) => ComingSoonScreen(title: t, icon: QjIcons.cog),
-                    ),
+                    GoRoute(path: path, parentNavigatorKey: _rootKey, builder: (_, s) => screen(s)),
                 ],
               ),
             ],

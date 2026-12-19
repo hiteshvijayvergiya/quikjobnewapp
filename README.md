@@ -17,6 +17,7 @@ flutter run --dart-define-from-file=config/lan.json
 ```
 
 Debug builds allow plain http (dev API); release builds are https-only. There is no prod config yet.
+`SITE_URL` (default `https://quikjob.in`, like the web's) is the website that shared links point to, e.g. the invite link.
 
 ## Check
 

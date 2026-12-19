@@ -50,26 +50,31 @@ class AccountScreen extends ConsumerWidget {
             )
           else ...[
             Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 28,
-                      backgroundColor: c.cobalt50,
-                      child: Text(me.name.characters.first.toUpperCase(), style: context.text.titleLarge?.copyWith(color: c.cobalt)),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(me.name, style: context.text.titleMedium),
-                          if (me.accountType != null) Text(enums.label(Enums.accountType, me.accountType), style: context.text.bodySmall),
-                        ],
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => context.push('/account/profile'),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 28,
+                        backgroundColor: c.cobalt50,
+                        child: Text(me.name.characters.first.toUpperCase(), style: context.text.titleLarge?.copyWith(color: c.cobalt)),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(me.name, style: context.text.titleMedium),
+                            if (me.accountType != null) Text(enums.label(Enums.accountType, me.accountType), style: context.text.bodySmall),
+                          ],
+                        ),
+                      ),
+                      QjIcon(QjIcons.right, size: 18, color: c.ink3),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -105,14 +110,30 @@ class AccountScreen extends ConsumerWidget {
                   const _MenuTile(QjIcons.heart, 'Saved ads', '/saved/ads'),
                   const _MenuTile(QjIcons.tag, 'My ads', '/my-ads'),
                   const _MenuTile(QjIcons.hand, 'My local jobs', '/local-jobs/my'),
-                  const _MenuTile(QjIcons.bell, 'Notifications', '/account/notifications'),
-                  const _MenuTile(QjIcons.lock, 'Password and security', '/account/password'),
                 ],
                 const _MenuTile(QjIcons.help, 'Help and support', '/support'),
                 const _MenuTile(QjIcons.shield, 'Safety tips', '/safety'),
               ],
             ),
           ),
+          if (me != null) ...[
+            const SizedBox(height: 12),
+            // the web's account pages (ACCOUNT_NAV), in the same order
+            const Card(
+              child: Column(
+                children: [
+                  _MenuTile(QjIcons.user, 'Profile', '/account/profile'),
+                  _MenuTile(QjIcons.coin, 'Coins and rewards', '/account/rewards'),
+                  _MenuTile(QjIcons.phone, 'Phone and email', '/account/contact'),
+                  _MenuTile(QjIcons.lock, 'Password', '/account/password'),
+                  _MenuTile(QjIcons.monitor, 'Where you are logged in', '/account/sessions'),
+                  _MenuTile(QjIcons.bell, 'Notifications', '/account/notifications'),
+                  _MenuTile(QjIcons.eye, 'Privacy', '/account/privacy'),
+                  _MenuTile(QjIcons.trash, 'Delete account', '/account/delete', danger: true),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           const _ThemePicker(),
           if (me != null) ...[
@@ -165,13 +186,14 @@ class _ContactTile extends StatelessWidget {
 }
 
 class _MenuTile extends StatelessWidget {
-  const _MenuTile(this.icon, this.label, this.path);
+  const _MenuTile(this.icon, this.label, this.path, {this.danger = false});
   final String icon, label, path;
+  final bool danger;
 
   @override
   Widget build(BuildContext context) => ListTile(
-    leading: QjIcon(icon, size: 20, color: context.qj.cobalt),
-    title: Text(label, style: context.text.titleSmall),
+    leading: QjIcon(icon, size: 20, color: danger ? context.qj.rose : context.qj.cobalt),
+    title: Text(label, style: context.text.titleSmall?.copyWith(color: danger ? context.qj.rose : null)),
     trailing: QjIcon(QjIcons.right, size: 18, color: context.qj.ink3),
     onTap: () => context.push(path),
   );

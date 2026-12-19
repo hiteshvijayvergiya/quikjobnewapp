@@ -23,6 +23,10 @@ class PublicSettings {
   int get otpLength => _int('accounts.otp_length', 6);
   int get otpResendSec => _int('accounts.otp_resend_sec', 60);
 
+  /// Profile "About" length (profileUpdateSchema bioMax) and the days a deleted account can still be restored.
+  int get bioMax => _int('accounts.bio_max', 500);
+  int get deleteGraceDays => _int('accounts.delete_grace_days', 7);
+
   int get jobsPageSize => _int('jobs.page_size', 20);
   int get listingsPageSize => _int('listings.page_size', 20);
   int get localJobsPageSize => _int('local_jobs.page_size', 10);
@@ -42,6 +46,10 @@ class PublicSettings {
 
   /// Most events in one POST /v1/events.
   int get analyticsBatchMax => _int('analytics.batch_max', 50);
+
+  /// Photos (profile photo): media.image_types names MEDIA_TYPES keys.
+  int get imageMaxMb => _int('media.image_max_mb', 5);
+  List<String> get imageTypes => _list('media.image_types', 'jpeg,png,webp');
 
   int get resumeMaxMb => _int('media.resume_max_mb', 5);
   List<String> get resumeTypes => _list('media.resume_types', 'pdf,doc,docx');

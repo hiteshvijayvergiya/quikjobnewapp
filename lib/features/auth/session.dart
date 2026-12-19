@@ -99,6 +99,9 @@ class SessionController extends AsyncNotifier<Me?> {
   /// After a change on the server (a verified phone): show the fresh account.
   void setMe(Me me) => state = AsyncData(me);
 
+  /// Fetches /v1/auth/me again after an account screen changed it (name, number, email).
+  Future<void> reload() async => setMe(Me.fromJson((await ref.read(apiProvider).get('/v1/auth/me')).map));
+
   Future<void> logout() async {
     try {
       await ref.read(apiProvider).post('/v1/auth/logout');
