@@ -33,6 +33,7 @@ lib/
   main.dart              start: shared preferences, ProviderScope
   app/                   app widget, router (go_router), providers, build config, theme mode
   core/
+    analytics/           Tracker: queued usage events (views, searches) to POST /v1/events, props as EVENT_PROPS in shared
     api/                 ApiClient (envelope, errors, retry, logging), ApiException + ApiErrorCode, token store
     config/              enum registry, public settings, cached loader (API -> device copy -> bundled copy)
     validation/          the shared Zod rules, mirrored with the same messages

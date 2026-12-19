@@ -40,6 +40,8 @@ class ListingCard {
     required this.vertical,
     this.city,
     this.locality,
+    this.categorySlug,
+    this.citySlug,
     this.price,
     this.sellerKind,
     this.coverUrl,
@@ -56,6 +58,8 @@ class ListingCard {
     vertical: j.str('vertical'),
     city: j.nameOf('city'),
     locality: j.nameOf('locality'),
+    categorySlug: j.slugOf('category'),
+    citySlug: j.slugOf('city'),
     price: Price.fromJson(j.obj('price')),
     sellerKind: j.strOr('sellerKind'),
     coverUrl: j.strOr('coverUrl'),
@@ -68,6 +72,9 @@ class ListingCard {
   final int id;
   final String slug, title, vertical;
   final String? city, locality, sellerKind, coverUrl;
+
+  /// Slugs for analytics props.
+  final String? categorySlug, citySlug;
   final Price? price;
   final int photoCount;
   final List<Detail> highlights;
@@ -118,6 +125,7 @@ class ListingDetail {
     this.seller,
     this.viewsCount = 0,
     this.isOwner = false,
+    this.preview = false,
     this.soldAt,
     this.similar = const [],
   });
@@ -130,6 +138,7 @@ class ListingDetail {
     seller: j['seller'] is Map ? Seller.fromJson(j.obj('seller')!) : null,
     viewsCount: j.intOr('viewsCount') ?? 0,
     isOwner: j.obj('viewer')?.flag('isOwner') ?? false,
+    preview: j.obj('viewer')?.flag('preview') ?? false,
     soldAt: j.time('soldAt'),
     similar: [for (final s in j.objs('similar')) ListingCard.fromJson(s)],
   );
@@ -141,6 +150,9 @@ class ListingDetail {
   final Seller? seller;
   final int viewsCount;
   final bool isOwner;
+
+  /// Not public: shown only because the viewer is the owner or staff.
+  final bool preview;
   final DateTime? soldAt;
   final List<ListingCard> similar;
 }
@@ -194,4 +206,11 @@ class AdsRepository {
 
 final adsRepositoryProvider = Provider<AdsRepository>((ref) => AdsRepository(ref.watch(apiProvider)));
 
-final adDetailProvider = FutureProvider.autoDispose.family<ListingDetail, String>((ref, slug) => ref.watch(adsRepositoryProvider).detail(slug));
+final adDetailProvider = FutureProvider.autoDispose.family<ListingDetail, String>((ref, slug) async {
+  final d = await ref.watch(adsRepositoryProvider).detail(slug);
+  // the seller's own looks and previews must not count as views
+  if (ref.mounted && !d.isOwner && !d.preview) {
+    ref.read(trackerProvider).view('listing_view', d.card.id, vertical: d.card.vertical, category: d.card.categorySlug, city: d.card.citySlug);
+  }
+  return d;
+});

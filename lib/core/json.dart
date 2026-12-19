@@ -16,4 +16,7 @@ extension JsonRead on Json {
 
   /// The name of a nested {id, slug, name} object, like city or category.
   String? nameOf(String key) => obj(key)?['name'] as String?;
+
+  /// The slug of a nested {id, slug, name} object.
+  String? slugOf(String key) => obj(key)?['slug'] as String?;
 }

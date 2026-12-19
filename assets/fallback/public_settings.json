@@ -10,6 +10,7 @@
  "accounts.phone_example": "9876543210",
  "accounts.otp_length": 6,
  "accounts.otp_resend_sec": 60,
+ "analytics.batch_max": 50,
  "accounts.delete_grace_days": 7,
  "accounts.bio_max": 500,
  "general.default_country": "IN",

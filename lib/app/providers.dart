@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/analytics/tracker.dart';
 import '../core/api/api_client.dart';
 import '../core/api/token_store.dart';
 import '../core/config/cached_json.dart';
@@ -55,3 +56,13 @@ final appDataProvider = FutureProvider<AppData>((ref) async {
 final enumsProvider = Provider<EnumRegistry>((ref) => ref.watch(appDataProvider).requireValue.enums);
 final settingsProvider = Provider<PublicSettings>((ref) => ref.watch(appDataProvider).requireValue.settings);
 final validatorsProvider = Provider<Validators>((ref) => Validators(ref.watch(settingsProvider)));
+
+/// Usage events (views, searches) for POST /v1/events. Read only after start-up data is loaded.
+final trackerProvider = Provider<Tracker>(
+  (ref) => Tracker(
+    api: ref.watch(apiProvider),
+    prefs: ref.watch(prefsProvider),
+    client: SessionController.clientKind,
+    batchMax: () => ref.read(settingsProvider).analyticsBatchMax,
+  ),
+);

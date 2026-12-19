@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/json.dart';
+import '../../core/validation/validators.dart';
 
 /// The signed-in person (MeResponse in shared/src/schemas/auth.ts).
 class Me {
@@ -42,6 +43,13 @@ class Me {
   bool get isSeeker => accountType == 'seeker';
 }
 
+/// `{email}` or `{phone}` for the sign-in code and reset routes (contactFields in shared), in stored form
+/// like parseIdentifier: an @ means an email.
+Json contactBody(String raw, Validators v) {
+  final value = raw.trim();
+  return value.contains('@') ? {'email': value.toLowerCase()} : {'phone': v.normalizePhone(value)};
+}
+
 /// Who is signed in: null when signed out. Loads /auth/me at start when a token is stored.
 final sessionProvider = AsyncNotifierProvider<SessionController, Me?>(SessionController.new);
 
@@ -62,8 +70,13 @@ class SessionController extends AsyncNotifier<Me?> {
     }
   }
 
-  Future<void> login({required String identifier, required String password}) =>
+  /// True when this sign-in cancelled a pending account deletion (`restored` in the answer).
+  Future<bool> login({required String identifier, required String password}) =>
       _start('/v1/auth/login', {'identifier': identifier.trim(), 'password': password, 'client': clientKind});
+
+  /// Sign in with the code sent by /v1/auth/login/otp/request; [contact] is from [contactBody].
+  Future<bool> loginWithCode({required Json contact, required String code}) =>
+      _start('/v1/auth/login/otp/verify', {...contact, 'code': code.trim(), 'client': clientKind});
 
   /// Fields as signupSchema expects; empty optional fields are left out.
   Future<void> signup({required String accountType, required String name, String? email, String? phone, required String password}) =>
@@ -76,10 +89,11 @@ class SessionController extends AsyncNotifier<Me?> {
         'client': clientKind,
       });
 
-  Future<void> _start(String path, Json body) async {
+  Future<bool> _start(String path, Json body) async {
     final data = (await ref.read(apiProvider).post(path, body)).map;
     await ref.read(tokenStoreProvider).write(data.str('token'));
     state = AsyncData(Me.fromJson(data.obj('user')!));
+    return data.flag('restored');
   }
 
   /// After a change on the server (a verified phone): show the fresh account.

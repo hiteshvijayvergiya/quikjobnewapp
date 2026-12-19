@@ -7,6 +7,8 @@ import '../core/ui/widgets.dart';
 import '../features/account/account_screen.dart';
 import '../features/ads/ad_detail_screen.dart';
 import '../features/ads/ads_list_screen.dart';
+import '../features/auth/forgot_password_screen.dart';
+import '../features/auth/login_code_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/otp_screen.dart';
 import '../features/auth/session.dart';
@@ -84,6 +86,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => LoginScreen(from: s.uri.queryParameters['from']),
       ),
       GoRoute(
+        path: '/auth/login/otp',
+        builder: (_, s) => LoginCodeScreen(from: s.uri.queryParameters['from']),
+      ),
+      GoRoute(
         path: '/auth/register',
         builder: (_, s) => SignupScreen(from: s.uri.queryParameters['from'], accountType: s.uri.queryParameters['as']),
       ),
@@ -91,7 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/auth/verify-otp',
         builder: (_, s) => OtpScreen(purpose: s.uri.queryParameters['purpose'] ?? 'verify_phone', next: s.uri.queryParameters['next']),
       ),
-      _soon('/auth/forgot-password', 'Reset password', QjIcons.key),
+      GoRoute(path: '/auth/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [

@@ -11,7 +11,7 @@ import 'auth_widgets.dart';
 import 'session.dart';
 
 /// Sign in with email or mobile number and password (POST /v1/auth/login, client android/ios).
-/// The prototype's "Send code" sign-in needs an OTP-login route the API does not have yet (see QUESTIONS.md).
+/// "Log in with OTP instead" opens [LoginCodeScreen] (/auth/login/otp).
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key, this.from});
 
@@ -41,8 +41,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
-      await ref.read(sessionProvider.notifier).login(identifier: _identifier.text, password: _password.text);
-      if (mounted) context.go(_safeNext(widget.from));
+      final restored = await ref.read(sessionProvider.notifier).login(identifier: _identifier.text, password: _password.text);
+      if (!mounted) return;
+      if (restored) showMessage(context, 'Welcome back. Your account is active again. The deletion was cancelled.');
+      context.go(safeNext(widget.from));
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
@@ -111,6 +113,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
         const SizedBox(height: 8),
         BusyButton(label: 'Log in', busyLabel: 'Logging in', busy: _busy, onPressed: _submit),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => context.push(Uri(path: '/auth/login/otp', queryParameters: {'from': ?widget.from}).toString()),
+          icon: const QjIcon(QjIcons.phone, size: 18),
+          label: const Text('Log in with OTP instead'),
+        ),
         const SizedBox(height: 20),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -128,4 +136,4 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 }
 
 /// Only our own paths are followed after sign-in, never a full URL from a link.
-String _safeNext(String? from) => from != null && from.startsWith('/') && !from.startsWith('//') ? from : '/';
+String safeNext(String? from) => from != null && from.startsWith('/') && !from.startsWith('//') ? from : '/';

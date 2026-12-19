@@ -25,6 +25,9 @@ class PublicSettings {
   int get jobsPageSize => _int('jobs.page_size', 20);
   int get listingsPageSize => _int('listings.page_size', 20);
 
+  /// Most events in one POST /v1/events.
+  int get analyticsBatchMax => _int('analytics.batch_max', 50);
+
   int get resumeMaxMb => _int('media.resume_max_mb', 5);
   List<String> get resumeTypes => _list('media.resume_types', 'pdf,doc,docx');
 

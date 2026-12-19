@@ -7,14 +7,34 @@ import 'providers.dart';
 import 'router.dart';
 import 'theme_mode.dart';
 
-class QuikJobApp extends ConsumerWidget {
+class QuikJobApp extends ConsumerStatefulWidget {
   const QuikJobApp({super.key});
 
+  @override
+  ConsumerState<QuikJobApp> createState() => _QuikJobAppState();
+}
+
+class _QuikJobAppState extends ConsumerState<QuikJobApp> {
   static final _light = buildTheme(Brightness.light);
   static final _dark = buildTheme(Brightness.dark);
 
+  // queued usage events go up when the app leaves the screen; it may be killed after that
+  late final AppLifecycleListener _lifecycle;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onHide: () => ref.read(trackerProvider).flush());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final data = ref.watch(appDataProvider).value;
     return MaterialApp.router(
       title: data?.settings.siteName ?? 'QuikJob',

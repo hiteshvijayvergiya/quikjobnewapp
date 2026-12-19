@@ -25,6 +25,8 @@ class JobCard {
     this.companyLogoUrl,
     this.city,
     this.locality,
+    this.categorySlug,
+    this.citySlug,
     this.workMode,
     this.employmentType,
     this.hiringType,
@@ -48,6 +50,8 @@ class JobCard {
       companyLogoUrl: company.strOr('logoUrl'),
       city: j.nameOf('city'),
       locality: j.nameOf('locality'),
+      categorySlug: j.slugOf('category'),
+      citySlug: j.slugOf('city'),
       workMode: j.strOr('workMode'),
       employmentType: j.strOr('employmentType'),
       hiringType: j.strOr('hiringType'),
@@ -65,6 +69,9 @@ class JobCard {
   final String slug, title, companyName;
   final bool companyVerified, closed;
   final String? companyLogoUrl, city, locality, workMode, employmentType, hiringType;
+
+  /// Slugs for analytics props.
+  final String? categorySlug, citySlug;
   final int? experienceMin, experienceMax;
   final Salary? salary;
   final List<String> skills;
@@ -103,6 +110,8 @@ class JobDetail {
     this.expiresAt,
     this.questions = const [],
     this.applyOpen = false,
+    this.isOwner = false,
+    this.preview = false,
     this.related = const [],
   });
 
@@ -118,6 +127,9 @@ class JobDetail {
     expiresAt: j.time('expiresAt'),
     questions: [for (final q in j.objs('questions')) JobQuestion.fromJson(q)],
     applyOpen: j.flag('applyOpen'),
+    // JobDetail has no viewer yet (see QUESTIONS.md); read it when the API adds it, as listings have
+    isOwner: j.obj('viewer')?.flag('isOwner') ?? false,
+    preview: j.obj('viewer')?.flag('preview') ?? false,
     related: [for (final r in j.objs('related')) JobCard.fromJson(r)],
   );
 
@@ -128,6 +140,7 @@ class JobDetail {
   final DateTime? expiresAt;
   final List<JobQuestion> questions;
   final bool applyOpen;
+  final bool isOwner, preview;
   final List<JobCard> related;
 }
 
@@ -183,4 +196,10 @@ class JobsRepository {
 
 final jobsRepositoryProvider = Provider<JobsRepository>((ref) => JobsRepository(ref.watch(apiProvider)));
 
-final jobDetailProvider = FutureProvider.autoDispose.family<JobDetail, String>((ref, slug) => ref.watch(jobsRepositoryProvider).detail(slug));
+final jobDetailProvider = FutureProvider.autoDispose.family<JobDetail, String>((ref, slug) async {
+  final d = await ref.watch(jobsRepositoryProvider).detail(slug);
+  if (ref.mounted && !d.isOwner && !d.preview) {
+    ref.read(trackerProvider).view('job_view', d.card.id, vertical: 'jobs', category: d.card.categorySlug, city: d.card.citySlug);
+  }
+  return d;
+});
