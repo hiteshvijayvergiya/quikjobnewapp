@@ -15,6 +15,9 @@ class PublicSettings {
   bool get signupOpen => _bool('accounts.signup_open', true);
   String get defaultCountry => _str('general.default_country', 'IN');
 
+  /// The website address staff set (general.site_url); [fallback] is the build's SITE_URL for an older API.
+  String siteUrl(String fallback) => _str('general.site_url', fallback);
+
   int get passwordMin => _int('accounts.password_min', 8);
   int get passwordMax => _int('accounts.password_max', 128);
   String get phoneCountryCode => _str('accounts.phone_country_code', '91');
@@ -31,6 +34,8 @@ class PublicSettings {
   int get listingsPageSize => _int('listings.page_size', 20);
   int get localJobsPageSize => _int('local_jobs.page_size', 10);
   int get blogPageSize => _int('blog.page_size', 12);
+  int get toolsPageSize => _int('tools.page_size', 48);
+  int get gamesPageSize => _int('games.page_size', 48);
 
   /// Local job post form (localJobWriteLimits in shared) and the poster's free-post and renew rules.
   int get localJobTitleMin => _int('local_jobs.title_min', 5);

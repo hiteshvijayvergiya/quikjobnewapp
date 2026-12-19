@@ -42,8 +42,12 @@ import '../features/local_jobs/local_jobs_list_screen.dart';
 import '../features/local_jobs/my_local_jobs_screen.dart';
 import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/games/game_screen.dart';
+import '../features/games/games_screen.dart';
 import '../features/placeholder/coming_soon_screen.dart';
 import '../features/saved/saved_screen.dart';
+import '../features/tools/tool_screen.dart';
+import '../features/tools/tools_screen.dart';
 import 'providers.dart';
 
 /// Paths that need a signed-in account. The same paths as the web, so a shared link works in both.
@@ -271,9 +275,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/blog/:slug',
         builder: (_, s) => BlogPostScreen(slug: s.pathParameters['slug']!),
       ),
-      // later passes: same paths as the web, placeholders until each module ships
-      _soon('/tools', 'Free tools', QjIcons.tools),
-      _soon('/games', 'Games', QjIcons.game),
+      // tools and games on the web's paths; the tool widgets and game engines open the web page in an in-app tab
+      GoRoute(
+        path: '/tools',
+        builder: (_, s) => ToolsScreen(initialQuery: s.uri.queryParameters['q']),
+      ),
+      GoRoute(
+        path: '/tools/c/:category',
+        builder: (_, s) => ToolsScreen(category: s.pathParameters['category']),
+      ),
+      GoRoute(path: '/games', builder: (_, _) => const GamesScreen()),
+      GoRoute(
+        path: '/games/c/:category',
+        builder: (_, s) => GamesScreen(category: s.pathParameters['category']),
+      ),
+      GoRoute(
+        path: '/games/:slug',
+        builder: (_, s) => GameScreen(slug: s.pathParameters['slug']!),
+      ),
       GoRoute(
         path: '/companies',
         builder: (_, s) => CompaniesScreen(initialQuery: s.uri.queryParameters['q']),
@@ -290,8 +309,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       _soon('/notifications', 'Notifications', QjIcons.bell),
       GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
       GoRoute(path: '/safety', builder: (_, _) => const SafetyScreen()),
-      // last: one-segment tool pages like /emi-calculator
-      _soon('/:toolSlug', 'Tool', QjIcons.calc),
+      // Last, so every fixed path above wins: one-segment tool pages like /emi-calculator. It only matches a single
+      // segment, and the screen asks the API for the slug, so any other root path shows "Page not found".
+      GoRoute(
+        path: '/:toolSlug',
+        builder: (_, s) => ToolScreen(slug: s.pathParameters['toolSlug']!),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

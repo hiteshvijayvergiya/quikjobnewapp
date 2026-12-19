@@ -66,6 +66,8 @@ abstract final class Enums {
   static const localJobRejectReason = 'LocalJobRejectReason';
   static const localJobContactVia = 'LocalJobContactVia';
   static const blogSort = 'BlogSort';
+  static const toolBadge = 'ToolBadge';
+  static const gameDifficulty = 'GameDifficulty';
   static const chatInboxFilter = 'ChatInboxFilter';
   static const chatSubjectType = 'ChatSubjectType';
   static const chatOfferStatus = 'ChatOfferStatus';

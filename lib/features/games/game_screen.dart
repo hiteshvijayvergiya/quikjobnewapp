@@ -1,0 +1,104 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../core/config/enums.dart';
+import '../../core/format.dart';
+import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import '../tools/site_page.dart';
+import '../tools/tool_screen.dart' show NotFoundState, isNotFound;
+import 'games_repository.dart';
+
+/// One game, on the web's path `/games/<slug>`. The header is native; "Play" opens the web game page
+/// (`<site_url>/games/<slug>`) in an in-app browser tab, where the React game engine runs.
+///
+/// The app sends no `game_play` event and saves no score: the web page in the browser tab does both.
+class GameScreen extends ConsumerWidget {
+  const GameScreen({super.key, required this.slug});
+  final String slug;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final game = ref.watch(gameProvider(slug));
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Back',
+          onPressed: () => context.canPop() ? context.pop() : context.go('/games'),
+          icon: const QjIcon(QjIcons.arrowL, size: 22),
+        ),
+        title: Text(game.value?.card.name ?? 'Game'),
+      ),
+      body: switch (game) {
+        AsyncError(:final error) when isNotFound(error) => const NotFoundState(backPath: '/games', backLabel: 'See all games'),
+        _ => AsyncBody(value: game, onRetry: () => ref.invalidate(gameProvider(slug)), data: (g) => _Body(g)),
+      },
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body(this.d);
+  final GameDetail d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.qj;
+    final g = d.card;
+    final best = ref.watch(myGamesProvider).value?.best[g.slug];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ExcludeSemantics(child: Text(g.emoji, style: const TextStyle(fontSize: 40))),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Semantics(header: true, child: Text(g.name, style: context.text.headlineSmall)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    InkWell(
+                      onTap: () => context.push('/games/c/${Uri.encodeComponent(g.category.slug)}'),
+                      child: Tag(g.category.name, tone: TagTone.brand),
+                    ),
+                    Tag(ref.watch(enumsProvider).label(Enums.gameDifficulty, g.difficulty)),
+                    if (best != null) Tag('Your best ${Fmt.grouped(best)}', icon: QjIcons.trophy, tone: TagTone.good),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(g.description, style: context.text.bodyMedium?.copyWith(color: c.ink2)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (d.hidden)
+          const EmptyState(icon: QjIcons.lock, title: 'This game is not available', message: 'Try another game for now.')
+        else ...[
+          FilledButton.icon(
+            onPressed: () => openSitePage(context, ref, ['games', g.slug]),
+            icon: const QjIcon(QjIcons.play, size: 18, color: Colors.white),
+            label: const Text('Play'),
+          ),
+          const SizedBox(height: 8),
+          Text('Opens in a browser tab inside the app.', style: context.text.bodySmall, textAlign: TextAlign.center),
+        ],
+      ],
+    );
+  }
+}
