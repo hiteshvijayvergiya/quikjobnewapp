@@ -1,0 +1,186 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../app/providers.dart';
+import '../../core/api/api_client.dart';
+import '../../core/json.dart';
+
+class Salary {
+  const Salary({this.min, this.max, required this.period, required this.currency});
+  final num? min, max;
+  final String period;
+  final String currency;
+
+  static Salary? fromJson(Json? j) =>
+      j == null ? null : Salary(min: j.numOr('min'), max: j.numOr('max'), period: j.str('period'), currency: j.strOr('currency') ?? 'INR');
+}
+
+/// A job card (one row of GET /v1/jobs).
+class JobCard {
+  const JobCard({
+    required this.id,
+    required this.slug,
+    required this.title,
+    required this.companyName,
+    required this.companyVerified,
+    this.companyLogoUrl,
+    this.city,
+    this.locality,
+    this.workMode,
+    this.employmentType,
+    this.hiringType,
+    this.experienceMin,
+    this.experienceMax,
+    this.salary,
+    this.skills = const [],
+    this.publishedAt,
+    this.appliesCount = 0,
+    this.closed = false,
+  });
+
+  factory JobCard.fromJson(Json j) {
+    final company = j.obj('company') ?? const {};
+    return JobCard(
+      id: j.integer('id'),
+      slug: j.str('slug'),
+      title: j.str('title'),
+      companyName: company.strOr('name') ?? '',
+      companyVerified: company.flag('verified'),
+      companyLogoUrl: company.strOr('logoUrl'),
+      city: j.nameOf('city'),
+      locality: j.nameOf('locality'),
+      workMode: j.strOr('workMode'),
+      employmentType: j.strOr('employmentType'),
+      hiringType: j.strOr('hiringType'),
+      experienceMin: j.intOr('experienceMin'),
+      experienceMax: j.intOr('experienceMax'),
+      salary: Salary.fromJson(j.obj('salary')),
+      skills: [for (final s in j.objs('skills')) s.str('name')],
+      publishedAt: j.time('publishedAt'),
+      appliesCount: j.intOr('appliesCount') ?? 0,
+      closed: j.flag('closed'),
+    );
+  }
+
+  final int id;
+  final String slug, title, companyName;
+  final bool companyVerified, closed;
+  final String? companyLogoUrl, city, locality, workMode, employmentType, hiringType;
+  final int? experienceMin, experienceMax;
+  final Salary? salary;
+  final List<String> skills;
+  final DateTime? publishedAt;
+  final int appliesCount;
+
+  String get place => [locality, city].whereType<String>().join(', ');
+}
+
+class JobQuestion {
+  const JobQuestion({required this.id, required this.question, required this.type, required this.options, required this.required});
+
+  factory JobQuestion.fromJson(Json j) =>
+      JobQuestion(id: j.integer('id'), question: j.str('question'), type: j.str('type'), options: j.strs('options'), required: j.flag('required'));
+
+  final int id;
+  final String question;
+
+  /// QuestionType: text, yes_no or choice.
+  final String type;
+  final List<String> options;
+  final bool required;
+}
+
+/// GET /v1/jobs/:slug.
+class JobDetail {
+  const JobDetail({
+    required this.card,
+    required this.description,
+    this.requirements,
+    this.responsibilities,
+    this.benefits,
+    this.education,
+    this.openings,
+    this.region,
+    this.expiresAt,
+    this.questions = const [],
+    this.applyOpen = false,
+    this.related = const [],
+  });
+
+  factory JobDetail.fromJson(Json j) => JobDetail(
+    card: JobCard.fromJson(j),
+    description: j.str('description'),
+    requirements: j.strOr('requirements'),
+    responsibilities: j.strOr('responsibilities'),
+    benefits: j.strOr('benefits'),
+    education: j.strOr('education'),
+    openings: j.intOr('openings'),
+    region: j.strOr('region'),
+    expiresAt: j.time('expiresAt'),
+    questions: [for (final q in j.objs('questions')) JobQuestion.fromJson(q)],
+    applyOpen: j.flag('applyOpen'),
+    related: [for (final r in j.objs('related')) JobCard.fromJson(r)],
+  );
+
+  final JobCard card;
+  final String description;
+  final String? requirements, responsibilities, benefits, education, region;
+  final int? openings;
+  final DateTime? expiresAt;
+  final List<JobQuestion> questions;
+  final bool applyOpen;
+  final List<JobCard> related;
+}
+
+/// Filters for GET /v1/jobs, named as in jobFiltersSchema.
+class JobQuery {
+  const JobQuery({this.q, this.city, this.workMode = const {}, this.type = const {}, this.sort});
+  final String? q;
+  final String? city;
+  final Set<String> workMode;
+  final Set<String> type;
+  final String? sort;
+
+  Map<String, Object?> toQuery(int page, int size) => {
+    'q': (q?.trim().isEmpty ?? true) ? null : q!.trim(),
+    'city': city,
+    'workMode': workMode,
+    'type': type,
+    'sort': sort,
+    'page': page,
+    'size': size,
+  };
+
+  JobQuery copyWith({String? q, String? city, bool clearCity = false, Set<String>? workMode, Set<String>? type, String? sort}) => JobQuery(
+    q: q ?? this.q,
+    city: clearCity ? null : city ?? this.city,
+    workMode: workMode ?? this.workMode,
+    type: type ?? this.type,
+    sort: sort ?? this.sort,
+  );
+}
+
+class JobsRepository {
+  JobsRepository(this._api);
+  final ApiClient _api;
+
+  Future<(List<JobCard>, int)> list(JobQuery query, {required int page, required int size}) async {
+    final res = await _api.get('/v1/jobs', query: query.toQuery(page, size));
+    return ([for (final j in res.list) JobCard.fromJson(j as Json)], res.total);
+  }
+
+  Future<JobDetail> detail(String slug) async => JobDetail.fromJson((await _api.get('/v1/jobs/$slug')).map);
+
+  /// POST /v1/jobs/:id/apply with applySchema fields. Field errors come back keyed like `answers.<questionId>.`
+  Future<void> apply(int jobId, {String? coverNote, required Map<int, String> answers, String? resumeMediaId}) => _api.post('/v1/jobs/$jobId/apply', {
+    if (coverNote != null && coverNote.trim().isNotEmpty) 'coverNote': coverNote.trim(),
+    'answers': [
+      for (final a in answers.entries)
+        if (a.value.trim().isNotEmpty) {'questionId': a.key, 'answer': a.value.trim()},
+    ],
+    'resumeMediaId': ?resumeMediaId,
+  });
+}
+
+final jobsRepositoryProvider = Provider<JobsRepository>((ref) => JobsRepository(ref.watch(apiProvider)));
+
+final jobDetailProvider = FutureProvider.autoDispose.family<JobDetail, String>((ref, slug) => ref.watch(jobsRepositoryProvider).detail(slug));

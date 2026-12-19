@@ -1,0 +1,204 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/ui/qj_icon.dart';
+import '../core/ui/widgets.dart';
+import '../features/account/account_screen.dart';
+import '../features/ads/ad_detail_screen.dart';
+import '../features/ads/ads_list_screen.dart';
+import '../features/auth/login_screen.dart';
+import '../features/auth/otp_screen.dart';
+import '../features/auth/session.dart';
+import '../features/auth/signup_screen.dart';
+import '../features/bootstrap/splash_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/home/shell.dart';
+import '../features/jobs/apply_screen.dart';
+import '../features/jobs/job_detail_screen.dart';
+import '../features/jobs/jobs_list_screen.dart';
+import '../features/onboarding/home_city.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/placeholder/coming_soon_screen.dart';
+import 'providers.dart';
+
+/// Paths that need a signed-in account. The same paths as the web, so a shared link works in both.
+bool needsAccount(String path) =>
+    RegExp(r'^/jobs/[^/]+/apply$').hasMatch(path) ||
+    path == '/auth/verify-otp' ||
+    path.startsWith('/account/') ||
+    path.startsWith('/employee/') ||
+    path.startsWith('/my-ads') ||
+    path.startsWith('/saved') ||
+    path == '/notifications';
+
+/// Where to send a navigation, or null to let it through. Pure, so it is tested on its own.
+String? redirectFor({required Uri uri, required bool ready, required bool signedIn, required bool onboarded}) {
+  final path = uri.path;
+  if (!ready) return path == '/splash' ? null : Uri(path: '/splash', queryParameters: {'from': uri.toString()}).toString();
+  if (path == '/splash') {
+    final from = uri.queryParameters['from'];
+    final target = from != null && from.startsWith('/') && !from.startsWith('//') && !from.startsWith('/splash') ? from : '/';
+    return target == '/' && !onboarded ? '/onboarding' : target;
+  }
+  if (!signedIn && needsAccount(path)) return Uri(path: '/auth/login', queryParameters: {'from': uri.toString()}).toString();
+  return null;
+}
+
+final _rootKey = GlobalKey<NavigatorState>();
+
+final routerProvider = Provider<GoRouter>((ref) {
+  // re-run the redirect when start-up data or the session changes
+  final refresh = ValueNotifier(0);
+  ref.listen(appDataProvider, (_, _) => refresh.value++);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    navigatorKey: _rootKey,
+    initialLocation: '/',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider);
+      return redirectFor(
+        uri: state.uri,
+        ready: ref.read(appDataProvider).hasValue && !(session.isLoading && !session.hasValue),
+        signedIn: session.value != null,
+        onboarded: ref.read(onboardingDoneProvider),
+      );
+    },
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(),
+      body: EmptyState(
+        icon: QjIcons.search,
+        title: 'Page not found',
+        message: 'This link may be old or mistyped.',
+        action: FilledButton(onPressed: () => context.go('/'), child: const Text('Go home')),
+      ),
+    ),
+    routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: '/auth/login',
+        builder: (_, s) => LoginScreen(from: s.uri.queryParameters['from']),
+      ),
+      GoRoute(
+        path: '/auth/register',
+        builder: (_, s) => SignupScreen(from: s.uri.queryParameters['from'], accountType: s.uri.queryParameters['as']),
+      ),
+      GoRoute(
+        path: '/auth/verify-otp',
+        builder: (_, s) => OtpScreen(purpose: s.uri.queryParameters['purpose'] ?? 'verify_phone', next: s.uri.queryParameters['next']),
+      ),
+      _soon('/auth/forgot-password', 'Reset password', QjIcons.key),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/jobs',
+                builder: (_, s) => JobsListScreen(initialQuery: s.uri.queryParameters['q']),
+                routes: [
+                  GoRoute(
+                    path: ':slug',
+                    parentNavigatorKey: _rootKey,
+                    builder: (_, s) => JobDetailScreen(slug: s.pathParameters['slug']!),
+                    routes: [
+                      GoRoute(
+                        path: 'apply',
+                        parentNavigatorKey: _rootKey,
+                        builder: (_, s) => ApplyScreen(slug: s.pathParameters['slug']!),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/post',
+                builder: (_, _) => const ComingSoonScreen(title: 'Post an ad', icon: QjIcons.plusCircle, showBack: false),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/chats',
+                builder: (_, _) => const ComingSoonScreen(title: 'Chats', icon: QjIcons.chat, showBack: false),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/account',
+                builder: (_, _) => const AccountScreen(),
+                routes: [
+                  for (final (p, t) in [
+                    ('notifications', 'Notifications'),
+                    ('password', 'Password'),
+                    ('sessions', 'Signed-in devices'),
+                    ('privacy', 'Privacy'),
+                    ('contact', 'Contact details'),
+                    ('delete', 'Delete account'),
+                  ])
+                    GoRoute(
+                      path: p,
+                      parentNavigatorKey: _rootKey,
+                      builder: (_, _) => ComingSoonScreen(title: t, icon: QjIcons.cog),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/ads',
+        builder: (_, s) => AdsListScreen(initialQuery: s.uri.queryParameters['q']),
+      ),
+      GoRoute(
+        path: '/ads/:vertical',
+        builder: (_, s) => AdsListScreen(vertical: s.pathParameters['vertical'], initialQuery: s.uri.queryParameters['q']),
+      ),
+      GoRoute(
+        path: '/ad/:slug',
+        builder: (_, s) => AdDetailScreen(slug: s.pathParameters['slug']!),
+      ),
+      // later passes: same paths as the web, placeholders until each module ships
+      _soon('/local-jobs', 'Local jobs', QjIcons.hand),
+      _soon('/local-jobs/post/:slug', 'Local job', QjIcons.hand),
+      _soon('/blog', 'Blog', QjIcons.news),
+      _soon('/blog/:slug', 'Blog', QjIcons.news),
+      _soon('/tools', 'Free tools', QjIcons.tools),
+      _soon('/games', 'Games', QjIcons.game),
+      _soon('/companies', 'Companies', QjIcons.building),
+      _soon('/companies/:slug', 'Company', QjIcons.building),
+      _soon('/saved', 'Saved', QjIcons.heart),
+      _soon('/saved/ads', 'Saved ads', QjIcons.heart),
+      _soon('/my-ads', 'My ads', QjIcons.tag),
+      _soon('/employee/applications', 'My applications', QjIcons.file),
+      _soon('/employee/saved-jobs', 'Saved jobs', QjIcons.bookmark),
+      _soon('/notifications', 'Notifications', QjIcons.bell),
+      _soon('/support', 'Help and support', QjIcons.help),
+      _soon('/safety', 'Safety tips', QjIcons.shield),
+      // last: one-segment tool pages like /emi-calculator
+      _soon('/:toolSlug', 'Tool', QjIcons.calc),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+GoRoute _soon(String path, String title, String icon) => GoRoute(
+  path: path,
+  builder: (_, _) => ComingSoonScreen(title: title, icon: icon),
+);

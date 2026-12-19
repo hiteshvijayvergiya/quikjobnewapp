@@ -1,0 +1,131 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../core/api/api_error.dart';
+import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import 'auth_widgets.dart';
+import 'session.dart';
+
+/// Sign in with email or mobile number and password (POST /v1/auth/login, client android/ios).
+/// The prototype's "Send code" sign-in needs an OTP-login route the API does not have yet (see QUESTIONS.md).
+class LoginScreen extends ConsumerStatefulWidget {
+  const LoginScreen({super.key, this.from});
+
+  /// Where to go after signing in (a protected route that sent the person here).
+  final String? from;
+
+  @override
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends ConsumerState<LoginScreen> {
+  final _form = GlobalKey<FormState>();
+  final _identifier = TextEditingController();
+  final _password = TextEditingController();
+  var _busy = false;
+  ApiException? _error;
+
+  @override
+  void dispose() {
+    _identifier.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    setState(() => _error = null);
+    if (!_form.currentState!.validate()) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(sessionProvider.notifier).login(identifier: _identifier.text, password: _password.text);
+      if (mounted) context.go(_safeNext(widget.from));
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final v = ref.watch(validatorsProvider);
+    final example = ref.watch(settingsProvider).phoneExample;
+    // field messages go under their box; the rest at the top
+    final top = _error == null || _error!.fieldErrors.keys.any((k) => k == 'identifier' || k == 'password') ? null : _error!.formMessage;
+
+    return AuthScaffold(
+      children: [
+        AuthHeading('Welcome back', 'Log in to apply for jobs, hire staff, chat with buyers and post free ads.'),
+        if (widget.from != null) ...[
+          Container(
+            padding: const EdgeInsets.all(12),
+            margin: const EdgeInsets.only(bottom: 16),
+            decoration: BoxDecoration(color: context.qj.marigold50, borderRadius: BorderRadius.circular(QjRadius.md)),
+            child: Row(
+              children: [
+                QjIcon(QjIcons.lock, size: 18, color: context.qj.ink),
+                const SizedBox(width: 10),
+                const Expanded(child: Text('Sign in to continue')),
+              ],
+            ),
+          ),
+        ],
+        FormErrorBanner(top),
+        Form(
+          key: _form,
+          child: AutofillGroup(
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: _identifier,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email, AutofillHints.telephoneNumber],
+                  textInputAction: TextInputAction.next,
+                  validator: v.identifier,
+                  decoration: InputDecoration(
+                    labelText: 'Email or mobile number',
+                    hintText: 'you@example.com or $example',
+                    errorText: _error?.fieldError('identifier'),
+                    prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.user, size: 18)),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                PasswordField(
+                  controller: _password,
+                  label: 'Password',
+                  validator: v.loginPassword,
+                  errorText: _error?.fieldError('password'),
+                  onSubmitted: _submit,
+                ),
+              ],
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: const Text('Forgot password?')),
+        ),
+        const SizedBox(height: 8),
+        BusyButton(label: 'Log in', busyLabel: 'Logging in', busy: _busy, onPressed: _submit),
+        const SizedBox(height: 20),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('New here?', style: context.text.bodyMedium),
+            TextButton(
+              onPressed: () => context.pushReplacement(Uri(path: '/auth/register', queryParameters: {'from': ?widget.from}).toString()),
+              child: const Text('Create a free account'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Only our own paths are followed after sign-in, never a full URL from a link.
+String _safeNext(String? from) => from != null && from.startsWith('/') && !from.startsWith('//') ? from : '/';

@@ -1,0 +1,362 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../app/providers.dart';
+import '../../core/api/api_error.dart';
+import '../../core/config/enums.dart';
+import '../../core/format.dart';
+import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import '../auth/session.dart';
+import 'ad_card.dart';
+import 'ads_repository.dart';
+
+/// One ad (prototype #/item/:id, web `/ad/<slug>`): photo gallery, price, details, seller,
+/// and a sticky bar with save, show number and chat.
+class AdDetailScreen extends ConsumerWidget {
+  const AdDetailScreen({super.key, required this.slug});
+  final String slug;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ad = ref.watch(adDetailProvider(slug));
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Back',
+          onPressed: () => context.canPop() ? context.pop() : context.go('/ads'),
+          icon: const QjIcon(QjIcons.arrowL, size: 22),
+        ),
+      ),
+      body: AsyncBody<ListingDetail>(value: ad, onRetry: () => ref.invalidate(adDetailProvider(slug)), data: (d) => _Body(d)),
+      bottomNavigationBar: ad.value == null || ad.value!.isOwner ? null : _ContactBar(ad.value!),
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body(this.d);
+  final ListingDetail d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enums = ref.watch(enumsProvider);
+    final c = context.qj;
+    final a = d.card;
+    final price = priceText(a.price, enums);
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        _Gallery(photos: d.photos, vertical: a.vertical),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (price.isNotEmpty) Text(price, style: context.text.headlineMedium),
+              if (a.price?.type == 'negotiable') Text(enums.label(Enums.listingPriceType, 'negotiable'), style: context.text.bodySmall),
+              const SizedBox(height: 6),
+              Semantics(header: true, child: Text(a.title, style: context.text.titleLarge)),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  if (a.verifiedSeller) const Tag('Verified', icon: QjIcons.shield, tone: TagTone.good),
+                  if (a.sellerKind != null) Tag(enums.label(Enums.listingSellerKind, a.sellerKind), tone: TagTone.brand),
+                  if (d.soldAt != null) const Tag('Sold', tone: TagTone.warn),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  QjIcon(QjIcons.pin, size: 14, color: c.ink3),
+                  const SizedBox(width: 4),
+                  Expanded(child: Text(a.place, style: context.text.bodySmall)),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  QjIcon(QjIcons.clock, size: 14, color: c.ink3),
+                  const SizedBox(width: 4),
+                  Text('Posted ${Fmt.ago(a.publishedAt)} · ${d.viewsCount} views', style: context.text.bodySmall),
+                ],
+              ),
+              if (d.details.isNotEmpty) ...[
+                const _Heading('Key details'),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Column(
+                      children: [
+                        for (final x in d.details)
+                          ListTile(
+                            dense: true,
+                            title: Text(x.label, style: context.text.bodySmall),
+                            trailing: Text(x.display, style: context.text.titleSmall),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+              if (d.description.isNotEmpty) ...[
+                const _Heading('Description'),
+                Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
+              ],
+              if (d.seller != null) ...[const _Heading('Seller'), _SellerCard(d.seller!)],
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: c.mint50, borderRadius: BorderRadius.circular(QjRadius.md)),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    QjIcon(QjIcons.shield, size: 18, color: c.mint),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Stay safe: meet in a public place and check the item before paying. Never pay a token amount online to someone you have not met.',
+                        style: context.text.bodySmall?.copyWith(color: c.ink2),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (d.similar.isNotEmpty) ...[
+          const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: _Heading('Similar ads')),
+          SizedBox(
+            height: MediaQuery.textScalerOf(context).scale(292),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: d.similar.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (_, i) => AdCardTile(d.similar[i], width: 190),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 24, bottom: 10),
+    child: Semantics(header: true, child: Text(text, style: context.text.titleLarge)),
+  );
+}
+
+class _Gallery extends StatefulWidget {
+  const _Gallery({required this.photos, required this.vertical});
+  final List<String> photos;
+  final String vertical;
+
+  @override
+  State<_Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<_Gallery> {
+  var _page = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final photos = widget.photos;
+    return AspectRatio(
+      aspectRatio: 4 / 3,
+      child: Stack(
+        children: [
+          if (photos.isEmpty)
+            Positioned.fill(child: AdPhoto(null, vertical: widget.vertical))
+          else
+            Semantics(
+              label: 'Photo ${_page + 1} of ${photos.length}',
+              child: PageView.builder(
+                itemCount: photos.length,
+                onPageChanged: (i) => setState(() => _page = i),
+                itemBuilder: (_, i) => AdPhoto(photos[i], vertical: widget.vertical),
+              ),
+            ),
+          if (photos.length > 1)
+            Positioned(
+              bottom: 10,
+              left: 0,
+              right: 0,
+              child: ExcludeSemantics(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < photos.length; i++)
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        width: i == _page ? 18 : 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: i == _page ? 1 : 0.6),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SellerCard extends ConsumerWidget {
+  const _SellerCard(this.s);
+  final Seller s;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.qj;
+    final enums = ref.watch(enumsProvider);
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        leading: CircleAvatar(
+          backgroundColor: c.cobalt50,
+          child: Text(
+            s.name.isEmpty ? '?' : s.name.characters.first.toUpperCase(),
+            style: TextStyle(color: c.cobalt, fontWeight: FontWeight.w700),
+          ),
+        ),
+        title: Text(s.company ?? s.name, style: context.text.titleSmall),
+        subtitle: Text(
+          [
+            if (s.kind != null) enums.label(Enums.listingSellerKind, s.kind),
+            if (s.memberSince != null) 'Member since ${Fmt.date(s.memberSince!)}',
+            '${s.activeListings} live ${s.activeListings == 1 ? 'ad' : 'ads'}',
+          ].join(' · '),
+          style: context.text.bodySmall,
+        ),
+        trailing: s.phoneVerified ? QjIcon(QjIcons.checkCircle, size: 20, color: c.mint, semanticLabel: 'Phone verified') : null,
+      ),
+    );
+  }
+}
+
+/// Saved or not, for the signed-in person; false when signed out.
+final _savedProvider = FutureProvider.autoDispose.family<bool, int>((ref, id) async {
+  if (ref.watch(sessionProvider).value == null) return false;
+  return ref.watch(adsRepositoryProvider).isSaved(id);
+});
+
+class _ContactBar extends ConsumerStatefulWidget {
+  const _ContactBar(this.d);
+  final ListingDetail d;
+
+  @override
+  ConsumerState<_ContactBar> createState() => _ContactBarState();
+}
+
+class _ContactBarState extends ConsumerState<_ContactBar> {
+  var _revealing = false;
+  bool? _saved;
+  String? _phone;
+
+  /// Saving and calling need an account: send the person to sign in, then back here.
+  bool _signedIn() {
+    if (ref.read(sessionProvider).value != null) return true;
+    context.push(Uri(path: '/auth/login', queryParameters: {'from': '/ad/${widget.d.card.slug}'}).toString());
+    return false;
+  }
+
+  Future<void> _toggleSave(bool current) async {
+    if (!_signedIn()) return;
+    setState(() => _saved = !current);
+    try {
+      await ref.read(adsRepositoryProvider).setSaved(widget.d.card.id, !current);
+      if (mounted) showMessage(context, !current ? 'Saved' : 'Removed from saved');
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _saved = current);
+      showMessage(context, e.formMessage);
+    }
+  }
+
+  Future<void> _call() async {
+    if (!_signedIn()) return;
+    if (_phone == null) {
+      setState(() => _revealing = true);
+      try {
+        _phone = await ref.read(adsRepositoryProvider).revealPhone(widget.d.card.id);
+      } on ApiException catch (e) {
+        if (mounted) showMessage(context, e.formMessage);
+        return;
+      } finally {
+        if (mounted) setState(() => _revealing = false);
+      }
+    }
+    if (_phone == null) {
+      if (mounted) showMessage(context, 'This seller has not shared a number. Chat with them instead.');
+      return;
+    }
+    final settings = ref.read(settingsProvider);
+    final uri = Uri(scheme: 'tel', path: '+${settings.phoneCountryCode}$_phone');
+    if (!await launchUrl(uri) && mounted) showMessage(context, 'Call $_phone');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    final saved = _saved ?? ref.watch(_savedProvider(widget.d.card.id)).value ?? false;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.line)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          child: Row(
+            children: [
+              IconButton.outlined(
+                tooltip: saved ? 'Remove from saved' : 'Save',
+                isSelected: saved,
+                onPressed: () => _toggleSave(saved),
+                icon: QjIcon(QjIcons.heart, size: 20, color: saved ? c.rose : c.ink2),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _revealing ? null : _call,
+                  icon: _revealing
+                      ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const QjIcon(QjIcons.call, size: 18),
+                  label: Text(_phone ?? 'Call'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+                  onPressed: () => context.push('/chats'),
+                  icon: const QjIcon(QjIcons.chat, size: 18, color: Colors.white),
+                  label: const Text('Chat'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

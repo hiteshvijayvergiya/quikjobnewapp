@@ -1,0 +1,252 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../core/api/api_error.dart';
+import '../../core/config/enums.dart';
+import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import '../../core/validation/validators.dart';
+import '../auth/session.dart';
+import '../media/media_repository.dart';
+import 'jobs_repository.dart';
+
+/// Apply to a job (web `/jobs/<slug>/apply`): screening answers, a cover note and a resume upload.
+class ApplyScreen extends ConsumerWidget {
+  const ApplyScreen({super.key, required this.slug});
+  final String slug;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(sessionProvider).value;
+    final enums = ref.watch(enumsProvider);
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Apply'),
+        leading: IconButton(
+          tooltip: 'Back',
+          onPressed: () => context.canPop() ? context.pop() : context.go('/jobs/$slug'),
+          icon: const QjIcon(QjIcons.arrowL, size: 22),
+        ),
+      ),
+      body: me != null && !me.isSeeker
+          ? EmptyState(
+              icon: QjIcons.lock,
+              title: 'Only ${enums.label(Enums.accountType, 'seeker').toLowerCase()} accounts can apply',
+              message: 'You are signed in as ${enums.label(Enums.accountType, me.accountType).toLowerCase()}.',
+            )
+          : AsyncBody<JobDetail>(
+              value: ref.watch(jobDetailProvider(slug)),
+              onRetry: () => ref.invalidate(jobDetailProvider(slug)),
+              data: (d) => _ApplyForm(d),
+            ),
+    );
+  }
+}
+
+class _ApplyForm extends ConsumerStatefulWidget {
+  const _ApplyForm(this.job);
+  final JobDetail job;
+
+  @override
+  ConsumerState<_ApplyForm> createState() => _ApplyFormState();
+}
+
+class _ApplyFormState extends ConsumerState<_ApplyForm> {
+  final _form = GlobalKey<FormState>();
+  final _cover = TextEditingController();
+  final _answers = <int, String>{};
+  late final _textAnswers = {for (final q in widget.job.questions.where((q) => q.type == 'text')) q.id: TextEditingController()};
+  String? _resumeName;
+  String? _resumeId;
+  String? _resumeError;
+  var _uploading = false;
+  var _busy = false;
+  var _missingChoice = false;
+  ApiException? _error;
+
+  @override
+  void dispose() {
+    _cover.dispose();
+    for (final c in _textAnswers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _pickResume() async {
+    final settings = ref.read(settingsProvider);
+    final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: settings.resumeTypes);
+    if (file == null) return;
+    final ext = (file.extension ?? '').toLowerCase();
+    final mime = mimeFor(file.name);
+    final size = await file.length() ?? 0;
+    // checked here first: the server drops an oversized upload without reading it
+    String? problem;
+    if (!settings.resumeTypes.contains(ext) || mime == null) {
+      problem = 'Use a ${settings.resumeTypes.join(', ')} file.';
+    } else if (size > settings.resumeMaxMb * 1024 * 1024) {
+      problem = 'The file can be at most ${settings.resumeMaxMb} MB.';
+    } else if (size == 0) {
+      problem = 'The file is empty.';
+    }
+    if (problem != null) return setState(() => _resumeError = problem);
+
+    setState(() {
+      _uploading = true;
+      _resumeError = null;
+      _resumeName = file.name;
+      _resumeId = null;
+    });
+    try {
+      final bytes = await file.readAsBytes();
+      final id = await ref.read(mediaRepositoryProvider).upload(purpose: 'resume', fileName: file.name, bytes: bytes, mime: mime!);
+      if (mounted) setState(() => _resumeId = id);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _resumeError = e.formMessage);
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
+
+  Future<void> _submit() async {
+    final missing = widget.job.questions.any((q) => q.required && q.type != 'text' && (_answers[q.id] ?? '').isEmpty);
+    setState(() {
+      _error = null;
+      _missingChoice = missing;
+    });
+    if (!_form.currentState!.validate() || missing) return;
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(jobsRepositoryProvider)
+          .apply(
+            widget.job.card.id,
+            coverNote: _cover.text,
+            answers: {..._answers, for (final e in _textAnswers.entries) e.key: e.value.text},
+            resumeMediaId: _resumeId,
+          );
+      if (!mounted) return;
+      showMessage(context, 'Application sent');
+      context.go('/jobs/${widget.job.card.slug}');
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    final job = widget.job;
+    final known = {'coverNote', 'resumeMediaId', for (final q in job.questions) 'answers.${q.id}'};
+    final top = _error == null || _error!.fieldErrors.keys.any(known.contains) ? null : _error!.formMessage;
+
+    return Form(
+      key: _form,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        children: [
+          Text(job.card.title, style: context.text.headlineSmall),
+          Text(job.card.companyName, style: context.text.bodyMedium),
+          const SizedBox(height: 20),
+          FormErrorBanner(top),
+          for (final q in job.questions) ...[
+            _QuestionField(
+              q: q,
+              controller: _textAnswers[q.id],
+              value: _answers[q.id],
+              onChanged: (v) => setState(() => _answers[q.id] = v),
+              errorText:
+                  _error?.fieldError('answers.${q.id}') ??
+                  (_missingChoice && q.required && q.type != 'text' && (_answers[q.id] ?? '').isEmpty ? 'Answer this question.' : null),
+            ),
+            const SizedBox(height: 16),
+          ],
+          Text('Resume', style: context.text.titleSmall),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _uploading || _busy ? null : _pickResume,
+            icon: _uploading
+                ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                : QjIcon(_resumeId != null ? QjIcons.checkCircle : QjIcons.upload, size: 18, color: _resumeId != null ? c.mint : null),
+            label: Text(_uploading ? 'Uploading $_resumeName' : (_resumeName ?? 'Upload resume (optional)'), overflow: TextOverflow.ellipsis),
+          ),
+          if ((_resumeError ?? _error?.fieldError('resumeMediaId')) case final msg?)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(msg, style: context.text.bodySmall?.copyWith(color: c.rose)),
+            ),
+          const SizedBox(height: 20),
+          TextFormField(
+            controller: _cover,
+            maxLines: 5,
+            maxLength: 3000,
+            validator: (v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, 'a cover note', max: 3000),
+            decoration: InputDecoration(
+              labelText: 'Cover note (optional)',
+              hintText: 'Why are you a good fit?',
+              alignLabelWithHint: true,
+              errorText: _error?.fieldError('coverNote'),
+            ),
+          ),
+          const SizedBox(height: 16),
+          BusyButton(label: 'Send application', busyLabel: 'Sending', busy: _busy || _uploading, onPressed: _submit),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuestionField extends StatelessWidget {
+  const _QuestionField({required this.q, required this.controller, required this.value, required this.onChanged, this.errorText});
+  final JobQuestion q;
+  final TextEditingController? controller;
+  final String? value;
+  final ValueChanged<String> onChanged;
+  final String? errorText;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = '${q.question}${q.required ? ' *' : ''}';
+    if (q.type == 'text') {
+      return TextFormField(
+        controller: controller,
+        maxLength: 1000,
+        validator: (v) => !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, 'your answer', max: 1000),
+        decoration: InputDecoration(labelText: label, errorText: errorText),
+      );
+    }
+    // yes_no sends "yes" / "no", as the API expects
+    final choices = q.type == 'yes_no' ? const [('yes', 'Yes'), ('no', 'No')] : [for (final o in q.options) (o, o)];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: context.text.titleSmall),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (v, l) in choices)
+              ChoiceChip(
+                label: Text(l),
+                selected: value == v,
+                onSelected: (_) => onChanged(v),
+                labelStyle: TextStyle(color: value == v ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+              ),
+          ],
+        ),
+        if (errorText != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(errorText!, style: context.text.bodySmall?.copyWith(color: context.qj.rose)),
+          ),
+      ],
+    );
+  }
+}

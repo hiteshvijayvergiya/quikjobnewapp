@@ -1,0 +1,60 @@
+/// One choice of an enum, as /v1/meta/enums serves it.
+class EnumOption {
+  const EnumOption(this.value, this.label);
+  final String value;
+  final String label;
+}
+
+/// Every label the app shows for a stored value comes from here (served by the API from shared/src/enums.ts),
+/// so a label changed in shared shows in the app without a new build.
+class EnumRegistry {
+  EnumRegistry(this._enums);
+
+  factory EnumRegistry.fromJson(Map<String, dynamic> json) => EnumRegistry({
+    for (final e in json.entries)
+      if (e.value is List)
+        e.key: [
+          for (final o in e.value as List)
+            if (o is Map && o['value'] is String && o['label'] is String) EnumOption(o['value'] as String, o['label'] as String),
+        ],
+  });
+
+  final Map<String, List<EnumOption>> _enums;
+
+  /// All choices of one enum in their order, empty for an unknown enum.
+  List<EnumOption> options(String enumName) => _enums[enumName] ?? const [];
+
+  /// The label for a value. An unknown value (a newer API than this build) shows readably instead of failing.
+  String label(String enumName, String? value) {
+    if (value == null) return '';
+    for (final o in options(enumName)) {
+      if (o.value == value) return o.label;
+    }
+    return _readable(value);
+  }
+
+  static String _readable(String value) {
+    final s = value.replaceAll('_', ' ');
+    return s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+  }
+}
+
+/// Enum names used by screens, so a typo is a compile error rather than a blank label.
+abstract final class Enums {
+  static const accountType = 'AccountType';
+  static const errorCode = 'ErrorCode';
+  static const vertical = 'Vertical';
+  static const workMode = 'WorkMode';
+  static const employmentType = 'EmploymentType';
+  static const hiringType = 'HiringType';
+  static const salaryPeriod = 'SalaryPeriod';
+  static const education = 'Education';
+  static const questionType = 'QuestionType';
+  static const jobSort = 'JobSort';
+  static const listingSort = 'ListingSort';
+  static const listingPriceType = 'ListingPriceType';
+  static const listingPricePer = 'ListingPricePer';
+  static const listingSellerKind = 'ListingSellerKind';
+  static const otpPurpose = 'OtpPurpose';
+  static const accountStatus = 'AccountStatus';
+}
