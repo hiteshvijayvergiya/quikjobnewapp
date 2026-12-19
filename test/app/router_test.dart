@@ -25,10 +25,13 @@ void main() {
     expect(go('/jobs/react-dev-1/apply', signedIn: true), isNull);
     expect(go('/auth/verify-otp?purpose=verify_phone'), startsWith('/auth/login?from='));
     expect(go('/account/password'), startsWith('/auth/login'));
+    // a chat link (from a notification) needs the account; the Chats tab itself shows its own sign-in prompt
+    expect(go('/chats/9'), '/auth/login?from=%2Fchats%2F9');
+    expect(go('/chats/9', signedIn: true), isNull);
   });
 
   test('public pages stay open when signed out', () {
-    for (final p in ['/', '/jobs', '/jobs/react-dev-1', '/ads/cars', '/ad/sofa', '/account', '/auth/login']) {
+    for (final p in ['/', '/jobs', '/jobs/react-dev-1', '/ads/cars', '/ad/sofa', '/account', '/chats', '/auth/login']) {
       expect(go(p), isNull, reason: p);
     }
   });

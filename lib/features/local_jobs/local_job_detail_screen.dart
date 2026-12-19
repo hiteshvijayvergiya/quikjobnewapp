@@ -10,6 +10,7 @@ import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../chats/chat_start.dart';
 import 'local_job_card.dart';
 import 'local_jobs_repository.dart';
 
@@ -335,6 +336,17 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                 ),
               Row(
                 children: [
+                  ChatStartButton(
+                    subjectType: 'local_job',
+                    subjectId: _job.id,
+                    from: localJobPath(_job.slug),
+                    label: 'Chat with the poster',
+                    vertical: 'local_jobs',
+                    category: _job.categorySlug,
+                    city: _job.citySlug,
+                    compact: true,
+                  ),
+                  const SizedBox(width: 8),
                   if (hasNumber) ...[reach('call', QjIcons.call), const SizedBox(width: 8), reach('whatsapp', QjIcons.wa), const SizedBox(width: 8)],
                   Expanded(
                     flex: hasNumber ? 1 : 2,

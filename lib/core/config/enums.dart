@@ -65,4 +65,14 @@ abstract final class Enums {
   static const localJobReportReason = 'LocalJobReportReason';
   static const localJobContactVia = 'LocalJobContactVia';
   static const blogSort = 'BlogSort';
+  static const chatInboxFilter = 'ChatInboxFilter';
+  static const chatSubjectType = 'ChatSubjectType';
+  static const chatOfferStatus = 'ChatOfferStatus';
+  static const chatOfferAction = 'ChatOfferAction';
+  static const chatSystemEvent = 'ChatSystemEvent';
+  static const chatReportReason = 'ChatReportReason';
+  static const chatRiskFlag = 'ChatRiskFlag';
+  static const listingStatus = 'ListingStatus';
+  static const jobStatus = 'JobStatus';
+  static const projectStatus = 'ProjectStatus';
 }

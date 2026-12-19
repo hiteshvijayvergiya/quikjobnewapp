@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/ui/theme.dart';
 import '../features/bootstrap/splash_screen.dart';
+import '../features/chats/chat_live.dart';
 import 'providers.dart';
 import 'router.dart';
 import 'theme_mode.dart';
@@ -24,7 +27,14 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onHide: () => ref.read(trackerProvider).flush());
+    _lifecycle = AppLifecycleListener(
+      onHide: () {
+        unawaited(ref.read(trackerProvider).flush());
+        // no live chat connection in the background; it reopens (and catches up) when the app is back
+        unawaited(ref.read(chatLiveProvider)?.stop());
+      },
+      onShow: () => unawaited(ref.read(chatLiveProvider)?.start()),
+    );
   }
 
   @override

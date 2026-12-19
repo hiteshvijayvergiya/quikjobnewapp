@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quikjob/app/app.dart';
 import 'package:quikjob/core/ui/theme.dart';
 import 'package:quikjob/features/auth/login_screen.dart';
+import 'package:quikjob/features/chats/chat_live.dart';
 import 'package:quikjob/features/jobs/job_card.dart';
 import 'package:quikjob/features/jobs/jobs_repository.dart';
 
@@ -107,6 +108,7 @@ void main() {
           },
           '/v1/jobs': (_) => ok([_job], meta: {'page': 1, 'size': 8, 'total': 1}),
           '/v1/listings': (_) => ok([], meta: {'page': 1, 'size': 8, 'total': 0}),
+          '/v1/me/chat-unread': (_) => ok({'total': 2}),
         }),
         prefs: {'onboarding.done': true},
         token: 't1',
@@ -118,6 +120,9 @@ void main() {
       // the empty ads slider is further down the page
       await tester.scrollUntilVisible(find.text('Nothing here yet'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text('Nothing here yet'), findsOneWidget);
+      // signed in: the Chats tab shows the unread count
+      expect(find.text('2'), findsOneWidget);
+      await c.read(chatLiveProvider)?.stop();
     });
   });
 }

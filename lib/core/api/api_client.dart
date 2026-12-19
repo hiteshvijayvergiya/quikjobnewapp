@@ -95,6 +95,28 @@ class ApiClient {
     throw ApiException(ApiErrorCode.internal, 'The upload failed. Try again.', status: res.statusCode);
   }
 
+  /// A private file (GET /v1/media/:id/download): the bytes, with the Bearer token. The API may answer with a
+  /// redirect to a short-lived signed storage link; that link is fetched without the token, which is for our API only.
+  Future<Uint8List> getBytes(String path) async {
+    final uri = resolve(path);
+    final token = await readToken();
+    final res = await _withRetry('GET', uri, () {
+      final req = http.Request('GET', uri)..followRedirects = false;
+      if (token != null) req.headers['authorization'] = 'Bearer $token';
+      return req;
+    });
+    final location = res.headers['location'];
+    if (res.statusCode >= 300 && res.statusCode < 400 && location != null) {
+      final to = uri.resolve(location);
+      final file = await _withRetry('GET', to, () => http.Request('GET', to));
+      if (file.statusCode >= 200 && file.statusCode < 300) return file.bodyBytes;
+      throw ApiException(ApiErrorCode.internal, 'The file could not be loaded. Try again.', status: file.statusCode);
+    }
+    if (res.statusCode >= 200 && res.statusCode < 300) return res.bodyBytes;
+    _parse(res, sentToken: token != null);
+    throw ApiException(ApiErrorCode.internal, 'The file could not be loaded. Try again.', status: res.statusCode);
+  }
+
   /// A path like /v1/jobs becomes a full URL on the API; full URLs (bucket links) pass through.
   Uri resolve(String path, [Map<String, Object?>? query]) {
     final base = path.startsWith('http://') || path.startsWith('https://') ? Uri.parse(path) : baseUrl.resolve(path);

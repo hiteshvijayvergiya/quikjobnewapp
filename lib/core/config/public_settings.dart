@@ -33,6 +33,13 @@ class PublicSettings {
   int get resumeMaxMb => _int('media.resume_max_mb', 5);
   List<String> get resumeTypes => _list('media.resume_types', 'pdf,doc,docx');
 
+  /// Chat attachments: media.chat_types names MEDIA_TYPES keys (jpeg, png, webp, gif, pdf, doc, docx).
+  int get chatMaxMb => _int('media.chat_max_mb', 10);
+  List<String> get chatTypes => _list('media.chat_types', 'jpeg,png,webp,pdf,doc,docx');
+
+  int get chatMessageMax => _int('chats.message_max', 1000);
+  int get chatPageSize => _int('chats.page_size', 30);
+
   List<String> _list(String key, String fallback) =>
       _str(key, fallback).split(',').map((s) => s.trim().toLowerCase()).where((s) => s.isNotEmpty).toList();
 }

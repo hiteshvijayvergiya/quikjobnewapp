@@ -11,6 +11,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../auth/session.dart';
+import '../chats/chat_start.dart';
 import 'ad_card.dart';
 import 'ads_repository.dart';
 
@@ -346,11 +347,14 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                  onPressed: () => context.push('/chats'),
-                  icon: const QjIcon(QjIcons.chat, size: 18, color: Colors.white),
-                  label: const Text('Chat'),
+                child: ChatStartButton(
+                  subjectType: 'listing',
+                  subjectId: widget.d.card.id,
+                  from: '/ad/${widget.d.card.slug}',
+                  label: 'Chat',
+                  vertical: widget.d.card.vertical,
+                  category: widget.d.card.categorySlug,
+                  city: widget.d.card.citySlug,
                 ),
               ),
             ],

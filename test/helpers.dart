@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:quikjob/app/config.dart';
@@ -34,7 +35,12 @@ MockClientHandler fakeApi(Map<String, http.Response Function(http.Request req)> 
 };
 
 /// A container wired to a fake API, with start-up data already loaded.
-Future<ProviderContainer> testContainer(MockClientHandler api, {Map<String, Object> prefs = const {}, String? token}) async {
+Future<ProviderContainer> testContainer(
+  MockClientHandler api, {
+  Map<String, Object> prefs = const {},
+  String? token,
+  List<Override> overrides = const [],
+}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final container = ProviderContainer(
     overrides: [
@@ -42,6 +48,7 @@ Future<ProviderContainer> testContainer(MockClientHandler api, {Map<String, Obje
       tokenStoreProvider.overrideWithValue(MemoryTokenStore(token)),
       httpClientProvider.overrideWithValue(MockClient(api)),
       configProvider.overrideWithValue(AppConfig(apiBaseUrl: Uri.parse('http://api.test'), env: 'test', retries: 0)),
+      ...overrides,
     ],
     retry: (_, _) => null,
   );

@@ -15,7 +15,16 @@ const _mimeByExt = {
   'jpg': 'image/jpeg',
   'png': 'image/png',
   'webp': 'image/webp',
+  'gif': 'image/gif',
 };
+
+/// MEDIA_TYPES keys (as settings name them, e.g. media.chat_types) to the file extensions a picker accepts.
+List<String> extensionsFor(List<String> types) => [
+  for (final t in types) ...(t == 'jpeg' ? const ['jpg', 'jpeg'] : [t]),
+];
+
+/// The only kinds a chat may show inline; every other file is offered as a download.
+const previewImageMimes = {'image/png', 'image/jpeg', 'image/webp', 'image/gif'};
 
 String? mimeFor(String fileName) {
   final dot = fileName.lastIndexOf('.');

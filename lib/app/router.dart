@@ -9,6 +9,8 @@ import '../features/ads/ad_detail_screen.dart';
 import '../features/ads/ads_list_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
 import '../features/blog/blog_list_screen.dart';
+import '../features/chats/conversation_screen.dart';
+import '../features/chats/inbox_screen.dart';
 import '../features/blog/blog_post_screen.dart';
 import '../features/auth/login_code_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -33,6 +35,7 @@ bool needsAccount(String path) =>
     RegExp(r'^/jobs/[^/]+/apply$').hasMatch(path) ||
     path == '/auth/verify-otp' ||
     path.startsWith('/account/') ||
+    path.startsWith('/chats/') ||
     path.startsWith('/employee/') ||
     path.startsWith('/my-ads') ||
     path.startsWith('/saved') ||
@@ -142,7 +145,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/chats',
-                builder: (_, _) => const ComingSoonScreen(title: 'Chats', icon: QjIcons.chat, showBack: false),
+                builder: (_, _) => const ChatsInboxScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: _rootKey,
+                    // a mistyped id shows the screen's "not available" state
+                    builder: (_, s) => ConversationScreen(id: int.tryParse(s.pathParameters['id']!) ?? 0),
+                  ),
+                ],
               ),
             ],
           ),
