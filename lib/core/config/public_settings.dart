@@ -13,6 +13,7 @@ class PublicSettings {
   String get supportEmail => _str('general.support_email', '');
   bool get maintenance => _bool('general.maintenance', false);
   bool get signupOpen => _bool('accounts.signup_open', true);
+  String get defaultCountry => _str('general.default_country', 'IN');
 
   int get passwordMin => _int('accounts.password_min', 8);
   int get passwordMax => _int('accounts.password_max', 128);
@@ -26,6 +27,18 @@ class PublicSettings {
   int get listingsPageSize => _int('listings.page_size', 20);
   int get localJobsPageSize => _int('local_jobs.page_size', 10);
   int get blogPageSize => _int('blog.page_size', 12);
+
+  /// Local job post form (localJobWriteLimits in shared) and the poster's free-post and renew rules.
+  int get localJobTitleMin => _int('local_jobs.title_min', 5);
+  int get localJobTitleMax => _int('local_jobs.title_max', 200);
+  int get localJobDescriptionMin => _int('local_jobs.description_min', 15);
+  int get localJobDescriptionMax => _int('local_jobs.description_max', 4000);
+  int get localJobVacanciesMax => _int('local_jobs.vacancies_max', 100);
+  int get localJobFreePosts => _int('local_jobs.free_posts', 5);
+  int get localJobFreePostsDays => _int('local_jobs.free_posts_days', 30);
+  bool get localJobAutoPublish => _bool('local_jobs.auto_publish', false);
+  int get localJobExpiryDays => _int('local_jobs.expiry_days', 30);
+  int get localJobRenewWindowDays => _int('local_jobs.renew_window_days', 3);
 
   /// Most events in one POST /v1/events.
   int get analyticsBatchMax => _int('analytics.batch_max', 50);

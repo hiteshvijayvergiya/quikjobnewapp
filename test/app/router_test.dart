@@ -28,6 +28,10 @@ void main() {
     // a chat link (from a notification) needs the account; the Chats tab itself shows its own sign-in prompt
     expect(go('/chats/9'), '/auth/login?from=%2Fchats%2F9');
     expect(go('/chats/9', signedIn: true), isNull);
+    // posting and the poster's own posts; a post's own page stays public
+    expect(go('/local-jobs/post'), '/auth/login?from=%2Flocal-jobs%2Fpost');
+    expect(go('/local-jobs/my/4/edit'), startsWith('/auth/login?from='));
+    expect(go('/local-jobs/post/driver-needed-indore'), isNull);
   });
 
   test('public pages stay open when signed out', () {

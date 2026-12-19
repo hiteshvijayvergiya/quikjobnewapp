@@ -1,0 +1,358 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import '../../core/validation/attributes.dart';
+import 'my_local_jobs_repository.dart';
+
+/// Option lists this short show as chips; longer ones as a dropdown (CHIP_MAX on the web).
+const _chipMax = 6;
+
+/// A field's label line: "Experience (years) *".
+String fieldLabel(String label, {String? unit, bool required = false}) =>
+    '$label${unit != null && unit.isNotEmpty ? ' ($unit)' : ''}${required ? ' *' : ''}';
+
+/// The red line under a group of chips, which has no InputDecoration of its own.
+class FieldErrorText extends StatelessWidget {
+  const FieldErrorText(this.message, {super.key});
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) => message == null
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Semantics(
+            liveRegion: true,
+            child: Text(message!, style: context.text.bodySmall?.copyWith(color: context.qj.rose)),
+          ),
+        );
+}
+
+/// A selectable chip in the app's style.
+Widget choiceChip(BuildContext context, String label, bool on, VoidCallback onTap, {String? icon}) => ChoiceChip(
+  avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? Colors.white : context.qj.ink2),
+  showCheckmark: icon == null,
+  label: Text(label),
+  selected: on,
+  onSelected: (_) => onTap(),
+  labelStyle: TextStyle(color: on ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+);
+
+/// A titled group of chips with its error underneath.
+class ChipGroup extends StatelessWidget {
+  const ChipGroup({super.key, required this.label, required this.children, this.error, this.hint});
+  final String label;
+  final List<Widget> children;
+  final String? error, hint;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    label: label,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: context.text.titleSmall),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 8, children: children),
+        if (hint != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(hint!, style: context.text.bodySmall)),
+        FieldErrorText(error),
+      ],
+    ),
+  );
+}
+
+String _str(Object? v) => v is String || v is num ? '$v' : '';
+
+String _iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// Picks a day and returns it as "2026-12-31", or null when cancelled.
+Future<String?> pickDay(BuildContext context, String? current, {DateTime? first, DateTime? last}) async {
+  final now = DateTime.now();
+  final initial = DateTime.tryParse(current ?? '') ?? now;
+  final from = first ?? DateTime(now.year - 100);
+  final to = last ?? DateTime(now.year + 5);
+  final d = await showDatePicker(
+    context: context,
+    initialDate: initial.isBefore(from) ? from : (initial.isAfter(to) ? to : initial),
+    firstDate: from,
+    lastDate: to,
+  );
+  return d == null ? null : _iso(d);
+}
+
+/// One category field, drawn from its type (AttrInput on the web). Values stay as typed; [checkAttributes] turns
+/// them into numbers and booleans and checks them, like the shared schema.
+class AttributeInput extends StatelessWidget {
+  const AttributeInput({super.key, required this.field, required this.value, required this.onChanged, this.error});
+  final CategoryField field;
+  final Object? value;
+  final ValueChanged<Object?> onChanged;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = field;
+    final label = fieldLabel(f.label, unit: f.unit, required: f.required);
+    final hint = f.type == 'text' || f.type == 'number' ? null : f.hint;
+    switch (f.type) {
+      case 'select' when f.options.length <= _chipMax:
+        return ChipGroup(
+          label: label,
+          error: error,
+          hint: hint,
+          children: [
+            for (final o in f.options) choiceChip(context, o.label, value == o.value, () => onChanged(value == o.value && !f.required ? '' : o.value)),
+          ],
+        );
+      case 'select':
+        return DropdownButtonFormField<String>(
+          initialValue: f.options.any((o) => o.value == value) ? value as String : null,
+          isExpanded: true,
+          items: [for (final o in f.options) DropdownMenuItem(value: o.value, child: Text(o.label))],
+          onChanged: onChanged,
+          decoration: InputDecoration(labelText: label, hintText: 'Choose ${f.label.toLowerCase()}', helperText: hint, errorText: error),
+        );
+      case 'multiselect':
+        final list = value is List ? (value as List).cast<String>() : const <String>[];
+        return ChipGroup(
+          label: label,
+          error: error,
+          hint: hint,
+          children: [
+            for (final o in f.options)
+              choiceChip(context, o.label, list.contains(o.value), () => onChanged(list.contains(o.value) ? (list.toList()..remove(o.value)) : [...list, o.value])),
+          ],
+        );
+      case 'bool':
+        return ChipGroup(
+          label: label,
+          error: error,
+          hint: hint,
+          children: [
+            for (final (v, text) in const [(true, 'Yes'), (false, 'No')])
+              choiceChip(context, text, value == v, () => onChanged(value == v && !f.required ? null : v)),
+          ],
+        );
+      case 'range':
+        final r = value is Map ? value as Map : const <String, Object?>{};
+        InputDecoration deco(String end) => InputDecoration(labelText: end, errorText: error == null ? null : '');
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: context.text.titleSmall),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    initialValue: _str(r['min']),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: deco('From'),
+                    onChanged: (t) => onChanged({...r, 'min': t}),
+                  ),
+                ),
+                const Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('–')),
+                Expanded(
+                  child: TextFormField(
+                    initialValue: _str(r['max']),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: deco('To'),
+                    onChanged: (t) => onChanged({...r, 'max': t}),
+                  ),
+                ),
+              ],
+            ),
+            if (hint != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(hint, style: context.text.bodySmall)),
+            FieldErrorText(error),
+          ],
+        );
+      case 'date':
+        final day = _str(value);
+        return InkWell(
+          borderRadius: BorderRadius.circular(QjRadius.md),
+          onTap: () async {
+            final picked = await pickDay(context, day);
+            if (picked != null) onChanged(picked);
+          },
+          child: InputDecorator(
+            decoration: InputDecoration(
+              labelText: label,
+              helperText: hint,
+              errorText: error,
+              suffixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.cal, size: 18)),
+            ),
+            child: Text(day.isEmpty ? 'Pick a date' : day),
+          ),
+        );
+      default:
+        final numeric = f.type == 'number' || f.type == 'year';
+        return TextFormField(
+          initialValue: _str(value),
+          keyboardType: numeric ? TextInputType.numberWithOptions(decimal: f.type == 'number') : TextInputType.text,
+          inputFormatters: f.type == 'year' ? [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)] : null,
+          maxLength: f.type == 'text' ? (f.max ?? 200).toInt() : null,
+          onChanged: onChanged,
+          decoration: InputDecoration(
+            labelText: label,
+            hintText: f.type == 'year' ? 'e.g. ${DateTime.now().year - 2}' : f.hint,
+            errorText: error,
+            counterText: '',
+          ),
+        );
+    }
+  }
+}
+
+/// A city or locality field: shows the pick, and opens a search sheet on tap (PlacePicker on the web).
+class PlaceField extends StatelessWidget {
+  const PlaceField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.search,
+    required this.onPick,
+    required this.placeholder,
+    this.error,
+    this.required = false,
+  });
+
+  final String label, placeholder;
+  final Place? value;
+  final Future<List<Place>> Function(String q) search;
+  final ValueChanged<Place> onPick;
+  final String? error;
+  final bool required;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: value == null ? 'Pick ${label.toLowerCase()}' : '$label: ${value!.name}. Change',
+    excludeSemantics: true,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(QjRadius.md),
+      onTap: () async {
+        final p = await showModalBottomSheet<Place>(
+          context: context,
+          isScrollControlled: true,
+          showDragHandle: true,
+          builder: (_) => _PlaceSheet(title: label, placeholder: placeholder, search: search),
+        );
+        if (p != null) onPick(p);
+      },
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: '$label${required ? ' *' : ''}',
+          errorText: error,
+          prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.pin, size: 18)),
+          suffixIcon: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(value == null ? 'Pick' : 'Change', style: TextStyle(color: context.qj.cobalt, fontWeight: FontWeight.w600)),
+          ),
+        ),
+        child: Text(
+          value == null ? placeholder : [value!.name, ?value!.sub].join(' · '),
+          style: value == null ? context.text.bodyMedium?.copyWith(color: context.qj.ink3) : null,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    ),
+  );
+}
+
+class _PlaceSheet extends StatefulWidget {
+  const _PlaceSheet({required this.title, required this.placeholder, required this.search});
+  final String title, placeholder;
+  final Future<List<Place>> Function(String q) search;
+
+  @override
+  State<_PlaceSheet> createState() => _PlaceSheetState();
+}
+
+class _PlaceSheetState extends State<_PlaceSheet> {
+  Timer? _debounce;
+  List<Place>? _list;
+  Object? _error;
+  var _query = '';
+  var _asked = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load('');
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load(String q) async {
+    final ask = ++_asked;
+    setState(() {
+      _query = q;
+      _error = null;
+    });
+    try {
+      final list = await widget.search(q);
+      if (mounted && ask == _asked) setState(() => _list = list);
+    } on Object catch (e) {
+      if (mounted && ask == _asked) setState(() => _error = e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final list = _list;
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.7,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: TextField(
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  labelText: widget.title,
+                  hintText: widget.placeholder,
+                  prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
+                ),
+                onChanged: (v) {
+                  _debounce?.cancel();
+                  _debounce = Timer(const Duration(milliseconds: 250), () => _load(v));
+                },
+              ),
+            ),
+            Expanded(
+              child: _error != null
+                  ? ErrorState(error: _error!, onRetry: () => _load(_query))
+                  : list == null
+                  ? const LoadingState()
+                  : list.isEmpty
+                  ? EmptyState(icon: QjIcons.pin, title: 'No match', message: 'Keep typing, or try another spelling.')
+                  : ListView.builder(
+                      itemCount: list.length,
+                      itemBuilder: (context, i) => ListTile(
+                        leading: QjIcon(QjIcons.pin, size: 18, color: context.qj.ink3),
+                        title: Text(list[i].name),
+                        subtitle: list[i].sub == null ? null : Text(list[i].sub!),
+                        onTap: () => Navigator.pop(context, list[i]),
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

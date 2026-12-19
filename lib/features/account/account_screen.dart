@@ -104,6 +104,7 @@ class AccountScreen extends ConsumerWidget {
                 if (me != null) ...[
                   const _MenuTile(QjIcons.heart, 'Saved ads', '/saved/ads'),
                   const _MenuTile(QjIcons.tag, 'My ads', '/my-ads'),
+                  const _MenuTile(QjIcons.hand, 'My local jobs', '/local-jobs/my'),
                   const _MenuTile(QjIcons.bell, 'Notifications', '/account/notifications'),
                   const _MenuTile(QjIcons.lock, 'Password and security', '/account/password'),
                 ],

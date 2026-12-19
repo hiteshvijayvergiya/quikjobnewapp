@@ -24,7 +24,9 @@ import '../features/jobs/apply_screen.dart';
 import '../features/jobs/job_detail_screen.dart';
 import '../features/jobs/jobs_list_screen.dart';
 import '../features/local_jobs/local_job_detail_screen.dart';
+import '../features/local_jobs/local_job_form_screen.dart';
 import '../features/local_jobs/local_jobs_list_screen.dart';
+import '../features/local_jobs/my_local_jobs_screen.dart';
 import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/placeholder/coming_soon_screen.dart';
@@ -38,6 +40,8 @@ bool needsAccount(String path) =>
     path.startsWith('/chats/') ||
     path.startsWith('/employee/') ||
     path.startsWith('/my-ads') ||
+    path == '/local-jobs/post' ||
+    path.startsWith('/local-jobs/my') ||
     path.startsWith('/saved') ||
     path == '/notifications';
 
@@ -207,6 +211,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/local-jobs/category/:slug',
         builder: (_, s) => LocalJobsListScreen(category: s.pathParameters['slug'], city: s.uri.queryParameters['city']),
+      ),
+      // the poster's side, on the web's paths: /local-jobs/post (the form) and /local-jobs/my
+      GoRoute(path: '/local-jobs/post', builder: (_, _) => const LocalJobFormScreen()),
+      GoRoute(
+        path: '/local-jobs/my',
+        builder: (_, s) => MyLocalJobsScreen(status: s.uri.queryParameters['status']),
+      ),
+      // a mistyped id shows the screen's "not found" state from the API
+      GoRoute(
+        path: '/local-jobs/my/:id/edit',
+        builder: (_, s) => LocalJobFormScreen(editId: int.tryParse(s.pathParameters['id']!) ?? 0),
+      ),
+      GoRoute(
+        path: '/local-jobs/my/:id/interests',
+        builder: (_, s) => LocalJobInterestsScreen(id: int.tryParse(s.pathParameters['id']!) ?? 0),
       ),
       GoRoute(
         path: '/local-jobs/post/:slug',

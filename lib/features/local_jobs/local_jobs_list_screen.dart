@@ -171,6 +171,16 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
         title: Text(enums.label(Enums.vertical, 'local_jobs')),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FilledButton.icon(
+              onPressed: () => context.push('/local-jobs/post'),
+              icon: const QjIcon(QjIcons.plus, size: 16, color: Colors.white),
+              label: const Text('Post'),
+            ),
+          ),
+        ],
       ),
       body: PagedList<LocalJobCard>(
         queryKey: q,
