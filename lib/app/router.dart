@@ -8,6 +8,8 @@ import '../features/account/account_screen.dart';
 import '../features/ads/ad_detail_screen.dart';
 import '../features/ads/ads_list_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
+import '../features/blog/blog_list_screen.dart';
+import '../features/blog/blog_post_screen.dart';
 import '../features/auth/login_code_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/otp_screen.dart';
@@ -19,6 +21,8 @@ import '../features/home/shell.dart';
 import '../features/jobs/apply_screen.dart';
 import '../features/jobs/job_detail_screen.dart';
 import '../features/jobs/jobs_list_screen.dart';
+import '../features/local_jobs/local_job_detail_screen.dart';
+import '../features/local_jobs/local_jobs_list_screen.dart';
 import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/placeholder/coming_soon_screen.dart';
@@ -179,11 +183,37 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/ad/:slug',
         builder: (_, s) => AdDetailScreen(slug: s.pathParameters['slug']!),
       ),
+      // the web's local job lists: /local-jobs, /local-jobs/list?city=&q=&post_type= and /local-jobs/category/<slug>
+      for (final path in ['/local-jobs', '/local-jobs/list'])
+        GoRoute(
+          path: path,
+          builder: (_, s) => LocalJobsListScreen(
+            initialQuery: s.uri.queryParameters['q'],
+            city: s.uri.queryParameters['city'],
+            postType: s.uri.queryParameters['post_type'],
+          ),
+        ),
+      GoRoute(
+        path: '/local-jobs/category/:slug',
+        builder: (_, s) => LocalJobsListScreen(category: s.pathParameters['slug'], city: s.uri.queryParameters['city']),
+      ),
+      GoRoute(
+        path: '/local-jobs/post/:slug',
+        builder: (_, s) => LocalJobDetailScreen(slug: s.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: '/blog',
+        builder: (_, s) => BlogListScreen(initialQuery: s.uri.queryParameters['q'], tag: s.uri.queryParameters['tag']),
+      ),
+      GoRoute(
+        path: '/blog/category/:slug',
+        builder: (_, s) => BlogListScreen(category: s.pathParameters['slug']),
+      ),
+      GoRoute(
+        path: '/blog/:slug',
+        builder: (_, s) => BlogPostScreen(slug: s.pathParameters['slug']!),
+      ),
       // later passes: same paths as the web, placeholders until each module ships
-      _soon('/local-jobs', 'Local jobs', QjIcons.hand),
-      _soon('/local-jobs/post/:slug', 'Local job', QjIcons.hand),
-      _soon('/blog', 'Blog', QjIcons.news),
-      _soon('/blog/:slug', 'Blog', QjIcons.news),
       _soon('/tools', 'Free tools', QjIcons.tools),
       _soon('/games', 'Games', QjIcons.game),
       _soon('/companies', 'Companies', QjIcons.building),

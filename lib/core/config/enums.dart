@@ -57,4 +57,12 @@ abstract final class Enums {
   static const listingSellerKind = 'ListingSellerKind';
   static const otpPurpose = 'OtpPurpose';
   static const accountStatus = 'AccountStatus';
+  static const localJobPostType = 'LocalJobPostType';
+  static const localJobStatus = 'LocalJobStatus';
+  static const localJobPayPeriod = 'LocalJobPayPeriod';
+  static const localJobShift = 'LocalJobShift';
+  static const localJobSort = 'LocalJobSort';
+  static const localJobReportReason = 'LocalJobReportReason';
+  static const localJobContactVia = 'LocalJobContactVia';
+  static const blogSort = 'BlogSort';
 }

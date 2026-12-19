@@ -24,6 +24,8 @@ class PublicSettings {
 
   int get jobsPageSize => _int('jobs.page_size', 20);
   int get listingsPageSize => _int('listings.page_size', 20);
+  int get localJobsPageSize => _int('local_jobs.page_size', 10);
+  int get blogPageSize => _int('blog.page_size', 12);
 
   /// Most events in one POST /v1/events.
   int get analyticsBatchMax => _int('analytics.batch_max', 50);
