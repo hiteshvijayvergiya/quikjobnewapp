@@ -175,6 +175,56 @@ void main() {
     expect(events.events.where((e) => e['name'] == 'tool_use'), isEmpty);
   });
 
+  group('signed in, a site page opens through the one-time sign-in hand-off', () {
+    final me = {'id': 3, 'accountType': 'local', 'status': 'active', 'name': 'Ravi', 'emailVerified': true, 'phoneVerified': false};
+
+    Future<(List<Map<Object?, Object?>>, List<Object?>)> openTool(WidgetTester tester, {String? token, http.Response Function(http.Request)? handoff}) async {
+      final launched = _mockLauncher(tester);
+      final asked = <Object?>[];
+      final c = await testContainer(
+        fakeApi({
+          '/v1/auth/me': (_) => ok(me),
+          '/v1/settings/public': (_) => ok({...settingsJson, 'general.site_url': 'https://site.test/'}),
+          '/v1/tools/emi-calculator': (_) => ok({..._tool(), 'status': 'active'}),
+          '/v1/auth/handoff': (req) {
+            asked.add(jsonDecode(req.body));
+            expect(req.headers['authorization'], 'Bearer $token');
+            return handoff!(req);
+          },
+        }),
+        token: token,
+      );
+      await c.read(sessionProvider.future);
+      await tester.pumpWidget(_app(c, '/emi-calculator'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Open tool'));
+      await tester.pumpAndSettle();
+      return (launched, asked);
+    }
+
+    testWidgets('a code from the API: opens <site>/auth/handoff with the code and the page path', (tester) async {
+      final code = 'c' * 43;
+      final (launched, asked) = await openTool(tester, token: 't1', handoff: (_) => ok({'code': code, 'expiresAt': '2026-12-19T10:00:00Z'}));
+      expect(asked.single, {'next': '/emi-calculator'});
+      final url = Uri.parse(launched.single['url']! as String);
+      expect(url.replace(query: '').toString(), 'https://site.test/auth/handoff?');
+      expect(url.queryParameters, {'code': code, 'next': '/emi-calculator'});
+      expect(launched.single['useWebView'], isTrue);
+    });
+
+    testWidgets('the API refuses: opens the page itself', (tester) async {
+      final (launched, asked) = await openTool(tester, token: 't1', handoff: (_) => apiError(429, 'rate_limited', 'Too many.'));
+      expect(asked, hasLength(1));
+      expect(launched.single['url'], 'https://site.test/emi-calculator');
+    });
+
+    testWidgets('a guest opens the page itself, without asking for a code', (tester) async {
+      final (launched, asked) = await openTool(tester);
+      expect(asked, isEmpty);
+      expect(launched.single['url'], 'https://site.test/emi-calculator');
+    });
+  });
+
   testWidgets('tool: without general.site_url the build SITE_URL is used', (tester) async {
     final c = await testContainer(fakeApi({}));
     expect(settingsJson.containsKey('general.site_url'), isFalse);
