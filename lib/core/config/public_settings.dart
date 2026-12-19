@@ -44,6 +44,16 @@ class PublicSettings {
   int get localJobExpiryDays => _int('local_jobs.expiry_days', 30);
   int get localJobRenewWindowDays => _int('local_jobs.renew_window_days', 3);
 
+  /// Post-ad form (listingWriteLimits in shared), photo rules and the seller's renew rule.
+  int get listingTitleMin => _int('listings.title_min', 10);
+  int get listingTitleMax => _int('listings.title_max', 70);
+  int get listingDescriptionMin => _int('listings.description_min', 30);
+  int get listingDescriptionMax => _int('listings.description_max', 4000);
+  int get listingPhotosMin => _int('listings.photos_min', 1);
+  int get listingPhotosMax => _int('listings.photos_max', 20);
+  int get listingRenewWindowDays => _int('listings.renew_window_days', 3);
+  bool get listingAutoPublish => _bool('listings.auto_publish', true);
+
   /// Most events in one POST /v1/events.
   int get analyticsBatchMax => _int('analytics.batch_max', 50);
 

@@ -74,6 +74,8 @@ abstract final class Enums {
   static const chatReportReason = 'ChatReportReason';
   static const chatRiskFlag = 'ChatRiskFlag';
   static const listingStatus = 'ListingStatus';
+  static const listingRejectReason = 'ListingRejectReason';
+  static const listingSoldWhere = 'ListingSoldWhere';
   static const jobStatus = 'JobStatus';
   static const projectStatus = 'ProjectStatus';
   static const clientKind = 'ClientKind';

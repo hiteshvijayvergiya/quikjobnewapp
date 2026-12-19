@@ -1,13 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../auth/session.dart';
 import 'job_card.dart';
 import 'jobs_repository.dart';
 
@@ -137,25 +141,80 @@ class _Heading extends StatelessWidget {
   );
 }
 
-class _ApplyBar extends StatelessWidget {
+/// Saved or not, for a signed-in job seeker; false otherwise (only seekers can save jobs).
+final _savedJobProvider = FutureProvider.autoDispose.family<bool, int>((ref, id) async {
+  if (!(ref.watch(sessionProvider).value?.isSeeker ?? false)) return false;
+  return ref.watch(jobsRepositoryProvider).isSaved(id);
+});
+
+/// Save and Apply, at the bottom. Saving is for job seekers; a guest is sent to sign in and comes back.
+class _ApplyBar extends ConsumerStatefulWidget {
   const _ApplyBar(this.d);
   final JobDetail d;
 
   @override
+  ConsumerState<_ApplyBar> createState() => _ApplyBarState();
+}
+
+class _ApplyBarState extends ConsumerState<_ApplyBar> {
+  bool? _saved;
+
+  Future<void> _toggleSave(bool current) async {
+    final j = widget.d.card;
+    if (ref.read(sessionProvider).value == null) {
+      unawaited(context.push(Uri(path: '/auth/login', queryParameters: {'from': '/jobs/${j.slug}'}).toString()));
+      return;
+    }
+    setState(() => _saved = !current);
+    try {
+      await ref.read(jobsRepositoryProvider).setSaved(j.id, !current);
+      // EVENT_PROPS has `save` only; an unsave is not reported
+      if (!current) {
+        ref.read(trackerProvider).track('save', {'subject': 'job', 'id': j.id, 'vertical': 'jobs', 'category': j.categorySlug, 'city': j.citySlug});
+      }
+      if (mounted) showMessage(context, !current ? 'Job saved' : 'Removed from saved');
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _saved = current);
+      showMessage(context, e.formMessage);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final d = widget.d;
+    final c = context.qj;
     final open = d.applyOpen && !d.card.closed;
+    final me = ref.watch(sessionProvider).value;
+    final canSave = me == null || me.isSeeker;
+    final saved = _saved ?? ref.watch(_savedJobProvider(d.card.id)).value ?? false;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: context.qj.surface,
-        border: Border(top: BorderSide(color: context.qj.line)),
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.line)),
       ),
       child: SafeArea(
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-          child: FilledButton(
-            onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
-            child: Text(open ? 'Apply now' : 'Applications closed'),
+          child: Row(
+            children: [
+              if (canSave) ...[
+                IconButton.outlined(
+                  tooltip: saved ? 'Remove from saved' : 'Save job',
+                  isSelected: saved,
+                  onPressed: () => _toggleSave(saved),
+                  icon: QjIcon(QjIcons.bookmark, size: 20, color: saved ? c.cobalt : c.ink2),
+                ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: FilledButton(
+                  onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
+                  child: Text(open ? 'Apply now' : 'Applications closed'),
+                ),
+              ),
+            ],
           ),
         ),
       ),

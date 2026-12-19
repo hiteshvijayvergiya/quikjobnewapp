@@ -283,7 +283,18 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
     if (!_signedIn()) return;
     setState(() => _saved = !current);
     try {
-      await ref.read(adsRepositoryProvider).setSaved(widget.d.card.id, !current);
+      final card = widget.d.card;
+      await ref.read(adsRepositoryProvider).setSaved(card.id, !current);
+      // EVENT_PROPS has `save` only; an unsave is not reported
+      if (!current) {
+        ref.read(trackerProvider).track('save', {
+          'subject': 'listing',
+          'id': card.id,
+          'vertical': card.vertical,
+          'category': card.categorySlug,
+          'city': card.citySlug,
+        });
+      }
       if (mounted) showMessage(context, !current ? 'Saved' : 'Removed from saved');
     } on ApiException catch (e) {
       if (!mounted) return;

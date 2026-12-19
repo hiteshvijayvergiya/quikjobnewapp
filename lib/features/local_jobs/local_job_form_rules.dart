@@ -68,19 +68,20 @@ const posterNameMax = 160;
 /// The amount rule in shared (z.coerce.number().int().min(0).max(100_000_000)), with zod's own messages.
 const _amountMax = 100000000;
 
-(int?, String?) _amount(String raw) {
+/// An amount as typed ("12,000"): the whole number, or zod's message. [max] differs per form (ads allow more).
+(int?, String?) parseAmount(String raw, {int max = _amountMax}) {
   final t = raw.replaceAll(RegExp(r'[,\s]'), '');
   if (t.isEmpty) return (null, null);
   final n = num.tryParse(t);
   if (n == null || !n.isFinite) return (null, 'Enter an amount.');
   if (n != n.roundToDouble()) return (null, 'Use whole amounts.');
   if (n < 0) return (null, 'Too small: expected number to be >=0');
-  if (n > _amountMax) return (null, 'Too big: expected number to be <=$_amountMax');
+  if (n > max) return (null, 'Too big: expected number to be <=$max');
   return (n.toInt(), null);
 }
 
 /// longText in shared: trimmed, then the length.
-String? _longText(String raw, String label, {required int min, required int max}) {
+String? longText(String raw, String label, {required int min, required int max}) {
   final v = raw.trim();
   if (v.length < min) return min <= 1 ? 'Enter $label.' : 'Write at least $min characters.';
   if (v.length > max) return 'Use at most $max characters.';
@@ -104,7 +105,7 @@ String? _longText(String raw, String label, {required int min, required int max}
 
   if (v.categoryId == null) add('categoryId', 'Pick the kind of work.');
   add('title', Validators.text(v.title, 'the title', min: l.titleMin, max: l.titleMax));
-  add('description', _longText(v.description, 'the description', min: l.descriptionMin, max: l.descriptionMax));
+  add('description', longText(v.description, 'the description', min: l.descriptionMin, max: l.descriptionMax));
   add('posterName', Validators.text(v.posterName, 'the employer or shop name', min: 2, max: posterNameMax));
 
   final vacancies = num.tryParse(v.vacancies.trim());
@@ -116,8 +117,8 @@ String? _longText(String raw, String label, {required int min, required int max}
     add('vacancies', 'Use at most ${l.vacanciesMax} openings.');
   }
 
-  final (payMin, minError) = _amount(v.payMin);
-  final (payMax, maxError) = _amount(v.payMax);
+  final (payMin, minError) = parseAmount(v.payMin);
+  final (payMax, maxError) = parseAmount(v.payMax);
   add('payMin', minError);
   add('payMax', maxError);
   // localJobProblems in shared

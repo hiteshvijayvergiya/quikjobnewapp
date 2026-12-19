@@ -14,6 +14,8 @@ import '../features/account/rewards_screen.dart';
 import '../features/account/sessions_screen.dart';
 import '../features/ads/ad_detail_screen.dart';
 import '../features/ads/ads_list_screen.dart';
+import '../features/ads/my_ads_screen.dart';
+import '../features/ads/post_ad_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
 import '../features/blog/blog_list_screen.dart';
 import '../features/chats/conversation_screen.dart';
@@ -37,6 +39,7 @@ import '../features/local_jobs/my_local_jobs_screen.dart';
 import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/placeholder/coming_soon_screen.dart';
+import '../features/saved/saved_screen.dart';
 import 'providers.dart';
 
 /// Paths that need a signed-in account. The same paths as the web, so a shared link works in both.
@@ -47,6 +50,7 @@ bool needsAccount(String path) =>
     path.startsWith('/chats/') ||
     path.startsWith('/employee/') ||
     path.startsWith('/my-ads') ||
+    path == '/post' ||
     path == '/local-jobs/post' ||
     path.startsWith('/local-jobs/my') ||
     path.startsWith('/saved') ||
@@ -148,7 +152,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/post',
-                builder: (_, _) => const ComingSoonScreen(title: 'Post an ad', icon: QjIcons.plusCircle, showBack: false),
+                builder: (_, s) => PostAdScreen(initialVertical: s.uri.queryParameters['vertical']),
               ),
             ],
           ),
@@ -236,6 +240,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/local-jobs/post/:slug',
         builder: (_, s) => LocalJobDetailScreen(slug: s.pathParameters['slug']!),
       ),
+      // the seller's side, on the web's paths: /my-ads and /my-ads/<id>/edit (posting is the Post tab, /post)
+      GoRoute(
+        path: '/my-ads',
+        builder: (_, s) => MyAdsScreen(status: s.uri.queryParameters['status']),
+      ),
+      GoRoute(
+        path: '/my-ads/:id/edit',
+        builder: (_, s) => PostAdScreen(editId: int.tryParse(s.pathParameters['id']!) ?? 0),
+      ),
+      // /saved opens the ads tab, as the web's /saved redirects to /saved/ads
+      for (final path in ['/saved', '/saved/ads']) GoRoute(path: path, builder: (_, _) => const SavedScreen()),
+      GoRoute(
+        path: '/employee/saved-jobs',
+        builder: (_, _) => const SavedScreen(tab: SavedTab.jobs),
+      ),
       GoRoute(
         path: '/blog',
         builder: (_, s) => BlogListScreen(initialQuery: s.uri.queryParameters['q'], tag: s.uri.queryParameters['tag']),
@@ -253,11 +272,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       _soon('/games', 'Games', QjIcons.game),
       _soon('/companies', 'Companies', QjIcons.building),
       _soon('/companies/:slug', 'Company', QjIcons.building),
-      _soon('/saved', 'Saved', QjIcons.heart),
-      _soon('/saved/ads', 'Saved ads', QjIcons.heart),
-      _soon('/my-ads', 'My ads', QjIcons.tag),
       _soon('/employee/applications', 'My applications', QjIcons.file),
-      _soon('/employee/saved-jobs', 'Saved jobs', QjIcons.bookmark),
       _soon('/notifications', 'Notifications', QjIcons.bell),
       _soon('/support', 'Help and support', QjIcons.help),
       _soon('/safety', 'Safety tips', QjIcons.shield),

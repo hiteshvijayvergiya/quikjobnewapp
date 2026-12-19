@@ -32,6 +32,12 @@ void main() {
     expect(go('/local-jobs/post'), '/auth/login?from=%2Flocal-jobs%2Fpost');
     expect(go('/local-jobs/my/4/edit'), startsWith('/auth/login?from='));
     expect(go('/local-jobs/post/driver-needed-indore'), isNull);
+    // the Post tab, the seller's ads and the saved lists
+    expect(go('/post?vertical=cars'), '/auth/login?from=%2Fpost%3Fvertical%3Dcars');
+    expect(go('/my-ads/7/edit'), startsWith('/auth/login?from='));
+    expect(go('/saved/ads'), startsWith('/auth/login?from='));
+    expect(go('/employee/saved-jobs'), startsWith('/auth/login?from='));
+    expect(go('/post', signedIn: true), isNull);
   });
 
   test('public pages stay open when signed out', () {

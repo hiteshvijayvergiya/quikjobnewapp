@@ -192,6 +192,21 @@ class JobsRepository {
     ],
     'resumeMediaId': ?resumeMediaId,
   });
+
+  /// The seeker's saved jobs, newest first (seekers only on the API).
+  Future<(List<JobCard>, int)> saved({required int page, required int size}) async {
+    final res = await _api.get('/v1/me/saved-jobs', query: {'page': page, 'size': size});
+    return ([for (final j in res.list) JobCard.fromJson(j as Json)], res.total);
+  }
+
+  /// job-state answers { saved: [ids], applied: { id: stage } }.
+  Future<bool> isSaved(int id) async {
+    final res = await _api.get('/v1/me/job-state', query: {'ids': '$id'});
+    final saved = res.data is Map ? (res.data as Map)['saved'] : null;
+    return saved is List && saved.contains(id);
+  }
+
+  Future<void> setSaved(int id, bool saved) => saved ? _api.put('/v1/me/saved-jobs/$id') : _api.delete('/v1/me/saved-jobs/$id');
 }
 
 final jobsRepositoryProvider = Provider<JobsRepository>((ref) => JobsRepository(ref.watch(apiProvider)));

@@ -60,7 +60,11 @@ class ChipGroup extends StatelessWidget {
         Text(label, style: context.text.titleSmall),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: children),
-        if (hint != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(hint!, style: context.text.bodySmall)),
+        if (hint != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(hint!, style: context.text.bodySmall),
+          ),
         FieldErrorText(error),
       ],
     ),
@@ -107,7 +111,8 @@ class AttributeInput extends StatelessWidget {
           error: error,
           hint: hint,
           children: [
-            for (final o in f.options) choiceChip(context, o.label, value == o.value, () => onChanged(value == o.value && !f.required ? '' : o.value)),
+            for (final o in f.options)
+              choiceChip(context, o.label, value == o.value, () => onChanged(value == o.value && !f.required ? '' : o.value)),
           ],
         );
       case 'select':
@@ -126,7 +131,12 @@ class AttributeInput extends StatelessWidget {
           hint: hint,
           children: [
             for (final o in f.options)
-              choiceChip(context, o.label, list.contains(o.value), () => onChanged(list.contains(o.value) ? (list.toList()..remove(o.value)) : [...list, o.value])),
+              choiceChip(
+                context,
+                o.label,
+                list.contains(o.value),
+                () => onChanged(list.contains(o.value) ? (list.toList()..remove(o.value)) : [...list, o.value]),
+              ),
           ],
         );
       case 'bool':
@@ -168,7 +178,11 @@ class AttributeInput extends StatelessWidget {
                 ),
               ],
             ),
-            if (hint != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(hint, style: context.text.bodySmall)),
+            if (hint != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(hint, style: context.text.bodySmall),
+              ),
             FieldErrorText(error),
           ],
         );
@@ -252,7 +266,10 @@ class PlaceField extends StatelessWidget {
           prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.pin, size: 18)),
           suffixIcon: Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(value == null ? 'Pick' : 'Change', style: TextStyle(color: context.qj.cobalt, fontWeight: FontWeight.w600)),
+            child: Text(
+              value == null ? 'Pick' : 'Change',
+              style: TextStyle(color: context.qj.cobalt, fontWeight: FontWeight.w600),
+            ),
           ),
         ),
         child: Text(
@@ -355,4 +372,69 @@ class _PlaceSheetState extends State<_PlaceSheet> {
       ),
     );
   }
+}
+
+/// A small spinner for buttons and loading lines.
+class Spin extends StatelessWidget {
+  const Spin({super.key, this.light = false});
+  final bool light;
+
+  @override
+  Widget build(BuildContext context) =>
+      SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: light ? Colors.white : null));
+}
+
+/// A quiet line with an icon: tips and rules under a form.
+class FormNote extends StatelessWidget {
+  const FormNote({super.key, required this.icon, required this.text});
+  final String icon, text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: QjIcon(icon, size: 16, color: context.qj.ink3),
+      ),
+      const SizedBox(width: 8),
+      Expanded(child: Text(text, style: context.text.bodySmall)),
+    ],
+  );
+}
+
+/// The box at the top of a form for a problem with no field: a free-post limit, a ban, no phone number.
+class FormAlert extends StatelessWidget {
+  const FormAlert({super.key, required this.message, this.title, this.action});
+  final String message;
+  final String? title;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: context.qj.rose50, borderRadius: BorderRadius.circular(QjRadius.md)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          QjIcon(QjIcons.alert, size: 18, color: context.qj.rose),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title ?? 'Please check the form', style: context.text.titleSmall?.copyWith(color: context.qj.rose)),
+                const SizedBox(height: 2),
+                Text(message, style: context.text.bodyMedium),
+                ?action,
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

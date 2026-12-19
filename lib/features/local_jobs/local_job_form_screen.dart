@@ -159,8 +159,7 @@ class _FormState extends ConsumerState<_Form> {
     }
   }
 
-  ({Json body, Map<String, String> errors}) _check({required bool send}) =>
-      validateLocalJob(_v, _fields ?? const [], _limits, send: send);
+  ({Json body, Map<String, String> errors}) _check({required bool send}) => validateLocalJob(_v, _fields ?? const [], _limits, send: send);
 
   /// Problems on the given steps only, plus "fields not loaded yet" for the details step.
   Map<String, String> _problems(Set<LjStep> steps, {required bool send}) {
@@ -339,7 +338,12 @@ class _FormState extends ConsumerState<_Form> {
                 children: [
                   Semantics(header: true, child: Text(_stepText[_step]!.$2, style: context.text.headlineSmall)),
                   const SizedBox(height: 12),
-                  if (_formError != null) _FormAlert(message: _formError!, limitHit: _limitHit),
+                  if (_formError != null)
+                    FormAlert(
+                      message: _formError!,
+                      title: _limitHit ? 'You have used your free posts' : 'Please check your post',
+                      action: _limitHit ? TextButton(onPressed: () => context.go('/local-jobs/my'), child: const Text('Go to my posts')) : null,
+                    ),
                   ...switch (_step) {
                     LjStep.kind => _kind(enums),
                     LjStep.details => _details(enums),
@@ -353,7 +357,9 @@ class _FormState extends ConsumerState<_Form> {
               top: false,
               child: Container(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                decoration: BoxDecoration(border: Border(top: BorderSide(color: context.qj.line))),
+                decoration: BoxDecoration(
+                  border: Border(top: BorderSide(color: context.qj.line)),
+                ),
                 child: Row(
                   children: [
                     if (i > 0)
@@ -366,7 +372,7 @@ class _FormState extends ConsumerState<_Form> {
                     if (last && _canSend) ...[
                       OutlinedButton(
                         onPressed: _busy != null ? null : () => _send(publish: false),
-                        child: _busy == 'draft' ? const _Spin() : Text(_editing ? 'Save changes' : 'Save as draft'),
+                        child: _busy == 'draft' ? const Spin() : Text(_editing ? 'Save changes' : 'Save as draft'),
                       ),
                       const SizedBox(width: 8),
                     ],
@@ -377,7 +383,7 @@ class _FormState extends ConsumerState<_Form> {
                           ? () => _send(publish: _canSend)
                           : _next,
                       child: _busy == 'send'
-                          ? const _Spin(light: true)
+                          ? const Spin(light: true)
                           : Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -451,9 +457,7 @@ class _FormState extends ConsumerState<_Form> {
     return [
       Row(
         children: [
-          Expanded(
-            child: Text('${enums.label(Enums.localJobPostType, _v.postType)} · ${category?.name ?? '—'}', style: context.text.bodyMedium),
-          ),
+          Expanded(child: Text('${enums.label(Enums.localJobPostType, _v.postType)} · ${category?.name ?? '—'}', style: context.text.bodyMedium)),
           TextButton(onPressed: () => _go(LjStep.kind), child: const Text('Change')),
         ],
       ),
@@ -505,7 +509,7 @@ class _FormState extends ConsumerState<_Form> {
           ],
         ],
         AsyncError() => [
-          _FormAlert(
+          FormAlert(
             message: 'Check your connection, then try again.',
             title: 'The questions for this kind of work could not be loaded',
             action: TextButton(onPressed: () => ref.invalidate(localJobFieldsProvider(_v.categoryId!)), child: const Text('Try again')),
@@ -516,7 +520,7 @@ class _FormState extends ConsumerState<_Form> {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Row(
               children: [
-                const _Spin(),
+                const Spin(),
                 const SizedBox(width: 10),
                 Text('Loading the questions for this kind of work…', style: context.text.bodySmall),
               ],
@@ -556,7 +560,12 @@ class _FormState extends ConsumerState<_Form> {
         borderRadius: BorderRadius.circular(QjRadius.md),
         onTap: () async {
           final now = DateTime.now();
-          final d = await pickDay(context, _v.startsOn, first: DateTime(now.year, now.month, now.day), last: DateTime(now.year + 1, now.month, now.day));
+          final d = await pickDay(
+            context,
+            _v.startsOn,
+            first: DateTime(now.year, now.month, now.day),
+            last: DateTime(now.year + 1, now.month, now.day),
+          );
           if (d != null) {
             setState(() => _v.startsOn = d);
             _fixed('startsOn');
@@ -595,7 +604,9 @@ class _FormState extends ConsumerState<_Form> {
         decoration: InputDecoration(
           labelText: 'Description *',
           alignLabelWithHint: true,
-          hintText: _seek ? 'Your experience, the areas you can work in, when you are free…' : 'What the work is, timing, pay day, what you provide (meals, stay)…',
+          hintText: _seek
+              ? 'Your experience, the areas you can work in, when you are free…'
+              : 'What the work is, timing, pay day, what you provide (meals, stay)…',
           helperText:
               "${_v.description.trim().length < l.descriptionMin ? 'At least ${l.descriptionMin} characters. ' : ''}Don't add phone numbers: people reach you safely through the Call and WhatsApp buttons.",
           helperMaxLines: 3,
@@ -693,7 +704,10 @@ class _FormState extends ConsumerState<_Form> {
         ),
       ],
       const SizedBox(height: 12),
-      _Note(icon: QjIcons.shield, text: 'People see the area, never your exact address. Your number stays hidden until a signed-in person taps Call.'),
+      FormNote(
+        icon: QjIcons.shield,
+        text: 'People see the area, never your exact address. Your number stays hidden until a signed-in person taps Call.',
+      ),
     ];
   }
 
@@ -752,7 +766,7 @@ class _FormState extends ConsumerState<_Form> {
       ),
       if (!_editing) ...[
         const SizedBox(height: 12),
-        _Note(
+        FormNote(
           icon: QjIcons.info,
           text:
               'You can post ${s.localJobFreePosts} jobs free every ${s.localJobFreePostsDays} days. '
@@ -761,70 +775,6 @@ class _FormState extends ConsumerState<_Form> {
       ],
     ];
   }
-}
-
-class _Spin extends StatelessWidget {
-  const _Spin({this.light = false});
-  final bool light;
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: 16,
-    child: CircularProgressIndicator(strokeWidth: 2, color: light ? Colors.white : null),
-  );
-}
-
-class _Note extends StatelessWidget {
-  const _Note({required this.icon, required this.text});
-  final String icon, text;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Padding(padding: const EdgeInsets.only(top: 2), child: QjIcon(icon, size: 16, color: context.qj.ink3)),
-      const SizedBox(width: 8),
-      Expanded(child: Text(text, style: context.text.bodySmall)),
-    ],
-  );
-}
-
-/// The box at the top of the form for a problem with no field: the free-post limit, a ban, no phone number.
-class _FormAlert extends StatelessWidget {
-  const _FormAlert({required this.message, this.limitHit = false, this.title, this.action});
-  final String message;
-  final bool limitHit;
-  final String? title;
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: context.qj.rose50, borderRadius: BorderRadius.circular(QjRadius.md)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          QjIcon(QjIcons.alert, size: 18, color: context.qj.rose),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title ?? (limitHit ? 'You have used your free posts' : 'Please check your post'), style: context.text.titleSmall?.copyWith(color: context.qj.rose)),
-                const SizedBox(height: 2),
-                Text(message, style: context.text.bodyMedium),
-                if (limitHit) TextButton(onPressed: () => context.go('/local-jobs/my'), child: const Text('Go to my posts')),
-                ?action,
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }
 
 /// Posts go out only with a mobile number on the account (workers call it), as NoPhoneNote on the web.
@@ -884,7 +834,8 @@ class _CategoryTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(category.name, style: context.text.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      if (category.hindiName != null) Text(category.hindiName!, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      if (category.hindiName != null)
+                        Text(category.hindiName!, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
                   ),
                 ),
