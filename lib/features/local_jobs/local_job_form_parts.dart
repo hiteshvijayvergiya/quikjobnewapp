@@ -251,12 +251,7 @@ class PlaceField extends StatelessWidget {
     child: InkWell(
       borderRadius: BorderRadius.circular(QjRadius.md),
       onTap: () async {
-        final p = await showModalBottomSheet<Place>(
-          context: context,
-          isScrollControlled: true,
-          showDragHandle: true,
-          builder: (_) => _PlaceSheet(title: label, placeholder: placeholder, search: search),
-        );
+        final p = await pickPlace(context, title: label, placeholder: placeholder, search: search);
         if (p != null) onPick(p);
       },
       child: InputDecorator(
@@ -282,6 +277,15 @@ class PlaceField extends StatelessWidget {
     ),
   );
 }
+
+/// The search-and-pick sheet behind [PlaceField], also used by list filters. Null when closed without a pick.
+Future<Place?> pickPlace(BuildContext context, {required String title, required String placeholder, required Future<List<Place>> Function(String q) search}) =>
+    showModalBottomSheet<Place>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search),
+    );
 
 class _PlaceSheet extends StatefulWidget {
   const _PlaceSheet({required this.title, required this.placeholder, required this.search});

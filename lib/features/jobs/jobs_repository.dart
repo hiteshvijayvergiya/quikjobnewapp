@@ -146,9 +146,12 @@ class JobDetail {
 
 /// Filters for GET /v1/jobs, named as in jobFiltersSchema.
 class JobQuery {
-  const JobQuery({this.q, this.city, this.workMode = const {}, this.type = const {}, this.sort});
+  const JobQuery({this.q, this.city, this.company, this.workMode = const {}, this.type = const {}, this.sort});
   final String? q;
   final String? city;
+
+  /// A company's slug: its jobs only (the company page).
+  final String? company;
   final Set<String> workMode;
   final Set<String> type;
   final String? sort;
@@ -156,6 +159,7 @@ class JobQuery {
   Map<String, Object?> toQuery(int page, int size) => {
     'q': (q?.trim().isEmpty ?? true) ? null : q!.trim(),
     'city': city,
+    'company': company,
     'workMode': workMode,
     'type': type,
     'sort': sort,
@@ -166,6 +170,7 @@ class JobQuery {
   JobQuery copyWith({String? q, String? city, bool clearCity = false, Set<String>? workMode, Set<String>? type, String? sort}) => JobQuery(
     q: q ?? this.q,
     city: clearCity ? null : city ?? this.city,
+    company: company,
     workMode: workMode ?? this.workMode,
     type: type ?? this.type,
     sort: sort ?? this.sort,
@@ -207,6 +212,36 @@ class JobsRepository {
   }
 
   Future<void> setSaved(int id, bool saved) => saved ? _api.put('/v1/me/saved-jobs/$id') : _api.delete('/v1/me/saved-jobs/$id');
+
+  /// The seeker's applications, newest first; [stage] narrows to one ApplicationStage.
+  Future<(List<SeekerApplication>, int)> applications({String? stage, required int page, required int size}) async {
+    final res = await _api.get('/v1/me/applications', query: {'stage': stage, 'page': page, 'size': size});
+    return ([for (final a in res.list) SeekerApplication.fromJson(a as Json)], res.total);
+  }
+
+  /// Final: the API refuses a second withdraw with bad_state.
+  Future<void> withdraw(int applicationId) => _api.post('/v1/me/applications/$applicationId/withdraw');
+}
+
+/// A row of GET /v1/me/applications (SeekerApplication): the stage and the job it is for.
+class SeekerApplication {
+  const SeekerApplication({required this.id, required this.stage, required this.job, this.createdAt, this.stageChangedAt});
+
+  factory SeekerApplication.fromJson(Json j) => SeekerApplication(
+    id: j.integer('id'),
+    stage: j.str('stage'),
+    job: JobCard.fromJson(j.obj('job')!),
+    createdAt: j.time('createdAt'),
+    stageChangedAt: j.time('stageChangedAt'),
+  );
+
+  final int id;
+  final String stage;
+  final JobCard job;
+  final DateTime? createdAt, stageChangedAt;
+
+  /// Still in play, as the web offers withdraw: not withdrawn, not turned down, not already hired.
+  bool get open => !const {'withdrawn', 'rejected', 'hired'}.contains(stage);
 }
 
 final jobsRepositoryProvider = Provider<JobsRepository>((ref) => JobsRepository(ref.watch(apiProvider)));

@@ -1,0 +1,142 @@
+{
+  "slug": "support",
+  "title": "Help & Support",
+  "tag": "Support",
+  "subtitle": "Find answers to common questions or get in touch with our support team. We are here to help you make the most of {site}.",
+  "faq_heading": "How to Use {site}",
+  "faq_intro": "Step-by-step guides for job seekers and employers, plus answers to common questions.",
+  "tabs": [
+    {
+      "id": "seeker",
+      "label": "Job Seeker Guide",
+      "intro_heading": "Getting Started as a Job Seeker",
+      "intro_text": "Follow these 9 simple steps to find and apply for your dream job on {site}.",
+      "items": [
+        {
+          "q": "Sign Up as a Job Seeker",
+          "a": "Go to the homepage and click \"Sign Up Free\". Enter your name, email and password, or use Google/LinkedIn to sign up instantly. Verify your email with the OTP sent to your inbox. After verification, select \"I am looking for a job\" as your role. Fill in your basic details like headline and location to complete onboarding."
+        },
+        {
+          "q": "Complete Your Profile",
+          "a": "Go to Dashboard > Profile. Fill in your personal details: name, email, phone number with country code, headline (e.g. \"Full Stack Developer\"), bio, and location. Add your skills using the tag input — type a skill and press Enter. Upload your resume (PDF, max 5MB) and a profile photo. The more complete your profile, the better your chances."
+        },
+        {
+          "q": "Add Work Experience",
+          "a": "On your Profile page, scroll to the Work Experience section. Click \"Add Experience\" and fill in: company name, job title, employment type (Full-Time, Part-Time, etc.), start date, and end date. Check \"I currently work here\" if it is your current job. You can only have one current company at a time. Add multiple past experiences to build your resume."
+        },
+        {
+          "q": "Set Job Preferences",
+          "a": "On your Dashboard, you will see the Job Preferences section. Click \"Add Preference\" and enter: desired job title, job type, preferred location, industry, expected salary range, and experience level. You can add up to 3 preferences. When a company posts a job matching your preference, you will receive an email notification (if enabled in Settings)."
+        },
+        {
+          "q": "Browse & Search Jobs",
+          "a": "Click \"Find Jobs\" in the navigation menu. Use the search bar to enter keywords (job title, skill, or company name). Apply filters: job type (Full-Time, Part-Time, Remote), experience level, salary range, and category. Jobs are sorted by newest first. Featured jobs appear at the top. Click any job card to view full details."
+        },
+        {
+          "q": "Save Jobs for Later",
+          "a": "On any job card or job detail page, click the bookmark/save icon to save the job. Access all your saved jobs from Dashboard > Saved Jobs. You can unsave a job anytime by clicking the icon again. Saved jobs help you compare and apply later."
+        },
+        {
+          "q": "Apply for a Job",
+          "a": "Open a job and click \"Apply Now\". You must provide: a cover letter (write why you are a good fit), and a resume (upload new or use your profile resume). Both are mandatory. After submitting, you will see a success message. You can apply to a maximum of 2 jobs per day."
+        },
+        {
+          "q": "Track Your Applications",
+          "a": "Go to Dashboard > Applications. You will see all jobs you applied to with their status: Applied, Under Review, Shortlisted, Interview Scheduled, Hired, or Rejected. The status updates in real-time as the company reviews your application. You will also receive email updates if enabled in Settings."
+        },
+        {
+          "q": "Manage Notifications",
+          "a": "Go to Dashboard > Settings. Toggle notifications on or off: \"Job Recommendations\" sends you emails when a new job matches your preferences. \"Application Updates\" notifies you when your application status changes. \"News & Career Tips\" sends platform updates. Changes are saved immediately."
+        }
+      ]
+    },
+    {
+      "id": "employer",
+      "label": "Employer / Company Guide",
+      "intro_heading": "Getting Started as an Employer",
+      "intro_text": "Follow these 10 simple steps to post jobs and find the best talent on {site}.",
+      "items": [
+        {
+          "q": "Sign Up as an Employer",
+          "a": "Go to the homepage and click \"Sign Up Free\". Enter your name, email and password, or use Google/LinkedIn. Verify your email with OTP. After verification, select \"I am hiring / I am an employer\" as your role. Fill in your basic details to complete onboarding."
+        },
+        {
+          "q": "Create Your Company Profile",
+          "a": "After signing in, go to Dashboard > Company. Click \"Create Company\". Fill in: company name, industry, website URL, company size, location, phone, email, and a description of your company. Upload your company logo. Your company must be approved before you can post jobs. Once created, you can edit it anytime from Dashboard > Company > Edit."
+        },
+        {
+          "q": "Complete Your Personal Profile",
+          "a": "Go to Dashboard > Profile. Update your personal details: name, phone number, headline. Upload a profile photo. Change your password if needed. This is your personal profile as the company administrator, separate from the company profile."
+        },
+        {
+          "q": "Post a New Job",
+          "a": "Go to Dashboard > Post a Job. Fill in all sections: (1) Job Details — title, type, category, experience level, vacancies, description, requirements, responsibilities, benefits. (2) Salary — min/max salary, type (monthly/annual), currency. (3) Location — enter location or check \"fully remote\". (4) Skills — add required skills separated by commas. (5) Job Validity — select start date and end date (maximum 1 month). The job auto-expires after the end date. (6) Status — choose Active (visible to all), Draft (only you), or Closed. Click \"Post Job Now\". You can post up to 5 jobs per day."
+        },
+        {
+          "q": "Manage Your Jobs",
+          "a": "Go to Dashboard > My Jobs. You will see all your posted jobs with: title, type, application count, status, and validity dates. Use the filter tabs: All, Draft, Active, Closed, Expired. Change a job status anytime using the dropdown. Click the pencil icon to edit, the eye icon to preview, or the trash icon to delete. Expired jobs show a green \"Renew\" button — click to edit and set new validity dates."
+        },
+        {
+          "q": "Review Applicants",
+          "a": "On the My Jobs page, click the applicant count or the people icon for any job. You will see all applications with: applicant name, status, applied date, and actions. Click to expand and see their cover letter. Download their resume. Change the application status: Under Review, Shortlisted, Interview Scheduled, Hired, or Rejected. The candidate will be notified of status changes."
+        },
+        {
+          "q": "Receive Application Emails",
+          "a": "When someone applies to your job, you will receive an email with: applicant name, email, phone number, headline, the position they applied for, date of application, and a preview of their cover letter. You can then log in to the portal to view the full application, download their resume, and take action. This email is sent only if \"New Applicant Alerts\" is enabled in Settings."
+        },
+        {
+          "q": "Job Auto-Expiry & Renewal",
+          "a": "Every job has a validity period (start date to end date, max 1 month). When the end date passes, the job automatically expires and is no longer visible to seekers. You will see \"Expired\" status on your jobs page. To renew: click the Renew icon, set new validity dates (max 1 month from today), and save. The job becomes active again immediately."
+        },
+        {
+          "q": "Manage Notification Settings",
+          "a": "Go to Dashboard > Settings. Toggle notifications: \"New Applicant Alerts\" emails you when someone applies to your jobs. \"Job Expiry Reminders\" alerts you before jobs expire. \"Platform Updates\" sends news about new features. Save your preferences — they take effect immediately."
+        },
+        {
+          "q": "Company Verification",
+          "a": "After your company is reviewed by our team, it may be approved or you may be asked for more information. Verified companies get a blue badge on their listing, which builds trust with job seekers. If your company is not yet approved, contact support for assistance."
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "label": "General FAQ",
+      "items": [
+        {
+          "q": "How do I create an account on {site}?",
+          "a": "Click the \"Sign Up Free\" button on the homepage or the navigation bar. Enter your full name, email address, and create a secure password. We will send an OTP to your email for verification. Once verified, your account is ready to use. You can also sign up using your Google or LinkedIn account for one-click registration."
+        },
+        {
+          "q": "I forgot my password. How do I reset it?",
+          "a": "Click \"Forgot Password\" on the login page and enter your registered email address. We will send you a password reset link via email. Click the link and create a new password. The reset link expires after 30 minutes for security purposes. If you do not receive the email, check your spam folder or contact us."
+        },
+        {
+          "q": "Can I delete my account?",
+          "a": "Yes. Go to Settings and click \"Delete Account\" in the Danger Zone section. Alternatively, email us with the subject \"Account Deletion Request\". Your data will be processed in accordance with our Privacy Policy."
+        },
+        {
+          "q": "What should I do if I encounter a technical issue?",
+          "a": "First, try clearing your browser cache and cookies, then reload the page. If the issue persists, try using a different browser or device. If you are still experiencing problems, contact our support team using the form below or email us."
+        },
+        {
+          "q": "How does {site} protect my personal data?",
+          "a": "We take data security seriously. All data is encrypted using TLS during transmission, passwords are hashed with bcrypt, and access to personal data is restricted to authorised personnel only. We comply with the Information Technology Act, 2000 and the IT Rules, 2011. For full details, please read our Privacy Policy."
+        },
+        {
+          "q": "How many jobs can I apply for per day?",
+          "a": "Job seekers can apply to a maximum of 2 jobs per day. This limit helps us keep applications high-quality for both seekers and employers."
+        },
+        {
+          "q": "How long do job posts stay active?",
+          "a": "Up to 31 days. After the job's end date passes, it auto-expires and is hidden from public listings. Employers can renew expired jobs anytime with new validity dates."
+        }
+      ]
+    }
+  ],
+  "contact_section": {
+    "tag": "Contact",
+    "heading": "Still Need Help?",
+    "intro": "Send us a detailed message and our support team will get back to you within 24 business hours.",
+    "footer_note": "You can also reach us directly at {email}. We aim to respond to all enquiries within 24 business hours."
+  }
+}

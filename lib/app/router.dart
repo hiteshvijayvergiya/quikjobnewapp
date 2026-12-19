@@ -27,11 +27,15 @@ import '../features/auth/otp_screen.dart';
 import '../features/auth/session.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/bootstrap/splash_screen.dart';
+import '../features/companies/companies_screen.dart';
+import '../features/companies/company_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/home/shell.dart';
+import '../features/info/info_screens.dart';
 import '../features/jobs/apply_screen.dart';
 import '../features/jobs/job_detail_screen.dart';
 import '../features/jobs/jobs_list_screen.dart';
+import '../features/jobs/my_applications_screen.dart';
 import '../features/local_jobs/local_job_detail_screen.dart';
 import '../features/local_jobs/local_job_form_screen.dart';
 import '../features/local_jobs/local_jobs_list_screen.dart';
@@ -270,12 +274,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       // later passes: same paths as the web, placeholders until each module ships
       _soon('/tools', 'Free tools', QjIcons.tools),
       _soon('/games', 'Games', QjIcons.game),
-      _soon('/companies', 'Companies', QjIcons.building),
-      _soon('/companies/:slug', 'Company', QjIcons.building),
-      _soon('/employee/applications', 'My applications', QjIcons.file),
+      GoRoute(
+        path: '/companies',
+        builder: (_, s) => CompaniesScreen(initialQuery: s.uri.queryParameters['q']),
+      ),
+      GoRoute(
+        path: '/companies/:slug',
+        builder: (_, s) => CompanyScreen(slug: s.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: '/employee/applications',
+        builder: (_, s) => MyApplicationsScreen(stage: s.uri.queryParameters['stage']),
+      ),
+      // no inbox endpoint in the API yet
       _soon('/notifications', 'Notifications', QjIcons.bell),
-      _soon('/support', 'Help and support', QjIcons.help),
-      _soon('/safety', 'Safety tips', QjIcons.shield),
+      GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
+      GoRoute(path: '/safety', builder: (_, _) => const SafetyScreen()),
       // last: one-segment tool pages like /emi-calculator
       _soon('/:toolSlug', 'Tool', QjIcons.calc),
     ],

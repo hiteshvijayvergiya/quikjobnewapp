@@ -30,6 +30,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fallback/
+    - assets/info/
     - assets/images/
   fonts:
     - family: Onest

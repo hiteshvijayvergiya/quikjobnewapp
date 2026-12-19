@@ -17,20 +17,35 @@ String salaryText(Salary? s, EnumRegistry enums) {
   return amount.isEmpty ? '' : '$amount · ${enums.label(Enums.salaryPeriod, s.period)}';
 }
 
-/// The company's first letter in a soft square, like the prototype's job cards.
-class CompanyBadge extends StatelessWidget {
-  const CompanyBadge(this.name, {super.key, this.size = 44});
+/// The company's logo, or its first letter in a soft square (prototype job cards) when it has none or it fails.
+class CompanyBadge extends ConsumerWidget {
+  const CompanyBadge(this.name, {super.key, this.size = 44, this.logoUrl});
   final String name;
   final double size;
+  final String? logoUrl;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(color: context.qj.mint50, borderRadius: BorderRadius.circular(QjRadius.sm)),
-    child: Text(name.isEmpty ? '?' : name.characters.first.toUpperCase(), style: context.text.titleMedium?.copyWith(color: context.qj.mint)),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final letter = Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: context.qj.mint50, borderRadius: BorderRadius.circular(QjRadius.sm)),
+      child: Text(name.isEmpty ? '?' : name.characters.first.toUpperCase(), style: context.text.titleMedium?.copyWith(color: context.qj.mint)),
+    );
+    if (logoUrl == null) return letter;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(QjRadius.sm),
+      child: Image.network(
+        ref.watch(configProvider).mediaUrl(logoUrl!),
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => letter,
+      ),
+    );
+  }
 }
 
 class JobCardTile extends ConsumerWidget {
@@ -65,7 +80,7 @@ class JobCardTile extends ConsumerWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CompanyBadge(job.companyName),
+                    CompanyBadge(job.companyName, logoUrl: job.companyLogoUrl),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

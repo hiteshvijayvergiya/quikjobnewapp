@@ -16,10 +16,13 @@ class LocalJobCategory {
 
 /// A city or locality from the geo search. [sub] is the city's state; localities have none.
 class Place {
-  const Place(this.id, this.name, [this.sub]);
+  const Place(this.id, this.name, [this.sub, this.slug]);
   final int id;
   final String name;
   final String? sub;
+
+  /// Cities only: what list filters take (`?city=`).
+  final String? slug;
 }
 
 /// The poster's own post: a row of GET /v1/me/local-jobs (MyLocalJobRow) or the full GET /v1/me/local-jobs/:id
@@ -145,7 +148,7 @@ class MyLocalJobsRepository {
 
   Future<List<Place>> cities(String q) async {
     final res = await _api.get('/v1/geo/cities', query: q.trim().isEmpty ? {'popular': 'true'} : {'q': q.trim()});
-    return [for (final c in res.list.cast<Json>()) Place(c.integer('id'), c.str('name'), c.strOr('regionName'))];
+    return [for (final c in res.list.cast<Json>()) Place(c.integer('id'), c.str('name'), c.strOr('regionName'), c.strOr('slug'))];
   }
 
   Future<List<Place>> localities(int cityId, String q) async {

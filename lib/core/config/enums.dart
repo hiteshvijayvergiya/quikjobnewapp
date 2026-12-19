@@ -77,6 +77,9 @@ abstract final class Enums {
   static const listingRejectReason = 'ListingRejectReason';
   static const listingSoldWhere = 'ListingSoldWhere';
   static const jobStatus = 'JobStatus';
+  static const applicationStage = 'ApplicationStage';
+  static const companyKind = 'CompanyKind';
+  static const companySize = 'CompanySize';
   static const projectStatus = 'ProjectStatus';
   static const clientKind = 'ClientKind';
   static const notificationTopic = 'NotificationTopic';
