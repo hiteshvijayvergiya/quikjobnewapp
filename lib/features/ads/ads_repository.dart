@@ -168,7 +168,7 @@ class AdsRepository {
     return ([for (final j in res.list) ListingCard.fromJson(j as Json)], res.total);
   }
 
-  Future<ListingDetail> detail(String slug) async => ListingDetail.fromJson((await _api.get('/v1/listings/$slug')).map);
+  Future<ListingDetail> detail(String slug) async => ListingDetail.fromJson((await _api.get('/v1/listings/${Uri.encodeComponent(slug)}')).map);
 
   /// The seller's number; counts against the daily reveal limit from settings.
   Future<String?> revealPhone(int id) async => (await _api.post('/v1/listings/$id/reveal-phone')).map.strOr('phone');

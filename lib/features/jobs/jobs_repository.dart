@@ -168,7 +168,7 @@ class JobsRepository {
     return ([for (final j in res.list) JobCard.fromJson(j as Json)], res.total);
   }
 
-  Future<JobDetail> detail(String slug) async => JobDetail.fromJson((await _api.get('/v1/jobs/$slug')).map);
+  Future<JobDetail> detail(String slug) async => JobDetail.fromJson((await _api.get('/v1/jobs/${Uri.encodeComponent(slug)}')).map);
 
   /// POST /v1/jobs/:id/apply with applySchema fields. Field errors come back keyed like `answers.<questionId>.`
   Future<void> apply(int jobId, {String? coverNote, required Map<int, String> answers, String? resumeMediaId}) => _api.post('/v1/jobs/$jobId/apply', {
