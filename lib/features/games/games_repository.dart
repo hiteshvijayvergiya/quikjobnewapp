@@ -5,6 +5,7 @@ import '../../core/api/api_client.dart';
 import '../../core/api/api_error.dart';
 import '../../core/json.dart';
 import '../auth/session.dart';
+import '../info/gov_notice.dart';
 import '../tools/tools_repository.dart' show CategoryRef;
 
 /// A game on cards and in lists (GameCard in shared/src/schemas/games.ts).
@@ -39,12 +40,16 @@ class GameCard {
 
 /// GET /v1/games/:slug (GameDetail): the header the app draws; the game itself plays on the web page.
 class GameDetail {
-  const GameDetail({required this.card, required this.hidden});
+  const GameDetail({required this.card, required this.hidden, this.govSource});
 
-  factory GameDetail.fromJson(Json j) => GameDetail(card: GameCard.fromJson(j), hidden: j.strOr('status') == 'hidden');
+  factory GameDetail.fromJson(Json j) =>
+      GameDetail(card: GameCard.fromJson(j), hidden: j.strOr('status') == 'hidden', govSource: GovSource.fromJson(j.obj('govSource')));
 
   final GameCard card;
   final bool hidden;
+
+  /// Official source for quizzes on government topics; null otherwise.
+  final GovSource? govSource;
 }
 
 /// GET /v1/games/daily (DailyChallenge): the same game for everyone today.

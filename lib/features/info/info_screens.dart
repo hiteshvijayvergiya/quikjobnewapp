@@ -12,6 +12,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../local_jobs/local_job_form_parts.dart' show FormNote;
+import 'gov_notice.dart';
 
 /// The help centre text. The API serves no help content: the web reads web/src/content/info/support.json at build
 /// time, and assets/info/support.json is a byte copy of it.
@@ -74,10 +75,16 @@ class SupportScreen extends ConsumerWidget {
                   children: [
                     QjIcon(_topicIcon[t.strOr('id')] ?? QjIcons.help, size: 18, color: context.qj.cobalt),
                     const SizedBox(width: 8),
-                    Expanded(child: Semantics(header: true, child: Text(t.str('label'), style: context.text.titleMedium))),
+                    Expanded(
+                      child: Semantics(header: true, child: Text(t.str('label'), style: context.text.titleMedium)),
+                    ),
                   ],
                 ),
-                if (t.strOr('intro_text') case final intro?) Padding(padding: const EdgeInsets.only(top: 4), child: Text(intro, style: context.text.bodySmall)),
+                if (t.strOr('intro_text') case final intro?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(intro, style: context.text.bodySmall),
+                  ),
                 const SizedBox(height: 4),
                 Card(
                   clipBehavior: Clip.antiAlias,
@@ -189,7 +196,9 @@ class SafetyScreen extends ConsumerWidget {
                       children: [
                         QjIcon(icon, size: 18, color: c.cobalt),
                         const SizedBox(width: 8),
-                        Expanded(child: Semantics(header: true, child: Text(title, style: context.text.titleMedium))),
+                        Expanded(
+                          child: Semantics(header: true, child: Text(title, style: context.text.titleMedium)),
+                        ),
                       ],
                     ),
                     for (final t in items) ...[const SizedBox(height: 10), FormNote(icon: QjIcons.checkCircle, text: t)],
@@ -246,4 +255,82 @@ class _SafetyBox extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// GET /v1/content/disclaimer: "not a government entity" and the official sources (the web's /disclaimer).
+final disclaimerProvider = FutureProvider.autoDispose<Json>((ref) async => (await ref.watch(apiProvider).get('/v1/content/disclaimer')).map);
+
+/// Disclaimer and official sources (web `/disclaimer`, Google Play Misleading Claims policy).
+class DisclaimerScreen extends ConsumerWidget {
+  const DisclaimerScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.qj;
+    return Scaffold(
+      appBar: _bar(context, 'Disclaimer and sources'),
+      body: AsyncBody(
+        value: ref.watch(disclaimerProvider),
+        onRetry: () => ref.invalidate(disclaimerProvider),
+        data: (d) {
+          final banner = d.obj('introBanner') ?? const {};
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              Semantics(header: true, child: Text(d.str('title'), style: context.text.headlineSmall)),
+              const SizedBox(height: 4),
+              Text('Last updated ${d.strOr('lastUpdated') ?? ''}', style: context.text.bodySmall),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: c.cobalt50, borderRadius: BorderRadius.circular(QjRadius.md)),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    QjIcon(QjIcons.info, size: 20, color: c.cobalt),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${banner.strOr('heading') ?? ''} ',
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            TextSpan(text: banner.strOr('text') ?? ''),
+                          ],
+                        ),
+                        style: context.text.bodyMedium,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              for (final s in d.objs('sections')) ...[
+                const SizedBox(height: 20),
+                Semantics(header: true, child: Text('${s.intOr('number') ?? ''}. ${s.str('title')}', style: context.text.titleMedium)),
+                for (final b in s.objs('body'))
+                  if (b.strOr('type') == 'p')
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(b.str('text'), style: context.text.bodyMedium),
+                    )
+                  else if (b.strOr('type') == 'links')
+                    for (final l in b.objs('items'))
+                      if (GovSource.fromJson({'name': l['label'], 'url': l['url']}) case final src?)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          leading: const QjIcon(QjIcons.ext, size: 18),
+                          title: Text(src.name, style: context.text.titleSmall),
+                          subtitle: Text(src.host, style: context.text.bodySmall?.copyWith(color: c.cobalt)),
+                          onTap: () => openOfficial(context, src.url),
+                        ),
+              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
 }

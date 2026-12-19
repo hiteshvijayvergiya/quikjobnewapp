@@ -309,6 +309,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       _soon('/notifications', 'Notifications', QjIcons.bell),
       GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
       GoRoute(path: '/safety', builder: (_, _) => const SafetyScreen()),
+      GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerScreen()),
       // Last, so every fixed path above wins: one-segment tool pages like /emi-calculator. It only matches a single
       // segment, and the screen asks the API for the slug, so any other root path shows "Page not found".
       GoRoute(

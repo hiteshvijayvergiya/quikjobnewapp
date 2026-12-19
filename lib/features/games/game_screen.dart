@@ -8,6 +8,7 @@ import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../info/gov_notice.dart';
 import '../tools/site_page.dart';
 import '../tools/tool_screen.dart' show NotFoundState, isNotFound;
 import 'games_repository.dart';
@@ -98,6 +99,7 @@ class _Body extends ConsumerWidget {
           const SizedBox(height: 8),
           Text('Opens in a browser tab inside the app.', style: context.text.bodySmall, textAlign: TextAlign.center),
         ],
+        if (d.govSource case final src?) ...[const SizedBox(height: 16), GovNotice(src)],
       ],
     );
   }

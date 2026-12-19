@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/json.dart';
+import '../info/gov_notice.dart';
 
 /// A {slug, name} pair: a blog category or tag.
 class BlogRef {
@@ -63,19 +64,23 @@ class BlogFaq {
 
 /// GET /v1/blog/posts/:slug. bodyHtml is sanitized by the API on every write (a fixed tag allowlist).
 class BlogPostDetail {
-  const BlogPostDetail({required this.card, required this.bodyHtml, this.faq = const [], this.related = const []});
+  const BlogPostDetail({required this.card, required this.bodyHtml, this.faq = const [], this.related = const [], this.govSource});
 
   factory BlogPostDetail.fromJson(Json j) => BlogPostDetail(
     card: BlogPostCard.fromJson(j),
     bodyHtml: j.strOr('bodyHtml') ?? '',
     faq: [for (final f in j.objs('faq')) BlogFaq(f.str('question'), f.str('answer'))],
     related: [for (final r in j.objs('related')) BlogPostCard.fromJson(r)],
+    govSource: GovSource.fromJson(j.obj('govSource')),
   );
 
   final BlogPostCard card;
   final String bodyHtml;
   final List<BlogFaq> faq;
   final List<BlogPostCard> related;
+
+  /// Official source for posts on government topics; null otherwise.
+  final GovSource? govSource;
 }
 
 /// Filters for GET /v1/blog/posts, named as in blogListQuery.

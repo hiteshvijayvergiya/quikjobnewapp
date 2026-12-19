@@ -10,6 +10,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../ads/ad_card.dart' show AdPhoto;
+import '../info/gov_notice.dart';
 import 'blog_list_screen.dart';
 import 'blog_repository.dart';
 
@@ -95,6 +96,7 @@ class _Body extends StatelessWidget {
                     children: [Text(f.answer, style: context.text.bodyMedium)],
                   ),
               ],
+              if (d.govSource case final src?) ...[const SizedBox(height: 20), GovNotice(src)],
               if (p.tags.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 Wrap(

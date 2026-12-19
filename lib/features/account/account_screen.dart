@@ -113,6 +113,7 @@ class AccountScreen extends ConsumerWidget {
                 ],
                 const _MenuTile(QjIcons.help, 'Help and support', '/support'),
                 const _MenuTile(QjIcons.shield, 'Safety tips', '/safety'),
+                const _MenuTile(QjIcons.scale, 'Disclaimer and sources', '/disclaimer'),
               ],
             ),
           ),
