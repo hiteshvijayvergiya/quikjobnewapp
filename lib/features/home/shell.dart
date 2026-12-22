@@ -4,22 +4,36 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
+import '../../l10n/l10n.dart';
 import '../chats/chat_live.dart';
+import '../notifications/notifications_repository.dart';
 
-/// The bottom tab bar from the prototype: Home, Jobs, Post (raised), Chats (with the unread count), Account.
+/// The bottom tab bar from the prototype: Home, Jobs, Post (raised), Chats (unread messages), Account (unread notifications).
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
-  static const _tabs = [(QjIcons.home, 'Home'), (QjIcons.brief, 'Jobs'), (QjIcons.plus, 'Post'), (QjIcons.chat, 'Chats'), (QjIcons.user, 'Account')];
+  static const _icons = [QjIcons.home, QjIcons.brief, QjIcons.plus, QjIcons.chat, QjIcons.user];
   static const _chats = 3;
+  static const _account = 4;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.qj;
-    final unread = ref.watch(chatUnreadProvider);
-    Widget badged(int i, Widget icon) =>
-        i == _chats && unread > 0 ? Badge(label: Text(unread > 99 ? '99+' : '$unread'), backgroundColor: c.rose, child: icon) : icon;
+    final l = context.l10n;
+    final labels = [l.navHome, l.navJobs, l.navPost, l.navChats, l.navAccount];
+    final chatUnread = ref.watch(chatUnreadProvider);
+    final notifUnread = ref.watch(notificationUnreadProvider);
+    int unreadOf(int i) => switch (i) {
+      _chats => chatUnread,
+      _account => notifUnread,
+      _ => 0,
+    };
+    Widget badged(int i, Widget icon) {
+      final n = unreadOf(i);
+      return n > 0 ? Badge(label: Text(n > 99 ? '99+' : '$n'), backgroundColor: c.rose, child: icon) : icon;
+    }
+
     return Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
@@ -31,11 +45,15 @@ class AppShell extends ConsumerWidget {
           // a second tap on the current tab goes back to its first screen
           onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
-            for (final (i, (icon, label)) in _tabs.indexed)
+            for (final (i, icon) in _icons.indexed)
               NavigationDestination(
+                label: labels[i],
                 // the count is read out with the tab's name
-                label: label,
-                tooltip: i == _chats && unread > 0 ? '$label, $unread unread' : null,
+                tooltip: switch (unreadOf(i)) {
+                  0 => null,
+                  final n when i == _account => l.accountUnreadTooltip(n),
+                  final n => l.navUnreadTooltip(labels[i], n),
+                },
                 icon: i == 2
                     ? Container(
                         width: 44,

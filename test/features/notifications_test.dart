@@ -9,17 +9,18 @@ import 'package:quikjob/features/chats/chat_live.dart';
 import 'package:quikjob/features/notifications/notifications_repository.dart';
 import 'package:quikjob/features/notifications/notifications_screen.dart';
 import 'package:quikjob/features/tools/site_page.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
-Map<String, dynamic> _n(int id, {String? readAt, String? link = '/my-ads'}) => {
+Map<String, dynamic> _n(int id, {String? readAt, String? link = '/my-ads', String createdAt = '2026-12-20T10:00:00Z'}) => {
   'id': id,
   'type': 'ad_expired',
   'title': 'Your ad has expired $id',
   'body': 'Renew it to reach buyers again.',
   'link': link,
   'readAt': readAt,
-  'createdAt': '2026-12-20T10:00:00Z',
+  'createdAt': createdAt,
 };
 
 void main() {
@@ -85,6 +86,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp.router(
+          localizationsDelegates: appLocalizationsDelegates,
           theme: buildTheme(Brightness.light),
           routerConfig: GoRouter(
             initialLocation: '/notifications',
@@ -122,6 +124,48 @@ void main() {
     expect(find.text('Nothing unread'), findsOneWidget);
   });
 
+  group('isToday (dayGroup on the web)', () {
+    final now = DateTime(2026, 12, 22, 9);
+    test('same calendar day is Today, any earlier day is Earlier', () {
+      expect(isToday(DateTime(2026, 12, 22, 0, 1), now: now), isTrue);
+      expect(isToday(DateTime(2026, 12, 21, 23, 59), now: now), isFalse);
+      expect(isToday(DateTime(2025, 12, 22, 9), now: now), isFalse);
+      expect(isToday(null, now: now), isFalse);
+    });
+  });
+
+  testWidgets('inbox: rows are grouped under Today and Earlier', (tester) async {
+    final today = DateTime.now().toUtc().toIso8601String();
+    final container = await testContainer(
+      fakeApi({
+        '/v1/auth/me': (_) => ok({'id': 3, 'accountType': 'seeker', 'status': 'active', 'name': 'Ravi Kumar'}),
+        '/v1/me/notifications': (_) => ok(
+          [_n(1, createdAt: today), _n(2, createdAt: today), _n(3), _n(4)],
+          meta: {'page': 1, 'size': 20, 'total': 4, 'unreadCount': 4},
+        ),
+        '/v1/me/notifications/unread-count': (_) => ok({'unreadCount': 4}),
+      }),
+      token: 't1',
+      overrides: [chatLiveProvider.overrideWithValue(null)],
+    );
+    addTearDown(container.dispose);
+    await container.read(sessionProvider.future);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), home: const NotificationsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Earlier'), findsOneWidget);
+    double y(Finder f) => tester.getTopLeft(f).dy;
+    expect(y(find.text('Today')), lessThan(y(find.text('Your ad has expired 1'))));
+    expect(y(find.text('Your ad has expired 2')), lessThan(y(find.text('Earlier'))));
+    expect(y(find.text('Earlier')), lessThan(y(find.text('Your ad has expired 3'))));
+  });
+
   testWidgets('inbox: empty state', (tester) async {
     final container = await testContainer(
       fakeApi({
@@ -137,7 +181,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(theme: buildTheme(Brightness.light), home: const NotificationsScreen()),
+        child: MaterialApp(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), home: const NotificationsScreen()),
       ),
     );
     await tester.pumpAndSettle();

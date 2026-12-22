@@ -10,6 +10,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../tools/site_page.dart';
 import 'notifications_repository.dart';
@@ -26,7 +27,14 @@ import 'notifications_repository.dart';
   _ => (QjIcons.bell, c.cobalt, c.cobalt50),
 };
 
-/// /notifications (web page and prototype #/notifications): the inbox, newest first, All / Unread, mark all read.
+/// Today or Earlier for a row, as dayGroup on the web (which uses India time; the app uses the phone's).
+bool isToday(DateTime? time, {DateTime? now}) {
+  if (time == null) return false;
+  final t = time.toLocal(), n = (now ?? DateTime.now()).toLocal();
+  return t.year == n.year && t.month == n.month && t.day == n.day;
+}
+
+/// /notifications (web page and prototype #/notifications): the inbox, newest first in Today / Earlier groups, All / Unread, mark all read.
 /// Tapping a row marks it read and opens its link: the app's screen when there is one, else the web page.
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
@@ -75,17 +83,18 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final signedIn = ref.watch(sessionProvider).value != null;
     final unread = ref.watch(notificationUnreadProvider);
     final size = ref.watch(settingsProvider).notificationsPageSize;
+    final l = context.l10n;
 
     final Widget body;
     if (!signedIn) {
       // the router sends guests to log in; this shows if the session ends while the screen is open
       body = EmptyState(
         icon: QjIcons.bell,
-        title: 'Log in to see your notifications',
-        message: 'Updates on your ads, local jobs, applications, offers and coins show up here.',
+        title: l.notifLoginTitle,
+        message: l.notifEmptyBody,
         action: FilledButton(
           onPressed: () => context.go(Uri(path: '/auth/login', queryParameters: {'from': '/notifications'}).toString()),
-          child: const Text('Log in'),
+          child: Text(l.commonLogIn),
         ),
       );
     } else {
@@ -93,6 +102,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         queryKey: (_unreadOnly, _round),
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         separator: 8,
+        sectionOf: (n) => isToday(n.createdAt) ? l.notifToday : l.notifEarlier,
         header: _Header(
           unread: unread,
           unreadOnly: _unreadOnly,
@@ -107,32 +117,28 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           if (page == 1) _read.clear();
           return (res.rows, res.total);
         },
-        itemBuilder: (context, n) => NotificationTile(
-          key: ValueKey('notification-${n.id}'),
-          n: n,
-          read: n.isRead || _read.contains(n.id),
-          onTap: () => _open(n),
-        ),
+        itemBuilder: (context, n) =>
+            NotificationTile(key: ValueKey('notification-${n.id}'), n: n, read: n.isRead || _read.contains(n.id), onTap: () => _open(n)),
         empty: _unreadOnly
             ? EmptyState(
                 icon: QjIcons.check2,
-                title: 'Nothing unread',
-                message: 'You have read everything.',
-                action: OutlinedButton(onPressed: () => setState(() => _unreadOnly = false), child: const Text('Show all')),
+                title: l.notifNothingUnread,
+                message: l.notifReadEverything,
+                action: OutlinedButton(onPressed: () => setState(() => _unreadOnly = false), child: Text(l.commonShowAll)),
               )
             : EmptyState(
                 icon: QjIcons.bell,
-                title: 'No notifications yet',
-                message: 'Updates on your ads, local jobs, applications, offers and coins show up here.',
-                action: FilledButton(onPressed: () => context.go('/'), child: const Text('Go to home')),
+                title: l.notifEmptyTitle,
+                message: l.notifEmptyBody,
+                action: FilledButton(onPressed: () => context.go('/'), child: Text(l.commonGoHome)),
               ),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(tooltip: 'Back', onPressed: _back, icon: const QjIcon(QjIcons.arrowL, size: 22)),
-        title: const Text('Notifications'),
+        leading: IconButton(tooltip: l.commonBack, onPressed: _back, icon: const QjIcon(QjIcons.arrowL, size: 22)),
+        title: Text(l.notifTitle),
         actions: [
           if (signedIn && unread > 0)
             TextButton.icon(
@@ -140,14 +146,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               icon: _busy
                   ? const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2))
                   : const QjIcon(QjIcons.check2, size: 16),
-              label: const Text('Mark all read'),
+              label: Text(l.notifMarkAllRead),
             ),
           if (signedIn)
-            IconButton(
-              tooltip: 'Notification settings',
-              onPressed: () => context.push('/account/notifications'),
-              icon: const QjIcon(QjIcons.cog, size: 20),
-            ),
+            IconButton(tooltip: l.notifSettings, onPressed: () => context.push('/account/notifications'), icon: const QjIcon(QjIcons.cog, size: 20)),
           const SizedBox(width: 4),
         ],
       ),
@@ -165,6 +167,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.qj;
+    final l = context.l10n;
     Widget chip(String label, bool on) => Padding(
       padding: const EdgeInsets.only(right: 8),
       child: ChoiceChip(
@@ -180,9 +183,9 @@ class _Header extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(unread > 0 ? '$unread unread' : 'Nothing unread', style: context.text.bodyMedium),
+          Text(unread > 0 ? l.notifUnreadCount(unread) : l.notifNothingUnread, style: context.text.bodyMedium),
           const SizedBox(height: 8),
-          Row(children: [chip('All', false), chip('Unread', true)]),
+          Row(children: [chip(l.notifAll, false), chip(l.notifUnread, true)]),
         ],
       ),
     );
@@ -203,7 +206,7 @@ class NotificationTile extends StatelessWidget {
     final when = n.createdAt == null ? null : Fmt.ago(n.createdAt);
     return Semantics(
       button: true,
-      label: read ? null : 'Unread',
+      label: read ? null : context.l10n.notifUnread,
       child: Material(
         color: read ? c.surface : c.cobalt50,
         shape: RoundedRectangleBorder(
@@ -234,14 +237,8 @@ class NotificationTile extends StatelessWidget {
                         n.title,
                         style: context.text.titleSmall?.copyWith(fontWeight: read ? FontWeight.w600 : FontWeight.w800, color: c.ink),
                       ),
-                      if (n.body.isNotEmpty) ...[
-                        const SizedBox(height: 2),
-                        Text(n.body, style: context.text.bodyMedium?.copyWith(color: c.ink2)),
-                      ],
-                      if (when != null) ...[
-                        const SizedBox(height: 4),
-                        Text(when, style: context.text.bodySmall?.copyWith(color: c.ink3)),
-                      ],
+                      if (n.body.isNotEmpty) ...[const SizedBox(height: 2), Text(n.body, style: context.text.bodyMedium?.copyWith(color: c.ink2))],
+                      if (when != null) ...[const SizedBox(height: 4), Text(when, style: context.text.bodySmall?.copyWith(color: c.ink3))],
                     ],
                   ),
                 ),

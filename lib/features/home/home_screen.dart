@@ -7,6 +7,7 @@ import '../../core/config/enums.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart';
 import '../ads/ads_repository.dart';
 import '../auth/session.dart';
@@ -63,13 +64,13 @@ class HomeScreen extends ConsumerWidget {
                     _CityPill(name: city?.name),
                     const Spacer(),
                     IconButton(
-                      tooltip: 'Search',
+                      tooltip: context.l10n.homeSearch,
                       onPressed: () => context.push('/ads'),
                       icon: QjIcon(QjIcons.search, size: 22, color: c.ink2),
                     ),
                     IconButton(
                       // the count is read out with the button's name
-                      tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
+                      tooltip: unread > 0 ? context.l10n.homeNotificationsUnread(unread) : context.l10n.homeNotifications,
                       onPressed: () => context.push('/notifications'),
                       icon: Badge(
                         isLabelVisible: unread > 0,
@@ -86,35 +87,41 @@ class HomeScreen extends ConsumerWidget {
                 child: Semantics(
                   header: true,
                   child: Text(
-                    me == null ? 'Jobs, homes and deals near you' : '${_greeting()}, ${me.name.split(' ').first}',
+                    me == null ? context.l10n.homeGuestTitle : _greeting(context.l10n, me.name.split(' ').first),
                     style: context.text.headlineMedium,
                   ),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  city == null ? "Here's what's new today." : "Here's what's new for you in ${city.name} today.",
-                  style: context.text.bodyMedium,
-                ),
+                child: Text(city == null ? context.l10n.homeWhatsNew : context.l10n.homeWhatsNewIn(city.name), style: context.text.bodyMedium),
               ),
               const SizedBox(height: 16),
               _Verticals(options: enums.options(Enums.vertical)),
               if (me == null) const _GuestCard(),
-              SectionHeader(city == null ? 'Latest jobs' : 'Jobs in ${city.name}', actionLabel: 'All jobs', onAction: () => context.go('/jobs')),
+              SectionHeader(
+                city == null ? context.l10n.homeLatestJobs : context.l10n.homeJobsIn(city.name),
+                actionLabel: context.l10n.homeAllJobs,
+                onAction: () => context.go('/jobs'),
+              ),
               _Slider(
                 height: 196,
                 value: ref.watch(homeJobsProvider(city?.slug)),
                 onRetry: () => ref.invalidate(homeJobsProvider(city?.slug)),
                 builder: (job) => JobCardTile(job, width: 290),
               ),
-              SectionHeader(city == null ? 'Fresh ads' : 'Fresh ads near you', actionLabel: 'See all', onAction: () => context.push('/ads')),
+              SectionHeader(
+                city == null ? context.l10n.homeFreshAds : context.l10n.homeFreshAdsNear,
+                actionLabel: context.l10n.homeSeeAll,
+                onAction: () => context.push('/ads'),
+              ),
               _Slider(
                 height: 292,
                 value: ref.watch(homeAdsProvider(city?.slug)),
                 onRetry: () => ref.invalidate(homeAdsProvider(city?.slug)),
                 builder: (ad) => AdCardTile(ad, width: 190),
               ),
+              const _Footer(),
             ],
           ),
         ),
@@ -122,9 +129,27 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  static String _greeting() {
+  static String _greeting(AppLocalizations l, String name) {
     final h = DateTime.now().hour;
-    return h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+    return h < 12 ? l.homeGoodMorning(name) : (h < 17 ? l.homeGoodAfternoon(name) : l.homeGoodEvening(name));
+  }
+}
+
+/// Links at the end of home, as the old app's footer had (Disclaimer & sources among them).
+class _Footer extends StatelessWidget {
+  const _Footer();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    Widget link(String label, String path) => TextButton(onPressed: () => context.push(path), child: Text(label));
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        children: [link(l.accountHelp, '/support'), link(l.accountSafety, '/safety'), link(l.accountDisclaimer, '/disclaimer')],
+      ),
+    );
   }
 }
 
@@ -148,7 +173,7 @@ class _CityPill extends StatelessWidget {
             children: [
               QjIcon(QjIcons.pin, size: 16, color: c.ink2),
               const SizedBox(width: 6),
-              Text(name ?? 'Pick city', style: context.text.labelLarge),
+              Text(name ?? context.l10n.homePickCity, style: context.text.labelLarge),
               const SizedBox(width: 4),
               QjIcon(QjIcons.down, size: 16, color: c.ink2),
             ],
@@ -221,22 +246,22 @@ class _GuestCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('One free account', style: context.text.titleLarge?.copyWith(color: Colors.white)),
+          Text(context.l10n.homeOneAccount, style: context.text.titleLarge?.copyWith(color: Colors.white)),
           const SizedBox(height: 4),
-          Text('Apply for jobs, save ads and chat with sellers.', style: context.text.bodyMedium?.copyWith(color: Colors.white)),
+          Text(context.l10n.homeOneAccountBody, style: context.text.bodyMedium?.copyWith(color: Colors.white)),
           const SizedBox(height: 14),
           Row(
             children: [
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: c.cobaltDeep, minimumSize: const Size(0, 44)),
                 onPressed: () => context.push('/auth/register'),
-                child: const Text('Create account'),
+                child: Text(context.l10n.commonCreateAccount),
               ),
               const SizedBox(width: 8),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.white),
                 onPressed: () => context.push('/auth/login'),
-                child: const Text('Log in'),
+                child: Text(context.l10n.commonLogIn),
               ),
             ],
           ),
@@ -259,7 +284,7 @@ class _Slider<T> extends StatelessWidget {
     height: MediaQuery.textScalerOf(context).scale(height),
     // compact states: the full-page ones do not fit in a slider row
     child: switch (value) {
-      AsyncData(value: final items) when items.isEmpty => Center(child: Text('Nothing here yet', style: context.text.bodyMedium)),
+      AsyncData(value: final items) when items.isEmpty => Center(child: Text(context.l10n.homeNothingYet, style: context.text.bodyMedium)),
       AsyncData(value: final items) => ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),

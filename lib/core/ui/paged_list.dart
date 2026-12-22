@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'widgets.dart';
+import '../../l10n/l10n.dart';
 
 typedef PageLoader<T> = Future<(List<T>, int total)> Function(int page);
 
@@ -16,6 +17,7 @@ class PagedList<T> extends StatefulWidget {
     this.header,
     this.padding = const EdgeInsets.fromLTRB(16, 0, 16, 24),
     this.separator = 12,
+    this.sectionOf,
   });
 
   final Object queryKey;
@@ -25,6 +27,9 @@ class PagedList<T> extends StatefulWidget {
   final Widget? header;
   final EdgeInsets padding;
   final double separator;
+
+  /// Optional group name per item (e.g. Today / Earlier); a heading shows where it changes. Items come sorted by it.
+  final String Function(T item)? sectionOf;
 
   @override
   State<PagedList<T>> createState() => _PagedListState<T>();
@@ -96,6 +101,24 @@ class _PagedListState<T> extends State<PagedList<T>> {
     }
   }
 
+  Widget _item(BuildContext context, int i) {
+    final child = widget.itemBuilder(context, _items[i]);
+    final sectionOf = widget.sectionOf;
+    if (sectionOf == null) return child;
+    final section = sectionOf(_items[i]);
+    if (i > 0 && sectionOf(_items[i - 1]) == section) return child;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 8, bottom: 8),
+          child: Semantics(header: true, child: Text(section, style: Theme.of(context).textTheme.titleSmall)),
+        ),
+        child,
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final firstLoad = _items.isEmpty;
@@ -128,7 +151,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
                 padding: widget.padding,
                 sliver: SliverList.separated(
                   itemCount: _items.length,
-                  itemBuilder: (context, i) => widget.itemBuilder(context, _items[i]),
+                  itemBuilder: (context, i) => _item(context, i),
                   separatorBuilder: (_, _) => SizedBox(height: widget.separator),
                 ),
               ),
@@ -137,7 +160,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
                   padding: const EdgeInsets.only(bottom: 32),
                   child: _error != null
                       ? Center(
-                          child: TextButton(onPressed: _next, child: const Text('Could not load more. Try again')),
+                          child: TextButton(onPressed: _next, child: Text(context.l10n.commonLoadMoreFailed)),
                         )
                       : _loading
                       ? const SizedBox(height: 48, child: LoadingState())
