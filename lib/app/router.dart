@@ -40,11 +40,11 @@ import '../features/local_jobs/local_job_detail_screen.dart';
 import '../features/local_jobs/local_job_form_screen.dart';
 import '../features/local_jobs/local_jobs_list_screen.dart';
 import '../features/local_jobs/my_local_jobs_screen.dart';
+import '../features/notifications/notifications_screen.dart';
 import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/games/game_screen.dart';
 import '../features/games/games_screen.dart';
-import '../features/placeholder/coming_soon_screen.dart';
 import '../features/saved/saved_screen.dart';
 import '../features/tools/tool_screen.dart';
 import '../features/tools/tools_screen.dart';
@@ -305,8 +305,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/employee/applications',
         builder: (_, s) => MyApplicationsScreen(stage: s.uri.queryParameters['stage']),
       ),
-      // no inbox endpoint in the API yet
-      _soon('/notifications', 'Notifications', QjIcons.bell),
+      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
       GoRoute(path: '/safety', builder: (_, _) => const SafetyScreen()),
       GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerScreen()),
@@ -321,8 +320,3 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
-
-GoRoute _soon(String path, String title, String icon) => GoRoute(
-  path: path,
-  builder: (_, _) => ComingSoonScreen(title: title, icon: icon),
-);

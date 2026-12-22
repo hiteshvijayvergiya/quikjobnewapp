@@ -12,6 +12,7 @@ import '../ads/ads_repository.dart';
 import '../auth/session.dart';
 import '../jobs/job_card.dart';
 import '../jobs/jobs_repository.dart';
+import '../notifications/notifications_repository.dart';
 import '../onboarding/home_city.dart';
 
 /// A few of each for the home sliders, in the home city when one is picked.
@@ -39,6 +40,7 @@ class HomeScreen extends ConsumerWidget {
     final city = ref.watch(homeCityProvider);
     final enums = ref.watch(enumsProvider);
     final c = context.qj;
+    final unread = ref.watch(notificationUnreadProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -66,9 +68,15 @@ class HomeScreen extends ConsumerWidget {
                       icon: QjIcon(QjIcons.search, size: 22, color: c.ink2),
                     ),
                     IconButton(
-                      tooltip: 'Notifications',
+                      // the count is read out with the button's name
+                      tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
                       onPressed: () => context.push('/notifications'),
-                      icon: QjIcon(QjIcons.bell, size: 22, color: c.ink2),
+                      icon: Badge(
+                        isLabelVisible: unread > 0,
+                        label: Text(unread > 99 ? '99+' : '$unread'),
+                        backgroundColor: c.rose,
+                        child: QjIcon(QjIcons.bell, size: 22, color: c.ink2),
+                      ),
                     ),
                   ],
                 ),

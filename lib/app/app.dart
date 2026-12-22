@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/ui/theme.dart';
 import '../features/bootstrap/splash_screen.dart';
 import '../features/chats/chat_live.dart';
+import '../features/notifications/notifications_repository.dart';
 import 'providers.dart';
 import 'router.dart';
 import 'theme_mode.dart';
@@ -33,7 +34,11 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
         // no live chat connection in the background; it reopens (and catches up) when the app is back
         unawaited(ref.read(chatLiveProvider)?.stop());
       },
-      onShow: () => unawaited(ref.read(chatLiveProvider)?.start()),
+      onShow: () {
+        unawaited(ref.read(chatLiveProvider)?.start());
+        // notifications made while the app was away: the bell shows the new number
+        unawaited(ref.read(notificationUnreadProvider.notifier).refresh());
+      },
     );
   }
 

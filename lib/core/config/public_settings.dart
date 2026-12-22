@@ -29,6 +29,7 @@ class PublicSettings {
   /// Profile "About" length (profileUpdateSchema bioMax) and the days a deleted account can still be restored.
   int get bioMax => _int('accounts.bio_max', 500);
   int get deleteGraceDays => _int('accounts.delete_grace_days', 7);
+  int get notificationsPageSize => _int('accounts.notifications_page_size', 20);
 
   int get jobsPageSize => _int('jobs.page_size', 20);
   int get listingsPageSize => _int('listings.page_size', 20);

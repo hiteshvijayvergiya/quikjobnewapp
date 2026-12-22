@@ -1,0 +1,265 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../core/format.dart';
+import '../../core/ui/paged_list.dart';
+import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import '../auth/session.dart';
+import '../tools/site_page.dart';
+import 'notifications_repository.dart';
+
+/// Icon and colour per NotificationType, as the web draws them (NOTIFICATION_UI in web/src/lib/notifications.ts).
+(String icon, Color fg, Color bg) notificationLook(String type, QjColors c) => switch (type) {
+  'ad_approved' || 'local_job_approved' => (QjIcons.checkCircle, c.mint, c.mint50),
+  'ad_rejected' || 'local_job_rejected' => (QjIcons.alert, c.rose, c.rose50),
+  'ad_expired' || 'local_job_expired' => (QjIcons.clock, c.marigold, c.marigold50),
+  'new_applicant' => (QjIcons.users, c.cobalt, c.cobalt50),
+  'application_update' => (QjIcons.brief, c.cobalt, c.cobalt50),
+  'chat_offer' => (QjIcons.rupee, c.cobalt, c.cobalt50),
+  'coins_invite' => (QjIcons.coin, c.marigold, c.marigold50),
+  _ => (QjIcons.bell, c.cobalt, c.cobalt50),
+};
+
+/// /notifications (web page and prototype #/notifications): the inbox, newest first, All / Unread, mark all read.
+/// Tapping a row marks it read and opens its link: the app's screen when there is one, else the web page.
+class NotificationsScreen extends ConsumerStatefulWidget {
+  const NotificationsScreen({super.key});
+
+  @override
+  ConsumerState<NotificationsScreen> createState() => _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  var _unreadOnly = false;
+
+  /// Bumped to load the list again (after mark all read).
+  var _round = 0;
+
+  /// Rows read here since the page loaded, so they turn grey without a reload.
+  final _read = <int>{};
+  var _busy = false;
+
+  Future<void> _markAll() async {
+    setState(() => _busy = true);
+    try {
+      final n = await ref.read(notificationsRepositoryProvider).markAllRead();
+      ref.read(notificationUnreadProvider.notifier).set(n);
+      if (mounted) setState(() => _round++);
+    } on Exception catch (e) {
+      if (mounted) showMessage(context, errorText(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _open(AppNotification n) async {
+    if (!n.isRead && _read.add(n.id)) {
+      setState(() {});
+      // fire and forget, as on the web: the link opens either way
+      unawaited(ref.read(notificationUnreadProvider.notifier).markRead(n.id));
+    }
+    final link = n.link;
+    if (link != null) await openInternalLink(context, ref, link);
+  }
+
+  void _back() => context.canPop() ? context.pop() : context.go('/');
+
+  @override
+  Widget build(BuildContext context) {
+    final signedIn = ref.watch(sessionProvider).value != null;
+    final unread = ref.watch(notificationUnreadProvider);
+    final size = ref.watch(settingsProvider).notificationsPageSize;
+
+    final Widget body;
+    if (!signedIn) {
+      // the router sends guests to log in; this shows if the session ends while the screen is open
+      body = EmptyState(
+        icon: QjIcons.bell,
+        title: 'Log in to see your notifications',
+        message: 'Updates on your ads, local jobs, applications, offers and coins show up here.',
+        action: FilledButton(
+          onPressed: () => context.go(Uri(path: '/auth/login', queryParameters: {'from': '/notifications'}).toString()),
+          child: const Text('Log in'),
+        ),
+      );
+    } else {
+      body = PagedList<AppNotification>(
+        queryKey: (_unreadOnly, _round),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        separator: 8,
+        header: _Header(
+          unread: unread,
+          unreadOnly: _unreadOnly,
+          onFilter: (v) => setState(() {
+            _unreadOnly = v;
+            _read.clear();
+          }),
+        ),
+        load: (page) async {
+          final res = await ref.read(notificationsRepositoryProvider).list(page: page, size: size, unreadOnly: _unreadOnly);
+          ref.read(notificationUnreadProvider.notifier).set(res.unreadCount);
+          if (page == 1) _read.clear();
+          return (res.rows, res.total);
+        },
+        itemBuilder: (context, n) => NotificationTile(
+          key: ValueKey('notification-${n.id}'),
+          n: n,
+          read: n.isRead || _read.contains(n.id),
+          onTap: () => _open(n),
+        ),
+        empty: _unreadOnly
+            ? EmptyState(
+                icon: QjIcons.check2,
+                title: 'Nothing unread',
+                message: 'You have read everything.',
+                action: OutlinedButton(onPressed: () => setState(() => _unreadOnly = false), child: const Text('Show all')),
+              )
+            : EmptyState(
+                icon: QjIcons.bell,
+                title: 'No notifications yet',
+                message: 'Updates on your ads, local jobs, applications, offers and coins show up here.',
+                action: FilledButton(onPressed: () => context.go('/'), child: const Text('Go to home')),
+              ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(tooltip: 'Back', onPressed: _back, icon: const QjIcon(QjIcons.arrowL, size: 22)),
+        title: const Text('Notifications'),
+        actions: [
+          if (signedIn && unread > 0)
+            TextButton.icon(
+              onPressed: _busy ? null : _markAll,
+              icon: _busy
+                  ? const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const QjIcon(QjIcons.check2, size: 16),
+              label: const Text('Mark all read'),
+            ),
+          if (signedIn)
+            IconButton(
+              tooltip: 'Notification settings',
+              onPressed: () => context.push('/account/notifications'),
+              icon: const QjIcon(QjIcons.cog, size: 20),
+            ),
+          const SizedBox(width: 4),
+        ],
+      ),
+      body: body,
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.unread, required this.unreadOnly, required this.onFilter});
+  final int unread;
+  final bool unreadOnly;
+  final ValueChanged<bool> onFilter;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    Widget chip(String label, bool on) => Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: unreadOnly == on,
+        showCheckmark: false,
+        onSelected: (_) => onFilter(on),
+        labelStyle: TextStyle(color: unreadOnly == on ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(unread > 0 ? '$unread unread' : 'Nothing unread', style: context.text.bodyMedium),
+          const SizedBox(height: 8),
+          Row(children: [chip('All', false), chip('Unread', true)]),
+        ],
+      ),
+    );
+  }
+}
+
+/// One inbox row: tinted icon, title, body, time, and a dot while unread.
+class NotificationTile extends StatelessWidget {
+  const NotificationTile({super.key, required this.n, required this.read, required this.onTap});
+  final AppNotification n;
+  final bool read;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    final (icon, fg, bg) = notificationLook(n.type, c);
+    final when = n.createdAt == null ? null : Fmt.ago(n.createdAt);
+    return Semantics(
+      button: true,
+      label: read ? null : 'Unread',
+      child: Material(
+        color: read ? c.surface : c.cobalt50,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(QjRadius.md),
+          side: BorderSide(color: read ? c.line : c.cobalt100),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: QjIcon(icon, size: 20, color: fg),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        n.title,
+                        style: context.text.titleSmall?.copyWith(fontWeight: read ? FontWeight.w600 : FontWeight.w800, color: c.ink),
+                      ),
+                      if (n.body.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(n.body, style: context.text.bodyMedium?.copyWith(color: c.ink2)),
+                      ],
+                      if (when != null) ...[
+                        const SizedBox(height: 4),
+                        Text(when, style: context.text.bodySmall?.copyWith(color: c.ink3)),
+                      ],
+                    ],
+                  ),
+                ),
+                if (!read)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8, top: 6),
+                    child: Container(
+                      key: const ValueKey('unread-dot'),
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(color: c.cobalt, shape: BoxShape.circle),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -40,4 +43,33 @@ Future<Uri?> _signedIn(WidgetRef ref, String siteUrl, Uri page) async {
   } catch (_) {
     return null;
   }
+}
+
+/// Longest path a link may be (SAFE_PATH_MAX in shared/src/schemas/auth.ts).
+const safePathMax = 2000;
+
+/// A page on this site and nothing else: mirrors isSafePath in shared/src/schemas/auth.ts. No other host, no
+/// protocol-relative "//", no backslash or control characters, and resolving it never leaves the site.
+bool isSafePath(String v) {
+  if (v.length > safePathMax || !v.startsWith('/') || v.startsWith('//')) return false;
+  if (RegExp(r'[\u0000-\u001f\u007f\\]').hasMatch(v)) return false;
+  try {
+    return Uri.parse('http://site.invalid').resolve(v).host == 'site.invalid';
+  } on FormatException {
+    return false;
+  }
+}
+
+/// Opens a site path from the API (a notification link): the app's own screen when a route matches, else the web
+/// page through [openSitePage]. Anything that is not a safe path is ignored.
+Future<void> openInternalLink(BuildContext context, WidgetRef ref, String path) async {
+  if (!isSafePath(path)) return;
+  final uri = Uri.parse(path);
+  final router = GoRouter.of(context);
+  final match = router.configuration.findMatch(uri);
+  if (!match.isError && match.isNotEmpty) {
+    unawaited(router.push(path));
+    return;
+  }
+  await openSitePage(context, ref, uri.pathSegments, query: uri.hasQuery ? uri.queryParameters : null);
 }
