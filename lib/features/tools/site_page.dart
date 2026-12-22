@@ -56,7 +56,9 @@ bool isSafePath(String v) {
   if (v.length > safePathMax || !v.startsWith('/') || v.startsWith('//')) return false;
   if (RegExp(r'[\u0000-\u001f\u007f\\]').hasMatch(v)) return false;
   try {
-    return Uri.parse('http://site.invalid').resolve(v).host == 'site.invalid';
+    final url = Uri.parse('http://site.invalid').resolve(v);
+    // '/.//evil.com' resolves to '//evil.com', which reads as another host
+    return url.host == 'site.invalid' && !url.path.startsWith('//');
   } on FormatException {
     return false;
   }

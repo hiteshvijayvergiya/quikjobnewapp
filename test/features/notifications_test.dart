@@ -33,7 +33,7 @@ void main() {
       }
     });
     test('refuses other hosts and tricks', () {
-      for (final p in ['', 'my-ads', '//evil.com', 'https://evil.com', r'/\evil.com', '/a\nb', 'javascript:alert(1)', '/${'a' * 2000}']) {
+      for (final p in ['', 'my-ads', '//evil.com', '/.//evil.com', '/x/..//evil.com', 'https://evil.com', r'/\evil.com', '/a\nb', 'javascript:alert(1)', '/${'a' * 2000}']) {
         expect(isSafePath(p), isFalse, reason: p);
       }
     });
