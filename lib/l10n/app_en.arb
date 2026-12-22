@@ -3059,5 +3059,20 @@
   "homePickCity": "Pick city",
   "homeOneAccount": "One free account",
   "homeOneAccountBody": "Apply for jobs, save ads and chat with sellers.",
-  "homeNothingYet": "Nothing here yet"
+  "homeNothingYet": "Nothing here yet",
+  "homeHeroLine1": "Kaam bhi.",
+  "homeHeroLine2": "Saamaan bhi.",
+  "homeHeroLine3": "Sab paas mein.",
+  "homeHeroSub": "Jobs, daily work and great deals near you.",
+  "homeSearchHint": "Search homes, jobs, cars, phones…",
+  "homeExplore": "Explore by category",
+  "homeLocalWork": "Aaj ka kaam: daily work",
+  "homeAllLocalWork": "All local work",
+  "homeTrustTitle": "India’s trusted local marketplace",
+  "homeTrust1Title": "Verified people",
+  "homeTrust1": "Checked phone numbers and companies are marked on every post.",
+  "homeTrust2Title": "Chat without sharing your number",
+  "homeTrust2": "Talk inside QuikJob first; share your number only when you want.",
+  "homeTrust3Title": "Always free to post",
+  "homeTrust3": "Jobs, daily work and ads, posted in a minute at no cost."
 }

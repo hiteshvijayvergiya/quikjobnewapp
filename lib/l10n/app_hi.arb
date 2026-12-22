@@ -1100,5 +1100,20 @@
   "homePickCity": "शहर चुनें",
   "homeOneAccount": "एक मुफ़्त अकाउंट",
   "homeOneAccountBody": "नौकरियों पर आवेदन करें, विज्ञापन सेव करें और बेचने वालों से चैट करें।",
-  "homeNothingYet": "यहां अभी कुछ नहीं है"
+  "homeNothingYet": "यहां अभी कुछ नहीं है",
+  "homeHeroLine1": "काम भी।",
+  "homeHeroLine2": "सामान भी।",
+  "homeHeroLine3": "सब पास में।",
+  "homeHeroSub": "आपके पास की नौकरियां, रोज़ का काम और अच्छी डील।",
+  "homeSearchHint": "घर, नौकरी, कार, फ़ोन खोजें…",
+  "homeExplore": "कैटेगरी देखें",
+  "homeLocalWork": "आज का काम: रोज़ का काम",
+  "homeAllLocalWork": "सारा लोकल काम",
+  "homeTrustTitle": "भारत का भरोसेमंद लोकल बाज़ार",
+  "homeTrust1Title": "वेरिफ़ाइड लोग",
+  "homeTrust1": "हर पोस्ट पर जांचे गए फ़ोन नंबर और कंपनियां दिखती हैं।",
+  "homeTrust2Title": "नंबर दिए बिना चैट",
+  "homeTrust2": "पहले QuikJob के अंदर बात करें; नंबर तभी दें जब आप चाहें।",
+  "homeTrust3Title": "पोस्ट करना हमेशा मुफ़्त",
+  "homeTrust3": "नौकरी, रोज़ का काम और विज्ञापन, एक मिनट में बिना किसी खर्च के।"
 }

@@ -43,20 +43,23 @@ class QjIcon extends StatelessWidget {
 
 /// The brand mark (open Q ring + j swoosh + marigold dot), from LogoMark in shared/src/react/Icon.tsx.
 class QjLogoMark extends StatelessWidget {
-  const QjLogoMark({super.key, this.size = 32, this.tile = false});
+  const QjLogoMark({super.key, this.size = 32, this.tile = false, this.onSky = false});
 
   final double size;
 
   /// Blue app-icon square with a white mark.
   final bool tile;
 
+  /// On a sky surface the sky j would vanish, so it is drawn white (as the web does with --logo-j).
+  final bool onSky;
+
   static const _swoosh = 'M28 62 C 37 56, 47 60, 56 69 C 63 76, 72 80, 77 70 L 82 44';
 
-  static const _plain =
+  static String _plain(String j) =>
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 10 82 76">'
       '<g fill="none" stroke-width="11.5" stroke-linecap="round">'
       '<path stroke="#2346E6" d="M45 70.4 A24 24 0 1 1 62.6 55.2"/>'
-      '<path stroke="#38BDF8" d="$_swoosh"/></g>'
+      '<path stroke="$j" d="$_swoosh"/></g>'
       '<circle cx="84" cy="24" r="7.5" fill="#FFB020"/></svg>';
 
   static const _tile =
@@ -71,7 +74,7 @@ class QjLogoMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: SvgPicture.string(tile ? _tile : _plain, width: size, height: size),
+    child: SvgPicture.string(tile ? _tile : _plain(onSky ? '#FFFFFF' : '#38BDF8'), width: size, height: size),
   );
 }
 

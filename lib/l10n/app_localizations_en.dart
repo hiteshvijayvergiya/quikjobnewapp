@@ -3881,4 +3881,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNothingYet => 'Nothing here yet';
+
+  @override
+  String get homeHeroLine1 => 'Kaam bhi.';
+
+  @override
+  String get homeHeroLine2 => 'Saamaan bhi.';
+
+  @override
+  String get homeHeroLine3 => 'Sab paas mein.';
+
+  @override
+  String get homeHeroSub => 'Jobs, daily work and great deals near you.';
+
+  @override
+  String get homeSearchHint => 'Search homes, jobs, cars, phones…';
+
+  @override
+  String get homeExplore => 'Explore by category';
+
+  @override
+  String get homeLocalWork => 'Aaj ka kaam: daily work';
+
+  @override
+  String get homeAllLocalWork => 'All local work';
+
+  @override
+  String get homeTrustTitle => 'India’s trusted local marketplace';
+
+  @override
+  String get homeTrust1Title => 'Verified people';
+
+  @override
+  String get homeTrust1 => 'Checked phone numbers and companies are marked on every post.';
+
+  @override
+  String get homeTrust2Title => 'Chat without sharing your number';
+
+  @override
+  String get homeTrust2 => 'Talk inside QuikJob first; share your number only when you want.';
+
+  @override
+  String get homeTrust3Title => 'Always free to post';
+
+  @override
+  String get homeTrust3 => 'Jobs, daily work and ads, posted in a minute at no cost.';
 }

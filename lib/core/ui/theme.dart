@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colours from the prototype's css/tokens.css (same names), light and dark.
+/// Colours from the web's shared/styles/tokens.css (same names), light and dark. v2 is one colour, sky:
+/// the cobalt* names are kept so existing widgets keep working and now hold deep sky shades (AA on white).
 @immutable
 class QjColors extends ThemeExtension<QjColors> {
   const QjColors({
@@ -30,10 +31,10 @@ class QjColors extends ThemeExtension<QjColors> {
   final Color bg, surface, surface2, surface3, line, lineStrong, ink, ink2, ink3;
 
   static const light = QjColors(
-    cobalt: Color(0xFF2346E6),
-    cobaltDeep: Color(0xFF1A34B0),
-    cobalt50: Color(0xFFEEF2FF),
-    cobalt100: Color(0xFFDCE4FF),
+    cobalt: Color(0xFF0369A1),
+    cobaltDeep: Color(0xFF075985),
+    cobalt50: Color(0xFFF0F9FF),
+    cobalt100: Color(0xFFE0F2FE),
     sky: Color(0xFF38BDF8),
     marigold: Color(0xFFFFB020),
     marigold50: Color(0xFFFFF6E2),
@@ -41,22 +42,22 @@ class QjColors extends ThemeExtension<QjColors> {
     mint50: Color(0xFFE5F7F0),
     rose: Color(0xFFE5484D),
     rose50: Color(0xFFFDECEC),
-    bg: Color(0xFFF6F7FB),
+    bg: Color(0xFFF6F8FB),
     surface: Color(0xFFFFFFFF),
-    surface2: Color(0xFFF1F3F9),
-    surface3: Color(0xFFE8EBF4),
-    line: Color(0xFFE4E7F0),
-    lineStrong: Color(0xFFCDD2E1),
-    ink: Color(0xFF151833),
-    ink2: Color(0xFF474B6B),
-    ink3: Color(0xFF7A7F9C),
+    surface2: Color(0xFFF1F5F9),
+    surface3: Color(0xFFE2E8F0),
+    line: Color(0xFFE2E8F0),
+    lineStrong: Color(0xFFCBD5E1),
+    ink: Color(0xFF0B1530),
+    ink2: Color(0xFF475569),
+    ink3: Color(0xFF64748B),
   );
 
   static const dark = QjColors(
-    cobalt: Color(0xFF4A6BFF),
-    cobaltDeep: Color(0xFF3355F0),
-    cobalt50: Color(0xFF1B2250),
-    cobalt100: Color(0xFF243070),
+    cobalt: Color(0xFF0284C7),
+    cobaltDeep: Color(0xFF7DD3FC),
+    cobalt50: Color(0xFF0C2238),
+    cobalt100: Color(0xFF0F2E4A),
     sky: Color(0xFF38BDF8),
     marigold: Color(0xFFFFB020),
     marigold50: Color(0xFF3A2C10),
@@ -64,15 +65,15 @@ class QjColors extends ThemeExtension<QjColors> {
     mint50: Color(0xFF0F3329),
     rose: Color(0xFFE5484D),
     rose50: Color(0xFF3A1A22),
-    bg: Color(0xFF0B0D1E),
-    surface: Color(0xFF14172E),
-    surface2: Color(0xFF1A1E3A),
-    surface3: Color(0xFF232848),
-    line: Color(0xFF262B4D),
-    lineStrong: Color(0xFF363C66),
-    ink: Color(0xFFF2F4FF),
-    ink2: Color(0xFFB9BEDC),
-    ink3: Color(0xFF8086AB),
+    bg: Color(0xFF070B18),
+    surface: Color(0xFF0F172A),
+    surface2: Color(0xFF16213A),
+    surface3: Color(0xFF1E293B),
+    line: Color(0xFF1E293B),
+    lineStrong: Color(0xFF334155),
+    ink: Color(0xFFF1F5F9),
+    ink2: Color(0xFFCBD5E1),
+    ink3: Color(0xFF94A3B8),
   );
 
   @override
@@ -101,7 +102,7 @@ ThemeData buildTheme(Brightness brightness) {
     primaryContainer: c.cobalt50,
     onPrimaryContainer: c.cobalt,
     secondary: c.marigold,
-    onSecondary: const Color(0xFF151833),
+    onSecondary: const Color(0xFF0B1530),
     tertiary: c.mint,
     onTertiary: Colors.white,
     error: c.rose,
@@ -136,6 +137,8 @@ ThemeData buildTheme(Brightness brightness) {
     labelSmall: s(11, FontWeight.w600, c.ink3, spacing: 0.2),
   );
 
+  // text and icons drawn on sky surfaces: always ink, in both themes
+  const onSky = Color(0xFF0B1530);
   final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(QjRadius.pill));
   OutlineInputBorder border(Color color, [double width = 1.5]) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(QjRadius.sm),
@@ -162,14 +165,15 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: c.cobalt,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: c.cobalt.withValues(alpha: 0.45),
-        disabledForegroundColor: Colors.white,
+        // primary actions are sky with ink text (DESIGN-v2: never white on sky)
+        backgroundColor: c.sky,
+        foregroundColor: onSky,
+        disabledBackgroundColor: c.sky.withValues(alpha: 0.45),
+        disabledForegroundColor: onSky.withValues(alpha: 0.6),
         minimumSize: const Size(64, 52),
         padding: const EdgeInsets.symmetric(horizontal: 24),
         shape: pill,
-        textStyle: s(16, FontWeight.w600, Colors.white),
+        textStyle: s(16, FontWeight.w700, onSky),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -205,11 +209,11 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     chipTheme: ChipThemeData(
       backgroundColor: c.surface,
-      selectedColor: c.cobalt,
+      selectedColor: c.sky,
       side: BorderSide(color: c.line, width: 1.5),
       shape: pill,
       labelStyle: s(14, FontWeight.w600, c.ink2),
-      secondaryLabelStyle: s(14, FontWeight.w600, Colors.white),
+      secondaryLabelStyle: s(14, FontWeight.w600, onSky),
       showCheckmark: false,
       padding: const EdgeInsets.symmetric(horizontal: 6),
     ),
@@ -227,7 +231,7 @@ ThemeData buildTheme(Brightness brightness) {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: c.cobalt50,
+      indicatorColor: c.cobalt100,
       height: 64,
       labelTextStyle: WidgetStateProperty.resolveWith((states) => s(12, FontWeight.w600, states.contains(WidgetState.selected) ? c.cobalt : c.ink3)),
     ),
@@ -243,5 +247,14 @@ ThemeData buildTheme(Brightness brightness) {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(QjRadius.xl))),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: c.cobalt),
+    // the chosen segment is sky with ink text, like the web's selected tabs
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? c.sky : c.surface),
+        foregroundColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? onSky : c.ink),
+        iconColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? onSky : c.ink2),
+        side: WidgetStatePropertyAll(BorderSide(color: c.lineStrong)),
+      ),
+    ),
   );
 }

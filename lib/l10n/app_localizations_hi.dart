@@ -3879,4 +3879,49 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeNothingYet => 'यहां अभी कुछ नहीं है';
+
+  @override
+  String get homeHeroLine1 => 'काम भी।';
+
+  @override
+  String get homeHeroLine2 => 'सामान भी।';
+
+  @override
+  String get homeHeroLine3 => 'सब पास में।';
+
+  @override
+  String get homeHeroSub => 'आपके पास की नौकरियां, रोज़ का काम और अच्छी डील।';
+
+  @override
+  String get homeSearchHint => 'घर, नौकरी, कार, फ़ोन खोजें…';
+
+  @override
+  String get homeExplore => 'कैटेगरी देखें';
+
+  @override
+  String get homeLocalWork => 'आज का काम: रोज़ का काम';
+
+  @override
+  String get homeAllLocalWork => 'सारा लोकल काम';
+
+  @override
+  String get homeTrustTitle => 'भारत का भरोसेमंद लोकल बाज़ार';
+
+  @override
+  String get homeTrust1Title => 'वेरिफ़ाइड लोग';
+
+  @override
+  String get homeTrust1 => 'हर पोस्ट पर जांचे गए फ़ोन नंबर और कंपनियां दिखती हैं।';
+
+  @override
+  String get homeTrust2Title => 'नंबर दिए बिना चैट';
+
+  @override
+  String get homeTrust2 => 'पहले QuikJob के अंदर बात करें; नंबर तभी दें जब आप चाहें।';
+
+  @override
+  String get homeTrust3Title => 'पोस्ट करना हमेशा मुफ़्त';
+
+  @override
+  String get homeTrust3 => 'नौकरी, रोज़ का काम और विज्ञापन, एक मिनट में बिना किसी खर्च के।';
 }

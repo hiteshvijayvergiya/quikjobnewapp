@@ -6697,6 +6697,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here yet'**
   String get homeNothingYet;
+
+  /// No description provided for @homeHeroLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaam bhi.'**
+  String get homeHeroLine1;
+
+  /// No description provided for @homeHeroLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Saamaan bhi.'**
+  String get homeHeroLine2;
+
+  /// No description provided for @homeHeroLine3.
+  ///
+  /// In en, this message translates to:
+  /// **'Sab paas mein.'**
+  String get homeHeroLine3;
+
+  /// No description provided for @homeHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs, daily work and great deals near you.'**
+  String get homeHeroSub;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search homes, jobs, cars, phones…'**
+  String get homeSearchHint;
+
+  /// No description provided for @homeExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore by category'**
+  String get homeExplore;
+
+  /// No description provided for @homeLocalWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Aaj ka kaam: daily work'**
+  String get homeLocalWork;
+
+  /// No description provided for @homeAllLocalWork.
+  ///
+  /// In en, this message translates to:
+  /// **'All local work'**
+  String get homeAllLocalWork;
+
+  /// No description provided for @homeTrustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'India’s trusted local marketplace'**
+  String get homeTrustTitle;
+
+  /// No description provided for @homeTrust1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified people'**
+  String get homeTrust1Title;
+
+  /// No description provided for @homeTrust1.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked phone numbers and companies are marked on every post.'**
+  String get homeTrust1;
+
+  /// No description provided for @homeTrust2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat without sharing your number'**
+  String get homeTrust2Title;
+
+  /// No description provided for @homeTrust2.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk inside QuikJob first; share your number only when you want.'**
+  String get homeTrust2;
+
+  /// No description provided for @homeTrust3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Always free to post'**
+  String get homeTrust3Title;
+
+  /// No description provided for @homeTrust3.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs, daily work and ads, posted in a minute at no cost.'**
+  String get homeTrust3;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

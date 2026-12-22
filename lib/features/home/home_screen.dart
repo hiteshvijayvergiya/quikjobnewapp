@@ -13,12 +13,17 @@ import '../ads/ads_repository.dart';
 import '../auth/session.dart';
 import '../jobs/job_card.dart';
 import '../jobs/jobs_repository.dart';
+import '../local_jobs/local_job_card.dart';
+import '../local_jobs/local_jobs_repository.dart';
 import '../notifications/notifications_repository.dart';
 import '../onboarding/home_city.dart';
 
 /// A few of each for the home sliders, in the home city when one is picked.
 final homeJobsProvider = FutureProvider.autoDispose.family<List<JobCard>, String?>(
   (ref, city) async => (await ref.watch(jobsRepositoryProvider).list(JobQuery(city: city, sort: 'newest'), page: 1, size: 8)).$1,
+);
+final homeLocalProvider = FutureProvider.autoDispose.family<List<LocalJobCard>, String?>(
+  (ref, city) async => (await ref.watch(localJobsRepositoryProvider).list(LocalJobQuery(city: city, sort: 'newest'), page: 1, size: 8)).rows,
 );
 final homeAdsProvider = FutureProvider.autoDispose.family<List<ListingCard>, String?>(
   (ref, city) async => (await ref.watch(adsRepositoryProvider).list(ListingQuery(city: city, sort: 'newest'), page: 1, size: 8)).$1,
@@ -31,7 +36,8 @@ String verticalPath(String vertical) => switch (vertical) {
   _ => '/ads/$vertical',
 };
 
-/// Home (prototype #/): greeting, city, the verticals, then fresh jobs and ads near you.
+/// Home, like the web home (mockup W01): a sky band with the headline, photos and search, then every
+/// category with its 3D art, fresh jobs, daily work and ads, and the trust promises.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -40,91 +46,60 @@ class HomeScreen extends ConsumerWidget {
     final me = ref.watch(sessionProvider).value;
     final city = ref.watch(homeCityProvider);
     final enums = ref.watch(enumsProvider);
-    final c = context.qj;
-    final unread = ref.watch(notificationUnreadProvider);
+    final l = context.l10n;
 
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator(
-          onRefresh: () async {
-            ref.invalidate(homeJobsProvider(city?.slug));
-            ref.invalidate(homeAdsProvider(city?.slug));
-            await ref.read(homeJobsProvider(city?.slug).future);
-          },
-          child: ListView(
-            padding: const EdgeInsets.only(bottom: 24),
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
-                child: Row(
-                  children: [
-                    const QjLogoMark(size: 34),
-                    const SizedBox(width: 10),
-                    _CityPill(name: city?.name),
-                    const Spacer(),
-                    IconButton(
-                      tooltip: context.l10n.homeSearch,
-                      onPressed: () => context.push('/ads'),
-                      icon: QjIcon(QjIcons.search, size: 22, color: c.ink2),
-                    ),
-                    IconButton(
-                      // the count is read out with the button's name
-                      tooltip: unread > 0 ? context.l10n.homeNotificationsUnread(unread) : context.l10n.homeNotifications,
-                      onPressed: () => context.push('/notifications'),
-                      icon: Badge(
-                        isLabelVisible: unread > 0,
-                        label: Text(unread > 99 ? '99+' : '$unread'),
-                        backgroundColor: c.rose,
-                        child: QjIcon(QjIcons.bell, size: 22, color: c.ink2),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    me == null ? context.l10n.homeGuestTitle : _greeting(context.l10n, me.name.split(' ').first),
-                    style: context.text.headlineMedium,
+      // the status bar strip stays sky, so scrolled content never runs under the clock and icons
+      body: Column(
+        children: [
+          Container(height: MediaQuery.paddingOf(context).top, color: context.qj.sky),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async {
+                ref.invalidate(homeJobsProvider(city?.slug));
+                ref.invalidate(homeAdsProvider(city?.slug));
+                ref.invalidate(homeLocalProvider(city?.slug));
+                await ref.read(homeJobsProvider(city?.slug).future);
+              },
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: 24),
+                children: [
+                  _Hero(greeting: me == null ? null : _greeting(l, me.name.split(' ').first), city: city?.name),
+                  if (me == null) const _GuestCard(),
+                  SectionHeader(l.homeExplore),
+                  _Categories(options: enums.options(Enums.vertical)),
+                  SectionHeader(
+                    city == null ? l.homeLatestJobs : l.homeJobsIn(city.name),
+                    actionLabel: l.homeAllJobs,
+                    onAction: () => context.go('/jobs'),
                   ),
-                ),
+                  _Slider(
+                    height: 196,
+                    value: ref.watch(homeJobsProvider(city?.slug)),
+                    onRetry: () => ref.invalidate(homeJobsProvider(city?.slug)),
+                    builder: (job) => JobCardTile(job, width: 290),
+                  ),
+                  SectionHeader(l.homeLocalWork, actionLabel: l.homeAllLocalWork, onAction: () => context.push('/local-jobs')),
+                  _Slider(
+                    height: 168,
+                    value: ref.watch(homeLocalProvider(city?.slug)),
+                    onRetry: () => ref.invalidate(homeLocalProvider(city?.slug)),
+                    builder: (job) => LocalJobCardTile(job, width: 290),
+                  ),
+                  SectionHeader(city == null ? l.homeFreshAds : l.homeFreshAdsNear, actionLabel: l.homeSeeAll, onAction: () => context.push('/ads')),
+                  _Slider(
+                    height: 292,
+                    value: ref.watch(homeAdsProvider(city?.slug)),
+                    onRetry: () => ref.invalidate(homeAdsProvider(city?.slug)),
+                    builder: (ad) => AdCardTile(ad, width: 190),
+                  ),
+                  const _Trust(),
+                  const _Footer(),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(city == null ? context.l10n.homeWhatsNew : context.l10n.homeWhatsNewIn(city.name), style: context.text.bodyMedium),
-              ),
-              const SizedBox(height: 16),
-              _Verticals(options: enums.options(Enums.vertical)),
-              if (me == null) const _GuestCard(),
-              SectionHeader(
-                city == null ? context.l10n.homeLatestJobs : context.l10n.homeJobsIn(city.name),
-                actionLabel: context.l10n.homeAllJobs,
-                onAction: () => context.go('/jobs'),
-              ),
-              _Slider(
-                height: 196,
-                value: ref.watch(homeJobsProvider(city?.slug)),
-                onRetry: () => ref.invalidate(homeJobsProvider(city?.slug)),
-                builder: (job) => JobCardTile(job, width: 290),
-              ),
-              SectionHeader(
-                city == null ? context.l10n.homeFreshAds : context.l10n.homeFreshAdsNear,
-                actionLabel: context.l10n.homeSeeAll,
-                onAction: () => context.push('/ads'),
-              ),
-              _Slider(
-                height: 292,
-                value: ref.watch(homeAdsProvider(city?.slug)),
-                onRetry: () => ref.invalidate(homeAdsProvider(city?.slug)),
-                builder: (ad) => AdCardTile(ad, width: 190),
-              ),
-              const _Footer(),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -132,6 +107,351 @@ class HomeScreen extends ConsumerWidget {
   static String _greeting(AppLocalizations l, String name) {
     final h = DateTime.now().hour;
     return h < 12 ? l.homeGoodMorning(name) : (h < 17 ? l.homeGoodAfternoon(name) : l.homeGoodEvening(name));
+  }
+}
+
+/// Text and icons on sky surfaces are always ink, in both themes (never white on sky).
+const _onSky = Color(0xFF0B1530);
+
+/// Rises and fades in once, a little after the one before it. Shown at once when the phone asks for less motion.
+class _Rise extends StatelessWidget {
+  const _Rise({required this.index, required this.child});
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    final start = (index * 0.12).clamp(0.0, 0.6);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1100),
+      curve: Interval(start, (start + 0.55).clamp(0.0, 1.0), curve: Curves.easeOutCubic),
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(offset: Offset(0, 18 * (1 - t)), child: child),
+      ),
+      child: child,
+    );
+  }
+}
+
+class _Hero extends ConsumerWidget {
+  const _Hero({this.greeting, this.city});
+  final String? greeting, city;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.qj;
+    final l = context.l10n;
+    final unread = ref.watch(notificationUnreadProvider);
+    final head = context.text.displaySmall?.copyWith(color: _onSky, fontSize: 38, height: 1.0, letterSpacing: -1.4);
+    return Stack(
+      children: [
+        Container(
+          margin: const EdgeInsets.only(bottom: 28),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 52),
+          decoration: BoxDecoration(
+            color: c.sky,
+            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(QjRadius.xl)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const QjLogoMark(size: 34, onSky: true),
+                  const SizedBox(width: 10),
+                  _CityPill(name: city),
+                  const Spacer(),
+                  IconButton(
+                    // the count is read out with the button's name
+                    tooltip: unread > 0 ? l.homeNotificationsUnread(unread) : l.homeNotifications,
+                    onPressed: () => context.push('/notifications'),
+                    icon: Badge(
+                      isLabelVisible: unread > 0,
+                      label: Text(unread > 99 ? '99+' : '$unread'),
+                      backgroundColor: c.rose,
+                      child: const QjIcon(QjIcons.bell, size: 22, color: _onSky),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              if (greeting != null)
+                _Rise(
+                  index: 0,
+                  child: Text(greeting!, style: context.text.titleMedium?.copyWith(color: _onSky)),
+                ),
+              Semantics(
+                header: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _Rise(index: 0, child: Text(l.homeHeroLine1, style: head)),
+                    _Rise(index: 1, child: Text(l.homeHeroLine2, style: head)),
+                    _Rise(
+                      index: 2,
+                      child: Text(
+                        l.homeHeroLine3,
+                        style: head?.copyWith(decoration: TextDecoration.underline, decorationColor: Colors.white, decorationThickness: 3),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              _Rise(
+                index: 3,
+                child: Text(l.homeHeroSub, style: context.text.bodyLarge?.copyWith(color: _onSky.withValues(alpha: 0.82))),
+              ),
+              const SizedBox(height: 18),
+              const _Rise(index: 4, child: _Collage()),
+            ],
+          ),
+        ),
+        Positioned(
+          left: 16,
+          right: 16,
+          bottom: 0,
+          child: _Rise(index: 5, child: _SearchCapsule(hint: l.homeSearchHint)),
+        ),
+      ],
+    );
+  }
+}
+
+/// Real photos of the people the app is for, overlapped like the web's collage. Decorative.
+class _Collage extends StatelessWidget {
+  const _Collage();
+
+  static const _photos = [('login-scooter', -4.0), ('interview', 3.0), ('home-family', -2.0)];
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth * 0.44;
+        final h = w * 10 / 16;
+        return SizedBox(
+          height: h + 34,
+          child: Stack(
+            children: [
+              for (final (i, (name, deg)) in _photos.indexed)
+                Positioned(
+                  left: i * (box.maxWidth - w) / 2,
+                  top: i.isOdd ? 0 : 30,
+                  child: Transform.rotate(
+                    angle: deg * 3.14159 / 180,
+                    child: Container(
+                      width: w,
+                      height: h,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: Colors.white, width: 4),
+                        boxShadow: const [BoxShadow(color: Color(0x40075985), blurRadius: 24, offset: Offset(0, 12))],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: Image.asset('assets/images/photos/$name.webp', fit: BoxFit.cover),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _SearchCapsule extends StatelessWidget {
+  const _SearchCapsule({required this.hint});
+  final String hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    return Material(
+      color: c.surface,
+      shape: StadiumBorder(side: BorderSide(color: c.line)),
+      elevation: 8,
+      shadowColor: const Color(0x55075985),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: () => context.push('/ads'),
+        child: Semantics(
+          button: true,
+          label: hint,
+          excludeSemantics: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
+            child: Row(
+              children: [
+                QjIcon(QjIcons.search, size: 20, color: c.ink3),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    hint,
+                    style: context.text.bodyLarge?.copyWith(color: c.ink3),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(color: _onSky, shape: BoxShape.circle),
+                  child: const QjIcon(QjIcons.arrowR, size: 18, color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The 3D art per vertical (same files as the web's assets/v2/categories).
+String _verticalArt(String vertical) => 'assets/images/categories/${vertical == 'local_jobs' ? 'local-work' : vertical}.webp';
+
+/// Every category as a tile with its 3D art, three to a row (nine areas fill three full rows).
+class _Categories extends StatelessWidget {
+  const _Categories({required this.options});
+  final List<EnumOption> options;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          const gap = 10.0;
+          final w = (box.maxWidth - gap * 2) / 3;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final (i, o) in options.indexed)
+                _Rise(
+                  index: i ~/ 3,
+                  child: SizedBox(
+                    width: w,
+                    child: Material(
+                      color: c.surface,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(QjRadius.lg),
+                        side: BorderSide(color: c.line),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(QjRadius.lg),
+                        onTap: () => context.push(verticalPath(o.value)),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 12, 4, 10),
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 52,
+                                height: 52,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(color: c.cobalt50, shape: BoxShape.circle),
+                                child: Image.asset(
+                                  _verticalArt(o.value),
+                                  width: 40,
+                                  height: 40,
+                                  errorBuilder: (_, _, _) => QjIcon(verticalIcons[o.value] ?? QjIcons.grid, size: 24, color: c.cobalt),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              // room for two lines on every tile, so a row of tiles keeps one height
+                              SizedBox(
+                                height: MediaQuery.textScalerOf(context).scale(36),
+                                child: Center(
+                                  child: Text(
+                                    o.label,
+                                    style: context.text.labelMedium?.copyWith(color: c.ink),
+                                    maxLines: 2,
+                                    textAlign: TextAlign.center,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The three promises, on sky like the web's trust band.
+class _Trust extends StatelessWidget {
+  const _Trust();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final items = [
+      (QjIcons.shield, l.homeTrust1Title, l.homeTrust1),
+      (QjIcons.chat, l.homeTrust2Title, l.homeTrust2),
+      (QjIcons.tag, l.homeTrust3Title, l.homeTrust3),
+    ];
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 28, 16, 0),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(color: context.qj.sky, borderRadius: BorderRadius.circular(QjRadius.xl)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l.homeTrustTitle, style: context.text.headlineSmall?.copyWith(color: _onSky)),
+          ),
+          const SizedBox(height: 14),
+          for (final (icon, title, text) in items)
+            Container(
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(QjRadius.md)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 38,
+                    height: 38,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: _onSky, borderRadius: BorderRadius.circular(QjRadius.sm)),
+                    child: QjIcon(icon, size: 18, color: Colors.white),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: context.text.titleSmall?.copyWith(color: _onSky)),
+                        const SizedBox(height: 2),
+                        Text(text, style: context.text.bodySmall?.copyWith(color: _onSky.withValues(alpha: 0.8))),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
   }
 }
 
@@ -159,9 +479,8 @@ class _CityPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.qj;
     return Material(
-      color: c.surface2,
+      color: Colors.white.withValues(alpha: 0.7),
       shape: const StadiumBorder(),
       child: InkWell(
         customBorder: const StadiumBorder(),
@@ -171,60 +490,14 @@ class _CityPill extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              QjIcon(QjIcons.pin, size: 16, color: c.ink2),
+              const QjIcon(QjIcons.pin, size: 16, color: _onSky),
               const SizedBox(width: 6),
-              Text(name ?? context.l10n.homePickCity, style: context.text.labelLarge),
+              Text(name ?? context.l10n.homePickCity, style: context.text.labelLarge?.copyWith(color: _onSky)),
               const SizedBox(width: 4),
-              QjIcon(QjIcons.down, size: 16, color: c.ink2),
+              const QjIcon(QjIcons.down, size: 16, color: _onSky),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Verticals extends StatelessWidget {
-  const _Verticals({required this.options});
-  final List<EnumOption> options;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.qj;
-    return SizedBox(
-      height: 98,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: options.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
-        itemBuilder: (context, i) {
-          final o = options[i];
-          return SizedBox(
-            width: 80,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(QjRadius.md),
-              onTap: () => context.push(verticalPath(o.value)),
-              child: Column(
-                children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(QjRadius.lg),
-                      border: Border.all(color: c.line),
-                    ),
-                    child: QjIcon(verticalIcons[o.value] ?? QjIcons.grid, size: 24, color: c.cobalt),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(o.label, style: context.text.labelMedium, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis),
-                ],
-              ),
-            ),
-          );
-        },
       ),
     );
   }
@@ -240,29 +513,26 @@ class _GuestCard extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [c.cobalt, c.sky], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        color: c.cobalt50,
+        border: Border.all(color: c.cobalt100),
         borderRadius: BorderRadius.circular(QjRadius.xl),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.l10n.homeOneAccount, style: context.text.titleLarge?.copyWith(color: Colors.white)),
+          Text(context.l10n.homeOneAccount, style: context.text.titleLarge),
           const SizedBox(height: 4),
-          Text(context.l10n.homeOneAccountBody, style: context.text.bodyMedium?.copyWith(color: Colors.white)),
+          Text(context.l10n.homeOneAccountBody, style: context.text.bodyMedium),
           const SizedBox(height: 14),
           Row(
             children: [
               FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: c.cobaltDeep, minimumSize: const Size(0, 44)),
+                style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                 onPressed: () => context.push('/auth/register'),
                 child: Text(context.l10n.commonCreateAccount),
               ),
               const SizedBox(width: 8),
-              TextButton(
-                style: TextButton.styleFrom(foregroundColor: Colors.white),
-                onPressed: () => context.push('/auth/login'),
-                child: Text(context.l10n.commonLogIn),
-              ),
+              TextButton(onPressed: () => context.push('/auth/login'), child: Text(context.l10n.commonLogIn)),
             ],
           ),
         ],
