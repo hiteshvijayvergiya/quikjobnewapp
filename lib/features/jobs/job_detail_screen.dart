@@ -14,6 +14,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import 'job_card.dart';
+import 'job_text.dart';
 import 'jobs_repository.dart';
 
 /// One job (prototype #/job/:id, web `/jobs/<slug>`), with a sticky Apply bar.
@@ -117,13 +118,13 @@ class _Body extends ConsumerWidget {
           Wrap(spacing: 8, runSpacing: 8, children: [for (final s in j.skills) Tag(s, tone: TagTone.brand)]),
         ],
         _Heading(l10n.jobsAboutJob),
-        Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
+        JobText(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
         for (final (title, text) in [
           (l10n.jobsRequirements, d.requirements),
           (l10n.jobsResponsibilities, d.responsibilities),
           (l10n.jobsBenefits, d.benefits),
         ])
-          if (text != null && text.trim().isNotEmpty) ...[_Heading(title), Text(text, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
+          if (text != null && text.trim().isNotEmpty) ...[_Heading(title), JobText(text, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
         if (d.related.isNotEmpty) ...[
           _Heading(l10n.jobsSimilarJobs),
           for (final r in d.related) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(r)),
