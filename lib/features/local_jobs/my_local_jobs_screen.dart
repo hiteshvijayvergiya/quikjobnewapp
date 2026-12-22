@@ -13,21 +13,21 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import 'local_job_card.dart';
 import 'my_local_jobs_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// Tabs in the order a poster thinks about them; a tab shows when it has posts or is always useful (as on the web).
 const _tabOrder = ['active', 'pending_review', 'draft', 'closed', 'expired', 'rejected', 'removed'];
 const _always = {'active', 'pending_review', 'closed', 'expired'};
-const _emptyText = {
-  'active': 'No live posts right now.',
-  'pending_review': 'Nothing waiting for review. New posts show here while our team checks them.',
-  'draft': 'No drafts.',
-  'closed': 'Posts you mark as filled show up here.',
-  'expired': 'No expired posts.',
-  'rejected': 'Nothing was turned down.',
-  'removed': 'Nothing was removed.',
+String? _emptyText(AppLocalizations t, String? status) => switch (status) {
+  'active' => t.ljEmptyActive,
+  'pending_review' => t.ljEmptyPending,
+  'draft' => t.ljEmptyDraft,
+  'closed' => t.ljEmptyClosed,
+  'expired' => t.ljEmptyExpired,
+  'rejected' => t.ljEmptyRejected,
+  'removed' => t.ljEmptyRemoved,
+  _ => null,
 };
-
-String _plural(int n, String one, [String? many]) => '$n ${n == 1 ? one : (many ?? '${one}s')}';
 
 /// My local jobs (web `/local-jobs/my`, prototype #/local/my): the poster's posts by status with counts per status,
 /// each post's numbers, and every action the API allows in place.
@@ -69,10 +69,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-          child: Text(
-            all > 0 ? '${_plural(all, 'post')} · workers and staff you are hiring nearby' : 'Daily work and staff you are hiring nearby',
-            style: context.text.bodyMedium,
-          ),
+          child: Text(all > 0 ? context.l10n.ljMyIntroCount(all) : context.l10n.ljMyIntro, style: context.text.bodyMedium),
         ),
         if (pending > 0 && _status != 'pending_review')
           Padding(
@@ -81,8 +78,8 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
               color: context.qj.cobalt50,
               child: ListTile(
                 leading: QjIcon(QjIcons.clock, size: 20, color: context.qj.cobalt),
-                title: Text('${_plural(pending, 'post')} in review', style: context.text.titleSmall),
-                subtitle: const Text('Usually live within 30 minutes. We check the pay and details so workers stay safe.'),
+                title: Text(context.l10n.ljInReviewCount(pending), style: context.text.titleSmall),
+                subtitle: Text(context.l10n.ljInReviewBody),
                 onTap: () => setState(() => _status = 'pending_review'),
               ),
             ),
@@ -98,7 +95,9 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: Text('${t == null ? 'All' : enums.label(Enums.localJobStatus, t)} ${t == null ? all : (counts[t] ?? 0)}'),
+                      label: Text(
+                        '${t == null ? context.l10n.notifAll : enums.label(Enums.localJobStatus, t)} ${t == null ? all : (counts[t] ?? 0)}',
+                      ),
                       selected: _status == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _status = t),
@@ -115,15 +114,15 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('My local posts'),
+        title: Text(context.l10n.ljMyLocalPosts),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: const Text('Post')),
+            child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.navPost)),
           ),
         ],
       ),
@@ -138,13 +137,11 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
         itemBuilder: (context, job) => _PostRow(key: ValueKey('my-${job.id}'), job: job, onChanged: _reload),
         empty: EmptyState(
           icon: QjIcons.hand,
-          title: all > 0 ? 'Nothing here' : "You haven't posted a job yet",
-          message: all > 0
-              ? (_emptyText[_status] ?? 'Pick another tab.')
-              : 'Post a local job free. People nearby call or WhatsApp you directly.',
+          title: all > 0 ? context.l10n.ljNothingHere : context.l10n.ljNotPostedYet,
+          message: all > 0 ? (_emptyText(context.l10n, _status) ?? context.l10n.ljPickAnotherTab) : context.l10n.ljPostFreePitch,
           action: all > 0
-              ? OutlinedButton(onPressed: () => setState(() => _status = null), child: const Text('Show all posts'))
-              : FilledButton(onPressed: _post, child: const Text('Post a local job')),
+              ? OutlinedButton(onPressed: () => setState(() => _status = null), child: Text(context.l10n.ljShowAllPosts))
+              : FilledButton(onPressed: _post, child: Text(context.l10n.ljPostTitle)),
         ),
       ),
     );
@@ -152,11 +149,11 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
 }
 
 /// How each action looks and what it says once done (PosterActions on the web).
-const _look = {
-  PosterAction.submit: ('Send for review', QjIcons.send, 'Sent. It goes live after a quick check.'),
-  PosterAction.renew: ('Renew free', QjIcons.refresh, 'Renewed.'),
-  PosterAction.close: ('Mark as filled', QjIcons.check, 'Closed. Workers see it is filled.'),
-  PosterAction.delete: ('Delete', QjIcons.trash, 'Deleted.'),
+(String, String, String) _look(AppLocalizations t, PosterAction a) => switch (a) {
+  PosterAction.submit => (t.ljActSubmit, QjIcons.send, t.ljActSubmitDone),
+  PosterAction.renew => (t.ljActRenew, QjIcons.refresh, t.ljActRenewDone),
+  PosterAction.close => (t.ljActClose, QjIcons.check, t.ljActCloseDone),
+  PosterAction.delete => (t.commonDelete, QjIcons.trash, t.ljActDeleteDone),
 };
 
 class _PostRow extends ConsumerStatefulWidget {
@@ -174,18 +171,8 @@ class _PostRowState extends ConsumerState<_PostRow> {
   Future<bool> _confirm(PosterAction a) async {
     final title = widget.job.card.title;
     final (head, text, keep, go) = a == PosterAction.close
-        ? (
-            'Mark this job as filled?',
-            'It stops showing in search and workers see it is filled. Your number is no longer shown. You can renew it later if you need someone again.',
-            'Not yet',
-            'Mark as filled',
-          )
-        : (
-            'Delete this post?',
-            "It is removed for workers at once and can't be brought back. A deleted post still counts towards your free posts.",
-            'Keep it',
-            'Delete post',
-          );
+        ? (context.l10n.ljCloseQ, context.l10n.ljCloseBody, context.l10n.ljNotYet, context.l10n.ljActClose)
+        : (context.l10n.ljDeleteQ, context.l10n.ljDeleteBody, context.l10n.ljKeepIt, context.l10n.ljDeletePost);
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -219,13 +206,13 @@ class _PostRowState extends ConsumerState<_PostRow> {
     try {
       await ref.read(myLocalJobsRepositoryProvider).run(widget.job.id, a);
       if (!mounted) return;
-      showMessage(context, _look[a]!.$3);
+      showMessage(context, _look(context.l10n, a).$3);
       widget.onChanged();
     } on ApiException catch (e) {
       if (!mounted) return;
       // sending an unfinished draft names what is missing, so the poster knows what to edit
       final missing = e.fieldErrors.entries.where((x) => x.key != formErrorKey).expand((x) => x.value).take(2).toList();
-      showMessage(context, missing.isNotEmpty ? '${missing.join(' ')} Edit the post to fix it.' : e.formMessage);
+      showMessage(context, missing.isNotEmpty ? '${missing.join(' ')} ${context.l10n.ljEditToFix}' : e.formMessage);
     } finally {
       if (mounted) setState(() => _busy = null);
     }
@@ -247,7 +234,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
     final soon = left != null && left <= s.localJobRenewWindowDays;
     final shown = const {'active', 'closed', 'expired'}.contains(j.status);
     final interests = '/local-jobs/my/${j.id}/interests';
-    final place = card.place.isEmpty ? 'No city yet' : card.place;
+    final place = card.place.isEmpty ? context.l10n.ljNoCityYet : card.place;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -269,9 +256,12 @@ class _PostRowState extends ConsumerState<_PostRow> {
                       children: [
                         Text(card.title, style: context.text.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
                         const SizedBox(height: 2),
-                        Text(payText(card.pay, enums), style: context.text.titleSmall?.copyWith(color: c.ink, fontWeight: FontWeight.w700)),
                         Text(
-                          card.publishedAt == null ? place : '$place · posted ${Fmt.ago(card.publishedAt)}',
+                          payText(card.pay, enums),
+                          style: context.text.titleSmall?.copyWith(color: c.ink, fontWeight: FontWeight.w700),
+                        ),
+                        Text(
+                          card.publishedAt == null ? place : context.l10n.ljPlacePosted(place, Fmt.ago(card.publishedAt)),
                           style: context.text.bodySmall,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -298,10 +288,10 @@ class _PostRowState extends ConsumerState<_PostRow> {
                 spacing: 14,
                 runSpacing: 6,
                 children: [
-                  _Stat(QjIcons.eye, _plural(j.viewsCount, 'view')),
-                  _Stat(QjIcons.call, _plural(j.contactsCount, 'call or WhatsApp', 'calls and WhatsApps')),
-                  _Stat(QjIcons.users, '${j.interestsCount} interested'),
-                  _Stat(QjIcons.heart, _plural(j.savesCount, 'save')),
+                  _Stat(QjIcons.eye, context.l10n.ljViews(j.viewsCount)),
+                  _Stat(QjIcons.call, context.l10n.ljContacts(j.contactsCount)),
+                  _Stat(QjIcons.users, context.l10n.ljInterestedCount(j.interestsCount)),
+                  _Stat(QjIcons.heart, context.l10n.ljSaves(j.savesCount)),
                 ],
               ),
             ],
@@ -311,7 +301,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
                 children: [
                   if (soon) ...[QjIcon(QjIcons.alert, size: 14, color: c.rose), const SizedBox(width: 4)],
                   Text(
-                    left == 0 ? 'Expires today' : (soon ? 'Expires in ${_plural(left, 'day')}' : 'Live for ${_plural(left, 'more day')}'),
+                    left == 0 ? context.l10n.ljExpiresToday : (soon ? context.l10n.ljExpiresIn(left) : context.l10n.ljLiveFor(left)),
                     style: context.text.bodySmall?.copyWith(color: soon ? c.rose : null),
                   ),
                 ],
@@ -325,18 +315,15 @@ class _PostRowState extends ConsumerState<_PostRow> {
                 decoration: BoxDecoration(color: c.rose50, borderRadius: BorderRadius.circular(QjRadius.md)),
                 child: Text(
                   [
-                    j.rejectReason != null ? '${enums.label(Enums.localJobRejectReason, j.rejectReason)}.' : 'Removed by our team.',
+                    j.rejectReason != null ? '${enums.label(Enums.localJobRejectReason, j.rejectReason)}.' : context.l10n.ljRemovedByTeam,
                     ?j.statusNote,
-                    if (j.status == 'rejected') 'Fix it and send it again.',
+                    if (j.status == 'rejected') context.l10n.ljFixAndSend,
                   ].join(' '),
                   style: context.text.bodySmall?.copyWith(color: c.rose),
                 ),
               ),
             ],
-            if (j.status == 'pending_review') ...[
-              const SizedBox(height: 8),
-              Text('Our team checks the pay and details, usually within 30 minutes.', style: context.text.bodySmall),
-            ],
+            if (j.status == 'pending_review') ...[const SizedBox(height: 8), Text(context.l10n.ljTeamChecksPay, style: context.text.bodySmall)],
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -344,7 +331,11 @@ class _PostRowState extends ConsumerState<_PostRow> {
               children: [
                 for (final step in posterSteps(j, s.localJobRenewWindowDays))
                   if (step == 'edit')
-                    OutlinedButton.icon(onPressed: _busy == null ? _edit : null, icon: const QjIcon(QjIcons.edit, size: 16), label: const Text('Edit'))
+                    OutlinedButton.icon(
+                      onPressed: _busy == null ? _edit : null,
+                      icon: const QjIcon(QjIcons.edit, size: 16),
+                      label: Text(context.l10n.ljEdit),
+                    )
                   else
                     _actionButton(PosterAction.values.byName(step)),
               ],
@@ -353,7 +344,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
               TextButton.icon(
                 onPressed: () => context.push(interests),
                 icon: const QjIcon(QjIcons.users, size: 16),
-                label: Text('See ${_plural(j.interestsCount, 'interested person', 'interested people')} and their numbers'),
+                label: Text(context.l10n.ljSeeInterested(j.interestsCount)),
               ),
           ],
         ),
@@ -362,7 +353,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
   }
 
   Widget _actionButton(PosterAction a) {
-    final (label, icon, _) = _look[a]!;
+    final (label, icon, _) = _look(context.l10n, a);
     final busy = _busy == a;
     final child = busy
         ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
@@ -401,10 +392,11 @@ class LocalJobInterestsScreen extends ConsumerWidget {
   final int id;
 
   /// Numbers on accounts are kept without the country code; tel: and wa.me need it in front.
-  static String _international(String phone, String cc) => phone.startsWith('+') ? phone.replaceAll(RegExp(r'\D'), '') : '$cc${phone.replaceAll(RegExp(r'\D'), '')}';
+  static String _international(String phone, String cc) =>
+      phone.startsWith('+') ? phone.replaceAll(RegExp(r'\D'), '') : '$cc${phone.replaceAll(RegExp(r'\D'), '')}';
 
   Future<void> _open(BuildContext context, Uri uri) async {
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && context.mounted) showMessage(context, 'Could not open $uri');
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && context.mounted) showMessage(context, context.l10n.ljCouldNotOpen('$uri'));
   }
 
   @override
@@ -415,11 +407,11 @@ class LocalJobInterestsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/local-jobs/my'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('Interested people'),
+        title: Text(context.l10n.ljInterestedPeople),
       ),
       body: AsyncBody<MyLocalJob>(
         value: job,
@@ -432,9 +424,9 @@ class LocalJobInterestsScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(j.card.title, style: context.text.titleMedium),
-                Text('${_plural(j.interestsCount, 'person', 'people')} · ${_plural(j.contactsCount, 'call or WhatsApp', 'calls and WhatsApps')} so far', style: context.text.bodySmall),
+                Text(context.l10n.ljInterestSummary(j.interestsCount, context.l10n.ljContacts(j.contactsCount)), style: context.text.bodySmall),
                 const SizedBox(height: 8),
-                Text('They shared their number by tapping "I am interested". Call them only about this work.', style: context.text.bodySmall),
+                Text(context.l10n.ljSharedNumberNote, style: context.text.bodySmall),
               ],
             ),
           ),
@@ -459,7 +451,7 @@ class LocalJobInterestsScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(i.name, style: context.text.titleSmall),
-                              Text('${i.phone.isEmpty ? 'No number' : i.phone} · ${Fmt.ago(i.createdAt)}', style: context.text.bodySmall),
+                              Text('${i.phone.isEmpty ? context.l10n.ljNoNumber : i.phone} · ${Fmt.ago(i.createdAt)}', style: context.text.bodySmall),
                             ],
                           ),
                         ),
@@ -473,7 +465,7 @@ class LocalJobInterestsScreen extends ConsumerWidget {
                           OutlinedButton.icon(
                             onPressed: () => _open(context, Uri.parse('tel:+$num')),
                             icon: const QjIcon(QjIcons.call, size: 16),
-                            label: const Text('Call'),
+                            label: Text(context.l10n.ljCall),
                           ),
                           const SizedBox(width: 8),
                           OutlinedButton.icon(
@@ -491,10 +483,8 @@ class LocalJobInterestsScreen extends ConsumerWidget {
           },
           empty: EmptyState(
             icon: QjIcons.users,
-            title: 'Nobody yet',
-            message: j.status == 'active'
-                ? 'When someone taps "I am interested", their name and number show here. Share your post on WhatsApp to reach more people.'
-                : 'People can show interest once the post is live.',
+            title: context.l10n.ljNobodyYet,
+            message: j.status == 'active' ? context.l10n.ljNobodyActive : context.l10n.ljNobodyNotLive,
           ),
         ),
       ),

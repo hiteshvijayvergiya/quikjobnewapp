@@ -11,6 +11,7 @@ import 'package:quikjob/core/ui/theme.dart';
 import 'package:quikjob/features/local_jobs/local_job_detail_screen.dart';
 import 'package:quikjob/features/local_jobs/local_jobs_list_screen.dart';
 import 'package:quikjob/features/local_jobs/local_jobs_repository.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -67,6 +68,7 @@ class _Events {
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

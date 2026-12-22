@@ -8,6 +8,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart';
 import '../ads/ads_repository.dart';
 import '../ads/my_ads_repository.dart';
@@ -42,7 +43,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         await ref.read(jobsRepositoryProvider).setSaved(id, false);
       }
       if (!mounted) return;
-      showMessage(context, 'Removed from saved');
+      showMessage(context, context.l10n.savedRemoved);
       setState(() => _round++);
     } on ApiException catch (e) {
       if (mounted) showMessage(context, e.formMessage);
@@ -70,7 +71,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               children: [
-                for (final (t, label) in const [(SavedTab.ads, 'Ads'), (SavedTab.jobs, 'Jobs')])
+                for (final (t, label) in [(SavedTab.ads, context.l10n.savedTabAds), (SavedTab.jobs, context.l10n.savedTabJobs)])
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
@@ -87,10 +88,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         if (total != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-            child: Text(
-              '$total saved ${tab == SavedTab.ads ? (total == 1 ? 'ad' : 'ads') : (total == 1 ? 'job' : 'jobs')}',
-              style: context.text.bodyMedium,
-            ),
+            child: Text(tab == SavedTab.ads ? context.l10n.savedAdsCount(total) : context.l10n.savedJobsCount(total), style: context.text.bodyMedium),
           ),
       ],
     );
@@ -98,11 +96,11 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('Saved'),
+        title: Text(context.l10n.savedTitle),
       ),
       body: tab == SavedTab.ads
           ? PagedList(
@@ -116,15 +114,15 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               },
               itemBuilder: (context, ad) => _WithHeart(
                 key: ValueKey('saved-ad-${ad.id}'),
-                label: 'Remove ${ad.title} from saved',
+                label: context.l10n.savedRemoveItem(ad.title),
                 onUnsave: () => _unsave(SavedTab.ads, ad.id),
                 child: AdRowTile(ad),
               ),
               empty: EmptyState(
                 icon: QjIcons.heart,
-                title: 'No saved ads yet',
-                message: 'Tap the heart on any ad to keep it here and come back to it later.',
-                action: FilledButton(onPressed: () => context.go('/ads'), child: const Text('Browse ads')),
+                title: context.l10n.savedNoAds,
+                message: context.l10n.savedNoAdsBody,
+                action: FilledButton(onPressed: () => context.go('/ads'), child: Text(context.l10n.savedBrowseAds)),
               ),
             )
           : PagedList(
@@ -138,15 +136,15 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               },
               itemBuilder: (context, job) => _WithHeart(
                 key: ValueKey('saved-job-${job.id}'),
-                label: 'Remove ${job.title} from saved',
+                label: context.l10n.savedRemoveItem(job.title),
                 onUnsave: () => _unsave(SavedTab.jobs, job.id),
                 child: JobCardTile(job),
               ),
               empty: EmptyState(
                 icon: QjIcons.bookmark,
-                title: 'No saved jobs yet',
-                message: 'Save jobs to compare them and apply later.',
-                action: FilledButton(onPressed: () => context.go('/jobs'), child: const Text('Find jobs')),
+                title: context.l10n.savedNoJobs,
+                message: context.l10n.savedNoJobsBody,
+                action: FilledButton(onPressed: () => context.go('/jobs'), child: Text(context.l10n.savedFindJobs)),
               ),
             ),
     );

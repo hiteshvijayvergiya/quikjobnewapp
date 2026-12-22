@@ -8,17 +8,20 @@ import '../../core/config/enums.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../jobs/job_card.dart';
 import '../jobs/jobs_repository.dart';
 import 'companies_repository.dart';
-
-String _plural(int n, String one) => '$n ${n == 1 ? one : '${one}s'}';
 
 /// Newest jobs first, as the web's company page lists them.
 final _companyJobsProvider = FutureProvider.autoDispose.family<(List<JobCard>, int), String>(
   (ref, slug) => ref
       .watch(jobsRepositoryProvider)
-      .list(JobQuery(company: slug, sort: 'newest'), page: 1, size: ref.read(settingsProvider).jobsPageSize),
+      .list(
+        JobQuery(company: slug, sort: 'newest'),
+        page: 1,
+        size: ref.read(settingsProvider).jobsPageSize,
+      ),
 );
 
 /// Social links in the order the web shows them, with their labels.
@@ -35,17 +38,13 @@ class CompanyScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/companies'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: Text(company.value?.name ?? 'Company'),
+        title: Text(company.value?.name ?? context.l10n.companyTitle),
       ),
-      body: AsyncBody(
-        value: company,
-        onRetry: () => ref.invalidate(companyProvider(slug)),
-        data: (co) => _Body(co),
-      ),
+      body: AsyncBody(value: company, onRetry: () => ref.invalidate(companyProvider(slug)), data: (co) => _Body(co)),
     );
   }
 }
@@ -57,7 +56,7 @@ class _Body extends ConsumerWidget {
   Future<void> _open(BuildContext context, String url) async {
     final uri = Uri.tryParse(url);
     final ok = uri != null && (uri.scheme == 'https' || uri.scheme == 'http') && await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) showMessage(context, "Couldn't open $url");
+    if (!ok && context.mounted) showMessage(context, context.l10n.companyCouldNotOpen(url));
   }
 
   @override
@@ -65,15 +64,16 @@ class _Body extends ConsumerWidget {
     final enums = ref.watch(enumsProvider);
     final jobs = ref.watch(_companyJobsProvider(co.slug));
     final c = context.qj;
+    final l10n = context.l10n;
     final facts = <(String, String, String?)>[
-      (QjIcons.building, 'Industry', co.industry),
-      (QjIcons.users, 'Company size', co.size == null ? null : enums.label(Enums.companySize, co.size)),
-      (QjIcons.cal, 'Founded', co.foundedYear?.toString()),
-      (QjIcons.pin, 'Headquarters', co.headquarters ?? co.city),
-      (QjIcons.brief, 'Type', enums.label(Enums.companyKind, co.kind)),
+      (QjIcons.building, l10n.companyIndustry, co.industry),
+      (QjIcons.users, l10n.companySize, co.size == null ? null : enums.label(Enums.companySize, co.size)),
+      (QjIcons.cal, l10n.companyFounded, co.foundedYear?.toString()),
+      (QjIcons.pin, l10n.companyHeadquarters, co.headquarters ?? co.city),
+      (QjIcons.brief, l10n.companyType, enums.label(Enums.companyKind, co.kind)),
     ].where((f) => f.$3 != null && f.$3!.isNotEmpty).toList();
     final links = [
-      if (co.website != null) ('Website', co.website!),
+      if (co.website != null) (l10n.companyWebsite, co.website!),
       for (final e in _socialLabels.entries)
         if (co.socials[e.key] case final url?) (e.value, url),
     ];
@@ -94,16 +94,16 @@ class _Body extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Semantics(header: true, child: Text(co.name, style: context.text.headlineSmall)),
-                      if (co.verified) ...[
-                        const SizedBox(height: 6),
-                        const Tag('Verified company', icon: QjIcons.shield, tone: TagTone.good),
-                      ],
+                      if (co.verified) ...[const SizedBox(height: 6), Tag(l10n.jobsVerifiedCompany, icon: QjIcons.shield, tone: TagTone.good)],
                       const SizedBox(height: 6),
                       Text(
                         [?co.industry, if (co.size != null) enums.label(Enums.companySize, co.size), ?co.city].join(' · '),
                         style: context.text.bodyMedium?.copyWith(color: c.ink2),
                       ),
-                      Text('${_plural(co.openJobs, 'open job')} · ${_plural(co.jobsPosted, 'job')} posted', style: context.text.bodySmall),
+                      Text(
+                        l10n.companyJobsSummary(l10n.companyOpenJobs(co.openJobs), l10n.companyJobsPosted(co.jobsPosted)),
+                        style: context.text.bodySmall,
+                      ),
                     ],
                   ),
                 ),
@@ -120,17 +120,17 @@ class _Body extends ConsumerWidget {
               for (final (label, url) in links)
                 OutlinedButton.icon(
                   onPressed: () => _open(context, url),
-                  icon: QjIcon(label == 'Website' ? QjIcons.globe : QjIcons.ext, size: 16),
+                  icon: QjIcon(label == l10n.companyWebsite ? QjIcons.globe : QjIcons.ext, size: 16),
                   label: Text(label),
                 ),
             ],
           ),
         ],
         const SizedBox(height: 20),
-        Text('About ${co.name}', style: context.text.titleLarge),
+        Text(l10n.companyAbout(co.name), style: context.text.titleLarge),
         const SizedBox(height: 8),
         Text(
-          co.about?.isNotEmpty ?? false ? co.about! : '${co.name} has not added a description yet.',
+          co.about?.isNotEmpty ?? false ? co.about! : l10n.companyNoDescription(co.name),
           style: context.text.bodyMedium?.copyWith(color: co.about?.isNotEmpty ?? false ? null : c.ink3),
         ),
         if (facts.isNotEmpty) ...[
@@ -146,31 +146,28 @@ class _Body extends ConsumerWidget {
         ],
         if (co.mission?.isNotEmpty ?? false) ...[
           const SizedBox(height: 12),
-          Text('Mission', style: context.text.titleMedium),
+          Text(l10n.companyMission, style: context.text.titleMedium),
           const SizedBox(height: 4),
           Text(co.mission!),
         ],
         if (co.benefits?.isNotEmpty ?? false) ...[
           const SizedBox(height: 12),
-          Text('Benefits', style: context.text.titleMedium),
+          Text(l10n.companyBenefits, style: context.text.titleMedium),
           const SizedBox(height: 4),
           Text(co.benefits!),
         ],
         const SizedBox(height: 24),
-        Text('Jobs at ${co.name}', style: context.text.titleLarge),
+        Text(l10n.companyJobsAt(co.name), style: context.text.titleLarge),
         const SizedBox(height: 8),
         switch (jobs) {
           AsyncData(value: (final list, _)) when list.isEmpty => EmptyState(
             icon: QjIcons.bell,
-            title: 'No open jobs right now',
-            message: 'New jobs from ${co.name} show here and on the jobs page.',
-            action: OutlinedButton(onPressed: () => context.go('/jobs'), child: const Text('Browse all jobs')),
+            title: l10n.companyNoOpenJobs,
+            message: l10n.companyNoOpenJobsBody(co.name),
+            action: OutlinedButton(onPressed: () => context.go('/jobs'), child: Text(l10n.companyBrowseAllJobs)),
           ),
           AsyncData(value: (final list, _)) => Column(
-            children: [
-              for (final j in list)
-                Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(j)),
-            ],
+            children: [for (final j in list) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(j))],
           ),
           AsyncError(:final error) => ErrorState(error: error, onRetry: () => ref.invalidate(_companyJobsProvider(co.slug))),
           _ => const LoadingState(),

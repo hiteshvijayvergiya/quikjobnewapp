@@ -14,14 +14,15 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import 'account_widgets.dart';
 import 'rewards_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// How each way to earn shows: icon, what to do, and where to do it (EARN_UI on the web). [go] null: no button.
-const _earnUi = {
-  'daily_checkin': (icon: QjIcons.cal, text: 'Check in every day. Keep a streak for a bonus.', go: null, href: null),
-  'game_play': (icon: QjIcons.game, text: 'Finish any game while logged in.', go: 'Play', href: '/games'),
-  'game_win': (icon: QjIcons.award, text: 'Reach a new level in a game, or play the daily game.', go: 'Play', href: '/games'),
-  'game_badge': (icon: QjIcons.trophy, text: 'Earn a game badge. Each badge pays once.', go: 'See games', href: '/games'),
-  'invite': (icon: QjIcons.users, text: 'Paid when your friend joins with your link and verifies their number.', go: 'Invite', href: null),
+Map<String, ({String icon, String text, String? go, String? href})> _earnUi(AppLocalizations l) => {
+  'daily_checkin': (icon: QjIcons.cal, text: l.accEarnCheckin, go: null, href: null),
+  'game_play': (icon: QjIcons.game, text: l.accEarnGamePlay, go: l.accPlay, href: '/games'),
+  'game_win': (icon: QjIcons.award, text: l.accEarnGameWin, go: l.accPlay, href: '/games'),
+  'game_badge': (icon: QjIcons.trophy, text: l.accEarnGameBadge, go: l.accSeeGames, href: '/games'),
+  'invite': (icon: QjIcons.users, text: l.accEarnInvite, go: l.accInvite, href: null),
 };
 
 const _tabs = ['earn', 'history', 'invite'];
@@ -47,13 +48,13 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> with SingleTicker
 
   @override
   Widget build(BuildContext context) => AccountPage(
-    title: 'Coins and rewards',
+    title: context.l10n.accountRewards,
     bottom: TabBar(
       controller: _tab,
-      tabs: const [
-        Tab(text: 'Earn'),
-        Tab(text: 'History'),
-        Tab(text: 'Invite friends'),
+      tabs: [
+        Tab(text: context.l10n.accTabEarn),
+        Tab(text: context.l10n.accTabHistory),
+        Tab(text: context.l10n.accTabInvite),
       ],
     ),
     body: TabBarView(
@@ -75,12 +76,7 @@ class _RulesNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 16),
-    child: Text(
-      "Coins are not money. They can't be cashed out or sent to someone else"
-      '${expiryDays > 0 ? ', and they expire $expiryDays days after you earn them, oldest first' : ''}. '
-      'Each way to earn pays up to its daily limit.',
-      style: context.text.bodySmall,
-    ),
+    child: Text(expiryDays > 0 ? context.l10n.accRulesNoteExpiry(expiryDays) : context.l10n.accRulesNote, style: context.text.bodySmall),
   );
 }
 
@@ -102,20 +98,12 @@ class _EarnTab extends ConsumerWidget {
             _Hero(wallet: w),
             if (w.paused) ...[
               const SizedBox(height: 16),
-              const Callout(
-                tone: CalloutTone.warn,
-                title: 'Earning is paused on your account.',
-                text: 'You keep your coins. If you think this is a mistake, contact support.',
-              ),
+              Callout(tone: CalloutTone.warn, title: context.l10n.accEarningPaused, text: context.l10n.accPausedBody),
             ],
             const SizedBox(height: 16),
-            _SectionTitle('Ways to earn'),
+            _SectionTitle(context.l10n.accWaysToEarn),
             if (rules.isEmpty)
-              const EmptyState(
-                icon: QjIcons.coin,
-                title: 'No ways to earn right now',
-                message: 'Check back soon: new ways to earn coins are on the way.',
-              )
+              EmptyState(icon: QjIcons.coin, title: context.l10n.accNoWaysToEarn, message: context.l10n.accNoWaysToEarnBody)
             else
               for (final r in rules) _EarnCard(rule: r, onInvite: onInvite),
             _RulesNote(w.expiryDays),
@@ -183,12 +171,12 @@ class _HeroState extends ConsumerState<_Hero> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
-            label: 'Your coins: ${Fmt.grouped(w.balance)}',
+            label: context.l10n.accYourCoinsLabel(Fmt.grouped(w.balance)),
             excludeSemantics: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Your coins', style: onCobalt),
+                Text(context.l10n.accYourCoins, style: onCobalt),
                 Row(
                   children: [
                     const QjIcon(QjIcons.coin, size: 28, color: Colors.white),
@@ -202,15 +190,15 @@ class _HeroState extends ConsumerState<_Hero> {
               ],
             ),
           ),
-          Text('${Fmt.grouped(w.lifetimeEarned)} earned in total', style: onCobalt),
+          Text(context.l10n.accEarnedTotal(Fmt.grouped(w.lifetimeEarned)), style: onCobalt),
           const SizedBox(height: 16),
           Text(
-            w.streakDays > 0 ? '${w.streakDays} ${w.streakDays == 1 ? 'day' : 'days'} in a row' : 'Start a streak',
+            w.streakDays > 0 ? context.l10n.accStreakDays(w.streakDays) : context.l10n.accStartStreak,
             style: context.text.titleSmall?.copyWith(color: Colors.white),
           ),
           const SizedBox(height: 8),
           Semantics(
-            label: 'Streak: ${w.streakDays} of ${w.streakLength} days',
+            label: context.l10n.accStreakLabel(w.streakDays, w.streakLength),
             excludeSemantics: true,
             child: Row(
               children: [
@@ -236,7 +224,7 @@ class _HeroState extends ConsumerState<_Hero> {
           ),
           const SizedBox(height: 14),
           if (checkin == null)
-            Text('Daily check-in is off for now.', style: onCobalt)
+            Text(context.l10n.accCheckinOff, style: onCobalt)
           else
             SizedBox(
               width: double.infinity,
@@ -246,14 +234,11 @@ class _HeroState extends ConsumerState<_Hero> {
                 icon: _busy
                     ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
                     : QjIcon(w.checkedInToday ? QjIcons.check : QjIcons.coin, size: 16, color: c.cobalt),
-                label: Text(w.checkedInToday ? 'Checked in today' : 'Check in · +${checkin.coins}'),
+                label: Text(w.checkedInToday ? context.l10n.accCheckedInToday : context.l10n.accCheckinButton(checkin.coins)),
               ),
             ),
           if (_msg != null) ...[const SizedBox(height: 6), Semantics(liveRegion: true, child: Text(_msg!, style: onCobalt))],
-          if (w.streakBonus > 0) ...[
-            const SizedBox(height: 6),
-            Text('Day ${w.streakLength} of a streak pays ${w.streakBonus} coins.', style: onCobalt),
-          ],
+          if (w.streakBonus > 0) ...[const SizedBox(height: 6), Text(context.l10n.accStreakBonus(w.streakLength, w.streakBonus), style: onCobalt)],
         ],
       ),
     );
@@ -267,7 +252,7 @@ class _EarnCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ui = _earnUi[rule.type];
+    final ui = _earnUi(context.l10n)[rule.type];
     final c = context.qj;
     final done = rule.leftToday <= 0;
     return Card(
@@ -297,10 +282,13 @@ class _EarnCard extends ConsumerWidget {
                     runSpacing: 6,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Text(rule.type == 'game_badge' ? 'Per badge' : '+${rule.coins}', style: context.text.titleSmall?.copyWith(color: c.mint)),
-                      Text('${rule.usedToday} of ${rule.dailyCap} today', style: context.text.bodySmall),
+                      Text(
+                        rule.type == 'game_badge' ? context.l10n.accPerBadge : '+${rule.coins}',
+                        style: context.text.titleSmall?.copyWith(color: c.mint),
+                      ),
+                      Text(context.l10n.accUsedToday(rule.usedToday, rule.dailyCap), style: context.text.bodySmall),
                       if (done)
-                        const Tag('Done today', icon: QjIcons.check, tone: TagTone.good)
+                        Tag(context.l10n.accDoneToday, icon: QjIcons.check, tone: TagTone.good)
                       else if (ui != null && ui.go != null)
                         FilledButton.tonal(onPressed: () => rule.type == 'invite' ? onInvite() : context.push(ui.href!), child: Text(ui.go!)),
                     ],
@@ -327,20 +315,16 @@ class _HistoryTab extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       separator: 0,
       load: ref.read(rewardsRepositoryProvider).history,
-      empty: const EmptyState(
-        icon: QjIcons.coin,
-        title: 'No coins yet',
-        message: 'Check in today, play a game or invite a friend to earn your first coins.',
-      ),
+      empty: EmptyState(icon: QjIcons.coin, title: context.l10n.accNoCoinsYet, message: context.l10n.accNoCoinsYetBody),
       itemBuilder: (context, e) => ListTile(
         contentPadding: EdgeInsets.zero,
         leading: QjIcon(
-          e.type != null ? (_earnUi[e.type]?.icon ?? QjIcons.coin) : (e.kind == 'expire' ? QjIcons.clock : QjIcons.coin),
+          e.type != null ? (_earnUi(context.l10n)[e.type]?.icon ?? QjIcons.coin) : (e.kind == 'expire' ? QjIcons.clock : QjIcons.coin),
           size: 20,
           color: c.cobalt,
         ),
-        title: Text(e.note ?? (e.type != null ? enums.label(Enums.coinEarnType, e.type) : 'Coins'), style: context.text.titleSmall),
-        subtitle: Text('${Fmt.ago(e.createdAt)}${e.kind == 'adjust' ? ' · by the ${ref.read(settingsProvider).siteName} team' : ''}'),
+        title: Text(e.note ?? (e.type != null ? enums.label(Enums.coinEarnType, e.type) : context.l10n.accCoins), style: context.text.titleSmall),
+        subtitle: Text(e.kind == 'adjust' ? context.l10n.accByTeam(Fmt.ago(e.createdAt), ref.read(settingsProvider).siteName) : Fmt.ago(e.createdAt)),
         trailing: Text(signedCoins(e.amount), style: context.text.titleSmall?.copyWith(color: e.amount > 0 ? c.mint : c.ink2)),
       ),
     );
@@ -371,11 +355,9 @@ class _InviteTab extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const _SectionTitle('Invite friends'),
+                      _SectionTitle(context.l10n.accTabInvite),
                       Text(
-                        inv.coins > 0
-                            ? '${inv.coins} coins for each friend who joins with your link and verifies their mobile number within ${inv.windowDays} days.'
-                            : 'Invite rewards are paused right now. Friends can still join with your link.',
+                        inv.coins > 0 ? context.l10n.accInviteOffer(inv.coins, inv.windowDays) : context.l10n.accInvitePaused,
                         style: context.text.bodyMedium,
                       ),
                       const SizedBox(height: 14),
@@ -385,9 +367,9 @@ class _InviteTab extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const _SectionTitle('Your invites'),
+              _SectionTitle(context.l10n.accYourInvites),
               if (inv.invites.isEmpty)
-                Text('Nobody yet. Friends who join with your link show up here.', style: context.text.bodyMedium)
+                Text(context.l10n.accNoInvites, style: context.text.bodyMedium)
               else
                 Card(
                   child: Column(
@@ -397,9 +379,11 @@ class _InviteTab extends ConsumerWidget {
                           leading: QjIcon(QjIcons.user, size: 20, color: context.qj.cobalt),
                           title: Text(f.name, style: context.text.titleSmall),
                           subtitle: Text(
-                            'Joined ${Fmt.ago(f.createdAt)}'
-                            '${f.status == 'pending' ? ' · waiting for them to verify their number' : ''}'
-                            '${f.reason != null ? ' · ${enums.label(Enums.inviteRejectReason, f.reason)}' : ''}',
+                            [
+                              context.l10n.accInviteJoined(Fmt.ago(f.createdAt)),
+                              if (f.status == 'pending') context.l10n.accInviteWaiting,
+                              if (f.reason != null) enums.label(Enums.inviteRejectReason, f.reason),
+                            ].join(' · '),
                           ),
                           trailing: Tag(
                             enums.label(Enums.inviteStatus, f.status),
@@ -434,13 +418,13 @@ class InviteShare extends StatefulWidget {
 class _InviteShareState extends State<InviteShare> {
   var _copied = false;
 
-  String get _text => "I find jobs, homes and good deals near me on ${widget.siteName}. It's free. Join with my link: ${widget.link}";
+  String get _text => context.l10n.accInviteShareText(widget.siteName, widget.link);
 
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: widget.link));
     if (!mounted) return;
     setState(() => _copied = true);
-    showMessage(context, 'Link copied');
+    showMessage(context, context.l10n.accLinkCopied);
     Future<void>.delayed(const Duration(seconds: 2), () {
       if (mounted) setState(() => _copied = false);
     });
@@ -448,7 +432,7 @@ class _InviteShareState extends State<InviteShare> {
 
   Future<void> _open(Uri uri) async {
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!opened && mounted) showMessage(context, 'Could not open it. Copy the link instead.');
+    if (!opened && mounted) showMessage(context, context.l10n.accCouldNotOpen);
   }
 
   @override
@@ -467,14 +451,14 @@ class _InviteShareState extends State<InviteShare> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SelectableText(widget.link.replaceFirst(RegExp('^https?://'), ''), style: context.text.titleSmall),
-                    Text('code ${widget.code}', style: context.text.bodySmall),
+                    Text(context.l10n.accInviteCode(widget.code), style: context.text.bodySmall),
                   ],
                 ),
               ),
               FilledButton.tonalIcon(
                 onPressed: _copy,
                 icon: QjIcon(_copied ? QjIcons.check : QjIcons.copy, size: 16),
-                label: Text(_copied ? 'Copied' : 'Copy'),
+                label: Text(_copied ? context.l10n.accCopied : context.l10n.accCopy),
               ),
             ],
           ),
@@ -491,10 +475,13 @@ class _InviteShareState extends State<InviteShare> {
             ),
             OutlinedButton.icon(
               onPressed: () => _open(
-                Uri(scheme: 'mailto', query: 'subject=${Uri.encodeComponent('Join me on ${widget.siteName}')}&body=${Uri.encodeComponent(_text)}'),
+                Uri(
+                  scheme: 'mailto',
+                  query: 'subject=${Uri.encodeComponent(context.l10n.accJoinMeOn(widget.siteName))}&body=${Uri.encodeComponent(_text)}',
+                ),
               ),
               icon: const QjIcon(QjIcons.mail, size: 16),
-              label: const Text('Email'),
+              label: Text(context.l10n.accEmail),
             ),
           ],
         ),

@@ -8,6 +8,7 @@ import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'jobs_repository.dart';
 
 /// Salary line for a job: "₹60,000–1.1 L Per month", or empty when hidden.
@@ -99,14 +100,14 @@ class JobCardTile extends ConsumerWidget {
                               ),
                               if (job.companyVerified) ...[
                                 const SizedBox(width: 4),
-                                QjIcon(QjIcons.shield, size: 14, color: c.mint, semanticLabel: 'Verified company'),
+                                QjIcon(QjIcons.shield, size: 14, color: c.mint, semanticLabel: context.l10n.jobsVerifiedCompany),
                               ],
                             ],
                           ),
                         ],
                       ),
                     ),
-                    if (job.closed) const Tag('Closed'),
+                    if (job.closed) Tag(context.l10n.jobsClosed),
                   ],
                 ),
                 if (salary.isNotEmpty) ...[
@@ -132,7 +133,10 @@ class JobCardTile extends ConsumerWidget {
                 ],
                 const SizedBox(height: 8),
                 Text(
-                  [Fmt.ago(job.publishedAt), if (job.appliesCount > 0) '${job.appliesCount} applied'].where((s) => s.isNotEmpty).join(' · '),
+                  [
+                    Fmt.ago(job.publishedAt),
+                    if (job.appliesCount > 0) context.l10n.jobsAppliedCount(job.appliesCount),
+                  ].where((s) => s.isNotEmpty).join(' · '),
                   style: context.text.bodySmall,
                 ),
               ],

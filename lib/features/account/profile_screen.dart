@@ -17,15 +17,16 @@ import '../local_jobs/my_local_jobs_repository.dart' show Place, myLocalJobsRepo
 import '../media/media_repository.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// Profile checks that mirror profileUpdateSchema in shared/src/schemas/account.ts. Headline and about may be empty
 /// (the API clears them); the about length comes from accounts.bio_max.
 abstract final class ProfileRules {
   static const headlineMax = 80;
 
-  static String? headline(String? v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, 'a headline', max: headlineMax);
+  static String? headline(String? v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, appL10n.accLabelHeadline, max: headlineMax);
 
-  static String? bio(String? v, int bioMax) => (v ?? '').trim().isEmpty ? null : Validators.text(v, 'a few lines about you', max: bioMax);
+  static String? bio(String? v, int bioMax) => (v ?? '').trim().isEmpty ? null : Validators.text(v, appL10n.accLabelBio, max: bioMax);
 }
 
 /// /account/profile (the web's /account): photo, name, city, headline and about. Email and mobile are changed on
@@ -35,7 +36,7 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => AccountPage(
-    title: 'Profile',
+    title: context.l10n.accountProfile,
     body: KeepData(
       value: ref.watch(profileProvider),
       onRetry: () => ref.invalidate(profileProvider),
@@ -70,13 +71,14 @@ class _HeaderState extends ConsumerState<_Header> {
 
   /// Picking a photo uploads it (purpose avatar) and saves it at once, as on the web.
   Future<void> _pick() async {
+    final l = context.l10n;
     final s = ref.read(settingsProvider);
     final exts = extensionsFor(s.imageTypes);
     final PlatformFile? file;
     try {
       file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: exts);
     } on Exception {
-      return setState(() => _problem = 'Could not open your photos. Try again.');
+      return setState(() => _problem = l.accPhotosOpenFailed);
     }
     if (file == null) return;
     final ext = (file.extension ?? '').toLowerCase();
@@ -85,11 +87,11 @@ class _HeaderState extends ConsumerState<_Header> {
     // checked here first: the API refuses these anyway, after the upload
     String? problem;
     if (!exts.contains(ext) || mime == null) {
-      problem = 'Use a ${s.imageTypes.join(', ')} photo.';
+      problem = l.accPhotoType(s.imageTypes.join(', '));
     } else if (size > s.imageMaxMb * 1024 * 1024) {
-      problem = 'The photo can be at most ${s.imageMaxMb} MB.';
+      problem = l.accPhotoTooBig(s.imageMaxMb);
     } else if (size == 0) {
-      problem = 'The file is empty.';
+      problem = l.accFileEmpty;
     }
     if (problem != null) return setState(() => _problem = problem);
     setState(() {
@@ -101,7 +103,7 @@ class _HeaderState extends ConsumerState<_Header> {
       final id = await ref.read(mediaRepositoryProvider).upload(purpose: 'avatar', fileName: file.name, bytes: bytes, mime: mime!);
       await ref.read(accountRepositoryProvider).updateProfile({'avatarMediaId': id});
       ref.invalidate(profileProvider);
-      if (mounted) showMessage(context, 'Photo saved');
+      if (mounted) showMessage(context, context.l10n.accPhotoSaved);
     } on ApiException catch (e) {
       if (mounted) setState(() => _problem = e.formMessage);
     } finally {
@@ -131,7 +133,7 @@ class _HeaderState extends ConsumerState<_Header> {
               right: -4,
               bottom: -4,
               child: IconButton.filled(
-                tooltip: p.avatarUrl == null ? 'Add a photo' : 'Change photo',
+                tooltip: p.avatarUrl == null ? context.l10n.accAddPhoto : context.l10n.accChangePhoto,
                 onPressed: _busy ? null : _pick,
                 icon: _busy
                     ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
@@ -165,12 +167,16 @@ class _HeaderState extends ConsumerState<_Header> {
           alignment: WrapAlignment.center,
           children: [
             Tag(
-              p.phone == null ? 'No mobile number' : (p.phoneVerified ? 'Mobile verified' : 'Mobile not verified'),
+              p.phone == null ? context.l10n.accNoMobile : (p.phoneVerified ? context.l10n.accMobileVerified : context.l10n.accMobileNotVerified),
               icon: p.phoneVerified ? QjIcons.checkCircle : QjIcons.phone,
               tone: p.phoneVerified ? TagTone.good : TagTone.warn,
             ),
             if (p.email != null)
-              Tag(p.emailVerified ? 'Email verified' : 'Email not verified', icon: QjIcons.mail, tone: p.emailVerified ? TagTone.good : TagTone.warn),
+              Tag(
+                p.emailVerified ? context.l10n.accEmailVerified : context.l10n.accEmailNotVerified,
+                icon: QjIcons.mail,
+                tone: p.emailVerified ? TagTone.good : TagTone.warn,
+              ),
           ],
         ),
       ],
@@ -234,7 +240,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
         _dirty = false;
         _saved = true;
       });
-      showMessage(context, 'Profile updated');
+      showMessage(context, context.l10n.accProfileUpdated);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
@@ -249,7 +255,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     final fieldKeys = {'name', 'headline', 'bio', 'cityId'};
     final top = _error == null || _error!.fieldErrors.keys.any(fieldKeys.contains) ? null : _error!.formMessage;
     return SettingsSection(
-      title: 'Personal details',
+      title: context.l10n.accPersonalDetails,
       icon: QjIcons.user,
       children: [
         Form(
@@ -265,12 +271,12 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 autofillHints: const [AutofillHints.name],
                 inputFormatters: [LengthLimitingTextInputFormatter(80)],
                 validator: v.name,
-                decoration: InputDecoration(labelText: 'Full name', errorText: _error?.fieldError('name')),
+                decoration: InputDecoration(labelText: context.l10n.accFullName, errorText: _error?.fieldError('name')),
               ),
               const SizedBox(height: 16),
               PlaceField(
-                label: 'City',
-                placeholder: 'Type your city',
+                label: context.l10n.accCity,
+                placeholder: context.l10n.accTypeYourCity,
                 value: _city,
                 error: _error?.fieldError('cityId'),
                 search: (q) => ref.read(myLocalJobsRepositoryProvider).cities(q),
@@ -285,9 +291,9 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 inputFormatters: [LengthLimitingTextInputFormatter(ProfileRules.headlineMax)],
                 validator: ProfileRules.headline,
                 decoration: InputDecoration(
-                  labelText: 'Headline',
-                  hintText: 'e.g. Driver, 5 years · Sells used phones',
-                  helperText: 'What you do, in one line. Shown to people you chat with.',
+                  labelText: context.l10n.accHeadline,
+                  hintText: context.l10n.accHeadlineHint,
+                  helperText: context.l10n.accHeadlineHelp,
                   helperMaxLines: 2,
                   errorText: _error?.fieldError('headline'),
                 ),
@@ -302,8 +308,8 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 maxLengthEnforcement: MaxLengthEnforcement.none,
                 validator: (s) => ProfileRules.bio(s, bioMax),
                 decoration: InputDecoration(
-                  labelText: 'About',
-                  hintText: 'A few lines about you',
+                  labelText: context.l10n.accAbout,
+                  hintText: context.l10n.accAboutHint,
                   alignLabelWithHint: true,
                   errorText: _error?.fieldError('bio'),
                 ),
@@ -315,14 +321,14 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                     child: Semantics(
                       liveRegion: true,
                       child: Text(
-                        _dirty ? 'Unsaved changes' : (_saved ? 'All changes saved' : ''),
+                        _dirty ? context.l10n.accUnsavedChanges : (_saved ? context.l10n.accAllChangesSaved : ''),
                         style: context.text.bodySmall?.copyWith(color: _dirty ? context.qj.ink : context.qj.ink3),
                       ),
                     ),
                   ),
                   SizedBox(
                     width: 170,
-                    child: BusyButton(label: 'Save changes', busyLabel: 'Saving', busy: _busy, onPressed: _save),
+                    child: BusyButton(label: context.l10n.accSaveChanges, busyLabel: context.l10n.accSaving, busy: _busy, onPressed: _save),
                   ),
                 ],
               ),
@@ -348,19 +354,19 @@ class _ContactLinks extends ConsumerWidget {
       trailing: OutlinedButton(onPressed: () => context.push(path), child: Text(action)),
     );
     return SettingsSection(
-      title: 'Phone and email',
+      title: context.l10n.accountContact,
       icon: QjIcons.phone,
       children: [
         row(
-          'Mobile number',
-          profile.phone == null ? 'Add one so buyers, employers and workers can call you' : showPhone(profile.phone!, cc),
-          profile.phone == null ? 'Add number' : 'Change',
+          context.l10n.accMobileNumber,
+          profile.phone == null ? context.l10n.accAddMobileHint : showPhone(profile.phone!, cc),
+          profile.phone == null ? context.l10n.accAddNumber : context.l10n.accChange,
           '/account/contact',
         ),
         row(
-          'Email',
-          profile.email ?? 'Add one to log in with it and get updates',
-          profile.email == null ? 'Add email' : 'Change',
+          context.l10n.accEmail,
+          profile.email ?? context.l10n.accAddEmailHint,
+          profile.email == null ? context.l10n.accAddEmail : context.l10n.accChange,
           '/account/contact',
         ),
       ],

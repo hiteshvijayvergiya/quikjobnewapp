@@ -7,6 +7,8 @@ import '../core/ui/theme.dart';
 import '../features/bootstrap/splash_screen.dart';
 import '../features/chats/chat_live.dart';
 import '../features/notifications/notifications_repository.dart';
+import '../l10n/l10n.dart';
+import 'locale.dart';
 import 'providers.dart';
 import 'router.dart';
 import 'theme_mode.dart';
@@ -57,8 +59,13 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
       theme: _light,
       darkTheme: _dark,
       themeMode: ref.watch(themeModeProvider),
+      // null follows the phone; a phone language the app does not have falls back to English
+      locale: ref.watch(localeProvider),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: appLocalizationsDelegates,
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) {
+        appL10n = AppLocalizations.of(context);
         // general.maintenance: the whole app shows one screen until staff turn it off
         if (data != null && data.settings.maintenance) {
           return MaintenanceScreen(siteName: data.settings.siteName, onRetry: () => ref.invalidate(appDataProvider));

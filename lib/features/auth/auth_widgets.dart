@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
+import '../../l10n/l10n.dart';
 
 /// The auth pages' frame (prototype .auth-main on a phone): logo on top, the form in a scroll view.
 class AuthScaffold extends ConsumerWidget {
@@ -24,7 +25,7 @@ class AuthScaffold extends ConsumerWidget {
               child: Row(
                 children: [
                   IconButton(
-                    tooltip: 'Back',
+                    tooltip: context.l10n.commonBack,
                     onPressed: onBack ?? () => context.canPop() ? context.pop() : context.go('/'),
                     icon: const QjIcon(QjIcons.arrowL, size: 22),
                   ),
@@ -100,7 +101,7 @@ class _PasswordFieldState extends State<PasswordField> {
       errorText: widget.errorText,
       prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.lock, size: 18)),
       suffixIcon: IconButton(
-        tooltip: _hidden ? 'Show password' : 'Hide password',
+        tooltip: _hidden ? context.l10n.authShowPassword : context.l10n.authHidePassword,
         onPressed: () => setState(() => _hidden = !_hidden),
         icon: QjIcon(_hidden ? QjIcons.eye : QjIcons.eyeOff, size: 18),
       ),

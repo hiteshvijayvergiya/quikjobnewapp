@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import 'api_error.dart';
+import '../../l10n/l10n.dart';
 
 /// A successful answer: the `data` of the envelope and, for lists, its `meta`.
 class ApiResult {
@@ -92,7 +93,7 @@ class ApiClient {
     if (res.statusCode >= 200 && res.statusCode < 300) return;
     // our API answers with the error envelope; a bucket answers with XML, so fall back to a plain message
     if (_isOwnApi(uri)) _parse(res, sentToken: token != null);
-    throw ApiException(ApiErrorCode.internal, 'The upload failed. Try again.', status: res.statusCode);
+    throw ApiException(ApiErrorCode.internal, appL10n.apiUploadFailed, status: res.statusCode);
   }
 
   /// A private file (GET /v1/media/:id/download): the bytes, with the Bearer token. The API may answer with a
@@ -110,11 +111,11 @@ class ApiClient {
       final to = uri.resolve(location);
       final file = await _withRetry('GET', to, () => http.Request('GET', to));
       if (file.statusCode >= 200 && file.statusCode < 300) return file.bodyBytes;
-      throw ApiException(ApiErrorCode.internal, 'The file could not be loaded. Try again.', status: file.statusCode);
+      throw ApiException(ApiErrorCode.internal, appL10n.apiFileLoadFailed, status: file.statusCode);
     }
     if (res.statusCode >= 200 && res.statusCode < 300) return res.bodyBytes;
     _parse(res, sentToken: token != null);
-    throw ApiException(ApiErrorCode.internal, 'The file could not be loaded. Try again.', status: res.statusCode);
+    throw ApiException(ApiErrorCode.internal, appL10n.apiFileLoadFailed, status: res.statusCode);
   }
 
   /// A path like /v1/jobs becomes a full URL on the API; full URLs (bucket links) pass through.
@@ -151,7 +152,7 @@ class ApiClient {
       } on TimeoutException {
         _log('$method ${uri.path} -> timeout');
         if (canRetry && attempt < retries) continue;
-        throw const ApiException.network('The server took too long. Try again.');
+        throw ApiException.network(appL10n.apiTimeout);
       } on Exception catch (e) {
         if (e is! SocketException && e is! HttpException && e is! http.ClientException) rethrow;
         _log('$method ${uri.path} -> network error');
@@ -159,7 +160,7 @@ class ApiClient {
           await Future<void>.delayed(retryDelay * (attempt + 1));
           continue;
         }
-        throw const ApiException.network('Could not reach the server. Check your connection.');
+        throw ApiException.network(appL10n.apiNoConnection);
       }
     }
   }
@@ -185,7 +186,7 @@ class ApiClient {
     } else {
       e = ApiException(
         res.statusCode == 404 ? ApiErrorCode.notFound : ApiErrorCode.internal,
-        res.statusCode == 404 ? 'Not found' : 'Something went wrong on our side',
+        res.statusCode == 404 ? appL10n.commonNotFound : appL10n.commonSomethingWrong,
         status: res.statusCode,
       );
     }

@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../json.dart';
 
 /// One choice of a select or multiselect field.
@@ -48,7 +49,8 @@ class CategoryField {
   final bool active;
 
   /// A draft may leave required fields empty (draftFields in shared).
-  CategoryField get optional => CategoryField(key: key, label: label, type: type, options: options, min: min, max: max, unit: unit, hint: hint, active: active);
+  CategoryField get optional =>
+      CategoryField(key: key, label: label, type: type, options: options, min: min, max: max, unit: unit, hint: hint, active: active);
 }
 
 /// OPTION_FIELD_TYPES in shared: an empty required one says "Pick", the rest "Enter".
@@ -78,8 +80,8 @@ String _n(num v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
 
 String? _bounds(num n, CategoryField f, num? max) {
   final unit = f.unit != null && f.unit!.isNotEmpty ? ' ${f.unit}' : '';
-  if (f.min != null && n < f.min!) return '${f.label} must be at least ${_n(f.min!)}$unit.';
-  if (max != null && n > max) return '${f.label} can be at most ${_n(max)}$unit.';
+  if (f.min != null && n < f.min!) return appL10n.attrAtLeast(f.label, '${_n(f.min!)}$unit');
+  if (max != null && n > max) return appL10n.attrAtMost(f.label, '${_n(max)}$unit');
   return null;
 }
 
@@ -94,49 +96,49 @@ bool _realDate(String v) {
   final values = {for (final o in f.options) o.value};
   switch (f.type) {
     case 'text':
-      if (v is! String && v is! num) return (null, 'Enter ${f.label} as text.');
+      if (v is! String && v is! num) return (null, appL10n.attrAsText(f.label));
       final s = '$v'.trim().replaceAll(RegExp(r'\s+'), ' ');
-      if (f.min != null && s.length < f.min!) return (null, '${f.label} needs at least ${_n(f.min!)} characters.');
+      if (f.min != null && s.length < f.min!) return (null, appL10n.valMinChars(f.label, f.min!.round()));
       final max = f.max ?? _textMaxDefault;
-      return s.length > max ? (null, '${f.label} can be at most ${_n(max)} characters.') : (s, null);
+      return s.length > max ? (null, appL10n.valMaxChars(f.label, max.round())) : (s, null);
     case 'number':
       final n = _number(v);
-      if (n == null) return (null, 'Enter ${f.label} as a number.');
+      if (n == null) return (null, appL10n.attrAsNumber(f.label));
       final e = _bounds(n, f, f.max);
       return e != null ? (null, e) : (n, null);
     case 'year':
       final n = _number(v);
-      if (n == null || n != n.roundToDouble() || n < 1000 || n > 9999) return (null, 'Enter ${f.label} as a year, like ${now.year}.');
+      if (n == null || n != n.roundToDouble() || n < 1000 || n > 9999) return (null, appL10n.attrAsYear(f.label, now.year));
       // a model year can be next year; anything later is a typo
       final e = _bounds(n, f, f.max ?? now.year + 1);
       return e != null ? (null, e) : (n.round(), null);
     case 'range':
-      if (v is! Map) return (null, 'Enter ${f.label} as from and to.');
+      if (v is! Map) return (null, appL10n.attrAsRange(f.label));
       final out = <String, num>{};
       for (final end in ['min', 'max']) {
         final raw = v[end];
         if (_blank(raw)) continue;
         final n = _number(raw);
-        if (n == null) return (null, 'Enter ${f.label} as numbers.');
+        if (n == null) return (null, appL10n.attrAsNumbers(f.label));
         final e = _bounds(n, f, f.max);
         if (e != null) return (null, e);
         out[end] = n;
       }
-      if (out.isEmpty && f.required) return (null, 'Enter ${f.label}.');
-      if (out['min'] != null && out['max'] != null && out['min']! > out['max']!) return (null, 'In ${f.label}, "from" cannot be more than "to".');
+      if (out.isEmpty && f.required) return (null, appL10n.valEnter(f.label));
+      if (out['min'] != null && out['max'] != null && out['min']! > out['max']!) return (null, appL10n.attrFromMoreThanTo(f.label));
       return (out, null);
     case 'select':
-      return v is String && values.contains(v) ? (v, null) : (null, 'Pick one of the options for ${f.label}.');
+      return v is String && values.contains(v) ? (v, null) : (null, appL10n.attrPickOne(f.label));
     case 'multiselect':
       final list = v is List ? v : [v];
-      if (!list.every((x) => x is String && values.contains(x))) return (null, 'Pick only listed options for ${f.label}.');
+      if (!list.every((x) => x is String && values.contains(x))) return (null, appL10n.attrPickListed(f.label));
       return (list.toSet().toList(), null);
     case 'bool':
       if (v is bool) return (v, null);
       if (v == 'true' || v == 'false') return (v == 'true', null);
-      return (null, 'Choose yes or no for ${f.label}.');
+      return (null, appL10n.attrYesNo(f.label));
     case 'date':
-      return v is String && _realDate(v) ? (v, null) : (null, 'Enter ${f.label} as a date.');
+      return v is String && _realDate(v) ? (v, null) : (null, appL10n.attrAsDate(f.label));
   }
   // a type newer than this build: leave it to the API
   return (v, null);
@@ -152,7 +154,7 @@ bool _realDate(String v) {
   for (final f in fields) {
     final raw = input[f.key];
     if (raw == null || _empty(raw)) {
-      if (f.required) errors['attributes.${f.key}'] = '${_optionTypes.contains(f.type) ? 'Pick' : 'Enter'} ${f.label}.';
+      if (f.required) errors['attributes.${f.key}'] = _optionTypes.contains(f.type) ? appL10n.attrPick(f.label) : appL10n.valEnter(f.label);
       continue;
     }
     final (value, error) = _check(f, raw, at);

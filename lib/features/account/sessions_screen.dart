@@ -12,6 +12,7 @@ import '../../core/ui/widgets.dart';
 import '../auth/session.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// /account/sessions: every device signed in, newest first, with "Log out" per device, for all other devices,
 /// and everywhere (web SessionList). Each asks first.
@@ -29,7 +30,7 @@ class _SessionsScreenState extends ConsumerState<SessionsScreen> {
   String? _done;
 
   Future<void> _run({required int key, required String title, required String text, required Future<String?> Function() call}) async {
-    final ok = await confirmAction(context, title: title, text: text, ok: 'Log out');
+    final ok = await confirmAction(context, title: title, text: text, ok: context.l10n.accLogOut);
     if (!ok || !mounted) return;
     setState(() {
       _busy = key;
@@ -54,44 +55,44 @@ class _SessionsScreenState extends ConsumerState<SessionsScreen> {
     await ref.read(sessionProvider.notifier).expired();
     if (!mounted) return;
     context.go('/');
-    showMessage(context, 'Logged out on this device');
+    showMessage(context, context.l10n.accLoggedOutHere);
   }
 
   void _endOne(AccountSession s, String label) => _run(
     key: s.id,
-    title: s.current ? 'Log out on this device?' : 'Log out $label?',
-    text: 'Anyone using it will need to log in again.',
+    title: s.current ? context.l10n.accLogOutThisDeviceQ : context.l10n.accLogOutDeviceQ(label),
+    text: context.l10n.accLogOutOneBody,
     call: () async {
       final current = await ref.read(accountRepositoryProvider).revokeSession(s.id);
       if (current) {
         await _signedOutHere();
         return null;
       }
-      return 'That device is logged out.';
+      return mounted ? context.l10n.accDeviceLoggedOut : null;
     },
   );
 
   void _endOthers(int others) => _run(
     key: 0,
-    title: 'Log out ${others == 1 ? '1 other device' : '$others other devices'}?',
-    text: 'Anyone using them will need to log in again. You stay logged in here.',
+    title: context.l10n.accLogOutOthersQ(others),
+    text: context.l10n.accLogOutOthersBody,
     call: () async {
       await ref.read(accountRepositoryProvider).revokeOtherSessions();
-      return 'Logged out on every other device.';
+      return mounted ? context.l10n.accLoggedOutOthersDone : null;
     },
   );
 
   void _endAll() => _run(
     key: 0,
-    title: 'Log out everywhere?',
-    text: 'Every device, this one too, will need to log in again.',
+    title: context.l10n.accLogOutEverywhereQ,
+    text: context.l10n.accLogOutEverywhereBody,
     call: () async {
       await ref.read(accountRepositoryProvider).revokeOtherSessions();
       // the normal sign-out ends this device's session on the server
       await ref.read(sessionProvider.notifier).logout();
       if (mounted) {
         context.go('/');
-        showMessage(context, 'Logged out everywhere');
+        showMessage(context, context.l10n.accLoggedOutEverywhere);
       }
       return null;
     },
@@ -102,7 +103,7 @@ class _SessionsScreenState extends ConsumerState<SessionsScreen> {
     final sessions = ref.watch(accountSessionsProvider);
     final enums = ref.watch(enumsProvider);
     return AccountPage(
-      title: 'Where you are logged in',
+      title: context.l10n.accountSessions,
       body: KeepData(
         value: sessions,
         onRetry: () => ref.invalidate(accountSessionsProvider),
@@ -113,7 +114,7 @@ class _SessionsScreenState extends ConsumerState<SessionsScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
-                const PageIntro("Don't recognise a device? Log it out and change your password."),
+                PageIntro(context.l10n.accSessionsIntro),
                 if (_error != null) FormErrorBanner(_error),
                 if (_done != null) Callout(title: _done!),
                 Card(
@@ -135,13 +136,13 @@ class _SessionsScreenState extends ConsumerState<SessionsScreen> {
                   OutlinedButton.icon(
                     onPressed: _busy == null ? () => _endOthers(others) : null,
                     icon: const QjIcon(QjIcons.logout, size: 16),
-                    label: const Text('Log out all other devices'),
+                    label: Text(context.l10n.accLogOutAllOthers),
                   ),
                 TextButton.icon(
                   style: TextButton.styleFrom(foregroundColor: context.qj.rose),
                   onPressed: _busy == null ? _endAll : null,
                   icon: QjIcon(QjIcons.logout, size: 16, color: context.qj.rose),
-                  label: const Text('Log out everywhere'),
+                  label: Text(context.l10n.accLogOutEverywhere),
                 ),
               ],
             ),
@@ -163,7 +164,7 @@ class _SessionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = session;
     final label = deviceLabel(s, clientLabel);
-    final seen = s.current ? 'active now' : 'last used ${Fmt.ago(s.lastSeenAt)}';
+    final seen = s.current ? context.l10n.accActiveNow : context.l10n.accLastUsed(Fmt.ago(s.lastSeenAt));
     return ListTile(
       leading: QjIcon(s.isPhone ? QjIcons.phone : QjIcons.monitor, size: 20, color: context.qj.cobalt),
       title: Wrap(
@@ -171,13 +172,17 @@ class _SessionRow extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(label, style: context.text.titleSmall),
-          if (s.current) const Tag('This device', tone: TagTone.good),
+          if (s.current) Tag(context.l10n.accThisDevice, tone: TagTone.good),
         ],
       ),
       subtitle: Text('$clientLabel · $seen${s.ip == null ? '' : ' · ${s.ip}'}'),
       trailing: busy
           ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-          : IconButton(tooltip: 'Log out $label', onPressed: enabled ? () => onLogout(s, label) : null, icon: const QjIcon(QjIcons.logout, size: 18)),
+          : IconButton(
+              tooltip: context.l10n.accLogOutDevice(label),
+              onPressed: enabled ? () => onLogout(s, label) : null,
+              icon: const QjIcon(QjIcons.logout, size: 18),
+            ),
     );
   }
 }

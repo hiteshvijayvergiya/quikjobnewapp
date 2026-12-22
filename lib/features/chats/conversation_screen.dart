@@ -16,6 +16,7 @@ import '../../core/json.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../media/media_repository.dart';
 import 'chat_format.dart';
@@ -36,8 +37,14 @@ class _Draft {
 /// The status enum for each subject type, for the pinned card.
 const _statusEnum = {'listing': Enums.listingStatus, 'local_job': Enums.localJobStatus, 'job': Enums.jobStatus, 'project': Enums.projectStatus};
 
-/// Mute choices (MUTE_FOR on the web); the API takes 1 hour to a year, or null for "until I unmute".
-const _muteFor = <(int?, String)>[(8, 'Mute for 8 hours'), (24 * 7, 'Mute for a week'), (null, 'Mute until I turn it back on')];
+/// Mute choices in hours (MUTE_FOR on the web); the API takes 1 hour to a year, or null for "until I unmute".
+const _muteFor = <int?>[8, 24 * 7, null];
+
+String _muteLabel(AppLocalizations l, int? hours) => switch (hours) {
+  8 => l.chatMute8h,
+  null => l.chatMuteForever,
+  _ => l.chatMuteWeek,
+};
 
 /// One chat (prototype #/chat/:id, web `/chats/<id>`): the person, what it is about, messages (older ones load when
 /// scrolling up, with day separators), offers, read ticks and the composer. Sends show at once and are confirmed
@@ -259,13 +266,14 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   }
 
   Future<void> _pick() async {
+    final l = context.l10n;
     final s = ref.read(settingsProvider);
     final exts = extensionsFor(s.chatTypes);
     final PlatformFile? file;
     try {
       file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: exts);
     } on Exception {
-      return setState(() => _error = 'Could not open your files. Try again.');
+      return setState(() => _error = l.chatFilesOpenFailed);
     }
     if (file == null) return;
     final ext = (file.extension ?? '').toLowerCase();
@@ -274,11 +282,11 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     // checked here first: the API refuses these anyway, after the upload
     String? problem;
     if (!exts.contains(ext) || mime == null) {
-      problem = 'You can send ${s.chatTypes.join(', ')} files.';
+      problem = l.chatFileTypes(s.chatTypes.join(', '));
     } else if (size > s.chatMaxMb * 1024 * 1024) {
-      problem = 'Files can be at most ${s.chatMaxMb} MB.';
+      problem = l.chatFileTooBig(s.chatMaxMb);
     } else if (size == 0) {
-      problem = 'The file is empty.';
+      problem = l.chatFileEmpty;
     }
     if (problem != null) return setState(() => _error = problem);
     final bytes = await file.readAsBytes();
@@ -315,14 +323,11 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     final c = _c!;
     if (step == 'counter') return _offerSheet(c, counterTo: o);
     final who = c.other.firstName;
+    final l = context.l10n;
     final (title, text, ok) = switch (step) {
-      'accept' => (
-        'Accept ${ChatFmt.offerAmount(o)}?',
-        '$who is told at once. Meet in a safe place and check everything before you pay or hand over.',
-        'Accept offer',
-      ),
-      'decline' => ('Decline this offer?', '$who can send a new offer while offers are left.', 'Decline'),
-      _ => ('Withdraw your offer?', 'You can make a new offer afterwards while offers are left.', 'Withdraw'),
+      'accept' => (l.chatAcceptQ(ChatFmt.offerAmount(o)), l.chatAcceptBody(who), l.chatAcceptOffer),
+      'decline' => (l.chatDeclineQ, l.chatDeclineBody(who), l.chatDecline),
+      _ => (l.chatWithdrawQ, l.chatWithdrawBody, l.chatWithdraw),
     };
     if (!await _confirm(title, text, ok)) return;
     try {
@@ -342,7 +347,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           title: Text(title),
           content: Text(text),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.l10n.commonCancel)),
             FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ok)),
           ],
         ),
@@ -362,6 +367,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 
   Future<void> _options(Conversation c) async {
     final who = c.other.firstName;
+    final l = context.l10n;
     final choice = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
@@ -370,22 +376,22 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (c.mutedUntil != null)
-              ListTile(leading: const QjIcon(QjIcons.bell), title: const Text('Unmute'), onTap: () => Navigator.pop(ctx, 'unmute'))
+              ListTile(leading: const QjIcon(QjIcons.bell), title: Text(l.chatUnmute), onTap: () => Navigator.pop(ctx, 'unmute'))
             else
-              for (final (i, (_, label)) in _muteFor.indexed)
-                ListTile(leading: const QjIcon(QjIcons.bellOff), title: Text(label), onTap: () => Navigator.pop(ctx, 'mute$i')),
+              for (final (i, hours) in _muteFor.indexed)
+                ListTile(leading: const QjIcon(QjIcons.bellOff), title: Text(_muteLabel(l, hours)), onTap: () => Navigator.pop(ctx, 'mute$i')),
             ListTile(
               leading: const QjIcon(QjIcons.inbox),
-              title: Text(c.archived ? 'Move back to inbox' : 'Archive chat'),
+              title: Text(c.archived ? l.chatUnarchive : l.chatArchive),
               onTap: () => Navigator.pop(ctx, 'archive'),
             ),
-            ListTile(leading: const QjIcon(QjIcons.flag), title: Text('Report $who'), onTap: () => Navigator.pop(ctx, 'report')),
+            ListTile(leading: const QjIcon(QjIcons.flag), title: Text(l.chatReportWho(who)), onTap: () => Navigator.pop(ctx, 'report')),
             if (c.blocked)
-              ListTile(leading: const QjIcon(QjIcons.unlock), title: Text('Unblock $who'), onTap: () => Navigator.pop(ctx, 'unblock'))
+              ListTile(leading: const QjIcon(QjIcons.unlock), title: Text(l.chatUnblockWho(who)), onTap: () => Navigator.pop(ctx, 'unblock'))
             else
               ListTile(
                 leading: QjIcon(QjIcons.ban, color: context.qj.rose),
-                title: Text('Block $who', style: TextStyle(color: context.qj.rose)),
+                title: Text(l.chatBlockWho(who), style: TextStyle(color: context.qj.rose)),
                 onTap: () => Navigator.pop(ctx, 'block'),
               ),
           ],
@@ -400,7 +406,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           if (mounted) setState(() => _c = _c!.copyWith(clearMuted: true));
         });
       case final m when m.startsWith('mute'):
-        final hours = _muteFor[int.parse(m.substring(4))].$1;
+        final hours = _muteFor[int.parse(m.substring(4))];
         await _act(() async {
           final until = await _repo.mute(_id, hours);
           if (mounted) setState(() => _c = _c!.copyWith(mutedUntil: until ?? DateTime.now()));
@@ -417,13 +423,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           showDragHandle: true,
           builder: (_) => ReportChatSheet(conversationId: _id, otherFirst: who),
         );
-        if (sent == true && mounted) showMessage(context, 'Thanks. Our team reads reported chats and blocks people who break the rules.');
+        if (sent == true && mounted) showMessage(context, l.chatReportThanks);
       case 'block':
-        final ok = await _confirm(
-          'Block $who?',
-          "$who can't message you or make offers in any chat. They are not told. You can unblock them here later.",
-          'Block',
-        );
+        final ok = await _confirm(l.chatBlockQ(who), l.chatBlockBody(who), l.chatBlock);
         if (ok) {
           await _act(() async {
             await _repo.block(c.other.id);
@@ -451,9 +453,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       return Scaffold(
         appBar: AppBar(leading: _back(context)),
         body: _loadError == null
-            ? const LoadingState(label: 'Loading chat')
+            ? LoadingState(label: context.l10n.chatLoadingChat)
             : notFound
-            ? EmptyState(icon: QjIcons.chat, title: 'This chat is not available', message: 'It may have been removed, or it is not yours.')
+            ? EmptyState(icon: QjIcons.chat, title: context.l10n.chatUnavailable, message: context.l10n.chatUnavailableBody)
             : ErrorState(error: _loadError!, onRetry: _load),
       );
     }
@@ -479,15 +481,15 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                       ),
                       if (c.other.phoneVerified) ...[
                         const SizedBox(width: 4),
-                        QjIcon(QjIcons.checkCircle, size: 16, color: q.mint, semanticLabel: 'Phone verified'),
+                        QjIcon(QjIcons.checkCircle, size: 16, color: q.mint, semanticLabel: context.l10n.chatPhoneVerified),
                       ],
                     ],
                   ),
                   Text(
                     [
-                      if (c.other.memberSince != null) 'Member since ${c.other.memberSince!.year}',
-                      if (muted) 'Muted',
-                      if (c.archived) 'Archived',
+                      if (c.other.memberSince != null) context.l10n.chatMemberSince(c.other.memberSince!.year),
+                      if (muted) context.l10n.chatMuted,
+                      if (c.archived) context.l10n.chatArchived,
                     ].join(' · '),
                     style: context.text.bodySmall,
                   ),
@@ -496,7 +498,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
             ),
           ],
         ),
-        actions: [IconButton(tooltip: 'Chat options', onPressed: () => _options(c), icon: const QjIcon(QjIcons.more, size: 22))],
+        actions: [IconButton(tooltip: context.l10n.chatOptions, onPressed: () => _options(c), icon: const QjIcon(QjIcons.more, size: 22))],
       ),
       body: Column(
         children: [
@@ -518,7 +520,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                       child: Text(_error!, style: context.text.bodyMedium?.copyWith(color: q.rose)),
                     ),
                     IconButton(
-                      tooltip: 'Dismiss',
+                      tooltip: context.l10n.chatDismiss,
                       onPressed: () => setState(() => _error = null),
                       icon: QjIcon(QjIcons.x, size: 16, color: q.rose),
                     ),
@@ -533,7 +535,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   }
 
   Widget _back(BuildContext context) => IconButton(
-    tooltip: 'Back to chats',
+    tooltip: context.l10n.chatBackToChats,
     onPressed: () => context.canPop() ? context.pop() : context.go('/chats'),
     icon: const QjIcon(QjIcons.arrowL, size: 22),
   );
@@ -586,7 +588,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         child: Center(
           child: _olderBusy
               ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
-              : TextButton(onPressed: _loadOlder, child: const Text('Show older messages')),
+              : TextButton(onPressed: _loadOlder, child: Text(context.l10n.chatShowOlder)),
         ),
       );
     }
@@ -602,10 +604,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               QjIcon(QjIcons.shield, size: 18, color: q.mint),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  'Stay safe: meet in public, check the item first, and never share an OTP or pay a token amount in advance.',
-                  style: context.text.bodySmall?.copyWith(color: q.ink2),
-                ),
+                child: Text(context.l10n.chatSafetyTip, style: context.text.bodySmall?.copyWith(color: q.ink2)),
               ),
             ],
           ),
@@ -613,11 +612,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         if (empty)
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Text(
-              'Say hi to $otherFirst. Ask about the price, condition or a good time to meet.',
-              textAlign: TextAlign.center,
-              style: context.text.bodyMedium,
-            ),
+            child: Text(context.l10n.chatSayHi(otherFirst), textAlign: TextAlign.center, style: context.text.bodyMedium),
           ),
       ],
     );
@@ -642,16 +637,13 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
             if (!c.subject.live)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Text(
-                  'This ${typeLabel.toLowerCase()} is ${statusLabel.toLowerCase()}. You can still chat; offers are closed.',
-                  style: context.text.bodySmall,
-                ),
+                child: Text(context.l10n.chatSubjectClosed(typeLabel.toLowerCase(), statusLabel.toLowerCase()), style: context.text.bodySmall),
               ),
             if (_text.text.isEmpty && draft == null && c.quickReplies.isNotEmpty)
               SizedBox(
                 height: 48,
                 child: Semantics(
-                  label: 'Quick replies',
+                  label: context.l10n.chatQuickReplies,
                   container: true,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
@@ -684,11 +676,15 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(draft.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
-                          Text('Add a caption below, or just send.', style: context.text.bodySmall),
+                          Text(context.l10n.chatCaptionHint, style: context.text.bodySmall),
                         ],
                       ),
                     ),
-                    IconButton(tooltip: 'Remove attachment', onPressed: () => setState(() => _draft = null), icon: const QjIcon(QjIcons.x, size: 18)),
+                    IconButton(
+                      tooltip: context.l10n.chatRemoveAttachment,
+                      onPressed: () => setState(() => _draft = null),
+                      icon: const QjIcon(QjIcons.x, size: 18),
+                    ),
                   ],
                 ),
               ),
@@ -697,7 +693,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  IconButton(tooltip: 'Attach a photo or file', onPressed: _pick, icon: const QjIcon(QjIcons.clip, size: 22)),
+                  IconButton(tooltip: context.l10n.chatAttach, onPressed: _pick, icon: const QjIcon(QjIcons.clip, size: 22)),
                   Expanded(
                     child: TextField(
                       controller: _text,
@@ -708,12 +704,15 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                       // the count shows only near the limit, as on the web
                       buildCounter: (_, {required currentLength, required isFocused, maxLength}) =>
                           currentLength > messageMax * 0.9 ? Text('${messageMax - currentLength}') : null,
-                      decoration: InputDecoration(hintText: draft != null ? 'Add a caption' : 'Type a message', labelText: null),
+                      decoration: InputDecoration(
+                        hintText: draft != null ? context.l10n.chatAddCaption : context.l10n.chatTypeMessage,
+                        labelText: null,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 6),
                   IconButton.filled(
-                    tooltip: 'Send',
+                    tooltip: context.l10n.chatSend,
                     onPressed: ready ? _submit : null,
                     icon: const QjIcon(QjIcons.send, size: 20, color: Colors.white),
                   ),
@@ -729,11 +728,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   Widget _lockedBar(Conversation c) {
     final q = context.qj;
     final who = c.other.firstName;
-    final text = c.blocked
-        ? 'You blocked $who. Unblock to send messages and offers again.'
-        : _locked ??
-              "You can't send messages in this chat right now. $who may have blocked you or closed their account, "
-                  'or your messaging may be paused. Contact support if this looks wrong.';
+    final text = c.blocked ? context.l10n.chatYouBlocked(who) : _locked ?? context.l10n.chatLocked(who);
     return Semantics(
       liveRegion: true,
       child: DecoratedBox(
@@ -752,7 +747,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                 Expanded(
                   child: Text(text, style: context.text.bodyMedium?.copyWith(color: q.ink)),
                 ),
-                if (c.blocked) ...[const SizedBox(width: 8), OutlinedButton(onPressed: () => _unblock(c), child: const Text('Unblock'))],
+                if (c.blocked) ...[const SizedBox(width: 8), OutlinedButton(onPressed: () => _unblock(c), child: Text(context.l10n.chatUnblock))],
               ],
             ),
           ),
@@ -806,9 +801,9 @@ class _Pinned extends ConsumerWidget {
               ),
               if (onOffer != null) ...[
                 const SizedBox(width: 8),
-                FilledButton.tonalIcon(onPressed: onOffer, icon: const QjIcon(QjIcons.tag, size: 16), label: const Text('Make offer')),
+                FilledButton.tonalIcon(onPressed: onOffer, icon: const QjIcon(QjIcons.tag, size: 16), label: Text(context.l10n.chatMakeOfferShort)),
               ],
-              if (c.offerRules.agreed) ...[const SizedBox(width: 8), const Tag('Price agreed', tone: TagTone.good)],
+              if (c.offerRules.agreed) ...[const SizedBox(width: 8), Tag(context.l10n.chatPriceAgreed, tone: TagTone.good)],
             ],
           ),
         ),

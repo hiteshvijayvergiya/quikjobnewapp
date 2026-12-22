@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/json.dart';
+import '../../l10n/l10n.dart';
 import '../local_jobs/my_local_jobs_repository.dart' show Place;
 
 /// The signed-in person's profile (Profile in shared/src/schemas/account.ts).
@@ -98,7 +99,7 @@ String deviceLabel(AccountSession s, String clientLabel) {
   ];
   final b = browsers.where((x) => ua.contains(x.$1)).firstOrNull?.$2;
   final o = systems.where((x) => x.$1.hasMatch(ua)).firstOrNull?.$2;
-  if (b != null && o != null) return '$b on $o';
+  if (b != null && o != null) return appL10n.accDeviceOn(b, o);
   return b ?? o ?? clientLabel;
 }
 

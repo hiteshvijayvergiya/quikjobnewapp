@@ -1,3 +1,5 @@
+import '../l10n/l10n.dart';
+
 /// Number and date formats the screens share. Indian grouping (1,10,000) and lakh / crore short forms,
 /// as on the web. Small and local on purpose: the intl package would be a large dependency for this.
 abstract final class Fmt {
@@ -54,27 +56,25 @@ abstract final class Fmt {
   static String ago(DateTime? time, {DateTime? now}) {
     if (time == null) return '';
     final d = (now ?? DateTime.now()).difference(time);
-    if (d.inMinutes < 1) return 'just now';
-    if (d.inHours < 1) return '${d.inMinutes} min ago';
-    if (d.inDays < 1) return '${d.inHours} h ago';
-    if (d.inDays < 30) return '${d.inDays} d ago';
+    if (d.inMinutes < 1) return appL10n.fmtJustNow;
+    if (d.inHours < 1) return appL10n.fmtMinAgo(d.inMinutes);
+    if (d.inDays < 1) return appL10n.fmtHoursAgo(d.inHours);
+    if (d.inDays < 30) return appL10n.fmtDaysAgo(d.inDays);
     return date(time);
   }
-
-  static const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /// 18 Dec 2026, in the device's local time.
   static String date(DateTime time) {
     final t = time.toLocal();
-    return '${t.day} ${_months[t.month - 1]} ${t.year}';
+    return '${t.day} ${appL10n.fmtMonths.split(',')[t.month - 1]} ${t.year}';
   }
 
   /// Years of experience: "Fresher", "2–5 yrs", "3+ yrs".
   static String experience(int? min, int? max) {
     if (min == null && max == null) return '';
-    if ((min ?? 0) == 0 && (max ?? 0) == 0) return 'Fresher';
-    if (max == null) return '$min+ yrs';
-    if (min == null || min == max) return '$max yrs';
-    return '$min–$max yrs';
+    if ((min ?? 0) == 0 && (max ?? 0) == 0) return appL10n.fmtFresher;
+    if (max == null) return appL10n.fmtYearsPlus(min!);
+    if (min == null || min == max) return appL10n.fmtYears(max);
+    return appL10n.fmtYearsRange(min, max);
   }
 }

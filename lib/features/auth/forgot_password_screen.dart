@@ -10,6 +10,7 @@ import '../../core/json.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
 import 'session.dart';
 
@@ -83,16 +84,16 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             child: QjIcon(QjIcons.mail, size: 26, color: context.qj.cobalt),
           ),
           const SizedBox(height: 16),
-          AuthHeading('Check your messages', _sent!.isEmpty ? 'If an account matches, a reset link is on its way.' : _sent!),
-          Text('Open the link to set a new password, then log in here.', style: context.text.bodyMedium),
+          AuthHeading(context.l10n.authCheckMessages, _sent!.isEmpty ? context.l10n.authResetOnWay : _sent!),
+          Text(context.l10n.authOpenResetLink, style: context.text.bodyMedium),
           const SizedBox(height: 24),
           FormErrorBanner(top),
-          FilledButton(onPressed: () => context.go('/auth/login'), child: const Text('Back to log in')),
+          FilledButton(onPressed: () => context.go('/auth/login'), child: Text(context.l10n.authBackToLogin)),
           const SizedBox(height: 12),
           Center(
             child: _wait > 0
-                ? Text('Send again in ${_wait}s', style: context.text.bodySmall)
-                : TextButton(onPressed: _busy ? null : _send, child: const Text('Send again')),
+                ? Text(context.l10n.authSendAgainIn(_wait), style: context.text.bodySmall)
+                : TextButton(onPressed: _busy ? null : _send, child: Text(context.l10n.authSendAgain)),
           ),
         ],
       );
@@ -100,7 +101,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
     return AuthScaffold(
       children: [
-        AuthHeading('Forgot your password?', "Enter your email or mobile and we'll send you a reset link."),
+        AuthHeading(context.l10n.authForgotTitle, context.l10n.authForgotBody),
         FormErrorBanner(top),
         Form(
           key: _form,
@@ -113,15 +114,15 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             onFieldSubmitted: (_) => _send(),
             validator: ref.watch(validatorsProvider).identifier,
             decoration: InputDecoration(
-              labelText: 'Email or mobile number',
-              hintText: 'you@example.com or $example',
+              labelText: context.l10n.authIdentifierLabel,
+              hintText: context.l10n.authIdentifierHint(example),
               errorText: fieldError,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.user, size: 18)),
             ),
           ),
         ),
         const SizedBox(height: 24),
-        BusyButton(label: 'Send reset link', busyLabel: 'Sending', busy: _busy, onPressed: _send),
+        BusyButton(label: context.l10n.authSendResetLink, busyLabel: context.l10n.chatSending, busy: _busy, onPressed: _send),
       ],
     );
   }

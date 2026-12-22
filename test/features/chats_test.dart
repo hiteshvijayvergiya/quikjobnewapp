@@ -17,6 +17,7 @@ import 'package:quikjob/features/chats/chat_live.dart';
 import 'package:quikjob/features/chats/conversation_screen.dart';
 import 'package:quikjob/features/chats/inbox_screen.dart';
 import 'package:quikjob/features/local_jobs/local_job_detail_screen.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -77,6 +78,7 @@ Map<String, dynamic> _conv({int unread = 0, bool canSend = true, Map<String, dyn
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

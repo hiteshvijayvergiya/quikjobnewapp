@@ -9,6 +9,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'tools_repository.dart';
 
 /// A #rrggbb colour from the API, or null when it is not one.
@@ -37,7 +38,7 @@ class CategoryChips extends StatelessWidget {
       );
     }
 
-    final chips = [chip('All', null), for (final cat in categories) chip(cat.name, cat.slug)];
+    final chips = [chip(context.l10n.toolsAllChip, null), for (final cat in categories) chip(cat.name, cat.slug)];
     return SizedBox(
       height: 44,
       child: ListView.separated(
@@ -91,7 +92,7 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Text('Calculators, converters, text, image and developer tools. No sign-up.', style: context.text.bodyMedium),
+          child: Text(context.l10n.toolsIntro, style: context.text.bodyMedium),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -102,10 +103,10 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
             onSubmitted: (v) => _set(ToolQuery(q: v, category: q.category)),
             decoration: InputDecoration(
               counterText: '',
-              hintText: 'Search tools, e.g. EMI or GST',
+              hintText: context.l10n.toolsSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
               suffixIcon: IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.jobsClearSearch,
                 onPressed: () {
                   _search.clear();
                   _set(ToolQuery(category: q.category));
@@ -115,10 +116,14 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
             ),
           ),
         ),
-        CategoryChips(categories: categories, selected: q.category, onSelect: (slug) => _set(ToolQuery(q: q.q, category: slug))),
+        CategoryChips(
+          categories: categories,
+          selected: q.category,
+          onSelect: (slug) => _set(ToolQuery(q: q.q, category: slug)),
+        ),
         if (popular.isNotEmpty) ...[
           const SizedBox(height: 8),
-          const SectionHeader('Most used'),
+          SectionHeader(context.l10n.toolsMostUsed),
           SizedBox(
             height: 132,
             child: ListView.separated(
@@ -132,10 +137,12 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
         ],
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-          child: Text(
-            q.term != null ? 'Results for “${q.term}”${_total == null ? '' : ' · $_total'}' : _total == null ? 'All tools' : 'All tools · $_total',
-            style: context.text.titleMedium,
-          ),
+          child: Text(switch ((q.term, _total)) {
+            (final term?, null) => context.l10n.toolsResultsFor(term),
+            (final term?, final total?) => context.l10n.toolsResultsForCount(term, total),
+            (null, null) => context.l10n.toolsAll,
+            (null, final total?) => context.l10n.toolsAllCount(total),
+          }, style: context.text.titleMedium),
         ),
       ],
     );
@@ -143,11 +150,11 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('Free tools'),
+        title: Text(context.l10n.toolsTitle),
       ),
       body: PagedList<ToolCard>(
         queryKey: q,
@@ -161,8 +168,8 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
         itemBuilder: (context, tool) => ToolTile(tool),
         empty: EmptyState(
           icon: QjIcons.tools,
-          title: 'No tools here',
-          message: q.term != null ? 'No tool for "${q.term}" yet. Try another word, or browse a category.' : 'Browse a category instead.',
+          title: context.l10n.toolsEmptyTitle,
+          message: q.term != null ? context.l10n.toolsEmptySearch(q.term!) : context.l10n.toolsEmptyBody,
         ),
       ),
     );
@@ -210,7 +217,7 @@ class ToolTile extends ConsumerWidget {
                         [
                           tool.category.name,
                           if (tool.badge != null) ref.watch(enumsProvider).label(Enums.toolBadge, tool.badge),
-                          if (tool.useCount > 0) '${Fmt.grouped(tool.useCount)} uses',
+                          if (tool.useCount > 0) context.l10n.toolsUseCount(Fmt.grouped(tool.useCount)),
                         ].join(' · '),
                         style: context.text.labelSmall?.copyWith(color: c.ink3),
                         maxLines: 1,

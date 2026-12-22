@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart' show AdPhoto;
 import '../info/gov_notice.dart';
 import 'blog_list_screen.dart';
@@ -25,7 +26,7 @@ class BlogPostScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/blog'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
@@ -69,7 +70,7 @@ class _Body extends StatelessWidget {
               Semantics(header: true, child: Text(p.title, style: context.text.headlineSmall)),
               if (p.excerpt.isNotEmpty) ...[const SizedBox(height: 8), Text(p.excerpt, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
               const SizedBox(height: 10),
-              Text('${blogByline(p)} · ${p.viewCount} ${p.viewCount == 1 ? 'read' : 'reads'}', style: context.text.bodySmall),
+              Text('${blogByline(p)} · ${context.l10n.blogReads(p.viewCount)}', style: context.text.bodySmall),
             ],
           ),
         ),
@@ -86,7 +87,7 @@ class _Body extends StatelessWidget {
                 onTapUrl: (url) => _open(context, url),
               ),
               if (d.faq.isNotEmpty) ...[
-                const _Heading('Frequently asked questions'),
+                _Heading(context.l10n.blogFaq),
                 for (final f in d.faq)
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
@@ -122,14 +123,14 @@ class _Body extends StatelessWidget {
                     ),
                   ),
                   title: Text(p.authorName, style: context.text.titleSmall),
-                  subtitle: Text('Written by', style: context.text.bodySmall),
+                  subtitle: Text(context.l10n.blogWrittenBy, style: context.text.bodySmall),
                 ),
               ),
             ],
           ),
         ),
         if (d.related.isNotEmpty) ...[
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: _Heading('Read next')),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _Heading(context.l10n.blogReadNext)),
           SizedBox(
             height: MediaQuery.textScalerOf(context).scale(300),
             child: ListView.separated(

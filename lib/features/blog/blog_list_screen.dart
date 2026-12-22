@@ -9,6 +9,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart' show AdPhoto;
 import 'blog_repository.dart';
 
@@ -16,7 +17,7 @@ import 'blog_repository.dart';
 String blogByline(BlogPostCard p) => [
   p.authorName,
   if (p.shownDate != null) Fmt.date(p.shownDate!),
-  if (p.readingMinutes > 0) '${p.readingMinutes} min read',
+  if (p.readingMinutes > 0) appL10n.blogMinRead(p.readingMinutes),
 ].where((s) => s.isNotEmpty).join(' · ');
 
 /// The blog (prototype #/blog, web `/blog`, `/blog/category/<slug>` and `/blog?tag=`): search, category chips, sort, endless list.
@@ -82,7 +83,7 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
 
     final chips = [
       if (q.tag != null) chip('#${q.tag}', true, () => _set(q.copyWith(clearTag: true)), icon: QjIcons.x),
-      chip('All', q.category == null, () => _set(q.copyWith(clearCategory: true))),
+      chip(context.l10n.blogAll, q.category == null, () => _set(q.copyWith(clearCategory: true))),
       for (final cat in categories) chip(cat.name, q.category == cat.slug, () => _set(q.copyWith(category: cat.slug))),
     ];
 
@@ -91,7 +92,7 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Text('Tips for your job search, money and everyday work.', style: context.text.bodyMedium),
+          child: Text(context.l10n.blogIntro, style: context.text.bodyMedium),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -102,10 +103,10 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
             onSubmitted: (v) => _set(q.copyWith(q: v)),
             decoration: InputDecoration(
               counterText: '',
-              hintText: 'Search the blog',
+              hintText: context.l10n.blogSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
               suffixIcon: IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.jobsClearSearch,
                 onPressed: () {
                   _search.clear();
                   _set(q.copyWith(q: ''));
@@ -129,7 +130,7 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
           child: Row(
             children: [
-              Expanded(child: Text(_total == null ? '' : '$_total ${_total == 1 ? 'post' : 'posts'}', style: context.text.titleMedium)),
+              Expanded(child: Text(_total == null ? '' : context.l10n.blogPostCount(_total!), style: context.text.titleMedium)),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
@@ -144,11 +145,11 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('Blog'),
+        title: Text(context.l10n.blogTitle),
       ),
       body: PagedList<BlogPostCard>(
         queryKey: q,
@@ -162,10 +163,8 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
         itemBuilder: (context, post) => BlogCardTile(post),
         empty: EmptyState(
           icon: QjIcons.news,
-          title: 'No posts here yet',
-          message: q.q?.trim().isNotEmpty ?? false
-              ? 'Nothing for "${q.q!.trim()}". Try a shorter word, or browse a category.'
-              : 'Browse a category, or see every post.',
+          title: context.l10n.blogEmptyTitle,
+          message: q.q?.trim().isNotEmpty ?? false ? context.l10n.blogEmptySearch(q.q!.trim()) : context.l10n.blogEmptyBody,
         ),
       ),
     );

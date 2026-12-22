@@ -11,6 +11,7 @@ import '../../core/ui/widgets.dart';
 import '../onboarding/home_city.dart';
 import 'local_job_card.dart';
 import 'local_jobs_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// Local jobs (prototype #/jobs?tab=local, web `/local-jobs/list` and `/local-jobs/category/<slug>`):
 /// search, worker needed / looking for work, category, city, urgent, verified and shift chips, sort, endless list.
@@ -97,7 +98,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Text('Daily and monthly work near you. Call, WhatsApp or show interest in one tap.', style: context.text.bodyMedium),
+          child: Text(context.l10n.ljListIntro, style: context.text.bodyMedium),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -108,10 +109,10 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
             onSubmitted: (v) => _set(q.copyWith(q: v)),
             decoration: InputDecoration(
               counterText: '',
-              hintText: 'Driver, cook, delivery, security',
+              hintText: context.l10n.ljSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
               suffixIcon: IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.ljClearSearch,
                 onPressed: () {
                   _search.clear();
                   _set(q.copyWith(q: ''));
@@ -123,12 +124,12 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
         ),
         _ChipRow(
           children: [
-            _chip('All', q.postType == null, () => _set(q.copyWith(clearPostType: true))),
+            _chip(context.l10n.notifAll, q.postType == null, () => _set(q.copyWith(clearPostType: true))),
             for (final o in enums.options(Enums.localJobPostType)) _chip(o.label, q.postType == o.value, () => _set(q.copyWith(postType: o.value))),
             for (final (slug, name) in cityChoices)
               _chip(name, q.city == slug, () => _set(q.city == slug ? q.copyWith(clearCity: true) : q.copyWith(city: slug)), icon: QjIcons.pin),
-            _chip('Urgent', q.urgent, () => _set(q.copyWith(urgent: !q.urgent)), icon: QjIcons.zap),
-            _chip('Verified number', q.verified, () => _set(q.copyWith(verified: !q.verified)), icon: QjIcons.shield),
+            _chip(context.l10n.ljUrgent, q.urgent, () => _set(q.copyWith(urgent: !q.urgent)), icon: QjIcons.zap),
+            _chip(context.l10n.ljVerifiedNumber, q.verified, () => _set(q.copyWith(verified: !q.verified)), icon: QjIcons.shield),
             for (final o in enums.options(Enums.localJobShift))
               _chip(o.label, q.shift.contains(o.value), () => _set(q.copyWith(shift: _toggle(q.shift, o.value)))),
           ],
@@ -151,7 +152,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
           child: Row(
             children: [
-              Expanded(child: Text(_total == null ? '' : '$_total ${_total == 1 ? 'local job' : 'local jobs'}', style: context.text.titleMedium)),
+              Expanded(child: Text(_total == null ? '' : context.l10n.ljCount(_total!), style: context.text.titleMedium)),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
@@ -166,7 +167,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
@@ -177,7 +178,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
             child: FilledButton.icon(
               onPressed: () => context.push('/local-jobs/post'),
               icon: const QjIcon(QjIcons.plus, size: 16, color: Colors.white),
-              label: const Text('Post'),
+              label: Text(context.l10n.navPost),
             ),
           ),
         ],
@@ -200,10 +201,8 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
         itemBuilder: (context, job) => LocalJobCardTile(job),
         empty: EmptyState(
           icon: QjIcons.search,
-          title: 'No local jobs match',
-          message: q.q?.trim().isNotEmpty ?? false
-              ? 'Nothing for "${q.q!.trim()}". Try a shorter word or fewer filters.'
-              : 'Try fewer filters or another city.',
+          title: context.l10n.ljNoMatch,
+          message: q.q?.trim().isNotEmpty ?? false ? context.l10n.ljNothingFor(q.q!.trim()) : context.l10n.ljTryFewerFilters,
         ),
       ),
     );

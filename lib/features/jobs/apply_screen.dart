@@ -10,6 +10,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../core/validation/validators.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../media/media_repository.dart';
 import 'jobs_repository.dart';
@@ -25,9 +26,9 @@ class ApplyScreen extends ConsumerWidget {
     final enums = ref.watch(enumsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Apply'),
+        title: Text(context.l10n.jobsApplyTitle),
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/jobs/$slug'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
@@ -35,8 +36,8 @@ class ApplyScreen extends ConsumerWidget {
       body: me != null && !me.isSeeker
           ? EmptyState(
               icon: QjIcons.lock,
-              title: 'Only ${enums.label(Enums.accountType, 'seeker').toLowerCase()} accounts can apply',
-              message: 'You are signed in as ${enums.label(Enums.accountType, me.accountType).toLowerCase()}.',
+              title: context.l10n.jobsOnlyRoleCanApply(enums.label(Enums.accountType, 'seeker').toLowerCase()),
+              message: context.l10n.jobsSignedInAs(enums.label(Enums.accountType, me.accountType).toLowerCase()),
             )
           : AsyncBody<JobDetail>(
               value: ref.watch(jobDetailProvider(slug)),
@@ -79,6 +80,7 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
 
   Future<void> _pickResume() async {
     final settings = ref.read(settingsProvider);
+    final l10n = context.l10n;
     final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: settings.resumeTypes);
     if (file == null) return;
     final ext = (file.extension ?? '').toLowerCase();
@@ -87,11 +89,11 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
     // checked here first: the server drops an oversized upload without reading it
     String? problem;
     if (!settings.resumeTypes.contains(ext) || mime == null) {
-      problem = 'Use a ${settings.resumeTypes.join(', ')} file.';
+      problem = l10n.jobsResumeType(settings.resumeTypes.join(', '));
     } else if (size > settings.resumeMaxMb * 1024 * 1024) {
-      problem = 'The file can be at most ${settings.resumeMaxMb} MB.';
+      problem = l10n.jobsResumeTooBig(settings.resumeMaxMb);
     } else if (size == 0) {
-      problem = 'The file is empty.';
+      problem = l10n.jobsResumeEmpty;
     }
     if (problem != null) return setState(() => _resumeError = problem);
 
@@ -130,7 +132,7 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
             resumeMediaId: _resumeId,
           );
       if (!mounted) return;
-      showMessage(context, 'Application sent');
+      showMessage(context, context.l10n.jobsApplicationSent);
       context.go('/jobs/${widget.job.card.slug}');
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
@@ -163,18 +165,21 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
               onChanged: (v) => setState(() => _answers[q.id] = v),
               errorText:
                   _error?.fieldError('answers.${q.id}') ??
-                  (_missingChoice && q.required && q.type != 'text' && (_answers[q.id] ?? '').isEmpty ? 'Answer this question.' : null),
+                  (_missingChoice && q.required && q.type != 'text' && (_answers[q.id] ?? '').isEmpty ? context.l10n.jobsAnswerThis : null),
             ),
             const SizedBox(height: 16),
           ],
-          Text('Resume', style: context.text.titleSmall),
+          Text(context.l10n.jobsResume, style: context.text.titleSmall),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: _uploading || _busy ? null : _pickResume,
             icon: _uploading
                 ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
                 : QjIcon(_resumeId != null ? QjIcons.checkCircle : QjIcons.upload, size: 18, color: _resumeId != null ? c.mint : null),
-            label: Text(_uploading ? 'Uploading $_resumeName' : (_resumeName ?? 'Upload resume (optional)'), overflow: TextOverflow.ellipsis),
+            label: Text(
+              _uploading ? context.l10n.jobsUploadingFile(_resumeName ?? '') : (_resumeName ?? context.l10n.jobsUploadResume),
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
           if ((_resumeError ?? _error?.fieldError('resumeMediaId')) case final msg?)
             Padding(
@@ -186,16 +191,16 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
             controller: _cover,
             maxLines: 5,
             maxLength: 3000,
-            validator: (v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, 'a cover note', max: 3000),
+            validator: (v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsCoverNoteName, max: 3000),
             decoration: InputDecoration(
-              labelText: 'Cover note (optional)',
-              hintText: 'Why are you a good fit?',
+              labelText: context.l10n.jobsCoverNoteLabel,
+              hintText: context.l10n.jobsCoverNoteHint,
               alignLabelWithHint: true,
               errorText: _error?.fieldError('coverNote'),
             ),
           ),
           const SizedBox(height: 16),
-          BusyButton(label: 'Send application', busyLabel: 'Sending', busy: _busy || _uploading, onPressed: _submit),
+          BusyButton(label: context.l10n.jobsSendApplication, busyLabel: context.l10n.jobsSending, busy: _busy || _uploading, onPressed: _submit),
         ],
       ),
     );
@@ -217,12 +222,12 @@ class _QuestionField extends StatelessWidget {
       return TextFormField(
         controller: controller,
         maxLength: 1000,
-        validator: (v) => !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, 'your answer', max: 1000),
+        validator: (v) => !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsYourAnswerName, max: 1000),
         decoration: InputDecoration(labelText: label, errorText: errorText),
       );
     }
     // yes_no sends "yes" / "no", as the API expects
-    final choices = q.type == 'yes_no' ? const [('yes', 'Yes'), ('no', 'No')] : [for (final o in q.options) (o, o)];
+    final choices = q.type == 'yes_no' ? [('yes', context.l10n.jobsYes), ('no', context.l10n.jobsNo)] : [for (final o in q.options) (o, o)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

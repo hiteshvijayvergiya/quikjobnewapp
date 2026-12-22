@@ -10,6 +10,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../local_jobs/my_local_jobs_repository.dart' show daysLeft;
 import 'ad_card.dart';
 import 'my_ads_repository.dart';
@@ -17,8 +18,6 @@ import 'my_ads_repository.dart';
 /// Tabs in the order a seller thinks about them; a tab shows when it has ads or is always useful (as on the web).
 const _tabOrder = ['active', 'pending_review', 'draft', 'paused', 'expired', 'sold', 'rejected', 'removed'];
 const _always = {'active', 'pending_review', 'sold', 'expired'};
-
-String _plural(int n, String one, [String? many]) => '$n ${n == 1 ? one : (many ?? '${one}s')}';
 
 /// My ads (web `/my-ads`, prototype #/myads): the seller's ads by status with counts per status, each ad's numbers,
 /// the reason a rejected one was turned down, and every action the API allows in place.
@@ -59,10 +58,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-          child: Text(
-            all > 0 ? '${_plural(all, 'ad')} · manage, renew and mark sold' : 'Post, manage and renew your ads',
-            style: context.text.bodyMedium,
-          ),
+          child: Text(all > 0 ? context.l10n.adsMyAdsSummary(all) : context.l10n.adsMyAdsIntro, style: context.text.bodyMedium),
         ),
         if (expiring != null)
           Padding(
@@ -71,8 +67,8 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
               color: context.qj.marigold50,
               child: ListTile(
                 leading: QjIcon(QjIcons.clock, size: 20, color: context.qj.ink),
-                title: Text('"${expiring.card.title}" expires soon', style: context.text.titleSmall),
-                subtitle: const Text('Renew it free to keep it listed.'),
+                title: Text(context.l10n.adsExpiresSoon(expiring.card.title), style: context.text.titleSmall),
+                subtitle: Text(context.l10n.adsRenewToKeep),
               ),
             ),
           ),
@@ -87,7 +83,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: Text('${t == null ? 'All' : enums.label(Enums.listingStatus, t)} ${t == null ? all : (counts[t] ?? 0)}'),
+                      label: Text('${t == null ? context.l10n.notifAll : enums.label(Enums.listingStatus, t)} ${t == null ? all : (counts[t] ?? 0)}'),
                       selected: _status == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _status = t),
@@ -104,15 +100,15 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('My ads'),
+        title: Text(context.l10n.accountMyAds),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: const Text('Post an ad')),
+            child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.adsPostAnAd)),
           ),
         ],
       ),
@@ -132,13 +128,11 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
         itemBuilder: (context, ad) => _AdRow(key: ValueKey('my-ad-${ad.id}'), ad: ad, onChanged: _reload),
         empty: EmptyState(
           icon: QjIcons.tag,
-          title: all > 0 ? 'Nothing here' : "You haven't posted an ad yet",
-          message: _status == 'sold'
-              ? 'Ads you mark as sold show up here.'
-              : (all > 0 ? 'No ads with this status. Pick another tab.' : 'Post an ad: it is free and takes a minute.'),
+          title: all > 0 ? context.l10n.adsNothingHere : context.l10n.adsNoneYet,
+          message: _status == 'sold' ? context.l10n.adsSoldEmpty : (all > 0 ? context.l10n.adsStatusEmpty : context.l10n.adsNoneYetBody),
           action: all > 0
-              ? OutlinedButton(onPressed: () => setState(() => _status = null), child: const Text('Show all ads'))
-              : FilledButton(onPressed: _post, child: const Text('Post an ad')),
+              ? OutlinedButton(onPressed: () => setState(() => _status = null), child: Text(context.l10n.adsShowAll))
+              : FilledButton(onPressed: _post, child: Text(context.l10n.adsPostAnAd)),
         ),
       ),
     );
@@ -146,13 +140,13 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
 }
 
 /// How each action looks and what it says once done (MyAdActions on the web).
-const _look = {
-  SellerAction.submit: ('Publish', QjIcons.send, 'Sent. It goes live after the quick check.'),
-  SellerAction.renew: ('Renew free', QjIcons.refresh, 'Renewed.'),
-  SellerAction.sold: ('Mark as sold', QjIcons.check, 'Marked as sold.'),
-  SellerAction.pause: ('Hide for now', QjIcons.pause, 'Hidden. Only you can see it.'),
-  SellerAction.resume: ('Show again', QjIcons.eye, 'Visible again.'),
-  SellerAction.delete: ('Delete', QjIcons.trash, 'Deleted.'),
+(String, String, String) _look(SellerAction a, AppLocalizations t) => switch (a) {
+  SellerAction.submit => (t.adsActPublish, QjIcons.send, t.adsActPublishDone),
+  SellerAction.renew => (t.adsActRenew, QjIcons.refresh, t.adsActRenewDone),
+  SellerAction.sold => (t.adsActSold, QjIcons.check, t.adsActSoldDone),
+  SellerAction.pause => (t.adsActPause, QjIcons.pause, t.adsActPauseDone),
+  SellerAction.resume => (t.adsActResume, QjIcons.eye, t.adsActResumeDone),
+  SellerAction.delete => (t.commonDelete, QjIcons.trash, t.adsActDeleteDone),
 };
 
 class _AdRow extends ConsumerStatefulWidget {
@@ -177,43 +171,42 @@ class _AdRowState extends ConsumerState<_AdRow> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Delete this ad?'),
+          title: Text(context.l10n.adsDeleteQ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: context.text.titleSmall),
               const SizedBox(height: 8),
-              const Text("It is removed for buyers at once and can't be brought back. A deleted ad still counts towards your free ads."),
+              Text(context.l10n.adsDeleteBody),
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep it')),
+            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.adsKeepIt)),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: context.qj.rose),
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete ad'),
+              child: Text(context.l10n.adsDeleteAd),
             ),
           ],
         ),
       );
       return ok == true ? (soldWhere: null) : null;
     }
-    final word = _rent ? 'rented' : 'sold';
     final options = ref.read(enumsProvider).options(Enums.listingSoldWhere);
     var where = options.firstOrNull?.value;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, set) => AlertDialog(
-          title: Text('Mark as $word?'),
+          title: Text(_rent ? context.l10n.adsMarkRentedQ : context.l10n.adsMarkSoldQ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: context.text.titleSmall),
               const SizedBox(height: 8),
-              const Text('Where did it go? This helps us show you better buyers next time.'),
+              Text(context.l10n.adsSoldWhere),
               RadioGroup<String>(
                 groupValue: where,
                 onChanged: (v) => set(() => where = v),
@@ -224,8 +217,8 @@ class _AdRowState extends ConsumerState<_AdRow> {
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text('Mark as $word')),
+            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.commonCancel)),
+            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(_rent ? context.l10n.adsActRented : context.l10n.adsActSold)),
           ],
         ),
       ),
@@ -245,13 +238,13 @@ class _AdRowState extends ConsumerState<_AdRow> {
     try {
       await ref.read(myAdsRepositoryProvider).run(widget.ad.id, a, soldWhere: soldWhere);
       if (!mounted) return;
-      showMessage(context, a == SellerAction.sold ? 'Marked as ${_rent ? 'rented' : 'sold'}.' : _look[a]!.$3);
+      showMessage(context, a == SellerAction.sold && _rent ? context.l10n.adsActRentedDone : _look(a, context.l10n).$3);
       widget.onChanged();
     } on ApiException catch (e) {
       if (!mounted) return;
       // publishing an unfinished draft names what is missing, so the seller knows what to edit
       final missing = e.fieldErrors.entries.where((x) => x.key != formErrorKey).expand((x) => x.value).take(2).toList();
-      showMessage(context, missing.isNotEmpty ? '${missing.join(' ')} Edit the ad to fix it.' : e.formMessage);
+      showMessage(context, missing.isNotEmpty ? context.l10n.adsEditToFix(missing.join(' ')) : e.formMessage);
     } finally {
       if (mounted) setState(() => _busy = null);
     }
@@ -272,8 +265,10 @@ class _AdRowState extends ConsumerState<_AdRow> {
     final left = a.status == 'active' ? daysLeft(a.expiresAt) : null;
     final soon = left != null && left <= s.listingRenewWindowDays;
     final shown = const {'active', 'paused', 'sold', 'expired'}.contains(a.status);
-    final place = card.place.isEmpty ? 'No city yet' : card.place;
-    final when = card.publishedAt != null ? 'posted ${Fmt.ago(card.publishedAt)}' : (a.createdAt != null ? 'created ${Fmt.ago(a.createdAt)}' : '');
+    final place = card.place.isEmpty ? context.l10n.adsNoCity : card.place;
+    final when = card.publishedAt != null
+        ? context.l10n.adsPostedAgo(Fmt.ago(card.publishedAt))
+        : (a.createdAt != null ? context.l10n.adsCreatedAgo(Fmt.ago(a.createdAt)) : '');
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -331,9 +326,9 @@ class _AdRowState extends ConsumerState<_AdRow> {
                 spacing: 14,
                 runSpacing: 6,
                 children: [
-                  _Stat(QjIcons.eye, _plural(a.viewsCount, 'view')),
-                  _Stat(QjIcons.chat, _plural(a.chatsCount, 'chat')),
-                  _Stat(QjIcons.heart, _plural(a.savesCount, 'save')),
+                  _Stat(QjIcons.eye, context.l10n.adsViews(a.viewsCount)),
+                  _Stat(QjIcons.chat, context.l10n.adsChats(a.chatsCount)),
+                  _Stat(QjIcons.heart, context.l10n.adsSaves(a.savesCount)),
                 ],
               ),
             ],
@@ -343,7 +338,7 @@ class _AdRowState extends ConsumerState<_AdRow> {
                 children: [
                   if (soon) ...[QjIcon(QjIcons.alert, size: 14, color: c.rose), const SizedBox(width: 4)],
                   Text(
-                    left == 0 ? 'Expires today' : (soon ? 'Expires in ${_plural(left, 'day')}' : 'Live for ${_plural(left, 'more day')}'),
+                    left == 0 ? context.l10n.adsExpiresToday : (soon ? context.l10n.adsExpiresInDays(left) : context.l10n.adsLiveForDays(left)),
                     style: context.text.bodySmall?.copyWith(color: soon ? c.rose : null),
                   ),
                 ],
@@ -357,18 +352,15 @@ class _AdRowState extends ConsumerState<_AdRow> {
                 decoration: BoxDecoration(color: c.rose50, borderRadius: BorderRadius.circular(QjRadius.md)),
                 child: Text(
                   [
-                    a.rejectReason != null ? '${enums.label(Enums.listingRejectReason, a.rejectReason)}.' : 'Removed by our team.',
+                    a.rejectReason != null ? '${enums.label(Enums.listingRejectReason, a.rejectReason)}.' : context.l10n.adsRemovedByTeam,
                     ?a.statusNote,
-                    if (a.status == 'rejected') 'Fix it and publish again.',
+                    if (a.status == 'rejected') context.l10n.adsFixAndPublish,
                   ].join(' '),
                   style: context.text.bodySmall?.copyWith(color: c.rose),
                 ),
               ),
             ],
-            if (a.status == 'pending_review') ...[
-              const SizedBox(height: 8),
-              Text('Our team checks new ads quickly. We tell you when it is live.', style: context.text.bodySmall),
-            ],
+            if (a.status == 'pending_review') ...[const SizedBox(height: 8), Text(context.l10n.adsPendingNote, style: context.text.bodySmall)],
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -379,7 +371,7 @@ class _AdRowState extends ConsumerState<_AdRow> {
                     OutlinedButton.icon(
                       onPressed: _busy == null ? _edit : null,
                       icon: const QjIcon(QjIcons.edit, size: 16),
-                      label: const Text('Edit'),
+                      label: Text(context.l10n.adsEdit),
                     )
                   else
                     _actionButton(SellerAction.values.byName(step)),
@@ -392,8 +384,8 @@ class _AdRowState extends ConsumerState<_AdRow> {
   }
 
   Widget _actionButton(SellerAction a) {
-    final (label, icon, _) = _look[a]!;
-    final text = a == SellerAction.sold && _rent ? 'Mark as rented' : label;
+    final (label, icon, _) = _look(a, context.l10n);
+    final text = a == SellerAction.sold && _rent ? context.l10n.adsActRented : label;
     final busy = _busy == a;
     final child = busy
         ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))

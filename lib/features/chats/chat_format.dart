@@ -1,5 +1,6 @@
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
+import '../../l10n/l10n.dart';
 import 'chat_models.dart';
 
 /// Time labels and one-line texts for the chat screens (web/src/lib/chats/format.ts), in the device's local time.
@@ -19,8 +20,8 @@ abstract final class ChatFmt {
   /// "Today", "Yesterday" or "12 Dec" (with the year when it is not this year): the separator between days.
   static String day(DateTime t, {DateTime? now}) {
     final n = now ?? DateTime.now();
-    if (sameDay(t, n)) return 'Today';
-    if (sameDay(t, n.subtract(const Duration(days: 1)))) return 'Yesterday';
+    if (sameDay(t, n)) return appL10n.chatToday;
+    if (sameDay(t, n.subtract(const Duration(days: 1)))) return appL10n.chatYesterday;
     final d = Fmt.date(t);
     return t.toLocal().year == n.toLocal().year ? d.substring(0, d.lastIndexOf(' ')) : d;
   }
@@ -32,22 +33,22 @@ abstract final class ChatFmt {
 
   /// "Offer accepted · ₹45,000".
   static String system(ChatMessage m, EnumRegistry enums) {
-    final what = m.systemEvent == null ? 'Update' : enums.label(Enums.chatSystemEvent, m.systemEvent);
+    final what = m.systemEvent == null ? appL10n.chatUpdate : enums.label(Enums.chatSystemEvent, m.systemEvent);
     return m.offer == null ? what : '$what · ${offerAmount(m.offer!)}';
   }
 
   /// The inbox's one-line preview of the last message.
   static String preview(ChatMessage? m, {required bool mine, required EnumRegistry enums}) {
-    if (m == null) return 'No messages yet';
-    if (m.deleted) return 'This message was deleted';
-    final you = mine ? 'You: ' : '';
-    return switch (m.kind) {
+    if (m == null) return appL10n.chatNoMessages;
+    if (m.deleted) return appL10n.chatMessageDeleted;
+    final text = switch (m.kind) {
       'system' => system(m, enums),
-      'offer' => '${you}Offer ${m.offer == null ? '' : offerAmount(m.offer!)}'.trim(),
-      'image' => '$you${m.text ?? 'Photo'}',
-      'file' => '$you${m.text ?? m.media?.fileName ?? 'File'}',
-      _ => '$you${m.text ?? ''}',
+      'offer' => '${appL10n.chatOffer} ${m.offer == null ? '' : offerAmount(m.offer!)}'.trim(),
+      'image' => m.text ?? appL10n.chatPhoto,
+      'file' => m.text ?? m.media?.fileName ?? appL10n.chatFile,
+      _ => m.text ?? '',
     };
+    return mine && m.kind != 'system' ? appL10n.chatPreviewMine(text) : text;
   }
 
   /// 240 KB, 1.4 MB.

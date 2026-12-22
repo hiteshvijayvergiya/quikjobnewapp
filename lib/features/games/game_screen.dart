@@ -8,6 +8,7 @@ import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../info/gov_notice.dart';
 import '../tools/site_page.dart';
 import '../tools/tool_screen.dart' show NotFoundState, isNotFound;
@@ -23,19 +24,21 @@ class GameScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final game = ref.watch(gameProvider(slug));
+    // the API has a Hindi copy of some games (?lang=hi); any other language gets English
+    final key = (slug: slug, lang: Localizations.localeOf(context).languageCode);
+    final game = ref.watch(gameProvider(key));
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/games'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: Text(game.value?.card.name ?? 'Game'),
+        title: Text(game.value?.card.name ?? context.l10n.gamesGame),
       ),
       body: switch (game) {
-        AsyncError(:final error) when isNotFound(error) => const NotFoundState(backPath: '/games', backLabel: 'See all games'),
-        _ => AsyncBody(value: game, onRetry: () => ref.invalidate(gameProvider(slug)), data: (g) => _Body(g)),
+        AsyncError(:final error) when isNotFound(error) => NotFoundState(backPath: '/games', backLabel: context.l10n.gamesSeeAll),
+        _ => AsyncBody(value: game, onRetry: () => ref.invalidate(gameProvider(key)), data: (g) => _Body(g)),
       },
     );
   }
@@ -78,7 +81,7 @@ class _Body extends ConsumerWidget {
                       child: Tag(g.category.name, tone: TagTone.brand),
                     ),
                     Tag(ref.watch(enumsProvider).label(Enums.gameDifficulty, g.difficulty)),
-                    if (best != null) Tag('Your best ${Fmt.grouped(best)}', icon: QjIcons.trophy, tone: TagTone.good),
+                    if (best != null) Tag(context.l10n.gamesYourBest(Fmt.grouped(best)), icon: QjIcons.trophy, tone: TagTone.good),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -89,15 +92,15 @@ class _Body extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         if (d.hidden)
-          const EmptyState(icon: QjIcons.lock, title: 'This game is not available', message: 'Try another game for now.')
+          EmptyState(icon: QjIcons.lock, title: context.l10n.gamesNotAvailable, message: context.l10n.gamesTryAnother)
         else ...[
           FilledButton.icon(
             onPressed: () => openSitePage(context, ref, ['games', g.slug]),
             icon: const QjIcon(QjIcons.play, size: 18, color: Colors.white),
-            label: const Text('Play'),
+            label: Text(context.l10n.gamesPlay),
           ),
           const SizedBox(height: 8),
-          Text('Opens in a browser tab inside the app.', style: context.text.bodySmall, textAlign: TextAlign.center),
+          Text(context.l10n.gamesOpensInTab, style: context.text.bodySmall, textAlign: TextAlign.center),
         ],
         if (d.govSource case final src?) ...[const SizedBox(height: 16), GovNotice(src)],
       ],

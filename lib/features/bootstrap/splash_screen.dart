@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
+import '../../l10n/l10n.dart';
 
 /// Shown while enum labels, public settings and the session load (the router holds every route until then).
 class SplashScreen extends StatelessWidget {
@@ -12,7 +13,7 @@ class SplashScreen extends StatelessWidget {
     backgroundColor: context.qj.bg,
     body: Center(
       child: Semantics(
-        label: 'Loading',
+        label: context.l10n.commonLoading,
         child: const Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -43,11 +44,11 @@ class MaintenanceScreen extends StatelessWidget {
             children: [
               const QjLogoMark(size: 64, tile: true),
               const SizedBox(height: 24),
-              Text('$siteName is being updated', style: context.text.headlineSmall, textAlign: TextAlign.center),
+              Text(context.l10n.maintTitle(siteName), style: context.text.headlineSmall, textAlign: TextAlign.center),
               const SizedBox(height: 8),
-              Text('We will be back in a few minutes.', style: context.text.bodyMedium, textAlign: TextAlign.center),
+              Text(context.l10n.commonMaintenance, style: context.text.bodyMedium, textAlign: TextAlign.center),
               const SizedBox(height: 24),
-              OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+              OutlinedButton(onPressed: onRetry, child: Text(context.l10n.commonTryAgain)),
             ],
           ),
         ),

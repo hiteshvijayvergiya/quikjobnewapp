@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// The frame of an account page (web .acc-main on a phone): app bar with back to the Account tab, then the page.
 class AccountPage extends StatelessWidget {
@@ -20,7 +21,7 @@ class AccountPage extends StatelessWidget {
       automaticallyImplyLeading: false,
       // a deep link has nothing to pop back to: go to the Account tab instead
       leading: IconButton(
-        tooltip: 'Back',
+        tooltip: context.l10n.commonBack,
         onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
         icon: const QjIcon(QjIcons.arrowL, size: 22),
       ),
@@ -131,7 +132,7 @@ Future<bool> confirmAction(BuildContext context, {required String title, require
       title: Text(title),
       content: Text(text),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.commonCancel)),
         FilledButton(
           style: danger ? FilledButton.styleFrom(backgroundColor: context.qj.rose) : null,
           onPressed: () => Navigator.pop(context, true),

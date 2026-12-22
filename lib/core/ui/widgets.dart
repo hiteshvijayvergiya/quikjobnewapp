@@ -4,9 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../api/api_error.dart';
 import 'qj_icon.dart';
 import 'theme.dart';
+import '../../l10n/l10n.dart';
 
 /// The message for any error a screen catches: API errors carry their own, anything else is ours.
-String errorText(Object error) => error is ApiException ? error.formMessage : 'Something went wrong on our side';
+String errorText(Object error) => error is ApiException ? error.formMessage : appL10n.commonSomethingWrong;
 
 /// Loading, error (with retry) and data for one AsyncValue, the same on every screen.
 class AsyncBody<T> extends StatelessWidget {
@@ -25,13 +26,13 @@ class AsyncBody<T> extends StatelessWidget {
 }
 
 class LoadingState extends StatelessWidget {
-  const LoadingState({super.key, this.label = 'Loading'});
-  final String label;
+  const LoadingState({super.key, this.label});
+  final String? label;
 
   @override
   Widget build(BuildContext context) => Center(
     child: Semantics(
-      label: label,
+      label: label ?? context.l10n.commonLoading,
       child: const SizedBox.square(dimension: 32, child: CircularProgressIndicator(strokeWidth: 3)),
     ),
   );
@@ -47,9 +48,9 @@ class ErrorState extends StatelessWidget {
     final offline = error is ApiException && (error as ApiException).isNetwork;
     return EmptyState(
       icon: offline ? QjIcons.wifiOff : QjIcons.alert,
-      title: offline ? 'You are offline' : 'Could not load this',
+      title: offline ? context.l10n.commonOffline : context.l10n.commonCouldNotLoad,
       message: errorText(error),
-      action: OutlinedButton.icon(onPressed: onRetry, icon: const QjIcon(QjIcons.refresh, size: 16), label: const Text('Try again')),
+      action: OutlinedButton.icon(onPressed: onRetry, icon: const QjIcon(QjIcons.refresh, size: 16), label: Text(context.l10n.commonTryAgain)),
     );
   }
 }

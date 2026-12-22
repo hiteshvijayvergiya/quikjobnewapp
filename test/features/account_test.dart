@@ -19,6 +19,7 @@ import 'package:quikjob/features/account/rewards_repository.dart';
 import 'package:quikjob/features/account/rewards_screen.dart';
 import 'package:quikjob/features/account/sessions_screen.dart';
 import 'package:quikjob/features/auth/session.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -64,6 +65,7 @@ Future<ProviderContainer> _signedIn(Routes routes) async {
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

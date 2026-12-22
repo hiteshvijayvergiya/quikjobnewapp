@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 
 /// The website: general.site_url from the public settings, else the build's SITE_URL.
@@ -26,10 +27,11 @@ Uri? sitePageUri(String siteUrl, List<String> segments, {Map<String, String>? qu
 /// /auth/handoff with a one-time code (scores and coins then land on their account). Any failure opens the page as is.
 Future<void> openSitePage(BuildContext context, WidgetRef ref, List<String> segments, {Map<String, String>? query}) async {
   final siteUrl = ref.read(siteUrlProvider);
+  final failed = context.l10n.toolsCouldNotOpenPage;
   final uri = sitePageUri(siteUrl, segments, query: query);
   final target = uri == null ? null : await _signedIn(ref, siteUrl, uri) ?? uri;
   final opened = target != null && await launchUrl(target, mode: LaunchMode.inAppBrowserView).catchError((Object _) => false);
-  if (!opened && context.mounted) showMessage(context, 'Could not open this page. Try again.');
+  if (!opened && context.mounted) showMessage(context, failed);
 }
 
 /// `<site>/auth/handoff?code=…&next=<page path>`, or null for guests and when the API says no.

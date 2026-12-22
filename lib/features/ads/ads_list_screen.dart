@@ -8,6 +8,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../onboarding/home_city.dart';
 import 'ad_card.dart';
 import 'ads_repository.dart';
@@ -82,7 +83,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     final city = ref.watch(homeCityProvider);
     final c = context.qj;
     final verticals = enums.options(Enums.vertical).where((o) => !_notAds.contains(o.value)).toList();
-    final title = _query.vertical == null ? 'Buy, sell and rent' : enums.label(Enums.vertical, _query.vertical);
+    final title = _query.vertical == null ? context.l10n.adsBuySellRent : enums.label(Enums.vertical, _query.vertical);
 
     Widget chip(String label, bool on, VoidCallback onTap, {String? icon}) => Padding(
       padding: const EdgeInsets.only(right: 8),
@@ -105,10 +106,10 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
             textInputAction: TextInputAction.search,
             onSubmitted: (v) => _set(q: v),
             decoration: InputDecoration(
-              hintText: 'Search cars, phones, flats…',
+              hintText: context.l10n.adsSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
               suffixIcon: IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.adsClearSearch,
                 onPressed: () {
                   _search.clear();
                   _set(q: '');
@@ -140,7 +141,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
           child: Row(
             children: [
-              Expanded(child: Text(_total == null ? '' : '$_total ${_total == 1 ? 'ad' : 'ads'}', style: context.text.titleMedium)),
+              Expanded(child: Text(_total == null ? '' : context.l10n.adsCount(_total!), style: context.text.titleMedium)),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
@@ -156,7 +157,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
       appBar: AppBar(
         title: Text(title),
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
@@ -171,7 +172,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           return res;
         },
         itemBuilder: (context, ad) => AdRowTile(ad),
-        empty: const EmptyState(icon: QjIcons.search, title: 'No ads match', message: 'Try another search or fewer filters.'),
+        empty: EmptyState(icon: QjIcons.search, title: context.l10n.adsNoMatch, message: context.l10n.adsNoMatchBody),
       ),
     );
   }

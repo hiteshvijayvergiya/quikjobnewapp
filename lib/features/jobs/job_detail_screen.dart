@@ -11,6 +11,7 @@ import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import 'job_card.dart';
 import 'jobs_repository.dart';
@@ -26,7 +27,7 @@ class JobDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/jobs'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
@@ -47,15 +48,16 @@ class _Body extends ConsumerWidget {
     final j = d.card;
     final c = context.qj;
     final salary = salaryText(j.salary, enums);
+    final l10n = context.l10n;
     final facts = <(String, String, String)>[
-      if (j.place.isNotEmpty) (QjIcons.pin, 'Location', [j.place, d.region].whereType<String>().join(', ')),
-      if (j.employmentType != null) (QjIcons.brief, 'Job type', enums.label(Enums.employmentType, j.employmentType)),
-      if (j.workMode != null) (QjIcons.building, 'Work mode', enums.label(Enums.workMode, j.workMode)),
+      if (j.place.isNotEmpty) (QjIcons.pin, l10n.jobsLocation, [j.place, d.region].whereType<String>().join(', ')),
+      if (j.employmentType != null) (QjIcons.brief, l10n.jobsJobType, enums.label(Enums.employmentType, j.employmentType)),
+      if (j.workMode != null) (QjIcons.building, l10n.jobsWorkMode, enums.label(Enums.workMode, j.workMode)),
       if (Fmt.experience(j.experienceMin, j.experienceMax).isNotEmpty)
-        (QjIcons.award, 'Experience', Fmt.experience(j.experienceMin, j.experienceMax)),
-      if (d.education != null) (QjIcons.grad, 'Education', enums.label(Enums.education, d.education)),
-      if (d.openings != null) (QjIcons.users, 'Openings', '${d.openings}'),
-      if (j.hiringType != null && j.hiringType != 'regular') (QjIcons.cal, 'Hiring', enums.label(Enums.hiringType, j.hiringType)),
+        (QjIcons.award, l10n.jobsExperience, Fmt.experience(j.experienceMin, j.experienceMax)),
+      if (d.education != null) (QjIcons.grad, l10n.jobsEducation, enums.label(Enums.education, d.education)),
+      if (d.openings != null) (QjIcons.users, l10n.jobsOpenings, '${d.openings}'),
+      if (j.hiringType != null && j.hiringType != 'regular') (QjIcons.cal, l10n.jobsHiring, enums.label(Enums.hiringType, j.hiringType)),
     ];
 
     return ListView(
@@ -75,7 +77,7 @@ class _Body extends ConsumerWidget {
                   Row(
                     children: [
                       Flexible(child: Text(j.companyName, style: context.text.bodyMedium)),
-                      if (j.companyVerified) ...[const SizedBox(width: 6), const Tag('Verified', icon: QjIcons.shield, tone: TagTone.good)],
+                      if (j.companyVerified) ...[const SizedBox(width: 6), Tag(l10n.commonVerified, icon: QjIcons.shield, tone: TagTone.good)],
                     ],
                   ),
                 ],
@@ -89,13 +91,10 @@ class _Body extends ConsumerWidget {
         ],
         const SizedBox(height: 6),
         Text(
-          [Fmt.ago(j.publishedAt), if (j.appliesCount > 0) '${j.appliesCount} applied'].where((s) => s.isNotEmpty).join(' · '),
+          [Fmt.ago(j.publishedAt), if (j.appliesCount > 0) l10n.jobsAppliedCount(j.appliesCount)].where((s) => s.isNotEmpty).join(' · '),
           style: context.text.bodySmall,
         ),
-        if (j.closed || !d.applyOpen) ...[
-          const SizedBox(height: 12),
-          const Tag('No longer taking applications', icon: QjIcons.clock, tone: TagTone.warn),
-        ],
+        if (j.closed || !d.applyOpen) ...[const SizedBox(height: 12), Tag(l10n.jobsNoLongerTaking, icon: QjIcons.clock, tone: TagTone.warn)],
         const SizedBox(height: 16),
         Card(
           child: Padding(
@@ -114,15 +113,19 @@ class _Body extends ConsumerWidget {
           ),
         ),
         if (j.skills.isNotEmpty) ...[
-          const _Heading('Skills'),
+          _Heading(l10n.jobsSkills),
           Wrap(spacing: 8, runSpacing: 8, children: [for (final s in j.skills) Tag(s, tone: TagTone.brand)]),
         ],
-        const _Heading('About the job'),
+        _Heading(l10n.jobsAboutJob),
         Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
-        for (final (title, text) in [('Requirements', d.requirements), ('Responsibilities', d.responsibilities), ('Benefits', d.benefits)])
+        for (final (title, text) in [
+          (l10n.jobsRequirements, d.requirements),
+          (l10n.jobsResponsibilities, d.responsibilities),
+          (l10n.jobsBenefits, d.benefits),
+        ])
           if (text != null && text.trim().isNotEmpty) ...[_Heading(title), Text(text, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
         if (d.related.isNotEmpty) ...[
-          const _Heading('Similar jobs'),
+          _Heading(l10n.jobsSimilarJobs),
           for (final r in d.related) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(r)),
         ],
       ],
@@ -172,7 +175,7 @@ class _ApplyBarState extends ConsumerState<_ApplyBar> {
       if (!current) {
         ref.read(trackerProvider).track('save', {'subject': 'job', 'id': j.id, 'vertical': 'jobs', 'category': j.categorySlug, 'city': j.citySlug});
       }
-      if (mounted) showMessage(context, !current ? 'Job saved' : 'Removed from saved');
+      if (mounted) showMessage(context, !current ? context.l10n.jobsSaved : context.l10n.jobsRemovedFromSaved);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _saved = current);
@@ -201,7 +204,7 @@ class _ApplyBarState extends ConsumerState<_ApplyBar> {
             children: [
               if (canSave) ...[
                 IconButton.outlined(
-                  tooltip: saved ? 'Remove from saved' : 'Save job',
+                  tooltip: saved ? context.l10n.jobsRemoveFromSaved : context.l10n.jobsSaveJob,
                   isSelected: saved,
                   onPressed: () => _toggleSave(saved),
                   icon: QjIcon(QjIcons.bookmark, size: 20, color: saved ? c.cobalt : c.ink2),
@@ -211,7 +214,7 @@ class _ApplyBarState extends ConsumerState<_ApplyBar> {
               Expanded(
                 child: FilledButton(
                   onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
-                  child: Text(open ? 'Apply now' : 'Applications closed'),
+                  child: Text(open ? context.l10n.jobsApplyNow : context.l10n.jobsApplicationsClosed),
                 ),
               ),
             ],

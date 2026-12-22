@@ -9,11 +9,12 @@ import '../../core/ui/icons.g.dart' show qjIconMarkup;
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'local_jobs_repository.dart';
 
 /// "₹15,000–18,000 · Per month", or "Pay on discussion" when the poster gave no amount.
 String payText(LocalJobPay p, EnumRegistry enums) =>
-    p.min == null ? 'Pay on discussion' : '${Fmt.range(p.min, p.max, p.currency)} · ${enums.label(Enums.localJobPayPeriod, p.period)}';
+    p.min == null ? appL10n.ljPayOnDiscussion : '${Fmt.range(p.min, p.max, p.currency)} · ${enums.label(Enums.localJobPayPeriod, p.period)}';
 
 /// The category's icon from the catalog when the app has it, else a neutral one (as catIcon on the web).
 String categoryIcon(String? icon) => icon != null && qjIconMarkup.containsKey(icon) ? icon : QjIcons.hand;
@@ -83,7 +84,7 @@ class LocalJobCardTile extends ConsumerWidget {
                               ),
                               if (job.verifiedPoster) ...[
                                 const SizedBox(width: 4),
-                                QjIcon(QjIcons.checkCircle, size: 14, color: c.mint, semanticLabel: 'Verified number'),
+                                QjIcon(QjIcons.checkCircle, size: 14, color: c.mint, semanticLabel: context.l10n.ljVerifiedNumber),
                               ],
                             ],
                           ),
@@ -111,7 +112,7 @@ class LocalJobCardTile extends ConsumerWidget {
                   runSpacing: 6,
                   children: [
                     Tag(enums.label(Enums.localJobPostType, job.postType), tone: job.seeking ? TagTone.warn : TagTone.brand),
-                    if (job.urgent && job.live) const Tag('Urgent', icon: QjIcons.zap, tone: TagTone.warn),
+                    if (job.urgent && job.live) Tag(context.l10n.ljUrgent, icon: QjIcons.zap, tone: TagTone.warn),
                     for (final s in job.shifts.take(2)) Tag(enums.label(Enums.localJobShift, s)),
                   ],
                 ),

@@ -11,6 +11,7 @@ import '../../core/config/enums.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../media/media_repository.dart';
 import 'chat_format.dart';
 import 'chat_models.dart';
@@ -23,8 +24,8 @@ String chatError(Object e) {
   final field = e.fieldErrors.values.where((l) => l.isNotEmpty).firstOrNull?.first;
   if (field != null) return field;
   return switch (e.code) {
-    ApiErrorCode.unauthenticated => 'Your sign-in has ended. Log in again to keep chatting.',
-    ApiErrorCode.notFound => 'This is no longer available. Pull down to see the latest.',
+    ApiErrorCode.unauthenticated => appL10n.chatSignInEnded,
+    ApiErrorCode.notFound => appL10n.chatNoLongerAvailable,
     _ => e.formMessage,
   };
 }
@@ -104,7 +105,7 @@ class MessageRow extends ConsumerWidget {
               ChatFileTile(media: media, enabled: m.pending == null),
             if (m.deleted)
               Text(
-                'This message was deleted',
+                context.l10n.chatMessageDeleted,
                 style: context.text.bodyMedium?.copyWith(fontStyle: FontStyle.italic, color: q.ink3),
               )
             else if (m.text != null)
@@ -140,8 +141,9 @@ class MessageRow extends ConsumerWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        'Be careful: this message has ${m.riskFlags.map((f) => enums.label(Enums.chatRiskFlag, f).toLowerCase()).join(' and ')}. '
-                        'Keep the chat here, never pay in advance and never share an OTP.',
+                        context.l10n.chatRiskWarning(
+                          m.riskFlags.map((f) => enums.label(Enums.chatRiskFlag, f).toLowerCase()).join(context.l10n.chatAnd),
+                        ),
                         style: context.text.bodySmall?.copyWith(color: q.rose),
                       ),
                     ),
@@ -169,23 +171,28 @@ class _Meta extends StatelessWidget {
         style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 32), foregroundColor: q.rose),
         onPressed: () => onRetry(m),
         icon: QjIcon(QjIcons.alert, size: 14, color: q.rose),
-        label: const Text('Not sent · Tap to retry'),
+        label: Text(context.l10n.chatNotSent),
       );
     }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (m.editedAt != null && !m.deleted) Text('Edited · ', style: context.text.bodySmall),
+        if (m.editedAt != null && !m.deleted) Text(context.l10n.chatEdited, style: context.text.bodySmall),
         Text(ChatFmt.time(m.createdAt), style: context.text.bodySmall),
         if (mine) ...[
           const SizedBox(width: 4),
           if (m.pending == Pending.sending)
             Semantics(
-              label: 'Sending',
+              label: context.l10n.chatSending,
               child: const SizedBox.square(dimension: 12, child: CircularProgressIndicator(strokeWidth: 1.5)),
             )
           else
-            QjIcon(read ? QjIcons.check2 : QjIcons.check, size: 14, color: read ? q.cobalt : q.ink3, semanticLabel: read ? 'Read' : 'Sent'),
+            QjIcon(
+              read ? QjIcons.check2 : QjIcons.check,
+              size: 14,
+              color: read ? q.cobalt : q.ink3,
+              semanticLabel: read ? context.l10n.chatRead : context.l10n.chatSent,
+            ),
         ],
       ],
     );
@@ -208,7 +215,9 @@ class _OfferCard extends ConsumerWidget {
     final status = enums.label(Enums.chatOfferStatus, o.status);
     return Semantics(
       container: true,
-      label: '${mine ? 'Your offer' : 'Offer from $otherFirst'}: ${ChatFmt.offerAmount(o)}, $status',
+      label: mine
+          ? context.l10n.chatYourOfferSem(ChatFmt.offerAmount(o), status)
+          : context.l10n.chatOfferFromSem(otherFirst, ChatFmt.offerAmount(o), status),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -225,10 +234,12 @@ class _OfferCard extends ConsumerWidget {
                 children: [
                   QjIcon(QjIcons.tag, size: 14, color: q.cobalt),
                   const SizedBox(width: 6),
-                  Text(
-                    '${o.parentId != null ? 'Counter offer' : 'Offer'} ${mine ? 'from you' : 'from $otherFirst'}',
-                    style: context.text.labelMedium,
-                  ),
+                  Text(switch ((o.parentId != null, mine)) {
+                    (true, true) => context.l10n.chatCounterFromYou,
+                    (true, false) => context.l10n.chatCounterFrom(otherFirst),
+                    (false, true) => context.l10n.chatOfferFromYou,
+                    (false, false) => context.l10n.chatOfferFrom(otherFirst),
+                  }, style: context.text.labelMedium),
                 ],
               ),
             ),
@@ -249,7 +260,7 @@ class _OfferCard extends ConsumerWidget {
             ),
             if (o.status == 'open' && o.expiresAt != null) ...[
               const SizedBox(height: 4),
-              Text('Open until ${ChatFmt.time(o.expiresAt!)}, ${ChatFmt.day(o.expiresAt!)}', style: context.text.bodySmall),
+              Text(context.l10n.chatOpenUntil(ChatFmt.time(o.expiresAt!), ChatFmt.day(o.expiresAt!)), style: context.text.bodySmall),
             ],
             if (steps.isNotEmpty) ...[
               const SizedBox(height: 8),
@@ -287,7 +298,7 @@ class ChatPhoto extends ConsumerWidget {
     final q = context.qj;
     return Semantics(
       button: bytes != null,
-      label: 'Photo ${media.fileName}',
+      label: context.l10n.chatPhotoSem(media.fileName),
       child: GestureDetector(
         onTap: bytes == null ? null : () => _view(context, bytes),
         child: ClipRRect(
@@ -322,12 +333,12 @@ class ChatPhoto extends ConsumerWidget {
                 child: Row(
                   children: [
                     IconButton(
-                      tooltip: 'Save photo',
+                      tooltip: context.l10n.chatSavePhoto,
                       onPressed: () => saveChatFile(ctx, media, bytes),
                       icon: const QjIcon(QjIcons.download, size: 22, color: Colors.white),
                     ),
                     IconButton(
-                      tooltip: 'Close',
+                      tooltip: context.l10n.commonClose,
                       onPressed: () => Navigator.pop(ctx),
                       icon: const QjIcon(QjIcons.x, size: 22, color: Colors.white),
                     ),
@@ -347,14 +358,14 @@ class _Broken extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: QjIcon(QjIcons.img, size: 24, color: context.qj.ink3, semanticLabel: 'The photo could not be loaded'),
+    child: QjIcon(QjIcons.img, size: 24, color: context.qj.ink3, semanticLabel: context.l10n.chatPhotoFailed),
   );
 }
 
 /// Lets the person save a chat file where they choose. Files are never opened inside the app.
 Future<void> saveChatFile(BuildContext context, ChatMedia media, Uint8List bytes) async {
   final saved = await FilePicker.saveFile(fileName: media.fileName, bytes: bytes, mimeType: media.mime);
-  if (saved != null && context.mounted) showMessage(context, 'Saved ${media.fileName}');
+  if (saved != null && context.mounted) showMessage(context, context.l10n.chatSavedFile(media.fileName));
 }
 
 /// Any other file: its name and size; a tap downloads it through the API and offers to save it.
@@ -387,7 +398,7 @@ class _ChatFileTileState extends ConsumerState<ChatFileTile> {
     final m = widget.media;
     return Semantics(
       button: widget.enabled,
-      label: 'Download ${m.fileName}, ${ChatFmt.size(m.size)}',
+      label: context.l10n.chatDownloadSem(m.fileName, ChatFmt.size(m.size)),
       excludeSemantics: true,
       child: InkWell(
         onTap: widget.enabled && !_busy ? _download : null,
@@ -445,7 +456,7 @@ class _OfferSheetState extends State<OfferSheet> {
   String get _bounds {
     final r = widget.rules;
     if (r.min == null || r.max == null) return '';
-    return 'Between ${ChatFmt.offerAmount(_offer(r.min!))} and ${ChatFmt.offerAmount(_offer(r.max!))}.';
+    return context.l10n.chatOfferBounds(ChatFmt.offerAmount(_offer(r.min!)), ChatFmt.offerAmount(_offer(r.max!)));
   }
 
   ChatOffer _offer(num amount) =>
@@ -454,7 +465,7 @@ class _OfferSheetState extends State<OfferSheet> {
   Future<void> _submit() async {
     final amount = int.tryParse(_amount.text.trim());
     final r = widget.rules;
-    if (amount == null || amount <= 0) return setState(() => _error = 'Enter an amount.');
+    if (amount == null || amount <= 0) return setState(() => _error = context.l10n.chatEnterAmount);
     if ((r.min != null && amount < r.min!) || (r.max != null && amount > r.max!)) return setState(() => _error = _bounds);
     setState(() {
       _busy = true;
@@ -480,12 +491,13 @@ class _OfferSheetState extends State<OfferSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(header: true, child: Text(counter != null ? 'Send a counter offer' : 'Make an offer', style: context.text.titleLarge)),
+          Semantics(
+            header: true,
+            child: Text(counter != null ? context.l10n.chatCounterTitle : context.l10n.chatMakeOfferTitle, style: context.text.titleLarge),
+          ),
           const SizedBox(height: 6),
           Text(
-            counter != null
-                ? 'They offered ${ChatFmt.offerAmount(counter)}. What would you accept?'
-                : 'The seller can accept, decline or counter it.',
+            counter != null ? context.l10n.chatTheyOffered(ChatFmt.offerAmount(counter)) : context.l10n.chatOfferIntro,
             style: context.text.bodyMedium,
           ),
           const SizedBox(height: 16),
@@ -495,15 +507,20 @@ class _OfferSheetState extends State<OfferSheet> {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
-              labelText: 'Your offer (${widget.currency})',
+              labelText: context.l10n.chatYourOfferLabel(widget.currency),
               errorText: _error,
-              helperText: '$_bounds ${left == 1 ? 'This is your last offer in this chat.' : '$left offers left in this chat.'}'.trim(),
+              helperText: '$_bounds ${context.l10n.chatOffersLeft(left)}'.trim(),
               helperMaxLines: 2,
             ),
             onSubmitted: (_) => _submit(),
           ),
           const SizedBox(height: 16),
-          BusyButton(label: counter != null ? 'Send counter offer' : 'Send offer', busyLabel: 'Sending', busy: _busy, onPressed: _submit),
+          BusyButton(
+            label: counter != null ? context.l10n.chatSendCounter : context.l10n.chatSendOffer,
+            busyLabel: context.l10n.chatSending,
+            busy: _busy,
+            onPressed: _submit,
+          ),
         ],
       ),
     );
@@ -533,8 +550,8 @@ class _ReportChatSheetState extends ConsumerState<ReportChatSheet> {
   }
 
   Future<void> _send() async {
-    if (_reason == null) return setState(() => _error = 'Pick a reason.');
-    if (_reason == 'other' && _note.text.trim().isEmpty) return setState(() => _noteError = 'Tell us what is wrong.');
+    if (_reason == null) return setState(() => _error = context.l10n.chatPickReason);
+    if (_reason == 'other' && _note.text.trim().isEmpty) return setState(() => _noteError = context.l10n.chatTellWrong);
     setState(() {
       _busy = true;
       _error = _noteError = null;
@@ -563,9 +580,9 @@ class _ReportChatSheetState extends ConsumerState<ReportChatSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Semantics(header: true, child: Text('Report this chat', style: context.text.titleLarge)),
+            Semantics(header: true, child: Text(context.l10n.chatReportTitle, style: context.text.titleLarge)),
             const SizedBox(height: 6),
-            Text('${widget.otherFirst} is not told who reported. Our team reads reported chats.', style: context.text.bodyMedium),
+            Text(context.l10n.chatReportIntro(widget.otherFirst), style: context.text.bodyMedium),
             const SizedBox(height: 12),
             FormErrorBanner(_error),
             RadioGroup<String>(
@@ -586,10 +603,13 @@ class _ReportChatSheetState extends ConsumerState<ReportChatSheet> {
               maxLength: 500,
               minLines: 2,
               maxLines: 4,
-              decoration: InputDecoration(labelText: _reason == 'other' ? 'What is wrong?' : 'Anything else (optional)', errorText: _noteError),
+              decoration: InputDecoration(
+                labelText: _reason == 'other' ? context.l10n.chatWhatWrong : context.l10n.chatAnythingElse,
+                errorText: _noteError,
+              ),
             ),
             const SizedBox(height: 12),
-            BusyButton(label: 'Send report', busyLabel: 'Sending', busy: _busy, onPressed: _send),
+            BusyButton(label: context.l10n.chatSendReport, busyLabel: context.l10n.chatSending, busy: _busy, onPressed: _send),
           ],
         ),
       ),

@@ -7,6 +7,7 @@ import '../../core/api/api_error.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
 import 'session.dart';
 
@@ -43,7 +44,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     try {
       final restored = await ref.read(sessionProvider.notifier).login(identifier: _identifier.text, password: _password.text);
       if (!mounted) return;
-      if (restored) showMessage(context, 'Welcome back. Your account is active again. The deletion was cancelled.');
+      if (restored) showMessage(context, context.l10n.authRestored);
       context.go(safeNext(widget.from));
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
@@ -61,7 +62,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return AuthScaffold(
       children: [
-        AuthHeading('Welcome back', 'Log in to apply for jobs, hire staff, chat with buyers and post free ads.'),
+        AuthHeading(context.l10n.authWelcomeBack, context.l10n.authLoginPitch),
         if (widget.from != null) ...[
           Container(
             padding: const EdgeInsets.all(12),
@@ -71,7 +72,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               children: [
                 QjIcon(QjIcons.lock, size: 18, color: context.qj.ink),
                 const SizedBox(width: 10),
-                const Expanded(child: Text('Sign in to continue')),
+                Expanded(child: Text(context.l10n.authSignInToContinue)),
               ],
             ),
           ),
@@ -89,8 +90,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   textInputAction: TextInputAction.next,
                   validator: v.identifier,
                   decoration: InputDecoration(
-                    labelText: 'Email or mobile number',
-                    hintText: 'you@example.com or $example',
+                    labelText: context.l10n.authIdentifierLabel,
+                    hintText: context.l10n.authIdentifierHint(example),
                     errorText: _error?.fieldError('identifier'),
                     prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.user, size: 18)),
                   ),
@@ -98,7 +99,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: 16),
                 PasswordField(
                   controller: _password,
-                  label: 'Password',
+                  label: context.l10n.accountPassword,
                   validator: v.loginPassword,
                   errorText: _error?.fieldError('password'),
                   onSubmitted: _submit,
@@ -109,24 +110,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
         Align(
           alignment: Alignment.centerRight,
-          child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: const Text('Forgot password?')),
+          child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: Text(context.l10n.authForgotLink)),
         ),
         const SizedBox(height: 8),
-        BusyButton(label: 'Log in', busyLabel: 'Logging in', busy: _busy, onPressed: _submit),
+        BusyButton(label: context.l10n.commonLogIn, busyLabel: context.l10n.authLoggingIn, busy: _busy, onPressed: _submit),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () => context.push(Uri(path: '/auth/login/otp', queryParameters: {'from': ?widget.from}).toString()),
           icon: const QjIcon(QjIcons.phone, size: 18),
-          label: const Text('Log in with OTP instead'),
+          label: Text(context.l10n.authLoginWithOtp),
         ),
         const SizedBox(height: 20),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('New here?', style: context.text.bodyMedium),
+            Text(context.l10n.authNewHere, style: context.text.bodyMedium),
             TextButton(
               onPressed: () => context.pushReplacement(Uri(path: '/auth/register', queryParameters: {'from': ?widget.from}).toString()),
-              child: const Text('Create a free account'),
+              child: Text(context.l10n.authCreateFreeAccount),
             ),
           ],
         ),

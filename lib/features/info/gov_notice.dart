@@ -8,6 +8,7 @@ import '../../core/json.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// The official source the API sends as `govSource` on blog posts and games (GovSource in shared).
 class GovSource {
@@ -25,8 +26,9 @@ class GovSource {
 
 /// Opens an official site in the phone's browser.
 Future<void> openOfficial(BuildContext context, String url) async {
+  final failed = context.l10n.infoCouldNotOpen(url);
   final opened = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication).catchError((Object _) => false);
-  if (!opened && context.mounted) showMessage(context, 'Could not open $url');
+  if (!opened && context.mounted) showMessage(context, failed);
 }
 
 /// "Not a government entity" note with the official source, next to government information (Google Play Misleading
@@ -41,7 +43,7 @@ class GovNotice extends ConsumerWidget {
     final site = ref.watch(settingsProvider).siteName;
     return Semantics(
       container: true,
-      label: 'Official source',
+      label: context.l10n.infoOfficialSource,
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(color: c.cobalt50, borderRadius: BorderRadius.circular(QjRadius.md)),
@@ -54,20 +56,16 @@ class GovNotice extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '$site is a private platform and does not represent any government entity. '
-                    'This information is for general guidance; check the official source for the latest rules.',
-                    style: context.text.bodySmall,
-                  ),
+                  Text(context.l10n.infoGovNotice(site), style: context.text.bodySmall),
                   TextButton(
                     style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
                     onPressed: () => openOfficial(context, source.url),
-                    child: Text('Official source: ${source.name} (${source.host})', textAlign: TextAlign.start),
+                    child: Text(context.l10n.infoOfficialSourceLink(source.name, source.host), textAlign: TextAlign.start),
                   ),
                   TextButton(
                     style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
                     onPressed: () => context.push('/disclaimer'),
-                    child: const Text('Disclaimer and all official sources'),
+                    child: Text(context.l10n.infoDisclaimerAllSources),
                   ),
                 ],
               ),

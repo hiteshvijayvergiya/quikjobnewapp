@@ -14,13 +14,14 @@ import '../auth/auth_widgets.dart';
 import '../auth/session.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
+import '../../l10n/l10n.dart';
 import 'password_screen.dart' show currentPasswordError;
 
 /// The word typed to confirm (DELETE_CONFIRM_WORD in shared/src/schemas/account.ts; not served by the API).
 const deleteConfirmWord = 'DELETE';
 
 /// accountDeleteSchema's confirm check, with its words.
-String? deleteConfirmError(String? v) => (v ?? '').trim() == deleteConfirmWord ? null : 'Type $deleteConfirmWord to confirm.';
+String? deleteConfirmError(String? v) => (v ?? '').trim() == deleteConfirmWord ? null : appL10n.accDeleteTypeToConfirmErr(deleteConfirmWord);
 
 /// /account/delete: the in-app deletion that /account-deletion on the website describes, with the undo window from
 /// accounts.delete_grace_days (web DeleteForm). The session ends with it.
@@ -29,7 +30,7 @@ class DeleteAccountScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => AccountPage(
-    title: 'Delete account',
+    title: context.l10n.accountDelete,
     body: KeepData(
       value: ref.watch(profileProvider),
       onRetry: () => ref.invalidate(profileProvider),
@@ -60,17 +61,15 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
     super.dispose();
   }
 
-  String _days(int n) => n == 1 ? '1 day' : '$n days';
-
   Future<void> _submit() async {
     setState(() => _error = null);
     if (!_form.currentState!.validate()) return;
     final grace = ref.read(settingsProvider).deleteGraceDays;
     final ok = await confirmAction(
       context,
-      title: 'Delete your account for good?',
-      text: 'You are logged out on every device. Log in within ${_days(grace)} to cancel. After that it can\'t be undone.',
-      ok: 'Delete my account',
+      title: context.l10n.accDeleteForGoodQ,
+      text: context.l10n.accDeleteConfirmText(grace),
+      ok: context.l10n.accDeleteMyAccount,
       danger: true,
     );
     if (!ok || !mounted) return;
@@ -93,12 +92,9 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         icon: QjIcon(QjIcons.trash, size: 28, color: context.qj.rose),
-        title: const Text('Your account is scheduled for deletion'),
-        content: Text(
-          'You are logged out everywhere and your profile and posts are hidden. Changed your mind? '
-          'Log in before ${deleteAfter == null ? 'the end of the undo window' : Fmt.date(deleteAfter)} and it is cancelled.',
-        ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Go to the home page'))],
+        title: Text(context.l10n.accDeleteScheduled),
+        content: Text(context.l10n.accDeleteScheduledBody(deleteAfter == null ? context.l10n.accDeleteUndoWindowEnd : Fmt.date(deleteAfter))),
+        actions: [FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.accGoToHomePage))],
       ),
     );
     await ref.read(sessionProvider.notifier).expired();
@@ -131,12 +127,12 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
             onPressed: () =>
                 launchUrl(Uri.parse('${siteUrl.replaceFirst(RegExp(r'/$'), '')}/account-deletion'), mode: LaunchMode.externalApplication),
             icon: const QjIcon(QjIcons.ext, size: 16),
-            label: const Text('Read what is deleted and what is kept'),
+            label: Text(context.l10n.accDeleteReadWhat),
           ),
         ),
         const SizedBox(height: 8),
         SettingsSection(
-          title: 'Delete your account for good',
+          title: context.l10n.accDeleteForGood,
           icon: QjIcons.alert,
           danger: true,
           children: [
@@ -146,14 +142,14 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   FormErrorBanner(top),
-                  bullet('Your profile, ads and local job posts are hidden at once, and you are logged out on every device.'),
-                  bullet('Log in within ${_days(grace)} to cancel. After that it can\'t be undone.'),
-                  bullet('Paid plans are not refunded.'),
+                  bullet(context.l10n.accDeleteBullet1),
+                  bullet(context.l10n.accDeleteBullet2(grace)),
+                  bullet(context.l10n.accDeleteBullet3),
                   const SizedBox(height: 12),
                   if (widget.hasPassword) ...[
                     PasswordField(
                       controller: _password,
-                      label: 'Your password',
+                      label: context.l10n.accYourPassword,
                       validator: (s) => currentPasswordError(s, ref.read(settingsProvider).passwordMax),
                       errorText: _error?.fieldError('password'),
                     ),
@@ -167,7 +163,10 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
                     inputFormatters: [LengthLimitingTextInputFormatter(20)],
                     validator: deleteConfirmError,
                     onFieldSubmitted: (_) => _submit(),
-                    decoration: InputDecoration(labelText: 'Type $deleteConfirmWord to confirm', errorText: _error?.fieldError('confirm')),
+                    decoration: InputDecoration(
+                      labelText: context.l10n.accDeleteTypeToConfirm(deleteConfirmWord),
+                      errorText: _error?.fieldError('confirm'),
+                    ),
                   ),
                   const SizedBox(height: 20),
                   SizedBox(
@@ -178,11 +177,14 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
                       icon: _busy
                           ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                           : const QjIcon(QjIcons.trash, size: 16, color: Colors.white),
-                      label: const Text('Delete my account'),
+                      label: Text(context.l10n.accDeleteMyAccount),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  TextButton(onPressed: _busy ? null : () => context.canPop() ? context.pop() : context.go('/account'), child: const Text('Cancel')),
+                  TextButton(
+                    onPressed: _busy ? null : () => context.canPop() ? context.pop() : context.go('/account'),
+                    child: Text(context.l10n.commonCancel),
+                  ),
                 ],
               ),
             ),

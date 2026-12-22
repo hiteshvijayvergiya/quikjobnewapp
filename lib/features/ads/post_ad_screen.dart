@@ -14,6 +14,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../core/validation/attributes.dart';
+import '../../l10n/l10n.dart';
 import '../local_jobs/local_job_form_parts.dart';
 import '../local_jobs/my_local_jobs_repository.dart';
 import '../media/media_repository.dart';
@@ -22,12 +23,12 @@ import 'my_ads_repository.dart';
 import 'post_ad_rules.dart';
 
 /// Stepper name and the step's heading, as STEP_TEXT on the web.
-const _stepText = {
-  AdStep.category: ('Category', 'What are you posting?'),
-  AdStep.details: ('Details', 'Describe what you are selling'),
-  AdStep.photos: ('Photos', 'Add photos'),
-  AdStep.price: ('Price & place', 'Set a price and place'),
-  AdStep.review: ('Review', 'Check your ad'),
+(String, String) _stepText(AdStep step, AppLocalizations t) => switch (step) {
+  AdStep.category => (t.adsStepCategory, t.adsStepCategoryHead),
+  AdStep.details => (t.adsStepDetails, t.adsStepDetailsHead),
+  AdStep.photos => (t.adsStepPhotos, t.adsAddPhotos),
+  AdStep.price => (t.adsStepPrice, t.adsStepPriceHead),
+  AdStep.review => (t.adsStepReview, t.adsStepReviewHead),
 };
 
 /// Post an ad (web `/post`, the bottom bar's Post tab), or edit one (web `/my-ads/<id>/edit`): category, details
@@ -54,7 +55,7 @@ class PostAdScreen extends ConsumerWidget {
     };
     if (value case AsyncData(value: (final t, final ad))) return _Form(trees: t, ad: ad, initialVertical: initialVertical);
     return Scaffold(
-      appBar: AppBar(title: Text(id == null ? 'Post a free ad' : 'Edit your ad')),
+      appBar: AppBar(title: Text(id == null ? context.l10n.adsPostFree : context.l10n.adsEditYourAd)),
       body: AsyncBody(
         value: value,
         onRetry: () {
@@ -177,9 +178,7 @@ class _FormState extends ConsumerState<_Form> {
     };
     if (_v.categoryId != null && _fields == null && steps.contains(AdStep.details)) {
       final failed = ref.read(localJobFieldsProvider(_v.categoryId!)).hasError;
-      out[formErrorKey] = failed
-          ? 'The fields for this category could not be loaded. Check your connection and try again.'
-          : 'Loading the fields for this category…';
+      out[formErrorKey] = failed ? appL10n.adsFieldsFailed : appL10n.adsFieldsLoading;
     }
     return out;
   }
@@ -298,22 +297,22 @@ class _FormState extends ConsumerState<_Form> {
     try {
       files = await ref.read(pickFilesProvider)(exts);
     } on Exception {
-      return setState(() => _photoProblem = 'Could not open your photos. Try again.');
+      return setState(() => _photoProblem = context.l10n.adsPhotosOpenFailed);
     }
     if (!mounted || files.isEmpty) return;
     final room = max - _v.photos.length;
-    String? problem = files.length > room ? 'An ad takes up to $max photos.' : null;
+    String? problem = files.length > room ? context.l10n.adsPhotosUpTo(max) : null;
     for (final f in files.take(room < 0 ? 0 : room)) {
       final dot = f.name.lastIndexOf('.');
       final ext = dot < 0 ? '' : f.name.substring(dot + 1).toLowerCase();
       final mime = mimeFor(f.name);
       final size = f.size ?? 0;
       if (!exts.contains(ext) || mime == null) {
-        problem = '${f.name}: use a ${s.imageTypes.join(', ')} photo.';
+        problem = context.l10n.adsPhotoWrongType(f.name, s.imageTypes.join(', '));
         continue;
       }
       if (size > s.imageMaxMb * 1024 * 1024) {
-        problem = '${f.name}: a photo can be at most ${s.imageMaxMb} MB.';
+        problem = context.l10n.adsPhotoTooBig(f.name, s.imageMaxMb);
         continue;
       }
       unawaited(_upload(f, mime));
@@ -331,7 +330,7 @@ class _FormState extends ConsumerState<_Form> {
 
     try {
       final Uint8List bytes = await f.read();
-      if (bytes.isEmpty) throw const ApiException(ApiErrorCode.validation, 'The file is empty.');
+      if (bytes.isEmpty) throw ApiException(ApiErrorCode.validation, appL10n.adsFileEmpty);
       update(() => item.bytes = bytes);
       final id = await ref
           .read(mediaRepositoryProvider)
@@ -362,7 +361,7 @@ class _FormState extends ConsumerState<_Form> {
       list.insert(to, list.removeAt(from));
       _v.photos = list;
     });
-    showMessage(context, to == 0 ? 'Set as the cover photo.' : 'Moved to position ${to + 1}.');
+    showMessage(context, to == 0 ? context.l10n.adsSetCover : context.l10n.adsMovedTo(to + 1));
   }
 
   /* ---------- build ---------- */
@@ -372,7 +371,7 @@ class _FormState extends ConsumerState<_Form> {
     final done = _done;
     if (done != null) {
       return Scaffold(
-        appBar: AppBar(title: Text(_editing ? 'Edit your ad' : 'Post a free ad')),
+        appBar: AppBar(title: Text(_editing ? context.l10n.adsEditYourAd : context.l10n.adsPostFree)),
         body: _AdDone(ad: done, edited: _editing, onAgain: _again),
       );
     }
@@ -392,26 +391,26 @@ class _FormState extends ConsumerState<_Form> {
           // the Post tab has no back; the edit screen goes back to My ads
           leading: canLeave
               ? IconButton(
-                  tooltip: 'Back',
+                  tooltip: context.l10n.commonBack,
                   onPressed: () => context.canPop() ? context.pop() : context.go('/my-ads'),
                   icon: const QjIcon(QjIcons.arrowL, size: 22),
                 )
               : null,
           automaticallyImplyLeading: false,
-          title: Text(_editing ? 'Edit your ad' : 'Post a free ad'),
+          title: Text(_editing ? context.l10n.adsEditYourAd : context.l10n.adsPostFree),
         ),
         body: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Semantics(
-                label: 'Step ${i + 1} of ${AdStep.values.length}: ${_stepText[_step]!.$1}',
+                label: context.l10n.adsStepOf(i + 1, AdStep.values.length, _stepText(_step, context.l10n).$1),
                 excludeSemantics: true,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Step ${i + 1} of ${AdStep.values.length} · ${_stepText[_step]!.$1}${_editing ? ' · ${enums.label(Enums.listingStatus, _ad!.status)}' : ' · Takes about a minute'}',
+                      '${context.l10n.adsStepShort(i + 1, AdStep.values.length, _stepText(_step, context.l10n).$1)} · ${_editing ? enums.label(Enums.listingStatus, _ad!.status) : context.l10n.adsTakesMinute}',
                       style: context.text.bodySmall,
                     ),
                     const SizedBox(height: 6),
@@ -428,13 +427,13 @@ class _FormState extends ConsumerState<_Form> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  Semantics(header: true, child: Text(_stepText[_step]!.$2, style: context.text.headlineSmall)),
+                  Semantics(header: true, child: Text(_stepText(_step, context.l10n).$2, style: context.text.headlineSmall)),
                   const SizedBox(height: 12),
                   if (_formError != null)
                     FormAlert(
                       message: _formError!,
-                      title: _limitHit ? 'You have reached your free ad limit' : 'Please check your ad',
-                      action: _limitHit ? TextButton(onPressed: () => context.go('/my-ads'), child: const Text('Go to my ads')) : null,
+                      title: _limitHit ? context.l10n.adsLimitHit : context.l10n.adsPleaseCheck,
+                      action: _limitHit ? TextButton(onPressed: () => context.go('/my-ads'), child: Text(context.l10n.adsGoToMyAds)) : null,
                     ),
                   ...switch (_step) {
                     AdStep.category => _category(enums),
@@ -459,13 +458,13 @@ class _FormState extends ConsumerState<_Form> {
                       TextButton.icon(
                         onPressed: _busy != null ? null : () => _go(AdStep.values[i - 1]),
                         icon: const QjIcon(QjIcons.left, size: 16),
-                        label: const Text('Back'),
+                        label: Text(context.l10n.commonBack),
                       ),
                     const Spacer(),
                     if (last && _canPublish) ...[
                       OutlinedButton(
                         onPressed: _busy != null ? null : () => _send(publish: false),
-                        child: _busy == 'draft' ? const Spin() : Text(_editing ? 'Save changes' : 'Save as draft'),
+                        child: _busy == 'draft' ? const Spin() : Text(_editing ? context.l10n.adsSaveChanges : context.l10n.adsSaveDraft),
                       ),
                       const SizedBox(width: 8),
                     ],
@@ -480,7 +479,7 @@ class _FormState extends ConsumerState<_Form> {
                           : Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(last ? (_canPublish ? 'Publish ad' : 'Save changes') : 'Continue'),
+                                Text(last ? (_canPublish ? context.l10n.adsPublishAd : context.l10n.adsSaveChanges) : context.l10n.adsContinue),
                                 if (!last) ...[const SizedBox(width: 6), const QjIcon(QjIcons.right, size: 16, color: Colors.white)],
                               ],
                             ),
@@ -577,7 +576,7 @@ class _FormState extends ConsumerState<_Form> {
               QjIcon(QjIcons.check, size: 16, color: context.qj.mint),
               const SizedBox(width: 6),
               Expanded(child: Text(_trail.map((c) => c.name).join(' › '), style: context.text.bodyMedium)),
-              TextButton(onPressed: () => _trailBack(_trail.length - 1), child: const Text('Change')),
+              TextButton(onPressed: () => _trailBack(_trail.length - 1), child: Text(context.l10n.adsChange)),
             ],
           ),
       ],
@@ -592,7 +591,7 @@ class _FormState extends ConsumerState<_Form> {
       Row(
         children: [
           Expanded(child: Text(_trail.map((c) => c.name).join(' › '), style: context.text.bodyMedium)),
-          TextButton(onPressed: () => _go(AdStep.category), child: const Text('Change category')),
+          TextButton(onPressed: () => _go(AdStep.category), child: Text(context.l10n.adsChangeCategory)),
         ],
       ),
       const SizedBox(height: 8),
@@ -604,7 +603,7 @@ class _FormState extends ConsumerState<_Form> {
           _v.title = t;
           _fixed('title');
         },
-        decoration: InputDecoration(labelText: 'Ad title *', hintText: 'Brand, model and the one thing buyers look for', errorText: _errors['title']),
+        decoration: InputDecoration(labelText: context.l10n.adsTitleLabel, hintText: context.l10n.adsTitleHint, errorText: _errors['title']),
       ),
       const SizedBox(height: 8),
       ...switch (fieldsValue) {
@@ -625,9 +624,9 @@ class _FormState extends ConsumerState<_Form> {
         ],
         AsyncError() => [
           FormAlert(
-            message: 'Check your connection, then try again.',
-            title: 'The fields for this category could not be loaded',
-            action: TextButton(onPressed: () => ref.invalidate(localJobFieldsProvider(_v.categoryId!)), child: const Text('Try again')),
+            message: context.l10n.adsCheckConnection,
+            title: context.l10n.adsFieldsFailedTitle,
+            action: TextButton(onPressed: () => ref.invalidate(localJobFieldsProvider(_v.categoryId!)), child: Text(context.l10n.commonTryAgain)),
           ),
         ],
         _ => [
@@ -637,7 +636,7 @@ class _FormState extends ConsumerState<_Form> {
               children: [
                 const Spin(),
                 const SizedBox(width: 10),
-                Text('Loading the details for this category…', style: context.text.bodySmall),
+                Text(context.l10n.adsDetailsLoading, style: context.text.bodySmall),
               ],
             ),
           ),
@@ -654,11 +653,12 @@ class _FormState extends ConsumerState<_Form> {
           _fixed('description');
         },
         decoration: InputDecoration(
-          labelText: 'Description *',
+          labelText: context.l10n.adsDescriptionLabel,
           alignLabelWithHint: true,
-          hintText: 'Condition, age, what is included, why you are selling',
-          helperText:
-              "${_v.description.trim().length < l.descriptionMin ? 'At least ${l.descriptionMin} characters. ' : ''}Don't add phone numbers: buyers reach you safely through chat.",
+          hintText: context.l10n.adsDescriptionHint,
+          helperText: _v.description.trim().length < l.descriptionMin
+              ? context.l10n.adsDescriptionHelpMin(l.descriptionMin)
+              : context.l10n.adsDescriptionHelp,
           helperMaxLines: 3,
           errorText: _errors['description'],
         ),
@@ -672,7 +672,7 @@ class _FormState extends ConsumerState<_Form> {
     final message = _errors['photoIds'] ?? _photoProblem;
     return [
       Text(
-        'Add up to ${l.photosMax} photos${l.photosMin > 0 ? ', at least ${l.photosMin}' : ''}. The first photo is the cover.',
+        l.photosMin > 0 ? context.l10n.adsPhotosIntroMin(l.photosMax, l.photosMin) : context.l10n.adsPhotosIntro(l.photosMax),
         style: context.text.bodyMedium,
       ),
       const SizedBox(height: 12),
@@ -703,7 +703,7 @@ class _FormState extends ConsumerState<_Form> {
                     aspectRatio: 1,
                     child: Semantics(
                       button: true,
-                      label: 'Add photos, ${photos.length} of ${l.photosMax} added',
+                      label: context.l10n.adsAddPhotosSemantics(photos.length, l.photosMax),
                       excludeSemantics: true,
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
@@ -716,8 +716,8 @@ class _FormState extends ConsumerState<_Form> {
                           children: [
                             const QjIcon(QjIcons.camera, size: 24),
                             const SizedBox(height: 4),
-                            const Text('Add photos'),
-                            Text('${photos.length}/${l.photosMax} added', style: context.text.bodySmall),
+                            Text(context.l10n.adsAddPhotos),
+                            Text(context.l10n.adsPhotosAdded(photos.length, l.photosMax), style: context.text.bodySmall),
                           ],
                         ),
                       ),
@@ -729,10 +729,7 @@ class _FormState extends ConsumerState<_Form> {
         },
       ),
       const SizedBox(height: 8),
-      Text(
-        '${s.imageTypes.join(', ').toUpperCase()} · up to ${s.imageMaxMb} MB each. Use the arrows to reorder; the first photo is the cover.',
-        style: context.text.bodySmall,
-      ),
+      Text(context.l10n.adsPhotosRules(s.imageTypes.join(', ').toUpperCase(), s.imageMaxMb), style: context.text.bodySmall),
       FieldErrorText(message),
     ];
   }
@@ -745,7 +742,7 @@ class _FormState extends ConsumerState<_Form> {
     final amount = num.tryParse(_v.price.replaceAll(RegExp(r'[,\s]'), ''));
     return [
       ChipGroup(
-        label: 'Price',
+        label: context.l10n.adsPrice,
         children: [
           for (final o in enums.options(Enums.listingPriceType))
             choiceChip(context, o.label, _v.priceType == o.value, () {
@@ -764,7 +761,7 @@ class _FormState extends ConsumerState<_Form> {
             _fixed('price');
           },
           decoration: InputDecoration(
-            labelText: 'Amount *',
+            labelText: context.l10n.adsAmountLabel,
             hintText: '0',
             prefixIcon: Padding(padding: const EdgeInsets.fromLTRB(14, 14, 6, 14), child: Text(Fmt.currencySymbol(_currency).trim())),
             prefixIconConstraints: const BoxConstraints(minWidth: 0),
@@ -779,14 +776,14 @@ class _FormState extends ConsumerState<_Form> {
           isExpanded: true,
           items: [for (final o in enums.options(Enums.listingPricePer)) DropdownMenuItem(value: o.value, child: Text(o.label))],
           onChanged: (x) => setState(() => _v.pricePer = x ?? 'total'),
-          decoration: const InputDecoration(labelText: 'Price is for'),
+          decoration: InputDecoration(labelText: context.l10n.adsPriceIsFor),
         ),
       ] else
         FieldErrorText(_errors['price']),
       const SizedBox(height: 20),
       ChipGroup(
-        label: 'You are',
-        hint: 'Optional. Left empty, we use your account type.',
+        label: context.l10n.adsYouAre,
+        hint: context.l10n.adsYouAreHint,
         error: _errors['sellerKind'],
         children: [
           for (final o in enums.options(Enums.listingSellerKind))
@@ -795,10 +792,10 @@ class _FormState extends ConsumerState<_Form> {
       ),
       const SizedBox(height: 20),
       PlaceField(
-        label: 'City',
+        label: context.l10n.adsCity,
         required: true,
         value: _city,
-        placeholder: 'Type your city',
+        placeholder: context.l10n.adsCityHint,
         error: _errors['cityId'],
         search: repo.cities,
         onPick: (p) {
@@ -814,9 +811,9 @@ class _FormState extends ConsumerState<_Form> {
       if (_city != null) ...[
         const SizedBox(height: 16),
         PlaceField(
-          label: 'Area or locality',
+          label: context.l10n.adsLocality,
           value: _locality,
-          placeholder: 'Optional, e.g. your area',
+          placeholder: context.l10n.adsLocalityHint,
           error: _errors['localityId'],
           search: (q) => repo.localities(_city!.id, q),
           onPick: (p) {
@@ -829,7 +826,7 @@ class _FormState extends ConsumerState<_Form> {
         ),
       ],
       const SizedBox(height: 12),
-      const FormNote(icon: QjIcons.shield, text: 'Buyers see the area, never your exact address.'),
+      FormNote(icon: QjIcons.shield, text: context.l10n.adsAreaNote),
     ];
   }
 
@@ -847,21 +844,21 @@ class _FormState extends ConsumerState<_Form> {
     String shown(CategoryField f, Object? v) {
       String label(Object? x) => f.options.where((o) => o.value == x).firstOrNull?.label ?? '$x';
       if (v is List) return v.map(label).join(', ');
-      if (v is bool) return v ? 'Yes' : 'No';
+      if (v is bool) return v ? context.l10n.adsYes : context.l10n.adsNo;
       if (v is Map) return [v['min'], v['max']].where((x) => x != null && '$x'.isNotEmpty).join(' – ');
       return '${label(v)}${f.unit != null && f.unit!.isNotEmpty ? ' ${f.unit}' : ''}';
     }
 
     final rows = <(String, String)>[
-      ('Category', _trail.map((c) => c.name).join(' › ')),
-      ('Title', _v.title.trim()),
-      ('Price', _priceShown(enums)),
-      ('Place', [_locality?.name, _city?.name].whereType<String>().join(', ')),
-      ('Photos', ready == 0 ? 'None yet' : '$ready photo${ready == 1 ? '' : 's'}'),
-      if (_v.sellerKind != null) ('You are', enums.label(Enums.listingSellerKind, _v.sellerKind)),
+      (context.l10n.adsStepCategory, _trail.map((c) => c.name).join(' › ')),
+      (context.l10n.adsTitle, _v.title.trim()),
+      (context.l10n.adsPrice, _priceShown(enums)),
+      (context.l10n.adsPlace, [_locality?.name, _city?.name].whereType<String>().join(', ')),
+      (context.l10n.adsStepPhotos, ready == 0 ? context.l10n.adsNoneYetShort : context.l10n.adsPhotoCount(ready)),
+      if (_v.sellerKind != null) (context.l10n.adsYouAre, enums.label(Enums.listingSellerKind, _v.sellerKind)),
       for (final f in fields)
         if (_v.attributes[f.key] case final v? when !(v is String && v.isEmpty) && !(v is List && v.isEmpty)) (f.label, shown(f, v)),
-      ('Description', _v.description.trim()),
+      (context.l10n.adsDescription, _v.description.trim()),
     ];
     return [
       Card(
@@ -889,12 +886,7 @@ class _FormState extends ConsumerState<_Form> {
       ),
       if (_canPublish) ...[
         const SizedBox(height: 12),
-        FormNote(
-          icon: QjIcons.info,
-          text: s.listingAutoPublish
-              ? 'Most ads go live at once; some are checked by our team first.'
-              : 'Our team checks every ad first, usually within 30 minutes.',
-        ),
+        FormNote(icon: QjIcons.info, text: s.listingAutoPublish ? context.l10n.adsAutoPublishNote : context.l10n.adsReviewNote),
       ],
     ];
   }
@@ -934,7 +926,7 @@ class _VerticalTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(label, style: context.text.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      Text('$count categories', style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text(context.l10n.adsCategoryCount(count), style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
                   ),
                 ),
@@ -960,7 +952,7 @@ class _PhotoTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.qj;
     final p = photo;
-    final name = 'Photo ${index + 1}${index == 0 ? ', cover' : ''}';
+    final name = index == 0 ? context.l10n.adsPhotoCover(index + 1) : context.l10n.adsPhotoN(index + 1);
     final picture = p.bytes != null
         ? Image.memory(p.bytes!, fit: BoxFit.cover, excludeFromSemantics: true, errorBuilder: (_, _, _) => const SizedBox.shrink())
         : AdPhoto(p.url);
@@ -975,8 +967,8 @@ class _PhotoTile extends ConsumerWidget {
     return Semantics(
       container: true,
       label: switch (p.state) {
-        PhotoState.uploading => '$name, uploading',
-        PhotoState.error => '$name, failed: ${p.error ?? 'upload failed'}',
+        PhotoState.uploading => context.l10n.adsPhotoUploading(name),
+        PhotoState.error => context.l10n.adsPhotoFailed(name, p.error ?? context.l10n.adsUploadFailed),
         PhotoState.done => name,
       },
       child: Column(
@@ -989,13 +981,13 @@ class _PhotoTile extends ConsumerWidget {
                 fit: StackFit.expand,
                 children: [
                   ColoredBox(color: c.surface2, child: picture),
-                  if (index == 0) const Positioned(left: 6, top: 6, child: Tag('Cover', tone: TagTone.brand)),
+                  if (index == 0) Positioned(left: 6, top: 6, child: Tag(context.l10n.adsCover, tone: TagTone.brand)),
                   if (p.state == PhotoState.uploading)
                     Positioned(
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      child: LinearProgressIndicator(value: p.progress, minHeight: 6, semanticsLabel: 'Uploading'),
+                      child: LinearProgressIndicator(value: p.progress, minHeight: 6, semanticsLabel: context.l10n.adsUploading),
                     ),
                   if (p.state == PhotoState.error)
                     ColoredBox(
@@ -1004,7 +996,7 @@ class _PhotoTile extends ConsumerWidget {
                         child: Padding(
                           padding: const EdgeInsets.all(6),
                           child: Text(
-                            p.error ?? 'Upload failed',
+                            p.error ?? context.l10n.adsUploadFailed,
                             style: context.text.bodySmall?.copyWith(color: c.rose),
                             textAlign: TextAlign.center,
                             maxLines: 3,
@@ -1012,7 +1004,7 @@ class _PhotoTile extends ConsumerWidget {
                         ),
                       ),
                     ),
-                  Positioned(right: 2, top: 2, child: small(QjIcons.x, 'Remove photo ${index + 1}', onRemove)),
+                  Positioned(right: 2, top: 2, child: small(QjIcons.x, context.l10n.adsRemovePhoto(index + 1), onRemove)),
                 ],
               ),
             ),
@@ -1021,9 +1013,9 @@ class _PhotoTile extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                small(QjIcons.left, 'Move photo ${index + 1} earlier', index == 0 ? null : () => onMove(index - 1)),
-                if (index > 0) small(QjIcons.star, 'Make photo ${index + 1} the cover', () => onMove(0)),
-                small(QjIcons.right, 'Move photo ${index + 1} later', index == count - 1 ? null : () => onMove(index + 1)),
+                small(QjIcons.left, context.l10n.adsMovePhotoEarlier(index + 1), index == 0 ? null : () => onMove(index - 1)),
+                if (index > 0) small(QjIcons.star, context.l10n.adsMakeCover(index + 1), () => onMove(0)),
+                small(QjIcons.right, context.l10n.adsMovePhotoLater(index + 1), index == count - 1 ? null : () => onMove(index + 1)),
               ],
             ),
         ],
@@ -1045,20 +1037,21 @@ class _AdDone extends StatelessWidget {
     final live = ad.status == 'active';
     final draft = ad.status == 'draft';
     final title = ad.card.title;
+    final t = context.l10n;
     final head = draft
-        ? 'Saved as a draft'
+        ? t.adsDoneDraft
         : live
-        ? (edited ? 'Your changes are live' : 'Your ad is live')
-        : (edited ? 'Your changes are in review' : 'Your ad is in review');
+        ? (edited ? t.adsDoneChangesLive : t.adsDoneLive)
+        : (edited ? t.adsDoneChangesReview : t.adsDoneReview);
     final text = draft
-        ? '"$title" is saved. Publish it from My ads when you are ready.'
+        ? t.adsDoneDraftBody(title)
         : live
-        ? '"$title" is now visible to buyers.'
-        : '"$title" goes live after a quick check. We will let you know.';
+        ? t.adsDoneLiveBody(title)
+        : t.adsDoneReviewBody(title);
     final steps = [
-      ('Saved', 'Just now', true),
-      ('Review', live ? 'Passed' : (draft ? 'After you publish' : 'Usually within 30 minutes'), live),
-      ('Live', live ? 'Buyers can see it' : 'Then buyers can see it', live),
+      (t.adsDoneSaved, t.fmtJustNow, true),
+      (t.adsStepReview, live ? t.adsDonePassed : (draft ? t.adsDoneAfterPublish : t.adsDoneWithin30), live),
+      (t.adsDoneLiveStep, live ? t.adsDoneBuyersSee : t.adsDoneThenBuyersSee, live),
     ];
     return ListView(
       padding: const EdgeInsets.all(24),
@@ -1088,7 +1081,7 @@ class _AdDone extends StatelessWidget {
               children: [
                 for (final (b, s, ok) in steps)
                   ListTile(
-                    leading: QjIcon(ok || b == 'Saved' ? QjIcons.checkCircle : QjIcons.clock, size: 20, color: ok || b == 'Saved' ? c.mint : c.ink3),
+                    leading: QjIcon(ok ? QjIcons.checkCircle : QjIcons.clock, size: 20, color: ok ? c.mint : c.ink3),
                     title: Text(b, style: context.text.titleSmall),
                     subtitle: Text(s),
                   ),
@@ -1096,18 +1089,15 @@ class _AdDone extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 20),
-        if (live) ...[
-          FilledButton(onPressed: () => context.push('/ad/${ad.card.slug}'), child: const Text('See your ad')),
-          const SizedBox(height: 8),
-        ],
+        if (live) ...[FilledButton(onPressed: () => context.push('/ad/${ad.card.slug}'), child: Text(t.adsSeeYourAd)), const SizedBox(height: 8)],
         if (live)
-          OutlinedButton(onPressed: () => context.go('/my-ads'), child: const Text('My ads'))
+          OutlinedButton(onPressed: () => context.go('/my-ads'), child: Text(t.accountMyAds))
         else
           FilledButton(
             onPressed: () => context.go(Uri(path: '/my-ads', queryParameters: {'status': ad.status}).toString()),
-            child: const Text('My ads'),
+            child: Text(t.accountMyAds),
           ),
-        if (!edited) ...[const SizedBox(height: 8), TextButton(onPressed: onAgain, child: const Text('Post another ad'))],
+        if (!edited) ...[const SizedBox(height: 8), TextButton(onPressed: onAgain, child: Text(t.adsPostAnother))],
       ],
     );
   }

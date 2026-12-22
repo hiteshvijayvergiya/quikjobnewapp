@@ -18,13 +18,14 @@ import 'local_job_form_parts.dart';
 import 'local_job_form_rules.dart';
 import 'local_jobs_repository.dart';
 import 'my_local_jobs_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// Stepper name and the step's heading (simple words, as the web and the old Aasaan Kaam form).
-const _stepText = {
-  LjStep.kind: ('Kaam', 'What kind of work?'),
-  LjStep.details: ('Details', 'Describe the work'),
-  LjStep.pay: ('Pay & place', 'Pay and place'),
-  LjStep.review: ('Check', 'Check your post'),
+(String, String) _stepText(AppLocalizations t, LjStep step) => switch (step) {
+  LjStep.kind => (t.ljStepKind, t.ljStepKindHead),
+  LjStep.details => (t.ljStepDetails, t.ljStepDetailsHead),
+  LjStep.pay => (t.ljStepPay, t.ljStepPayHead),
+  LjStep.review => (t.ljStepReview, t.ljStepReviewHead),
 };
 
 /// Post a local job (web `/local-jobs/post`), or edit one (web `/local-jobs/my/<id>/edit`): kind of work, details
@@ -48,7 +49,7 @@ class LocalJobFormScreen extends ConsumerWidget {
     };
     if (value case AsyncData(value: (final cats, final job))) return _Form(categories: cats, job: job);
     return Scaffold(
-      appBar: AppBar(title: Text(id == null ? 'Post a local job' : 'Edit your post')),
+      appBar: AppBar(title: Text(id == null ? context.l10n.ljPostTitle : context.l10n.ljEditTitle)),
       body: AsyncBody(
         value: value,
         onRetry: () {
@@ -169,9 +170,7 @@ class _FormState extends ConsumerState<_Form> {
     };
     if (_v.categoryId != null && _fields == null && steps.contains(LjStep.details)) {
       final failed = ref.read(localJobFieldsProvider(_v.categoryId!)).hasError;
-      out[formErrorKey] = failed
-          ? 'The questions for this kind of work could not be loaded. Check your connection and try again.'
-          : 'Loading the questions for this kind of work…';
+      out[formErrorKey] = failed ? context.l10n.ljFieldsFailedLong : context.l10n.ljFieldsLoading;
     }
     return out;
   }
@@ -285,7 +284,7 @@ class _FormState extends ConsumerState<_Form> {
     final done = _done;
     if (done != null) {
       return Scaffold(
-        appBar: AppBar(title: Text(_editing ? 'Edit your post' : 'Post a local job')),
+        appBar: AppBar(title: Text(_editing ? context.l10n.ljEditTitle : context.l10n.ljPostTitle)),
         body: _PostDone(job: done, edited: _editing, onAgain: _again),
       );
     }
@@ -302,24 +301,24 @@ class _FormState extends ConsumerState<_Form> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            tooltip: 'Back',
+            tooltip: context.l10n.commonBack,
             onPressed: () => context.canPop() ? context.pop() : context.go(_editing ? '/local-jobs/my' : '/local-jobs'),
             icon: const QjIcon(QjIcons.arrowL, size: 22),
           ),
-          title: Text(_editing ? 'Edit your post' : 'Post a local job'),
+          title: Text(_editing ? context.l10n.ljEditTitle : context.l10n.ljPostTitle),
         ),
         body: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Semantics(
-                label: 'Step ${i + 1} of ${LjStep.values.length}: ${_stepText[_step]!.$1}',
+                label: context.l10n.ljStepOf(i + 1, LjStep.values.length, _stepText(context.l10n, _step).$1),
                 excludeSemantics: true,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Step ${i + 1} of ${LjStep.values.length} · ${_stepText[_step]!.$1}${_editing ? ' · ${enums.label(Enums.localJobStatus, _job!.status)}' : ' · Free, takes about a minute'}',
+                      '${context.l10n.ljStepLine(i + 1, LjStep.values.length, _stepText(context.l10n, _step).$1)} · ${_editing ? enums.label(Enums.localJobStatus, _job!.status) : context.l10n.ljFreeMinute}',
                       style: context.text.bodySmall,
                     ),
                     const SizedBox(height: 6),
@@ -336,13 +335,13 @@ class _FormState extends ConsumerState<_Form> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  Semantics(header: true, child: Text(_stepText[_step]!.$2, style: context.text.headlineSmall)),
+                  Semantics(header: true, child: Text(_stepText(context.l10n, _step).$2, style: context.text.headlineSmall)),
                   const SizedBox(height: 12),
                   if (_formError != null)
                     FormAlert(
                       message: _formError!,
-                      title: _limitHit ? 'You have used your free posts' : 'Please check your post',
-                      action: _limitHit ? TextButton(onPressed: () => context.go('/local-jobs/my'), child: const Text('Go to my posts')) : null,
+                      title: _limitHit ? context.l10n.ljLimitHit : context.l10n.ljCheckPost,
+                      action: _limitHit ? TextButton(onPressed: () => context.go('/local-jobs/my'), child: Text(context.l10n.ljGoMyPosts)) : null,
                     ),
                   ...switch (_step) {
                     LjStep.kind => _kind(enums),
@@ -366,13 +365,13 @@ class _FormState extends ConsumerState<_Form> {
                       TextButton.icon(
                         onPressed: _busy != null ? null : () => _go(LjStep.values[i - 1]),
                         icon: const QjIcon(QjIcons.left, size: 16),
-                        label: const Text('Back'),
+                        label: Text(context.l10n.commonBack),
                       ),
                     const Spacer(),
                     if (last && _canSend) ...[
                       OutlinedButton(
                         onPressed: _busy != null ? null : () => _send(publish: false),
-                        child: _busy == 'draft' ? const Spin() : Text(_editing ? 'Save changes' : 'Save as draft'),
+                        child: _busy == 'draft' ? const Spin() : Text(_editing ? context.l10n.ljSaveChanges : context.l10n.ljSaveDraft),
                       ),
                       const SizedBox(width: 8),
                     ],
@@ -387,7 +386,7 @@ class _FormState extends ConsumerState<_Form> {
                           : Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(last ? (_canSend ? 'Post job' : 'Save changes') : 'Continue'),
+                                Text(last ? (_canSend ? context.l10n.ljPostJob : context.l10n.ljSaveChanges) : context.l10n.ljContinue),
                                 if (!last) ...[const SizedBox(width: 6), const QjIcon(QjIcons.right, size: 16, color: Colors.white)],
                               ],
                             ),
@@ -404,12 +403,12 @@ class _FormState extends ConsumerState<_Form> {
 
   List<Widget> _kind(EnumRegistry enums) => [
     ChipGroup(
-      label: 'I am posting because *',
+      label: context.l10n.ljPostingBecause,
       children: [
         for (final o in enums.options(Enums.localJobPostType))
           choiceChip(
             context,
-            o.value == 'hiring' ? 'I need a worker' : (o.value == 'seeking' ? 'I need work' : o.label),
+            o.value == 'hiring' ? context.l10n.ljNeedWorker : (o.value == 'seeking' ? context.l10n.ljNeedWork : o.label),
             _v.postType == o.value,
             () => setState(() => _v.postType = o.value),
             icon: o.value == 'hiring' ? QjIcons.brief : QjIcons.user,
@@ -417,7 +416,7 @@ class _FormState extends ConsumerState<_Form> {
       ],
     ),
     const SizedBox(height: 20),
-    Text('Kind of work *', style: context.text.titleSmall),
+    Text(context.l10n.ljKindRequired, style: context.text.titleSmall),
     const SizedBox(height: 8),
     LayoutBuilder(
       builder: (context, box) {
@@ -458,7 +457,7 @@ class _FormState extends ConsumerState<_Form> {
       Row(
         children: [
           Expanded(child: Text('${enums.label(Enums.localJobPostType, _v.postType)} · ${category?.name ?? '—'}', style: context.text.bodyMedium)),
-          TextButton(onPressed: () => _go(LjStep.kind), child: const Text('Change')),
+          TextButton(onPressed: () => _go(LjStep.kind), child: Text(context.l10n.ljChange)),
         ],
       ),
       const SizedBox(height: 8),
@@ -471,8 +470,8 @@ class _FormState extends ConsumerState<_Form> {
           _fixed('title');
         },
         decoration: InputDecoration(
-          labelText: 'Job title *',
-          hintText: _seek ? 'e.g. Experienced driver looking for full-time work' : 'e.g. Delivery partner with own bike',
+          labelText: context.l10n.ljJobTitleLabel,
+          hintText: _seek ? context.l10n.ljTitleHintSeek : context.l10n.ljTitleHintHire,
           errorText: _errors['title'],
         ),
       ),
@@ -486,8 +485,8 @@ class _FormState extends ConsumerState<_Form> {
           _fixed('posterName');
         },
         decoration: InputDecoration(
-          labelText: _seek ? 'Your name *' : 'Your name or shop name *',
-          hintText: _seek ? 'e.g. Ramesh Kumar' : 'e.g. Shree Retail Mart',
+          labelText: _seek ? context.l10n.ljNameLabelSeek : context.l10n.ljNameLabelHire,
+          hintText: _seek ? context.l10n.ljNameHintSeek : context.l10n.ljNameHintHire,
           errorText: _errors['posterName'],
         ),
       ),
@@ -510,9 +509,9 @@ class _FormState extends ConsumerState<_Form> {
         ],
         AsyncError() => [
           FormAlert(
-            message: 'Check your connection, then try again.',
-            title: 'The questions for this kind of work could not be loaded',
-            action: TextButton(onPressed: () => ref.invalidate(localJobFieldsProvider(_v.categoryId!)), child: const Text('Try again')),
+            message: context.l10n.ljCheckConnection,
+            title: context.l10n.ljFieldsFailed,
+            action: TextButton(onPressed: () => ref.invalidate(localJobFieldsProvider(_v.categoryId!)), child: Text(context.l10n.commonTryAgain)),
           ),
         ],
         _ => [
@@ -522,14 +521,14 @@ class _FormState extends ConsumerState<_Form> {
               children: [
                 const Spin(),
                 const SizedBox(width: 10),
-                Text('Loading the questions for this kind of work…', style: context.text.bodySmall),
+                Text(context.l10n.ljFieldsLoading, style: context.text.bodySmall),
               ],
             ),
           ),
         ],
       },
       ChipGroup(
-        label: 'Timing',
+        label: context.l10n.ljTiming,
         children: [
           for (final o in enums.options(Enums.localJobShift))
             choiceChip(
@@ -550,8 +549,8 @@ class _FormState extends ConsumerState<_Form> {
           _fixed('vacancies');
         },
         decoration: InputDecoration(
-          labelText: _seek ? 'How many workers (you and your team)?' : 'How many people?',
-          helperText: 'Up to ${l.vacanciesMax}',
+          labelText: _seek ? context.l10n.ljHowManySeek : context.l10n.ljHowManyHire,
+          helperText: context.l10n.ljUpTo(l.vacanciesMax),
           errorText: _errors['vacancies'],
         ),
       ),
@@ -573,13 +572,17 @@ class _FormState extends ConsumerState<_Form> {
         },
         child: InputDecorator(
           decoration: InputDecoration(
-            labelText: _seek ? 'Free to start from (optional)' : 'Work starts on (optional)',
+            labelText: _seek ? context.l10n.ljStartSeek : context.l10n.ljStartHire,
             errorText: _errors['startsOn'],
             suffixIcon: _v.startsOn == null
                 ? const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.cal, size: 18))
-                : IconButton(tooltip: 'Clear the date', onPressed: () => setState(() => _v.startsOn = null), icon: const QjIcon(QjIcons.x, size: 16)),
+                : IconButton(
+                    tooltip: context.l10n.ljClearDate,
+                    onPressed: () => setState(() => _v.startsOn = null),
+                    icon: const QjIcon(QjIcons.x, size: 16),
+                  ),
           ),
-          child: Text(_v.startsOn ?? 'Pick a date'),
+          child: Text(_v.startsOn ?? context.l10n.ljPickDate),
         ),
       ),
       const SizedBox(height: 8),
@@ -588,7 +591,7 @@ class _FormState extends ConsumerState<_Form> {
         value: _v.urgent,
         onChanged: (on) => setState(() => _v.urgent = on),
         secondary: QjIcon(QjIcons.zap, size: 18, color: context.qj.ink2),
-        title: Text('Urgent: ${_seek ? 'I can start at once' : 'I need someone today or tomorrow'}', style: context.text.bodyMedium),
+        title: Text(_seek ? context.l10n.ljUrgentSeek : context.l10n.ljUrgentHire, style: context.text.bodyMedium),
       ),
       const SizedBox(height: 8),
       TextField(
@@ -602,13 +605,11 @@ class _FormState extends ConsumerState<_Form> {
           _fixed('description');
         },
         decoration: InputDecoration(
-          labelText: 'Description *',
+          labelText: context.l10n.ljDescriptionLabel,
           alignLabelWithHint: true,
-          hintText: _seek
-              ? 'Your experience, the areas you can work in, when you are free…'
-              : 'What the work is, timing, pay day, what you provide (meals, stay)…',
+          hintText: _seek ? context.l10n.ljDescHintSeek : context.l10n.ljDescHintHire,
           helperText:
-              "${_v.description.trim().length < l.descriptionMin ? 'At least ${l.descriptionMin} characters. ' : ''}Don't add phone numbers: people reach you safely through the Call and WhatsApp buttons.",
+              '${_v.description.trim().length < l.descriptionMin ? '${context.l10n.ljAtLeastChars(l.descriptionMin)} ' : ''}${context.l10n.ljNoPhoneInDesc}',
           helperMaxLines: 3,
           errorText: _errors['description'],
         ),
@@ -645,7 +646,7 @@ class _FormState extends ConsumerState<_Form> {
     );
     return [
       ChipGroup(
-        label: _seek ? 'Pay you expect' : 'Pay',
+        label: _seek ? context.l10n.ljPayExpect : context.l10n.ljPay,
         children: [
           for (final o in enums.options(Enums.localJobPayPeriod))
             choiceChip(context, o.label, _v.payPeriod == o.value, () {
@@ -658,22 +659,19 @@ class _FormState extends ConsumerState<_Form> {
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: money(_payMin, 'payMin', 'From')),
+          Expanded(child: money(_payMin, 'payMin', context.l10n.ljFrom)),
           const SizedBox(width: 12),
-          Expanded(child: money(_payMax, 'payMax', 'Up to (optional)')),
+          Expanded(child: money(_payMax, 'payMax', context.l10n.ljUpToOptional)),
         ],
       ),
       const SizedBox(height: 8),
-      Text(
-        '${_payPreview(enums)}. Leave both empty for "pay on discussion"${_seek ? '' : ', but posts with clear pay get more calls'}.',
-        style: context.text.bodySmall,
-      ),
+      Text(_seek ? context.l10n.ljPayHintSeek(_payPreview(enums)) : context.l10n.ljPayHintHire(_payPreview(enums)), style: context.text.bodySmall),
       const SizedBox(height: 20),
       PlaceField(
-        label: 'City',
+        label: context.l10n.ljCity,
         required: true,
         value: _city,
-        placeholder: 'Type your city',
+        placeholder: context.l10n.ljTypeCity,
         error: _errors['cityId'],
         search: repo.cities,
         onPick: (p) {
@@ -689,9 +687,9 @@ class _FormState extends ConsumerState<_Form> {
       if (_city != null) ...[
         const SizedBox(height: 16),
         PlaceField(
-          label: 'Area or locality',
+          label: context.l10n.ljLocality,
           value: _locality,
-          placeholder: 'Optional, e.g. your area',
+          placeholder: context.l10n.ljLocalityHint,
           error: _errors['localityId'],
           search: (q) => repo.localities(_city!.id, q),
           onPick: (p) {
@@ -704,10 +702,7 @@ class _FormState extends ConsumerState<_Form> {
         ),
       ],
       const SizedBox(height: 12),
-      FormNote(
-        icon: QjIcons.shield,
-        text: 'People see the area, never your exact address. Your number stays hidden until a signed-in person taps Call.',
-      ),
+      FormNote(icon: QjIcons.shield, text: context.l10n.ljPrivacyNote),
     ];
   }
 
@@ -719,25 +714,25 @@ class _FormState extends ConsumerState<_Form> {
     String shown(CategoryField f, Object? v) {
       String label(Object? x) => f.options.where((o) => o.value == x).firstOrNull?.label ?? '$x';
       if (v is List) return v.map(label).join(', ');
-      if (v is bool) return v ? 'Yes' : 'No';
+      if (v is bool) return v ? context.l10n.ljYes : context.l10n.ljNo;
       if (v is Map) return [v['min'], v['max']].where((x) => x != null && '$x'.isNotEmpty).join(' – ');
       return '${label(v)}${f.unit != null && f.unit!.isNotEmpty ? ' ${f.unit}' : ''}';
     }
 
     final rows = <(String, String)>[
-      ('Posting', enums.label(Enums.localJobPostType, _v.postType)),
-      ('Kind of work', category?.name ?? ''),
-      ('Title', _v.title.trim()),
-      (_seek ? 'Name' : 'Employer', _v.posterName.trim()),
-      ('Pay', _payPreview(enums)),
-      ('Place', [_locality?.name, _city?.name].whereType<String>().join(', ')),
-      ('Timing', _v.shifts.map((x) => enums.label(Enums.localJobShift, x)).join(', ')),
-      (_seek ? 'Workers' : 'Openings', _v.vacancies),
-      if (_v.startsOn != null) ('Starts', _v.startsOn!),
-      if (_v.urgent) ('Urgent', 'Yes'),
+      (context.l10n.ljRowPosting, enums.label(Enums.localJobPostType, _v.postType)),
+      (context.l10n.ljRowKind, category?.name ?? ''),
+      (context.l10n.ljRowTitle, _v.title.trim()),
+      (_seek ? context.l10n.ljRowName : context.l10n.ljRowEmployer, _v.posterName.trim()),
+      (context.l10n.ljPay, _payPreview(enums)),
+      (context.l10n.ljRowPlace, [_locality?.name, _city?.name].whereType<String>().join(', ')),
+      (context.l10n.ljTiming, _v.shifts.map((x) => enums.label(Enums.localJobShift, x)).join(', ')),
+      (_seek ? context.l10n.ljFactWorkers : context.l10n.ljFactOpenings, _v.vacancies),
+      if (_v.startsOn != null) (context.l10n.ljFactStarts, _v.startsOn!),
+      if (_v.urgent) (context.l10n.ljUrgent, context.l10n.ljYes),
       for (final f in fields)
         if (_v.attributes[f.key] case final v? when !(v is String && v.isEmpty) && !(v is List && v.isEmpty)) (f.label, shown(f, v)),
-      ('Description', _v.description.trim()),
+      (context.l10n.ljRowDescription, _v.description.trim()),
     ];
     return [
       if (me != null && me.phone == null) const _NoPhoneNote(),
@@ -769,8 +764,7 @@ class _FormState extends ConsumerState<_Form> {
         FormNote(
           icon: QjIcons.info,
           text:
-              'You can post ${s.localJobFreePosts} jobs free every ${s.localJobFreePostsDays} days. '
-              '${s.localJobAutoPublish ? 'Most posts go live at once; some are checked first.' : 'Our team checks every post first, usually within 30 minutes.'}',
+              '${context.l10n.ljFreePosts(s.localJobFreePosts, s.localJobFreePostsDays)} ${s.localJobAutoPublish ? context.l10n.ljAutoPublish : context.l10n.ljTeamChecks}',
         ),
       ],
     ];
@@ -789,13 +783,10 @@ class _NoPhoneNote extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Add a mobile number to your account first', style: context.text.titleSmall),
+        Text(context.l10n.ljAddMobileFirst, style: context.text.titleSmall),
         const SizedBox(height: 2),
-        Text(
-          'Workers call you on it. You can fill the form and save a draft now, then send it once your number is added.',
-          style: context.text.bodyMedium,
-        ),
-        TextButton(onPressed: () => context.push('/account/contact'), child: const Text('Add your number')),
+        Text(context.l10n.ljAddMobileBody, style: context.text.bodyMedium),
+        TextButton(onPressed: () => context.push('/account/contact'), child: Text(context.l10n.ljAddNumber)),
       ],
     ),
   );
@@ -862,19 +853,19 @@ class _PostDone extends StatelessWidget {
     final draft = job.status == 'draft';
     final title = job.card.title;
     final head = draft
-        ? 'Saved as a draft'
+        ? context.l10n.ljDoneDraft
         : live
-        ? (edited ? 'Your changes are live' : 'Your job is live')
-        : (edited ? 'Your changes are in review' : 'Job sent for review');
+        ? (edited ? context.l10n.ljDoneChangesLive : context.l10n.ljDoneLive)
+        : (edited ? context.l10n.ljDoneChangesReview : context.l10n.ljDoneReview);
     final text = draft
-        ? '"$title" is saved. Send it from My posts when you are ready.'
+        ? context.l10n.ljDoneDraftBody(title)
         : live
-        ? '"$title" is live. People nearby can call or WhatsApp you now.'
-        : '"$title" goes live after a quick check, usually within 30 minutes.';
+        ? context.l10n.ljDoneLiveBody(title)
+        : context.l10n.ljDoneReviewBody(title);
     final steps = [
-      ('Sent', 'Just now', true),
-      ('Quick check by our team', live ? 'Passed' : (draft ? 'After you send it' : 'About 30 minutes'), live),
-      ('Live: people can call you', live ? 'Now' : 'We will let you know', live),
+      (context.l10n.ljSent, context.l10n.ljJustNow, true),
+      (context.l10n.ljQuickCheck, live ? context.l10n.ljPassed : (draft ? context.l10n.ljAfterSend : context.l10n.ljAbout30), live),
+      (context.l10n.ljLiveCanCall, live ? context.l10n.ljNow : context.l10n.ljWeWillTell, live),
     ];
     return ListView(
       padding: const EdgeInsets.all(24),
@@ -904,7 +895,7 @@ class _PostDone extends StatelessWidget {
               children: [
                 for (final (b, s, ok) in steps)
                   ListTile(
-                    leading: QjIcon(ok || b == 'Sent' ? QjIcons.checkCircle : QjIcons.clock, size: 20, color: ok || b == 'Sent' ? c.mint : c.ink3),
+                    leading: QjIcon(ok ? QjIcons.checkCircle : QjIcons.clock, size: 20, color: ok ? c.mint : c.ink3),
                     title: Text(b, style: context.text.titleSmall),
                     subtitle: Text(s),
                   ),
@@ -914,11 +905,14 @@ class _PostDone extends StatelessWidget {
         const SizedBox(height: 20),
         FilledButton(
           onPressed: () => context.go(Uri(path: '/local-jobs/my', queryParameters: live ? null : {'status': job.status}).toString()),
-          child: Text(live || draft ? 'My posts' : 'See posts in review'),
+          child: Text(live || draft ? context.l10n.ljMyPosts : context.l10n.ljSeeInReview),
         ),
         const SizedBox(height: 8),
-        OutlinedButton(onPressed: () => context.push(localJobPath(job.card.slug)), child: Text(live ? 'See your post' : 'Preview your post')),
-        if (!edited) ...[const SizedBox(height: 8), TextButton(onPressed: onAgain, child: const Text('Post another job'))],
+        OutlinedButton(
+          onPressed: () => context.push(localJobPath(job.card.slug)),
+          child: Text(live ? context.l10n.ljSeeYourPost : context.l10n.ljPreviewPost),
+        ),
+        if (!edited) ...[const SizedBox(height: 8), TextButton(onPressed: onAgain, child: Text(context.l10n.ljPostAnother))],
       ],
     );
   }

@@ -14,6 +14,7 @@ import 'package:quikjob/features/local_jobs/local_job_form_rules.dart';
 import 'package:quikjob/features/local_jobs/local_job_form_screen.dart';
 import 'package:quikjob/features/local_jobs/my_local_jobs_repository.dart';
 import 'package:quikjob/features/local_jobs/my_local_jobs_screen.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -148,6 +149,7 @@ Future<ProviderContainer> _signedIn(Map<String, http.Response Function(http.Requ
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

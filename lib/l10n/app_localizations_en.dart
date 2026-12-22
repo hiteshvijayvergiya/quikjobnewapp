@@ -1,0 +1,3884 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonTryAgain => 'Try again';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get commonLogIn => 'Log in';
+
+  @override
+  String get commonCreateAccount => 'Create account';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonGoHome => 'Go home';
+
+  @override
+  String get commonShowAll => 'Show all';
+
+  @override
+  String get commonVerified => 'Verified';
+
+  @override
+  String get commonVerify => 'Verify';
+
+  @override
+  String get commonSomethingWrong => 'Something went wrong on our side';
+
+  @override
+  String get commonNotFound => 'Not found';
+
+  @override
+  String get commonOffline => 'You are offline';
+
+  @override
+  String get commonCouldNotLoad => 'Could not load this';
+
+  @override
+  String get commonLoadMoreFailed => 'Could not load more. Try again';
+
+  @override
+  String get commonPageNotFound => 'Page not found';
+
+  @override
+  String get commonPageNotFoundBody => 'This link may be old or mistyped.';
+
+  @override
+  String get commonMaintenance => 'We will be back in a few minutes.';
+
+  @override
+  String get apiUploadFailed => 'The upload failed. Try again.';
+
+  @override
+  String get apiFileLoadFailed => 'The file could not be loaded. Try again.';
+
+  @override
+  String get apiTimeout => 'The server took too long. Try again.';
+
+  @override
+  String get apiNoConnection => 'Could not reach the server. Check your connection.';
+
+  @override
+  String get fmtJustNow => 'just now';
+
+  @override
+  String fmtMinAgo(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String fmtHoursAgo(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String fmtDaysAgo(int n) {
+    return '$n d ago';
+  }
+
+  @override
+  String get fmtMonths => 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec';
+
+  @override
+  String get fmtFresher => 'Fresher';
+
+  @override
+  String fmtYearsPlus(int n) {
+    return '$n+ yrs';
+  }
+
+  @override
+  String fmtYears(int n) {
+    return '$n yrs';
+  }
+
+  @override
+  String fmtYearsRange(int min, int max) {
+    return '$min–$max yrs';
+  }
+
+  @override
+  String valEnter(String label) {
+    return 'Enter $label.';
+  }
+
+  @override
+  String valMinChars(String label, int min) {
+    return '$label needs at least $min characters.';
+  }
+
+  @override
+  String valMaxChars(String label, int max) {
+    return '$label can be at most $max characters.';
+  }
+
+  @override
+  String get valYourName => 'your name';
+
+  @override
+  String get valEmailEmpty => 'Enter your email.';
+
+  @override
+  String get valEmailLong => 'This email is too long.';
+
+  @override
+  String get valEmailBad => 'Enter a valid email, like name@example.com.';
+
+  @override
+  String get valPhoneEmpty => 'Enter your mobile number.';
+
+  @override
+  String valPhoneBad(String example) {
+    return 'Enter a valid mobile number, like $example.';
+  }
+
+  @override
+  String get valPasswordEmpty => 'Enter a password.';
+
+  @override
+  String valPasswordMin(int n) {
+    return 'Use at least $n characters.';
+  }
+
+  @override
+  String valPasswordMax(int n) {
+    return 'Use at most $n characters.';
+  }
+
+  @override
+  String get valPasswordRepeat => 'Use a mix of characters, not one repeated.';
+
+  @override
+  String get valLoginPasswordEmpty => 'Enter your password.';
+
+  @override
+  String get valLoginWrong => 'Wrong email, mobile number or password.';
+
+  @override
+  String get valIdentifierEmpty => 'Enter your email or mobile number.';
+
+  @override
+  String get valIdentifierLong => 'Your email or mobile number can be at most 254 characters.';
+
+  @override
+  String get valOtpEmpty => 'Enter the code.';
+
+  @override
+  String valOtpBad(int n) {
+    return 'Enter the $n-digit code.';
+  }
+
+  @override
+  String attrAsText(String label) {
+    return 'Enter $label as text.';
+  }
+
+  @override
+  String attrAsNumber(String label) {
+    return 'Enter $label as a number.';
+  }
+
+  @override
+  String attrAsYear(String label, int year) {
+    return 'Enter $label as a year, like $year.';
+  }
+
+  @override
+  String attrAsRange(String label) {
+    return 'Enter $label as from and to.';
+  }
+
+  @override
+  String attrAsNumbers(String label) {
+    return 'Enter $label as numbers.';
+  }
+
+  @override
+  String attrFromMoreThanTo(String label) {
+    return 'In $label, \"from\" cannot be more than \"to\".';
+  }
+
+  @override
+  String attrPickOne(String label) {
+    return 'Pick one of the options for $label.';
+  }
+
+  @override
+  String attrPickListed(String label) {
+    return 'Pick only listed options for $label.';
+  }
+
+  @override
+  String attrYesNo(String label) {
+    return 'Choose yes or no for $label.';
+  }
+
+  @override
+  String attrAsDate(String label) {
+    return 'Enter $label as a date.';
+  }
+
+  @override
+  String attrPick(String label) {
+    return 'Pick $label.';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navJobs => 'Jobs';
+
+  @override
+  String get navPost => 'Post';
+
+  @override
+  String get navChats => 'Chats';
+
+  @override
+  String get navAccount => 'Account';
+
+  @override
+  String navUnreadTooltip(String label, int count) {
+    return '$label, $count unread';
+  }
+
+  @override
+  String get accountNotSignedIn => 'You are not signed in';
+
+  @override
+  String get accountSignInPitch => 'Sign in to apply, save ads and chat.';
+
+  @override
+  String get accountMyApplications => 'My applications';
+
+  @override
+  String get accountSavedJobs => 'Saved jobs';
+
+  @override
+  String get accountSavedAds => 'Saved ads';
+
+  @override
+  String get accountMyAds => 'My ads';
+
+  @override
+  String get accountMyLocalJobs => 'My local jobs';
+
+  @override
+  String get accountHelp => 'Help and support';
+
+  @override
+  String get accountSafety => 'Safety tips';
+
+  @override
+  String get accountDisclaimer => 'Disclaimer and sources';
+
+  @override
+  String get accountProfile => 'Profile';
+
+  @override
+  String get accountRewards => 'Coins and rewards';
+
+  @override
+  String get accountContact => 'Phone and email';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountSessions => 'Where you are logged in';
+
+  @override
+  String get accountNotifications => 'Notifications';
+
+  @override
+  String get accountPrivacy => 'Privacy';
+
+  @override
+  String get accountDelete => 'Delete account';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountSignOutQ => 'Sign out?';
+
+  @override
+  String get accountSignOutBody => 'You can sign in again any time.';
+
+  @override
+  String get accountSignedOut => 'Signed out';
+
+  @override
+  String get accountAppearance => 'Appearance';
+
+  @override
+  String get accountThemeAuto => 'Auto';
+
+  @override
+  String get accountThemeLight => 'Light';
+
+  @override
+  String get accountThemeDark => 'Dark';
+
+  @override
+  String get accountLanguage => 'Language';
+
+  @override
+  String get accountLanguageSystem => 'System default';
+
+  @override
+  String accountUnreadTooltip(int count) {
+    return 'Account, $count unread notifications';
+  }
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifLoginTitle => 'Log in to see your notifications';
+
+  @override
+  String get notifEmptyBody => 'Updates on your ads, local jobs, applications, offers and coins show up here.';
+
+  @override
+  String get notifNothingUnread => 'Nothing unread';
+
+  @override
+  String get notifReadEverything => 'You have read everything.';
+
+  @override
+  String get notifEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notifMarkAllRead => 'Mark all read';
+
+  @override
+  String get notifSettings => 'Notification settings';
+
+  @override
+  String notifUnreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get notifAll => 'All';
+
+  @override
+  String get notifUnread => 'Unread';
+
+  @override
+  String get notifToday => 'Today';
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String attrAtLeast(String label, String value) {
+    return '$label must be at least $value.';
+  }
+
+  @override
+  String attrAtMost(String label, String value) {
+    return '$label can be at most $value.';
+  }
+
+  @override
+  String maintTitle(String siteName) {
+    return '$siteName is being updated';
+  }
+
+  @override
+  String get adsBuySellRent => 'Buy, sell and rent';
+
+  @override
+  String get adsSearchHint => 'Search cars, phones, flats…';
+
+  @override
+  String get adsClearSearch => 'Clear search';
+
+  @override
+  String adsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ads', one: '1 ad');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsNoMatch => 'No ads match';
+
+  @override
+  String get adsNoMatchBody => 'Try another search or fewer filters.';
+
+  @override
+  String get adsSold => 'Sold';
+
+  @override
+  String adsPostedViews(String ago, int views) {
+    return 'Posted $ago · $views views';
+  }
+
+  @override
+  String get adsKeyDetails => 'Key details';
+
+  @override
+  String get adsDescription => 'Description';
+
+  @override
+  String get adsSeller => 'Seller';
+
+  @override
+  String get adsSafetyTip =>
+      'Stay safe: meet in a public place and check the item before paying. Never pay a token amount online to someone you have not met.';
+
+  @override
+  String get adsSimilar => 'Similar ads';
+
+  @override
+  String adsPhotoOf(int n, int total) {
+    return 'Photo $n of $total';
+  }
+
+  @override
+  String adsMemberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String adsLiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count live ads', one: '1 live ad');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsPhoneVerified => 'Phone verified';
+
+  @override
+  String get adsSavedMsg => 'Saved';
+
+  @override
+  String get adsNoNumber => 'This seller has not shared a number. Chat with them instead.';
+
+  @override
+  String adsCallNumber(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String get adsRemoveFromSaved => 'Remove from saved';
+
+  @override
+  String get adsCall => 'Call';
+
+  @override
+  String get adsChat => 'Chat';
+
+  @override
+  String adsMyAdsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ads', one: '1 ad');
+    return '$_temp0 · manage, renew and mark sold';
+  }
+
+  @override
+  String get adsMyAdsIntro => 'Post, manage and renew your ads';
+
+  @override
+  String adsExpiresSoon(String title) {
+    return '\"$title\" expires soon';
+  }
+
+  @override
+  String get adsRenewToKeep => 'Renew it free to keep it listed.';
+
+  @override
+  String get adsPostAnAd => 'Post an ad';
+
+  @override
+  String get adsNothingHere => 'Nothing here';
+
+  @override
+  String get adsNoneYet => 'You haven\'t posted an ad yet';
+
+  @override
+  String get adsSoldEmpty => 'Ads you mark as sold show up here.';
+
+  @override
+  String get adsStatusEmpty => 'No ads with this status. Pick another tab.';
+
+  @override
+  String get adsNoneYetBody => 'Post an ad: it is free and takes a minute.';
+
+  @override
+  String get adsShowAll => 'Show all ads';
+
+  @override
+  String get adsActPublish => 'Publish';
+
+  @override
+  String get adsActPublishDone => 'Sent. It goes live after the quick check.';
+
+  @override
+  String get adsActRenew => 'Renew free';
+
+  @override
+  String get adsActRenewDone => 'Renewed.';
+
+  @override
+  String get adsActSold => 'Mark as sold';
+
+  @override
+  String get adsActSoldDone => 'Marked as sold.';
+
+  @override
+  String get adsActRented => 'Mark as rented';
+
+  @override
+  String get adsActRentedDone => 'Marked as rented.';
+
+  @override
+  String get adsActPause => 'Hide for now';
+
+  @override
+  String get adsActPauseDone => 'Hidden. Only you can see it.';
+
+  @override
+  String get adsActResume => 'Show again';
+
+  @override
+  String get adsActResumeDone => 'Visible again.';
+
+  @override
+  String get adsActDeleteDone => 'Deleted.';
+
+  @override
+  String get adsDeleteQ => 'Delete this ad?';
+
+  @override
+  String get adsDeleteBody => 'It is removed for buyers at once and can\'t be brought back. A deleted ad still counts towards your free ads.';
+
+  @override
+  String get adsKeepIt => 'Keep it';
+
+  @override
+  String get adsDeleteAd => 'Delete ad';
+
+  @override
+  String get adsMarkSoldQ => 'Mark as sold?';
+
+  @override
+  String get adsMarkRentedQ => 'Mark as rented?';
+
+  @override
+  String get adsSoldWhere => 'Where did it go? This helps us show you better buyers next time.';
+
+  @override
+  String adsEditToFix(String problems) {
+    return '$problems Edit the ad to fix it.';
+  }
+
+  @override
+  String get adsNoCity => 'No city yet';
+
+  @override
+  String adsPostedAgo(String ago) {
+    return 'posted $ago';
+  }
+
+  @override
+  String adsCreatedAgo(String ago) {
+    return 'created $ago';
+  }
+
+  @override
+  String adsViews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count views', one: '1 view');
+    return '$_temp0';
+  }
+
+  @override
+  String adsChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count chats', one: '1 chat');
+    return '$_temp0';
+  }
+
+  @override
+  String adsSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saves', one: '1 save');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsExpiresToday => 'Expires today';
+
+  @override
+  String adsExpiresInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Expires in $count days', one: 'Expires in 1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String adsLiveForDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Live for $count more days', one: 'Live for 1 more day');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsRemovedByTeam => 'Removed by our team.';
+
+  @override
+  String get adsFixAndPublish => 'Fix it and publish again.';
+
+  @override
+  String get adsPendingNote => 'Our team checks new ads quickly. We tell you when it is live.';
+
+  @override
+  String get adsEdit => 'Edit';
+
+  @override
+  String get adsPickCategory => 'Pick a category.';
+
+  @override
+  String get adsLabelTitle => 'the ad title';
+
+  @override
+  String get adsLabelDescription => 'the description';
+
+  @override
+  String get adsPhotosUploading => 'Wait for the photos to finish uploading.';
+
+  @override
+  String get adsPhotosFailed => 'Remove the photos that failed to upload, or add them again.';
+
+  @override
+  String adsPhotosMax(int max) {
+    return 'Add at most $max photos.';
+  }
+
+  @override
+  String adsPhotosMin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Add at least $count photos.', one: 'Add at least 1 photo.');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsEnterPrice => 'Enter the price.';
+
+  @override
+  String get adsPickCity => 'Pick a city from the list.';
+
+  @override
+  String get adsStepCategory => 'Category';
+
+  @override
+  String get adsStepCategoryHead => 'What are you posting?';
+
+  @override
+  String get adsStepDetails => 'Details';
+
+  @override
+  String get adsStepDetailsHead => 'Describe what you are selling';
+
+  @override
+  String get adsStepPhotos => 'Photos';
+
+  @override
+  String get adsAddPhotos => 'Add photos';
+
+  @override
+  String get adsStepPrice => 'Price & place';
+
+  @override
+  String get adsStepPriceHead => 'Set a price and place';
+
+  @override
+  String get adsStepReview => 'Review';
+
+  @override
+  String get adsStepReviewHead => 'Check your ad';
+
+  @override
+  String get adsPostFree => 'Post a free ad';
+
+  @override
+  String get adsEditYourAd => 'Edit your ad';
+
+  @override
+  String get adsFieldsFailed => 'The fields for this category could not be loaded. Check your connection and try again.';
+
+  @override
+  String get adsFieldsLoading => 'Loading the fields for this category…';
+
+  @override
+  String get adsPhotosOpenFailed => 'Could not open your photos. Try again.';
+
+  @override
+  String adsPhotosUpTo(int max) {
+    return 'An ad takes up to $max photos.';
+  }
+
+  @override
+  String adsPhotoWrongType(String file, String types) {
+    return '$file: use a $types photo.';
+  }
+
+  @override
+  String adsPhotoTooBig(String file, int mb) {
+    return '$file: a photo can be at most $mb MB.';
+  }
+
+  @override
+  String get adsFileEmpty => 'The file is empty.';
+
+  @override
+  String get adsSetCover => 'Set as the cover photo.';
+
+  @override
+  String adsMovedTo(int n) {
+    return 'Moved to position $n.';
+  }
+
+  @override
+  String adsStepOf(int n, int total, String name) {
+    return 'Step $n of $total: $name';
+  }
+
+  @override
+  String adsStepShort(int n, int total, String name) {
+    return 'Step $n of $total · $name';
+  }
+
+  @override
+  String get adsTakesMinute => 'Takes about a minute';
+
+  @override
+  String get adsLimitHit => 'You have reached your free ad limit';
+
+  @override
+  String get adsPleaseCheck => 'Please check your ad';
+
+  @override
+  String get adsGoToMyAds => 'Go to my ads';
+
+  @override
+  String get adsSaveChanges => 'Save changes';
+
+  @override
+  String get adsSaveDraft => 'Save as draft';
+
+  @override
+  String get adsPublishAd => 'Publish ad';
+
+  @override
+  String get adsContinue => 'Continue';
+
+  @override
+  String get adsChange => 'Change';
+
+  @override
+  String get adsChangeCategory => 'Change category';
+
+  @override
+  String get adsTitleLabel => 'Ad title *';
+
+  @override
+  String get adsTitleHint => 'Brand, model and the one thing buyers look for';
+
+  @override
+  String get adsCheckConnection => 'Check your connection, then try again.';
+
+  @override
+  String get adsFieldsFailedTitle => 'The fields for this category could not be loaded';
+
+  @override
+  String get adsDetailsLoading => 'Loading the details for this category…';
+
+  @override
+  String get adsDescriptionLabel => 'Description *';
+
+  @override
+  String get adsDescriptionHint => 'Condition, age, what is included, why you are selling';
+
+  @override
+  String get adsDescriptionHelp => 'Don\'t add phone numbers: buyers reach you safely through chat.';
+
+  @override
+  String adsDescriptionHelpMin(int min) {
+    return 'At least $min characters. Don\'t add phone numbers: buyers reach you safely through chat.';
+  }
+
+  @override
+  String adsPhotosIntro(int max) {
+    return 'Add up to $max photos. The first photo is the cover.';
+  }
+
+  @override
+  String adsPhotosIntroMin(int max, int min) {
+    return 'Add up to $max photos, at least $min. The first photo is the cover.';
+  }
+
+  @override
+  String adsAddPhotosSemantics(int count, int max) {
+    return 'Add photos, $count of $max added';
+  }
+
+  @override
+  String adsPhotosAdded(int count, int max) {
+    return '$count/$max added';
+  }
+
+  @override
+  String adsPhotosRules(String types, int mb) {
+    return '$types · up to $mb MB each. Use the arrows to reorder; the first photo is the cover.';
+  }
+
+  @override
+  String get adsPrice => 'Price';
+
+  @override
+  String get adsAmountLabel => 'Amount *';
+
+  @override
+  String get adsPriceIsFor => 'Price is for';
+
+  @override
+  String get adsYouAre => 'You are';
+
+  @override
+  String get adsYouAreHint => 'Optional. Left empty, we use your account type.';
+
+  @override
+  String get adsCity => 'City';
+
+  @override
+  String get adsCityHint => 'Type your city';
+
+  @override
+  String get adsLocality => 'Area or locality';
+
+  @override
+  String get adsLocalityHint => 'Optional, e.g. your area';
+
+  @override
+  String get adsAreaNote => 'Buyers see the area, never your exact address.';
+
+  @override
+  String get adsYes => 'Yes';
+
+  @override
+  String get adsNo => 'No';
+
+  @override
+  String get adsTitle => 'Title';
+
+  @override
+  String get adsPlace => 'Place';
+
+  @override
+  String get adsNoneYetShort => 'None yet';
+
+  @override
+  String adsPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count photos', one: '1 photo');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsAutoPublishNote => 'Most ads go live at once; some are checked by our team first.';
+
+  @override
+  String get adsReviewNote => 'Our team checks every ad first, usually within 30 minutes.';
+
+  @override
+  String adsCategoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count categories', one: '1 category');
+    return '$_temp0';
+  }
+
+  @override
+  String adsPhotoN(int n) {
+    return 'Photo $n';
+  }
+
+  @override
+  String adsPhotoCover(int n) {
+    return 'Photo $n, cover';
+  }
+
+  @override
+  String adsPhotoUploading(String name) {
+    return '$name, uploading';
+  }
+
+  @override
+  String adsPhotoFailed(String name, String error) {
+    return '$name, failed: $error';
+  }
+
+  @override
+  String get adsUploadFailed => 'Upload failed';
+
+  @override
+  String get adsCover => 'Cover';
+
+  @override
+  String get adsUploading => 'Uploading';
+
+  @override
+  String adsRemovePhoto(int n) {
+    return 'Remove photo $n';
+  }
+
+  @override
+  String adsMovePhotoEarlier(int n) {
+    return 'Move photo $n earlier';
+  }
+
+  @override
+  String adsMakeCover(int n) {
+    return 'Make photo $n the cover';
+  }
+
+  @override
+  String adsMovePhotoLater(int n) {
+    return 'Move photo $n later';
+  }
+
+  @override
+  String get adsDoneDraft => 'Saved as a draft';
+
+  @override
+  String get adsDoneChangesLive => 'Your changes are live';
+
+  @override
+  String get adsDoneLive => 'Your ad is live';
+
+  @override
+  String get adsDoneChangesReview => 'Your changes are in review';
+
+  @override
+  String get adsDoneReview => 'Your ad is in review';
+
+  @override
+  String adsDoneDraftBody(String title) {
+    return '\"$title\" is saved. Publish it from My ads when you are ready.';
+  }
+
+  @override
+  String adsDoneLiveBody(String title) {
+    return '\"$title\" is now visible to buyers.';
+  }
+
+  @override
+  String adsDoneReviewBody(String title) {
+    return '\"$title\" goes live after a quick check. We will let you know.';
+  }
+
+  @override
+  String get adsDoneSaved => 'Saved';
+
+  @override
+  String get adsDonePassed => 'Passed';
+
+  @override
+  String get adsDoneAfterPublish => 'After you publish';
+
+  @override
+  String get adsDoneWithin30 => 'Usually within 30 minutes';
+
+  @override
+  String get adsDoneLiveStep => 'Live';
+
+  @override
+  String get adsDoneBuyersSee => 'Buyers can see it';
+
+  @override
+  String get adsDoneThenBuyersSee => 'Then buyers can see it';
+
+  @override
+  String get adsSeeYourAd => 'See your ad';
+
+  @override
+  String get adsPostAnother => 'Post another ad';
+
+  @override
+  String get savedRemoved => 'Removed from saved';
+
+  @override
+  String get savedTabAds => 'Ads';
+
+  @override
+  String get savedTabJobs => 'Jobs';
+
+  @override
+  String savedAdsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saved ads', one: '1 saved ad');
+    return '$_temp0';
+  }
+
+  @override
+  String savedJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saved jobs', one: '1 saved job');
+    return '$_temp0';
+  }
+
+  @override
+  String get savedTitle => 'Saved';
+
+  @override
+  String savedRemoveItem(String title) {
+    return 'Remove $title from saved';
+  }
+
+  @override
+  String get savedNoAds => 'No saved ads yet';
+
+  @override
+  String get savedNoAdsBody => 'Tap the heart on any ad to keep it here and come back to it later.';
+
+  @override
+  String get savedBrowseAds => 'Browse ads';
+
+  @override
+  String get savedNoJobs => 'No saved jobs yet';
+
+  @override
+  String get savedNoJobsBody => 'Save jobs to compare them and apply later.';
+
+  @override
+  String get savedFindJobs => 'Find jobs';
+
+  @override
+  String get ljPayOnDiscussion => 'Pay on discussion';
+
+  @override
+  String get ljVerifiedNumber => 'Verified number';
+
+  @override
+  String get ljUrgent => 'Urgent';
+
+  @override
+  String get ljEnterAmount => 'Enter an amount.';
+
+  @override
+  String get ljWholeAmounts => 'Use whole amounts.';
+
+  @override
+  String ljTooSmall(int n) {
+    return 'Too small: expected number to be >=$n';
+  }
+
+  @override
+  String ljTooBig(int n) {
+    return 'Too big: expected number to be <=$n';
+  }
+
+  @override
+  String ljWriteAtLeast(int n) {
+    return 'Write at least $n characters.';
+  }
+
+  @override
+  String get ljPickKind => 'Pick the kind of work.';
+
+  @override
+  String get ljLabelTitle => 'the title';
+
+  @override
+  String get ljLabelDescription => 'the description';
+
+  @override
+  String get ljLabelPosterName => 'the employer or shop name';
+
+  @override
+  String get ljEnterOpenings => 'Enter the number of openings.';
+
+  @override
+  String ljMaxOpenings(int n) {
+    return 'Use at most $n openings.';
+  }
+
+  @override
+  String get ljLowestPayToo => 'Enter the lowest pay too, or leave both empty.';
+
+  @override
+  String get ljHighestBelowLowest => 'The highest pay cannot be less than the lowest.';
+
+  @override
+  String get ljPickCity => 'Pick a city from the list.';
+
+  @override
+  String get ljListIntro => 'Daily and monthly work near you. Call, WhatsApp or show interest in one tap.';
+
+  @override
+  String get ljSearchHint => 'Driver, cook, delivery, security';
+
+  @override
+  String get ljClearSearch => 'Clear search';
+
+  @override
+  String ljCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count local jobs', one: '1 local job');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljNoMatch => 'No local jobs match';
+
+  @override
+  String ljNothingFor(String query) {
+    return 'Nothing for \"$query\". Try a shorter word or fewer filters.';
+  }
+
+  @override
+  String get ljTryFewerFilters => 'Try fewer filters or another city.';
+
+  @override
+  String get ljReportJob => 'Report this job';
+
+  @override
+  String get ljReportThanks => 'Thanks. Our team checks reported jobs and removes the ones that break the rules.';
+
+  @override
+  String get ljErrNotOpen => 'This job is not open any more. See the similar jobs below.';
+
+  @override
+  String get ljErrNoNumber => 'This poster has not shared a number. Tap \"I am interested\" and they can call you.';
+
+  @override
+  String get ljErrAlreadyInterested => 'You already showed interest. The poster has your number.';
+
+  @override
+  String get ljErrForbidden => 'Your account cannot do this right now. Contact support if this looks wrong.';
+
+  @override
+  String get ljFactPaid => 'Paid';
+
+  @override
+  String get ljFactShift => 'Shift';
+
+  @override
+  String get ljFactWorkers => 'Workers';
+
+  @override
+  String get ljFactOpenings => 'Openings';
+
+  @override
+  String get ljFactStarts => 'Starts';
+
+  @override
+  String ljOwnerNote(String status) {
+    return 'This is your post ($status). Workers see it like this.';
+  }
+
+  @override
+  String ljStaffPreview(String status) {
+    return 'Staff preview: $status. This post is not public.';
+  }
+
+  @override
+  String get ljFilled => 'Filled. The poster is not taking calls for it any more.';
+
+  @override
+  String ljFilledOn(String date) {
+    return 'Filled on $date. The poster is not taking calls for it any more.';
+  }
+
+  @override
+  String ljPostIsStatus(String status) {
+    return 'This post is $status. The poster is not taking calls for it any more.';
+  }
+
+  @override
+  String ljPostedAgo(String ago) {
+    return 'Posted $ago';
+  }
+
+  @override
+  String ljViews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count views', one: '1 view');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljAboutWorker => 'About the worker';
+
+  @override
+  String get ljAboutWork => 'About the work';
+
+  @override
+  String get ljLocation => 'Location';
+
+  @override
+  String ljPlaceAddressOnCall(String place) {
+    return '$place · the exact address is shared on the call';
+  }
+
+  @override
+  String get ljPostedBy => 'Posted by';
+
+  @override
+  String get ljMobileVerified => 'Mobile verified';
+
+  @override
+  String get ljMobileNotVerified => 'Mobile not verified';
+
+  @override
+  String ljMemberSince(int year) {
+    return 'Member since $year';
+  }
+
+  @override
+  String ljLivePosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count live posts', one: '1 live post');
+    return '$_temp0';
+  }
+
+  @override
+  String ljOpenUntil(String date) {
+    return 'Open until $date';
+  }
+
+  @override
+  String ljStaySafe(String site) {
+    return 'Stay safe: meet at the workplace in daylight. Never pay a fee, deposit or uniform charge to get a job. $site never asks for an OTP.';
+  }
+
+  @override
+  String get ljSimilarNear => 'Similar jobs near you';
+
+  @override
+  String ljCouldNotOpenDialer(String phone) {
+    return 'Could not open the dialer. The number is $phone';
+  }
+
+  @override
+  String ljCouldNotOpenWhatsapp(String phone) {
+    return 'Could not open WhatsApp. The number is $phone';
+  }
+
+  @override
+  String ljInterestSent(String name) {
+    return '$name has your number now. Most posters call within a day.';
+  }
+
+  @override
+  String ljNumberHidden(String masked) {
+    return 'Number is hidden: $masked';
+  }
+
+  @override
+  String ljPosterNumber(String phone) {
+    return 'Poster\'s number: $phone';
+  }
+
+  @override
+  String get ljChatPoster => 'Chat with the poster';
+
+  @override
+  String get ljSent => 'Sent';
+
+  @override
+  String get ljInterested => 'Interested';
+
+  @override
+  String get ljIAmInterested => 'I am interested';
+
+  @override
+  String ljInterestBody(String name) {
+    return '$name gets your name and mobile number and can call you.';
+  }
+
+  @override
+  String get ljInterestLineLabel => 'A line for the poster (optional)';
+
+  @override
+  String get ljInterestLineHint => 'E.g. I have 2 years of experience and live nearby. I can start tomorrow.';
+
+  @override
+  String get ljNeverPay => 'Never pay a fee or deposit to get a job.';
+
+  @override
+  String get ljSend => 'Send';
+
+  @override
+  String get ljSending => 'Sending';
+
+  @override
+  String get ljPickReason => 'Pick a reason.';
+
+  @override
+  String get ljTellWhatWrong => 'Tell us what is wrong.';
+
+  @override
+  String get ljReportAnonymous => 'The poster is not told who reported.';
+
+  @override
+  String get ljWhatWrong => 'What is wrong?';
+
+  @override
+  String get ljAnythingElse => 'Anything else (optional)';
+
+  @override
+  String get ljSendReport => 'Send report';
+
+  @override
+  String ljChooseLabel(String label) {
+    return 'Choose $label';
+  }
+
+  @override
+  String get ljYes => 'Yes';
+
+  @override
+  String get ljNo => 'No';
+
+  @override
+  String get ljFrom => 'From';
+
+  @override
+  String get ljTo => 'To';
+
+  @override
+  String get ljPickDate => 'Pick a date';
+
+  @override
+  String ljEgYear(int year) {
+    return 'e.g. $year';
+  }
+
+  @override
+  String ljPickLabel(String label) {
+    return 'Pick $label';
+  }
+
+  @override
+  String ljPlaceChange(String label, String place) {
+    return '$label: $place. Change';
+  }
+
+  @override
+  String get ljPick => 'Pick';
+
+  @override
+  String get ljChange => 'Change';
+
+  @override
+  String get ljNoPlaceMatch => 'No match';
+
+  @override
+  String get ljKeepTyping => 'Keep typing, or try another spelling.';
+
+  @override
+  String get ljCheckForm => 'Please check the form';
+
+  @override
+  String get ljStepKind => 'Kaam';
+
+  @override
+  String get ljStepKindHead => 'What kind of work?';
+
+  @override
+  String get ljStepDetails => 'Details';
+
+  @override
+  String get ljStepDetailsHead => 'Describe the work';
+
+  @override
+  String get ljStepPay => 'Pay & place';
+
+  @override
+  String get ljStepPayHead => 'Pay and place';
+
+  @override
+  String get ljStepReview => 'Check';
+
+  @override
+  String get ljStepReviewHead => 'Check your post';
+
+  @override
+  String ljStepOf(int n, int total, String name) {
+    return 'Step $n of $total: $name';
+  }
+
+  @override
+  String ljStepLine(int n, int total, String name) {
+    return 'Step $n of $total · $name';
+  }
+
+  @override
+  String get ljFreeMinute => 'Free, takes about a minute';
+
+  @override
+  String get ljPostTitle => 'Post a local job';
+
+  @override
+  String get ljEditTitle => 'Edit your post';
+
+  @override
+  String get ljFieldsFailedLong => 'The questions for this kind of work could not be loaded. Check your connection and try again.';
+
+  @override
+  String get ljFieldsLoading => 'Loading the questions for this kind of work…';
+
+  @override
+  String get ljFieldsFailed => 'The questions for this kind of work could not be loaded';
+
+  @override
+  String get ljCheckConnection => 'Check your connection, then try again.';
+
+  @override
+  String get ljLimitHit => 'You have used your free posts';
+
+  @override
+  String get ljCheckPost => 'Please check your post';
+
+  @override
+  String get ljGoMyPosts => 'Go to my posts';
+
+  @override
+  String get ljSaveChanges => 'Save changes';
+
+  @override
+  String get ljSaveDraft => 'Save as draft';
+
+  @override
+  String get ljPostJob => 'Post job';
+
+  @override
+  String get ljContinue => 'Continue';
+
+  @override
+  String get ljPostingBecause => 'I am posting because *';
+
+  @override
+  String get ljNeedWorker => 'I need a worker';
+
+  @override
+  String get ljNeedWork => 'I need work';
+
+  @override
+  String get ljKindRequired => 'Kind of work *';
+
+  @override
+  String get ljJobTitleLabel => 'Job title *';
+
+  @override
+  String get ljTitleHintSeek => 'e.g. Experienced driver looking for full-time work';
+
+  @override
+  String get ljTitleHintHire => 'e.g. Delivery partner with own bike';
+
+  @override
+  String get ljNameLabelSeek => 'Your name *';
+
+  @override
+  String get ljNameLabelHire => 'Your name or shop name *';
+
+  @override
+  String get ljNameHintSeek => 'e.g. Ramesh Kumar';
+
+  @override
+  String get ljNameHintHire => 'e.g. Shree Retail Mart';
+
+  @override
+  String get ljTiming => 'Timing';
+
+  @override
+  String get ljHowManySeek => 'How many workers (you and your team)?';
+
+  @override
+  String get ljHowManyHire => 'How many people?';
+
+  @override
+  String ljUpTo(int n) {
+    return 'Up to $n';
+  }
+
+  @override
+  String get ljStartSeek => 'Free to start from (optional)';
+
+  @override
+  String get ljStartHire => 'Work starts on (optional)';
+
+  @override
+  String get ljClearDate => 'Clear the date';
+
+  @override
+  String get ljUrgentSeek => 'Urgent: I can start at once';
+
+  @override
+  String get ljUrgentHire => 'Urgent: I need someone today or tomorrow';
+
+  @override
+  String get ljDescriptionLabel => 'Description *';
+
+  @override
+  String get ljDescHintSeek => 'Your experience, the areas you can work in, when you are free…';
+
+  @override
+  String get ljDescHintHire => 'What the work is, timing, pay day, what you provide (meals, stay)…';
+
+  @override
+  String ljAtLeastChars(int n) {
+    return 'At least $n characters.';
+  }
+
+  @override
+  String get ljNoPhoneInDesc => 'Don\'t add phone numbers: people reach you safely through the Call and WhatsApp buttons.';
+
+  @override
+  String get ljPayExpect => 'Pay you expect';
+
+  @override
+  String get ljPay => 'Pay';
+
+  @override
+  String get ljUpToOptional => 'Up to (optional)';
+
+  @override
+  String ljPayHintSeek(String preview) {
+    return '$preview. Leave both empty for \"pay on discussion\".';
+  }
+
+  @override
+  String ljPayHintHire(String preview) {
+    return '$preview. Leave both empty for \"pay on discussion\", but posts with clear pay get more calls.';
+  }
+
+  @override
+  String get ljCity => 'City';
+
+  @override
+  String get ljTypeCity => 'Type your city';
+
+  @override
+  String get ljLocality => 'Area or locality';
+
+  @override
+  String get ljLocalityHint => 'Optional, e.g. your area';
+
+  @override
+  String get ljPrivacyNote => 'People see the area, never your exact address. Your number stays hidden until a signed-in person taps Call.';
+
+  @override
+  String get ljRowPosting => 'Posting';
+
+  @override
+  String get ljRowKind => 'Kind of work';
+
+  @override
+  String get ljRowTitle => 'Title';
+
+  @override
+  String get ljRowName => 'Name';
+
+  @override
+  String get ljRowEmployer => 'Employer';
+
+  @override
+  String get ljRowPlace => 'Place';
+
+  @override
+  String get ljRowDescription => 'Description';
+
+  @override
+  String ljFreePosts(int count, int days) {
+    return 'You can post $count jobs free every $days days.';
+  }
+
+  @override
+  String get ljAutoPublish => 'Most posts go live at once; some are checked first.';
+
+  @override
+  String get ljTeamChecks => 'Our team checks every post first, usually within 30 minutes.';
+
+  @override
+  String get ljAddMobileFirst => 'Add a mobile number to your account first';
+
+  @override
+  String get ljAddMobileBody => 'Workers call you on it. You can fill the form and save a draft now, then send it once your number is added.';
+
+  @override
+  String get ljAddNumber => 'Add your number';
+
+  @override
+  String get ljDoneDraft => 'Saved as a draft';
+
+  @override
+  String get ljDoneChangesLive => 'Your changes are live';
+
+  @override
+  String get ljDoneLive => 'Your job is live';
+
+  @override
+  String get ljDoneChangesReview => 'Your changes are in review';
+
+  @override
+  String get ljDoneReview => 'Job sent for review';
+
+  @override
+  String ljDoneDraftBody(String title) {
+    return '\"$title\" is saved. Send it from My posts when you are ready.';
+  }
+
+  @override
+  String ljDoneLiveBody(String title) {
+    return '\"$title\" is live. People nearby can call or WhatsApp you now.';
+  }
+
+  @override
+  String ljDoneReviewBody(String title) {
+    return '\"$title\" goes live after a quick check, usually within 30 minutes.';
+  }
+
+  @override
+  String get ljJustNow => 'Just now';
+
+  @override
+  String get ljQuickCheck => 'Quick check by our team';
+
+  @override
+  String get ljPassed => 'Passed';
+
+  @override
+  String get ljAfterSend => 'After you send it';
+
+  @override
+  String get ljAbout30 => 'About 30 minutes';
+
+  @override
+  String get ljLiveCanCall => 'Live: people can call you';
+
+  @override
+  String get ljNow => 'Now';
+
+  @override
+  String get ljWeWillTell => 'We will let you know';
+
+  @override
+  String get ljMyPosts => 'My posts';
+
+  @override
+  String get ljSeeInReview => 'See posts in review';
+
+  @override
+  String get ljSeeYourPost => 'See your post';
+
+  @override
+  String get ljPreviewPost => 'Preview your post';
+
+  @override
+  String get ljPostAnother => 'Post another job';
+
+  @override
+  String get ljEmptyActive => 'No live posts right now.';
+
+  @override
+  String get ljEmptyPending => 'Nothing waiting for review. New posts show here while our team checks them.';
+
+  @override
+  String get ljEmptyDraft => 'No drafts.';
+
+  @override
+  String get ljEmptyClosed => 'Posts you mark as filled show up here.';
+
+  @override
+  String get ljEmptyExpired => 'No expired posts.';
+
+  @override
+  String get ljEmptyRejected => 'Nothing was turned down.';
+
+  @override
+  String get ljEmptyRemoved => 'Nothing was removed.';
+
+  @override
+  String ljMyIntroCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts · workers and staff you are hiring nearby',
+      one: '1 post · workers and staff you are hiring nearby',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ljMyIntro => 'Daily work and staff you are hiring nearby';
+
+  @override
+  String ljInReviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count posts in review', one: '1 post in review');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljInReviewBody => 'Usually live within 30 minutes. We check the pay and details so workers stay safe.';
+
+  @override
+  String get ljMyLocalPosts => 'My local posts';
+
+  @override
+  String get ljNothingHere => 'Nothing here';
+
+  @override
+  String get ljNotPostedYet => 'You haven\'t posted a job yet';
+
+  @override
+  String get ljPickAnotherTab => 'Pick another tab.';
+
+  @override
+  String get ljPostFreePitch => 'Post a local job free. People nearby call or WhatsApp you directly.';
+
+  @override
+  String get ljShowAllPosts => 'Show all posts';
+
+  @override
+  String get ljActSubmit => 'Send for review';
+
+  @override
+  String get ljActSubmitDone => 'Sent. It goes live after a quick check.';
+
+  @override
+  String get ljActRenew => 'Renew free';
+
+  @override
+  String get ljActRenewDone => 'Renewed.';
+
+  @override
+  String get ljActClose => 'Mark as filled';
+
+  @override
+  String get ljActCloseDone => 'Closed. Workers see it is filled.';
+
+  @override
+  String get ljActDeleteDone => 'Deleted.';
+
+  @override
+  String get ljCloseQ => 'Mark this job as filled?';
+
+  @override
+  String get ljCloseBody =>
+      'It stops showing in search and workers see it is filled. Your number is no longer shown. You can renew it later if you need someone again.';
+
+  @override
+  String get ljNotYet => 'Not yet';
+
+  @override
+  String get ljDeleteQ => 'Delete this post?';
+
+  @override
+  String get ljDeleteBody => 'It is removed for workers at once and can\'t be brought back. A deleted post still counts towards your free posts.';
+
+  @override
+  String get ljKeepIt => 'Keep it';
+
+  @override
+  String get ljDeletePost => 'Delete post';
+
+  @override
+  String get ljEditToFix => 'Edit the post to fix it.';
+
+  @override
+  String get ljNoCityYet => 'No city yet';
+
+  @override
+  String ljPlacePosted(String place, String ago) {
+    return '$place · posted $ago';
+  }
+
+  @override
+  String ljContacts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count calls and WhatsApps', one: '1 call or WhatsApp');
+    return '$_temp0';
+  }
+
+  @override
+  String ljInterestedCount(int count) {
+    return '$count interested';
+  }
+
+  @override
+  String ljSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saves', one: '1 save');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljExpiresToday => 'Expires today';
+
+  @override
+  String ljExpiresIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Expires in $count days', one: 'Expires in 1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String ljLiveFor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Live for $count more days', one: 'Live for 1 more day');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljRemovedByTeam => 'Removed by our team.';
+
+  @override
+  String get ljFixAndSend => 'Fix it and send it again.';
+
+  @override
+  String get ljTeamChecksPay => 'Our team checks the pay and details, usually within 30 minutes.';
+
+  @override
+  String get ljEdit => 'Edit';
+
+  @override
+  String ljSeeInterested(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See $count interested people and their numbers',
+      one: 'See 1 interested person and their numbers',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ljCouldNotOpen(String link) {
+    return 'Could not open $link';
+  }
+
+  @override
+  String get ljInterestedPeople => 'Interested people';
+
+  @override
+  String ljInterestSummary(int count, String contacts) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count people · $contacts so far', one: '1 person · $contacts so far');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljSharedNumberNote => 'They shared their number by tapping \"I am interested\". Call them only about this work.';
+
+  @override
+  String get ljNoNumber => 'No number';
+
+  @override
+  String get ljCall => 'Call';
+
+  @override
+  String get ljNobodyYet => 'Nobody yet';
+
+  @override
+  String get ljNobodyActive =>
+      'When someone taps \"I am interested\", their name and number show here. Share your post on WhatsApp to reach more people.';
+
+  @override
+  String get ljNobodyNotLive => 'People can show interest once the post is live.';
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatUpdate => 'Update';
+
+  @override
+  String get chatNoMessages => 'No messages yet';
+
+  @override
+  String get chatMessageDeleted => 'This message was deleted';
+
+  @override
+  String get chatOffer => 'Offer';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get chatFile => 'File';
+
+  @override
+  String chatPreviewMine(String text) {
+    return 'You: $text';
+  }
+
+  @override
+  String get chatMute8h => 'Mute for 8 hours';
+
+  @override
+  String get chatMuteWeek => 'Mute for a week';
+
+  @override
+  String get chatMuteForever => 'Mute until I turn it back on';
+
+  @override
+  String get chatFilesOpenFailed => 'Could not open your files. Try again.';
+
+  @override
+  String chatFileTypes(String types) {
+    return 'You can send $types files.';
+  }
+
+  @override
+  String chatFileTooBig(int mb) {
+    return 'Files can be at most $mb MB.';
+  }
+
+  @override
+  String get chatFileEmpty => 'The file is empty.';
+
+  @override
+  String chatAcceptQ(String amount) {
+    return 'Accept $amount?';
+  }
+
+  @override
+  String chatAcceptBody(String name) {
+    return '$name is told at once. Meet in a safe place and check everything before you pay or hand over.';
+  }
+
+  @override
+  String get chatAcceptOffer => 'Accept offer';
+
+  @override
+  String get chatDeclineQ => 'Decline this offer?';
+
+  @override
+  String chatDeclineBody(String name) {
+    return '$name can send a new offer while offers are left.';
+  }
+
+  @override
+  String get chatDecline => 'Decline';
+
+  @override
+  String get chatWithdrawQ => 'Withdraw your offer?';
+
+  @override
+  String get chatWithdrawBody => 'You can make a new offer afterwards while offers are left.';
+
+  @override
+  String get chatWithdraw => 'Withdraw';
+
+  @override
+  String get chatUnmute => 'Unmute';
+
+  @override
+  String get chatArchive => 'Archive chat';
+
+  @override
+  String get chatUnarchive => 'Move back to inbox';
+
+  @override
+  String chatReportWho(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String chatUnblockWho(String name) {
+    return 'Unblock $name';
+  }
+
+  @override
+  String chatBlockWho(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String get chatReportThanks => 'Thanks. Our team reads reported chats and blocks people who break the rules.';
+
+  @override
+  String chatBlockQ(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String chatBlockBody(String name) {
+    return '$name can\'t message you or make offers in any chat. They are not told. You can unblock them here later.';
+  }
+
+  @override
+  String get chatBlock => 'Block';
+
+  @override
+  String get chatLoadingChat => 'Loading chat';
+
+  @override
+  String get chatUnavailable => 'This chat is not available';
+
+  @override
+  String get chatUnavailableBody => 'It may have been removed, or it is not yours.';
+
+  @override
+  String get chatPhoneVerified => 'Phone verified';
+
+  @override
+  String chatMemberSince(int year) {
+    return 'Member since $year';
+  }
+
+  @override
+  String get chatMuted => 'Muted';
+
+  @override
+  String get chatArchived => 'Archived';
+
+  @override
+  String get chatOptions => 'Chat options';
+
+  @override
+  String get chatDismiss => 'Dismiss';
+
+  @override
+  String get chatBackToChats => 'Back to chats';
+
+  @override
+  String get chatShowOlder => 'Show older messages';
+
+  @override
+  String get chatSafetyTip => 'Stay safe: meet in public, check the item first, and never share an OTP or pay a token amount in advance.';
+
+  @override
+  String chatSayHi(String name) {
+    return 'Say hi to $name. Ask about the price, condition or a good time to meet.';
+  }
+
+  @override
+  String chatSubjectClosed(String type, String status) {
+    return 'This $type is $status. You can still chat; offers are closed.';
+  }
+
+  @override
+  String get chatQuickReplies => 'Quick replies';
+
+  @override
+  String get chatCaptionHint => 'Add a caption below, or just send.';
+
+  @override
+  String get chatRemoveAttachment => 'Remove attachment';
+
+  @override
+  String get chatAttach => 'Attach a photo or file';
+
+  @override
+  String get chatAddCaption => 'Add a caption';
+
+  @override
+  String get chatTypeMessage => 'Type a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String chatYouBlocked(String name) {
+    return 'You blocked $name. Unblock to send messages and offers again.';
+  }
+
+  @override
+  String chatLocked(String name) {
+    return 'You can\'t send messages in this chat right now. $name may have blocked you or closed their account, or your messaging may be paused. Contact support if this looks wrong.';
+  }
+
+  @override
+  String get chatUnblock => 'Unblock';
+
+  @override
+  String get chatMakeOfferShort => 'Make offer';
+
+  @override
+  String get chatPriceAgreed => 'Price agreed';
+
+  @override
+  String get chatLoginTitle => 'Log in to see your chats';
+
+  @override
+  String get chatLoginBody => 'Chat with sellers, buyers and posters without sharing your number.';
+
+  @override
+  String get chatLoginOrSignUp => 'Log in or sign up';
+
+  @override
+  String get chatLoadingChats => 'Loading chats';
+
+  @override
+  String get chatNoMatches => 'No matches';
+
+  @override
+  String get chatNoChats => 'No chats here';
+
+  @override
+  String get chatNoMatchesBody => 'No chats match your search. Try a name or an ad title.';
+
+  @override
+  String get chatNoChatsBody => 'Tap \"Chat\" on any ad or local job to start. Your number stays private.';
+
+  @override
+  String chatNothingUnder(String filter) {
+    return 'Nothing under $filter right now.';
+  }
+
+  @override
+  String get chatBrowseAds => 'Browse ads';
+
+  @override
+  String get chatSearchHint => 'Search by name or ad';
+
+  @override
+  String get chatFilterShow => 'Show';
+
+  @override
+  String get chatFilterAbout => 'About';
+
+  @override
+  String get chatEverything => 'Everything';
+
+  @override
+  String chatUnreadCount(String count) {
+    return '$count unread';
+  }
+
+  @override
+  String get chatBlocked => 'Blocked';
+
+  @override
+  String get chatOfferWaiting => 'An offer is waiting';
+
+  @override
+  String get chatSignInEnded => 'Your sign-in has ended. Log in again to keep chatting.';
+
+  @override
+  String get chatNoLongerAvailable => 'This is no longer available. Pull down to see the latest.';
+
+  @override
+  String chatRiskWarning(String flags) {
+    return 'Be careful: this message has $flags. Keep the chat here, never pay in advance and never share an OTP.';
+  }
+
+  @override
+  String get chatAnd => ' and ';
+
+  @override
+  String get chatNotSent => 'Not sent · Tap to retry';
+
+  @override
+  String get chatEdited => 'Edited · ';
+
+  @override
+  String get chatSending => 'Sending';
+
+  @override
+  String get chatRead => 'Read';
+
+  @override
+  String get chatSent => 'Sent';
+
+  @override
+  String chatYourOfferSem(String amount, String status) {
+    return 'Your offer: $amount, $status';
+  }
+
+  @override
+  String chatOfferFromSem(String name, String amount, String status) {
+    return 'Offer from $name: $amount, $status';
+  }
+
+  @override
+  String get chatCounterFromYou => 'Counter offer from you';
+
+  @override
+  String chatCounterFrom(String name) {
+    return 'Counter offer from $name';
+  }
+
+  @override
+  String get chatOfferFromYou => 'Offer from you';
+
+  @override
+  String chatOfferFrom(String name) {
+    return 'Offer from $name';
+  }
+
+  @override
+  String chatOpenUntil(String time, String day) {
+    return 'Open until $time, $day';
+  }
+
+  @override
+  String chatPhotoSem(String name) {
+    return 'Photo $name';
+  }
+
+  @override
+  String get chatSavePhoto => 'Save photo';
+
+  @override
+  String get chatPhotoFailed => 'The photo could not be loaded';
+
+  @override
+  String chatSavedFile(String name) {
+    return 'Saved $name';
+  }
+
+  @override
+  String chatDownloadSem(String name, String size) {
+    return 'Download $name, $size';
+  }
+
+  @override
+  String chatOfferBounds(String min, String max) {
+    return 'Between $min and $max.';
+  }
+
+  @override
+  String get chatEnterAmount => 'Enter an amount.';
+
+  @override
+  String get chatCounterTitle => 'Send a counter offer';
+
+  @override
+  String get chatMakeOfferTitle => 'Make an offer';
+
+  @override
+  String chatTheyOffered(String amount) {
+    return 'They offered $amount. What would you accept?';
+  }
+
+  @override
+  String get chatOfferIntro => 'The seller can accept, decline or counter it.';
+
+  @override
+  String chatYourOfferLabel(String currency) {
+    return 'Your offer ($currency)';
+  }
+
+  @override
+  String chatOffersLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offers left in this chat.',
+      one: 'This is your last offer in this chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatSendCounter => 'Send counter offer';
+
+  @override
+  String get chatSendOffer => 'Send offer';
+
+  @override
+  String get chatPickReason => 'Pick a reason.';
+
+  @override
+  String get chatTellWrong => 'Tell us what is wrong.';
+
+  @override
+  String get chatReportTitle => 'Report this chat';
+
+  @override
+  String chatReportIntro(String name) {
+    return '$name is not told who reported. Our team reads reported chats.';
+  }
+
+  @override
+  String get chatWhatWrong => 'What is wrong?';
+
+  @override
+  String get chatAnythingElse => 'Anything else (optional)';
+
+  @override
+  String get chatSendReport => 'Send report';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authCheckMessages => 'Check your messages';
+
+  @override
+  String get authResetOnWay => 'If an account matches, a reset link is on its way.';
+
+  @override
+  String get authOpenResetLink => 'Open the link to set a new password, then log in here.';
+
+  @override
+  String get authBackToLogin => 'Back to log in';
+
+  @override
+  String authSendAgainIn(int seconds) {
+    return 'Send again in ${seconds}s';
+  }
+
+  @override
+  String get authSendAgain => 'Send again';
+
+  @override
+  String get authForgotTitle => 'Forgot your password?';
+
+  @override
+  String get authForgotBody => 'Enter your email or mobile and we\'ll send you a reset link.';
+
+  @override
+  String get authIdentifierLabel => 'Email or mobile number';
+
+  @override
+  String authIdentifierHint(String phone) {
+    return 'you@example.com or $phone';
+  }
+
+  @override
+  String get authSendResetLink => 'Send reset link';
+
+  @override
+  String get authRestored => 'Welcome back. Your account is active again. The deletion was cancelled.';
+
+  @override
+  String get authWelcomeBack => 'Welcome back';
+
+  @override
+  String get authLoginPitch => 'Log in to apply for jobs, hire staff, chat with buyers and post free ads.';
+
+  @override
+  String get authSignInToContinue => 'Sign in to continue';
+
+  @override
+  String get authForgotLink => 'Forgot password?';
+
+  @override
+  String get authLoggingIn => 'Logging in';
+
+  @override
+  String get authLoginWithOtp => 'Log in with OTP instead';
+
+  @override
+  String get authNewHere => 'New here?';
+
+  @override
+  String get authCreateFreeAccount => 'Create a free account';
+
+  @override
+  String get authCodeTitle => 'Log in with a code';
+
+  @override
+  String authCodeBody(int digits) {
+    return 'We\'ll send a $digits-digit code to your email or mobile number. No password needed.';
+  }
+
+  @override
+  String get authSendCode => 'Send code';
+
+  @override
+  String get authLoginWithPassword => 'Log in with password instead';
+
+  @override
+  String get authEnterCode => 'Enter the code';
+
+  @override
+  String authCodeSentTo(int digits, String to) {
+    return 'We sent a $digits-digit code to $to.';
+  }
+
+  @override
+  String authCodeSentToYou(int digits) {
+    return 'We sent you a $digits-digit code.';
+  }
+
+  @override
+  String get authCode => 'Code';
+
+  @override
+  String get authVerifyLogin => 'Verify and log in';
+
+  @override
+  String get authChecking => 'Checking';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get authResendCode => 'Resend code';
+
+  @override
+  String get authUseDifferent => 'Use a different email or number';
+
+  @override
+  String get authPhoneVerified => 'Mobile number verified';
+
+  @override
+  String get authEmailVerified => 'Email verified';
+
+  @override
+  String get authVerifyContinue => 'Verify and continue';
+
+  @override
+  String get authSendNewCode => 'Send a new code';
+
+  @override
+  String get authDoLater => 'Do this later';
+
+  @override
+  String get authSignupPaused => 'Sign-ups are paused';
+
+  @override
+  String get authSignupPausedBody => 'New accounts cannot be made right now. Please try again later.';
+
+  @override
+  String get authSignupTitle => 'Create your free account';
+
+  @override
+  String get authSignupBody => 'What do you want to do first? You can do the rest with the same account.';
+
+  @override
+  String get authHaveAccount => 'Already have an account?';
+
+  @override
+  String get authFewDetails => 'A few details';
+
+  @override
+  String authSigningUpAs(String type) {
+    return 'Signing up as $type.';
+  }
+
+  @override
+  String get authYourName => 'Your name';
+
+  @override
+  String get authMobileNumber => 'Mobile number';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authCreatingAccount => 'Creating account';
+
+  @override
+  String authStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onbSkip => 'Skip';
+
+  @override
+  String get onbContinue => 'Continue';
+
+  @override
+  String get onbGoHome => 'Go to my home';
+
+  @override
+  String get onbWelcomeTitle => 'Jobs, homes and deals — all near you';
+
+  @override
+  String get onbWelcomeBody => 'One free account to buy, sell, rent and get hired in your city.';
+
+  @override
+  String get onbWhereTitle => 'Where are you?';
+
+  @override
+  String get onbWhereBody => 'We show ads and jobs near you first. You can change this any time.';
+
+  @override
+  String get onbSearchCity => 'Search your city';
+
+  @override
+  String onbNoCity(String query) {
+    return 'No city matches \"$query\".';
+  }
+
+  @override
+  String get accMobileSaved => 'Mobile number saved';
+
+  @override
+  String get accEmailSaved => 'Email saved';
+
+  @override
+  String get accContactIntro => 'Buyers, employers and workers reach you on your number. You can log in with either.';
+
+  @override
+  String get accMobileSavedBody => 'It is verified and on your account now.';
+
+  @override
+  String get accEmailSavedBody => 'It is verified and on your account now. Log in with it next time.';
+
+  @override
+  String get accMobileNumber => 'Mobile number';
+
+  @override
+  String get accEmail => 'Email';
+
+  @override
+  String get accNotAddedYet => 'Not added yet';
+
+  @override
+  String accContactVerified(String value) {
+    return '$value · verified';
+  }
+
+  @override
+  String accContactNotVerified(String value) {
+    return '$value · not verified';
+  }
+
+  @override
+  String get accChange => 'Change';
+
+  @override
+  String get accAddNumber => 'Add number';
+
+  @override
+  String get accAddEmail => 'Add email';
+
+  @override
+  String get accNewMobileNumber => 'New mobile number';
+
+  @override
+  String get accNewEmail => 'New email';
+
+  @override
+  String accCodeNoteNumber(int n) {
+    return 'We send a $n-digit code to it. Your current number stays until you enter the code.';
+  }
+
+  @override
+  String accCodeNoteEmail(int n) {
+    return 'We send a $n-digit code to it. Your current email stays until you enter the code.';
+  }
+
+  @override
+  String get accSendCode => 'Send code';
+
+  @override
+  String get accSending => 'Sending';
+
+  @override
+  String get accCheckNewNumber => 'Check your new number';
+
+  @override
+  String get accCheckNewEmail => 'Check your new email';
+
+  @override
+  String accCodeSentTo(int n, String target) {
+    return 'We sent a $n-digit code to $target.';
+  }
+
+  @override
+  String get accCode => 'Code';
+
+  @override
+  String get accVerifyAndSave => 'Verify and save';
+
+  @override
+  String get accChecking => 'Checking';
+
+  @override
+  String get accUseDifferentNumber => 'Use a different number';
+
+  @override
+  String get accUseDifferentEmail => 'Use a different email';
+
+  @override
+  String accResendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get accSendNewCode => 'Send a new code';
+
+  @override
+  String accDeleteTypeToConfirmErr(String word) {
+    return 'Type $word to confirm.';
+  }
+
+  @override
+  String accDeleteTypeToConfirm(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get accDeleteForGoodQ => 'Delete your account for good?';
+
+  @override
+  String get accDeleteForGood => 'Delete your account for good';
+
+  @override
+  String accDeleteConfirmText(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return 'You are logged out on every device. Log in within $_temp0 to cancel. After that it can\'t be undone.';
+  }
+
+  @override
+  String get accDeleteMyAccount => 'Delete my account';
+
+  @override
+  String get accDeleteScheduled => 'Your account is scheduled for deletion';
+
+  @override
+  String accDeleteScheduledBody(String when) {
+    return 'You are logged out everywhere and your profile and posts are hidden. Changed your mind? Log in before $when and it is cancelled.';
+  }
+
+  @override
+  String get accDeleteUndoWindowEnd => 'the end of the undo window';
+
+  @override
+  String get accGoToHomePage => 'Go to the home page';
+
+  @override
+  String get accDeleteReadWhat => 'Read what is deleted and what is kept';
+
+  @override
+  String get accDeleteBullet1 => 'Your profile, ads and local job posts are hidden at once, and you are logged out on every device.';
+
+  @override
+  String accDeleteBullet2(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return 'Log in within $_temp0 to cancel. After that it can\'t be undone.';
+  }
+
+  @override
+  String get accDeleteBullet3 => 'Paid plans are not refunded.';
+
+  @override
+  String get accYourPassword => 'Your password';
+
+  @override
+  String get accPasswordAgainEmpty => 'Type the new password again.';
+
+  @override
+  String get accPasswordMismatch => 'Passwords don\'t match.';
+
+  @override
+  String get accCurrentPasswordEmpty => 'Enter your current password.';
+
+  @override
+  String get accCurrentPasswordWrong => 'That isn\'t your current password.';
+
+  @override
+  String get accSetPassword => 'Set a password';
+
+  @override
+  String get accChangePassword => 'Change password';
+
+  @override
+  String accPasswordLastChanged(String ago) {
+    return 'Last changed $ago.';
+  }
+
+  @override
+  String get accPasswordIntroChange => 'Use a password you don\'t use anywhere else. Other devices are logged out.';
+
+  @override
+  String get accPasswordIntroSet => 'Log in with your email or number and this password.';
+
+  @override
+  String get accCurrentPassword => 'Current password';
+
+  @override
+  String get accNewPassword => 'New password';
+
+  @override
+  String get accPasswordMustDiffer => 'Your new password must be different from the current one.';
+
+  @override
+  String get accTypeItAgain => 'Type it again';
+
+  @override
+  String get accForgotCurrentPassword => 'Forgot your current password?';
+
+  @override
+  String get accUpdatePassword => 'Update password';
+
+  @override
+  String get accSetPasswordButton => 'Set password';
+
+  @override
+  String get accStrongPasswordHas => 'A strong password has';
+
+  @override
+  String accRuleMinChars(int min) {
+    return 'At least $min characters';
+  }
+
+  @override
+  String get accRuleNumber => 'A number';
+
+  @override
+  String get accRuleSymbol => 'A symbol, like ! or -';
+
+  @override
+  String get accPasswordTip => 'Three random words with a number, like mango-river-42, are strong and easy to remember.';
+
+  @override
+  String get accPasswordChanged => 'Password changed';
+
+  @override
+  String get accPasswordChangedBody => 'Use your new password next time you log in.';
+
+  @override
+  String accLoggedOutOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count other devices', one: '1 other device');
+    return 'We logged you out on $_temp0.';
+  }
+
+  @override
+  String get accSeeWhereLoggedIn => 'See where you are logged in';
+
+  @override
+  String accRuleDone(String label) {
+    return '$label: done';
+  }
+
+  @override
+  String accRuleNotYet(String label) {
+    return '$label: not yet';
+  }
+
+  @override
+  String get accPrivacyHelpShowPhone => 'Off: buyers reach you by chat only';
+
+  @override
+  String get accPrivacyHelpShowOnline => 'Others see \"Online\" in chat';
+
+  @override
+  String get accPrivacyHelpPersonalisedAds => 'Use my activity to show relevant ads';
+
+  @override
+  String get accPrivacyHelpSearchable => 'Your resume appears in employer search';
+
+  @override
+  String accSavedAnnounce(String what) {
+    return '$what. Saved.';
+  }
+
+  @override
+  String get accNotifIntro => 'Choose what you hear about, and where. Changes save as you go.';
+
+  @override
+  String accTopicByChannel(String topic, String channel) {
+    return '$topic by $channel';
+  }
+
+  @override
+  String accTopicByChannelOn(String topic, String channel) {
+    return '$topic by $channel on';
+  }
+
+  @override
+  String accTopicByChannelOff(String topic, String channel) {
+    return '$topic by $channel off';
+  }
+
+  @override
+  String get accSafetyMessagesAlways => 'Messages about your account\'s safety, like login codes, are always sent.';
+
+  @override
+  String get accPrivacyIntro => 'Decide what others see. Changes save as you go.';
+
+  @override
+  String accOptionOn(String option) {
+    return '$option on';
+  }
+
+  @override
+  String accOptionOff(String option) {
+    return '$option off';
+  }
+
+  @override
+  String get accLabelHeadline => 'a headline';
+
+  @override
+  String get accLabelBio => 'a few lines about you';
+
+  @override
+  String get accPhotosOpenFailed => 'Could not open your photos. Try again.';
+
+  @override
+  String accPhotoType(String types) {
+    return 'Use a $types photo.';
+  }
+
+  @override
+  String accPhotoTooBig(int mb) {
+    return 'The photo can be at most $mb MB.';
+  }
+
+  @override
+  String get accFileEmpty => 'The file is empty.';
+
+  @override
+  String get accPhotoSaved => 'Photo saved';
+
+  @override
+  String get accAddPhoto => 'Add a photo';
+
+  @override
+  String get accChangePhoto => 'Change photo';
+
+  @override
+  String get accNoMobile => 'No mobile number';
+
+  @override
+  String get accMobileVerified => 'Mobile verified';
+
+  @override
+  String get accMobileNotVerified => 'Mobile not verified';
+
+  @override
+  String get accEmailVerified => 'Email verified';
+
+  @override
+  String get accEmailNotVerified => 'Email not verified';
+
+  @override
+  String get accProfileUpdated => 'Profile updated';
+
+  @override
+  String get accPersonalDetails => 'Personal details';
+
+  @override
+  String get accFullName => 'Full name';
+
+  @override
+  String get accCity => 'City';
+
+  @override
+  String get accTypeYourCity => 'Type your city';
+
+  @override
+  String get accHeadline => 'Headline';
+
+  @override
+  String get accHeadlineHint => 'e.g. Driver, 5 years · Sells used phones';
+
+  @override
+  String get accHeadlineHelp => 'What you do, in one line. Shown to people you chat with.';
+
+  @override
+  String get accAbout => 'About';
+
+  @override
+  String get accAboutHint => 'A few lines about you';
+
+  @override
+  String get accUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get accAllChangesSaved => 'All changes saved';
+
+  @override
+  String get accSaveChanges => 'Save changes';
+
+  @override
+  String get accSaving => 'Saving';
+
+  @override
+  String get accAddMobileHint => 'Add one so buyers, employers and workers can call you';
+
+  @override
+  String get accAddEmailHint => 'Add one to log in with it and get updates';
+
+  @override
+  String accDeviceOn(String browser, String system) {
+    return '$browser on $system';
+  }
+
+  @override
+  String get accLogOut => 'Log out';
+
+  @override
+  String get accLoggedOutHere => 'Logged out on this device';
+
+  @override
+  String get accLogOutThisDeviceQ => 'Log out on this device?';
+
+  @override
+  String accLogOutDeviceQ(String device) {
+    return 'Log out $device?';
+  }
+
+  @override
+  String get accLogOutOneBody => 'Anyone using it will need to log in again.';
+
+  @override
+  String get accDeviceLoggedOut => 'That device is logged out.';
+
+  @override
+  String accLogOutOthersQ(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count other devices', one: '1 other device');
+    return 'Log out $_temp0?';
+  }
+
+  @override
+  String get accLogOutOthersBody => 'Anyone using them will need to log in again. You stay logged in here.';
+
+  @override
+  String get accLoggedOutOthersDone => 'Logged out on every other device.';
+
+  @override
+  String get accLogOutEverywhereQ => 'Log out everywhere?';
+
+  @override
+  String get accLogOutEverywhereBody => 'Every device, this one too, will need to log in again.';
+
+  @override
+  String get accLoggedOutEverywhere => 'Logged out everywhere';
+
+  @override
+  String get accSessionsIntro => 'Don\'t recognise a device? Log it out and change your password.';
+
+  @override
+  String get accLogOutAllOthers => 'Log out all other devices';
+
+  @override
+  String get accLogOutEverywhere => 'Log out everywhere';
+
+  @override
+  String get accActiveNow => 'active now';
+
+  @override
+  String accLastUsed(String ago) {
+    return 'last used $ago';
+  }
+
+  @override
+  String get accThisDevice => 'This device';
+
+  @override
+  String accLogOutDevice(String device) {
+    return 'Log out $device';
+  }
+
+  @override
+  String accCheckinPaid(int coins) {
+    return '+$coins coins';
+  }
+
+  @override
+  String get accEarningPaused => 'Earning is paused on your account.';
+
+  @override
+  String get accCheckinDuplicate => 'Already checked in today.';
+
+  @override
+  String get accCheckinNothing => 'Check-in pays nothing right now.';
+
+  @override
+  String get accEarnCheckin => 'Check in every day. Keep a streak for a bonus.';
+
+  @override
+  String get accEarnGamePlay => 'Finish any game while logged in.';
+
+  @override
+  String get accEarnGameWin => 'Reach a new level in a game, or play the daily game.';
+
+  @override
+  String get accEarnGameBadge => 'Earn a game badge. Each badge pays once.';
+
+  @override
+  String get accEarnInvite => 'Paid when your friend joins with your link and verifies their number.';
+
+  @override
+  String get accPlay => 'Play';
+
+  @override
+  String get accSeeGames => 'See games';
+
+  @override
+  String get accInvite => 'Invite';
+
+  @override
+  String get accTabEarn => 'Earn';
+
+  @override
+  String get accTabHistory => 'History';
+
+  @override
+  String get accTabInvite => 'Invite friends';
+
+  @override
+  String get accRulesNote => 'Coins are not money. They can\'t be cashed out or sent to someone else. Each way to earn pays up to its daily limit.';
+
+  @override
+  String accRulesNoteExpiry(int days) {
+    return 'Coins are not money. They can\'t be cashed out or sent to someone else, and they expire $days days after you earn them, oldest first. Each way to earn pays up to its daily limit.';
+  }
+
+  @override
+  String get accPausedBody => 'You keep your coins. If you think this is a mistake, contact support.';
+
+  @override
+  String get accWaysToEarn => 'Ways to earn';
+
+  @override
+  String get accNoWaysToEarn => 'No ways to earn right now';
+
+  @override
+  String get accNoWaysToEarnBody => 'Check back soon: new ways to earn coins are on the way.';
+
+  @override
+  String accYourCoinsLabel(String amount) {
+    return 'Your coins: $amount';
+  }
+
+  @override
+  String get accYourCoins => 'Your coins';
+
+  @override
+  String accEarnedTotal(String amount) {
+    return '$amount earned in total';
+  }
+
+  @override
+  String accStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days in a row', one: '1 day in a row');
+    return '$_temp0';
+  }
+
+  @override
+  String get accStartStreak => 'Start a streak';
+
+  @override
+  String accStreakLabel(int days, int length) {
+    return 'Streak: $days of $length days';
+  }
+
+  @override
+  String get accCheckinOff => 'Daily check-in is off for now.';
+
+  @override
+  String get accCheckedInToday => 'Checked in today';
+
+  @override
+  String accCheckinButton(int coins) {
+    return 'Check in · +$coins';
+  }
+
+  @override
+  String accStreakBonus(int day, int coins) {
+    return 'Day $day of a streak pays $coins coins.';
+  }
+
+  @override
+  String get accPerBadge => 'Per badge';
+
+  @override
+  String accUsedToday(int used, int cap) {
+    return '$used of $cap today';
+  }
+
+  @override
+  String get accDoneToday => 'Done today';
+
+  @override
+  String get accNoCoinsYet => 'No coins yet';
+
+  @override
+  String get accNoCoinsYetBody => 'Check in today, play a game or invite a friend to earn your first coins.';
+
+  @override
+  String get accCoins => 'Coins';
+
+  @override
+  String accByTeam(String ago, String site) {
+    return '$ago · by the $site team';
+  }
+
+  @override
+  String accInviteOffer(int coins, int days) {
+    return '$coins coins for each friend who joins with your link and verifies their mobile number within $days days.';
+  }
+
+  @override
+  String get accInvitePaused => 'Invite rewards are paused right now. Friends can still join with your link.';
+
+  @override
+  String get accYourInvites => 'Your invites';
+
+  @override
+  String get accNoInvites => 'Nobody yet. Friends who join with your link show up here.';
+
+  @override
+  String accInviteJoined(String ago) {
+    return 'Joined $ago';
+  }
+
+  @override
+  String get accInviteWaiting => 'waiting for them to verify their number';
+
+  @override
+  String accInviteShareText(String site, String link) {
+    return 'I find jobs, homes and good deals near me on $site. It\'s free. Join with my link: $link';
+  }
+
+  @override
+  String get accLinkCopied => 'Link copied';
+
+  @override
+  String get accCouldNotOpen => 'Could not open it. Copy the link instead.';
+
+  @override
+  String accInviteCode(String code) {
+    return 'code $code';
+  }
+
+  @override
+  String get accCopied => 'Copied';
+
+  @override
+  String get accCopy => 'Copy';
+
+  @override
+  String accJoinMeOn(String site) {
+    return 'Join me on $site';
+  }
+
+  @override
+  String get jobsApplyTitle => 'Apply';
+
+  @override
+  String jobsOnlyRoleCanApply(String role) {
+    return 'Only $role accounts can apply';
+  }
+
+  @override
+  String jobsSignedInAs(String role) {
+    return 'You are signed in as $role.';
+  }
+
+  @override
+  String jobsResumeType(String types) {
+    return 'Use a $types file.';
+  }
+
+  @override
+  String jobsResumeTooBig(int mb) {
+    return 'The file can be at most $mb MB.';
+  }
+
+  @override
+  String get jobsResumeEmpty => 'The file is empty.';
+
+  @override
+  String get jobsApplicationSent => 'Application sent';
+
+  @override
+  String get jobsAnswerThis => 'Answer this question.';
+
+  @override
+  String get jobsResume => 'Resume';
+
+  @override
+  String jobsUploadingFile(String name) {
+    return 'Uploading $name';
+  }
+
+  @override
+  String get jobsUploadResume => 'Upload resume (optional)';
+
+  @override
+  String get jobsCoverNoteName => 'a cover note';
+
+  @override
+  String get jobsCoverNoteLabel => 'Cover note (optional)';
+
+  @override
+  String get jobsCoverNoteHint => 'Why are you a good fit?';
+
+  @override
+  String get jobsSendApplication => 'Send application';
+
+  @override
+  String get jobsSending => 'Sending';
+
+  @override
+  String get jobsYourAnswerName => 'your answer';
+
+  @override
+  String get jobsYes => 'Yes';
+
+  @override
+  String get jobsNo => 'No';
+
+  @override
+  String get jobsVerifiedCompany => 'Verified company';
+
+  @override
+  String get jobsClosed => 'Closed';
+
+  @override
+  String jobsAppliedCount(int count) {
+    return '$count applied';
+  }
+
+  @override
+  String get jobsLocation => 'Location';
+
+  @override
+  String get jobsJobType => 'Job type';
+
+  @override
+  String get jobsWorkMode => 'Work mode';
+
+  @override
+  String get jobsExperience => 'Experience';
+
+  @override
+  String get jobsEducation => 'Education';
+
+  @override
+  String get jobsOpenings => 'Openings';
+
+  @override
+  String get jobsHiring => 'Hiring';
+
+  @override
+  String get jobsNoLongerTaking => 'No longer taking applications';
+
+  @override
+  String get jobsSkills => 'Skills';
+
+  @override
+  String get jobsAboutJob => 'About the job';
+
+  @override
+  String get jobsRequirements => 'Requirements';
+
+  @override
+  String get jobsResponsibilities => 'Responsibilities';
+
+  @override
+  String get jobsBenefits => 'Benefits';
+
+  @override
+  String get jobsSimilarJobs => 'Similar jobs';
+
+  @override
+  String get jobsSaved => 'Job saved';
+
+  @override
+  String get jobsRemovedFromSaved => 'Removed from saved';
+
+  @override
+  String get jobsRemoveFromSaved => 'Remove from saved';
+
+  @override
+  String get jobsSaveJob => 'Save job';
+
+  @override
+  String get jobsApplyNow => 'Apply now';
+
+  @override
+  String get jobsApplicationsClosed => 'Applications closed';
+
+  @override
+  String get jobsFindNext => 'Find your next job';
+
+  @override
+  String get jobsSearchHint => 'Job title, skill or company';
+
+  @override
+  String get jobsClearSearch => 'Clear search';
+
+  @override
+  String jobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jobs', one: '1 job');
+    return '$_temp0';
+  }
+
+  @override
+  String get jobsNoMatch => 'No jobs match';
+
+  @override
+  String get jobsNoMatchBody => 'Try fewer filters or another search.';
+
+  @override
+  String get jobsAppsForSeekers => 'Applications are for job seekers';
+
+  @override
+  String get jobsAppsForSeekersBody => 'You are signed in with a business account. Log in with a job seeker account to see your applications.';
+
+  @override
+  String get jobsTrackEvery => 'Track every job you applied to';
+
+  @override
+  String get jobsAll => 'All';
+
+  @override
+  String get jobsNothingInList => 'Nothing in this list';
+
+  @override
+  String get jobsTryAnotherStage => 'Try another stage.';
+
+  @override
+  String get jobsNoApplications => 'No applications yet';
+
+  @override
+  String get jobsNoApplicationsBody => 'Apply to a job and follow every step here: viewed, shortlisted, interview, hired.';
+
+  @override
+  String get jobsFindJobs => 'Find jobs';
+
+  @override
+  String get jobsMyApplications => 'My applications';
+
+  @override
+  String get jobsWithdrawQ => 'Withdraw your application?';
+
+  @override
+  String jobsWithdrawBody(String title) {
+    return 'You won\'t be considered for $title. This cannot be undone.';
+  }
+
+  @override
+  String get jobsKeepIt => 'Keep it';
+
+  @override
+  String get jobsWithdraw => 'Withdraw';
+
+  @override
+  String get jobsWithdrawn => 'Application withdrawn';
+
+  @override
+  String get jobsRejectedNote => 'Not selected this time. The employer moved ahead with other candidates.';
+
+  @override
+  String get jobsWithdrewNote => 'You withdrew this application.';
+
+  @override
+  String jobsAppliedAgo(String ago) {
+    return 'Applied $ago';
+  }
+
+  @override
+  String jobsUpdatedAgo(String ago) {
+    return 'updated $ago';
+  }
+
+  @override
+  String jobsStageLabel(String stage) {
+    return 'Stage: $stage';
+  }
+
+  @override
+  String get companyCity => 'City';
+
+  @override
+  String get companyTypeCity => 'Type a city';
+
+  @override
+  String companyClearFilter(String label) {
+    return 'Clear $label';
+  }
+
+  @override
+  String get companyIntro => 'Profiles and open jobs. Apply directly, free.';
+
+  @override
+  String get companyNameHint => 'Company name';
+
+  @override
+  String get companyIndustry => 'Industry';
+
+  @override
+  String companiesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count companies found', one: '1 company found');
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesTitle => 'Companies hiring now';
+
+  @override
+  String get companiesNoMatch => 'No companies match';
+
+  @override
+  String get companiesNoneYet => 'No companies yet';
+
+  @override
+  String get companiesNoMatchBody => 'Try a shorter name or fewer filters.';
+
+  @override
+  String get companiesNoneYetBody => 'Companies show here as they join.';
+
+  @override
+  String get companiesClearAll => 'Clear all filters';
+
+  @override
+  String companyOpenJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count open jobs', one: '1 open job');
+    return '$_temp0';
+  }
+
+  @override
+  String get companyTitle => 'Company';
+
+  @override
+  String companyCouldNotOpen(String url) {
+    return 'Couldn\'t open $url';
+  }
+
+  @override
+  String get companySize => 'Company size';
+
+  @override
+  String get companyFounded => 'Founded';
+
+  @override
+  String get companyHeadquarters => 'Headquarters';
+
+  @override
+  String get companyType => 'Type';
+
+  @override
+  String get companyWebsite => 'Website';
+
+  @override
+  String companyJobsSummary(String open, String posted) {
+    return '$open · $posted';
+  }
+
+  @override
+  String companyJobsPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jobs posted', one: '1 job posted');
+    return '$_temp0';
+  }
+
+  @override
+  String companyAbout(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String companyNoDescription(String name) {
+    return '$name has not added a description yet.';
+  }
+
+  @override
+  String get companyMission => 'Mission';
+
+  @override
+  String get companyBenefits => 'Benefits';
+
+  @override
+  String companyJobsAt(String name) {
+    return 'Jobs at $name';
+  }
+
+  @override
+  String get companyNoOpenJobs => 'No open jobs right now';
+
+  @override
+  String companyNoOpenJobsBody(String name) {
+    return 'New jobs from $name show here and on the jobs page.';
+  }
+
+  @override
+  String get companyBrowseAllJobs => 'Browse all jobs';
+
+  @override
+  String blogMinRead(int n) {
+    return '$n min read';
+  }
+
+  @override
+  String get blogAll => 'All';
+
+  @override
+  String get blogIntro => 'Tips for your job search, money and everyday work.';
+
+  @override
+  String get blogSearchHint => 'Search the blog';
+
+  @override
+  String blogPostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count posts', one: '1 post');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogTitle => 'Blog';
+
+  @override
+  String get blogEmptyTitle => 'No posts here yet';
+
+  @override
+  String blogEmptySearch(String q) {
+    return 'Nothing for \"$q\". Try a shorter word, or browse a category.';
+  }
+
+  @override
+  String get blogEmptyBody => 'Browse a category, or see every post.';
+
+  @override
+  String blogReads(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count reads', one: '1 read');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogFaq => 'Frequently asked questions';
+
+  @override
+  String get blogWrittenBy => 'Written by';
+
+  @override
+  String get blogReadNext => 'Read next';
+
+  @override
+  String get gamesIntro => 'Free brain, word, memory and trivia games. Levels get harder as you climb.';
+
+  @override
+  String get gamesAll => 'All games';
+
+  @override
+  String get gamesTitle => 'Games';
+
+  @override
+  String get gamesEmptyTitle => 'No games here yet';
+
+  @override
+  String get gamesEmptyBody => 'Try another category.';
+
+  @override
+  String get gamesCoins => 'Coins';
+
+  @override
+  String get gamesDayStreak => 'Day streak';
+
+  @override
+  String get gamesPlayToday => 'Play today to keep it';
+
+  @override
+  String get gamesBestStreak => 'Best streak';
+
+  @override
+  String get gamesPlays => 'Plays';
+
+  @override
+  String get gamesGuestPitch => 'Log in to keep a streak, earn coins and join the leaderboards.';
+
+  @override
+  String gamesDaily(String date) {
+    return 'Daily challenge · $date';
+  }
+
+  @override
+  String gamesPlayCount(String count) {
+    return '$count plays';
+  }
+
+  @override
+  String gamesBest(String score) {
+    return 'Best $score';
+  }
+
+  @override
+  String get gamesGame => 'Game';
+
+  @override
+  String get gamesSeeAll => 'See all games';
+
+  @override
+  String gamesYourBest(String score) {
+    return 'Your best $score';
+  }
+
+  @override
+  String get gamesNotAvailable => 'This game is not available';
+
+  @override
+  String get gamesTryAnother => 'Try another game for now.';
+
+  @override
+  String get gamesPlay => 'Play';
+
+  @override
+  String get gamesOpensInTab => 'Opens in a browser tab inside the app.';
+
+  @override
+  String get toolsCouldNotOpenPage => 'Could not open this page. Try again.';
+
+  @override
+  String get toolsTool => 'Tool';
+
+  @override
+  String get toolsSeeAll => 'See all tools';
+
+  @override
+  String get toolsNotAvailable => 'This tool is not available';
+
+  @override
+  String get toolsNotAvailableBody => 'It is being updated. Try another tool for now.';
+
+  @override
+  String get toolsOpen => 'Open tool';
+
+  @override
+  String get toolsAllChip => 'All';
+
+  @override
+  String get toolsIntro => 'Calculators, converters, text, image and developer tools. No sign-up.';
+
+  @override
+  String get toolsSearchHint => 'Search tools, e.g. EMI or GST';
+
+  @override
+  String get toolsMostUsed => 'Most used';
+
+  @override
+  String toolsResultsFor(String term) {
+    return 'Results for “$term”';
+  }
+
+  @override
+  String toolsResultsForCount(String term, int count) {
+    return 'Results for “$term” · $count';
+  }
+
+  @override
+  String get toolsAll => 'All tools';
+
+  @override
+  String toolsAllCount(int count) {
+    return 'All tools · $count';
+  }
+
+  @override
+  String get toolsTitle => 'Free tools';
+
+  @override
+  String get toolsEmptyTitle => 'No tools here';
+
+  @override
+  String toolsEmptySearch(String term) {
+    return 'No tool for \"$term\" yet. Try another word, or browse a category.';
+  }
+
+  @override
+  String get toolsEmptyBody => 'Browse a category instead.';
+
+  @override
+  String toolsUseCount(String count) {
+    return '$count uses';
+  }
+
+  @override
+  String infoCouldNotOpen(String url) {
+    return 'Could not open $url';
+  }
+
+  @override
+  String get infoOfficialSource => 'Official source';
+
+  @override
+  String infoGovNotice(String site) {
+    return '$site is a private platform and does not represent any government entity. This information is for general guidance; check the official source for the latest rules.';
+  }
+
+  @override
+  String infoOfficialSourceLink(String name, String host) {
+    return 'Official source: $name ($host)';
+  }
+
+  @override
+  String get infoDisclaimerAllSources => 'Disclaimer and all official sources';
+
+  @override
+  String infoWriteToEmail(String email) {
+    return 'Write to $email';
+  }
+
+  @override
+  String get infoHelpTitle => 'Help and support';
+
+  @override
+  String get infoStillNeedHelp => 'Still need help?';
+
+  @override
+  String get infoWriteToUs => 'Write to us';
+
+  @override
+  String get infoNeverPay => 'Never pay to get a job';
+
+  @override
+  String get infoNeverPayBody => 'Real employers don\'t ask for a fee or deposit.';
+
+  @override
+  String get infoReadSafety => 'Read our safety tips';
+
+  @override
+  String get infoTipsJobTitle => 'Looking for a job';
+
+  @override
+  String get infoTipsJob1 => 'Never pay a fee, deposit or uniform charge to get a job. Real employers don’t ask for money.';
+
+  @override
+  String get infoTipsJob2 => 'Check the company page and its verified badge before you apply.';
+
+  @override
+  String get infoTipsJob3 => 'Go to interviews at the workplace in daylight, and tell someone where you are going.';
+
+  @override
+  String get infoTipsJob4 => 'Don’t share bank details, OTPs or copies of your ID before you have a written offer.';
+
+  @override
+  String get infoTipsBuyTitle => 'Buying, selling and renting';
+
+  @override
+  String get infoTipsBuy1 => 'Meet in a public place, or take someone along for property visits.';
+
+  @override
+  String get infoTipsBuy2 => 'Check the item, the property and its papers before you pay.';
+
+  @override
+  String get infoTipsBuy3 => 'Never pay a token amount online to someone you haven’t met.';
+
+  @override
+  String get infoTipsBuy4 => 'A buyer who “overpays” and asks for the difference back is running a scam.';
+
+  @override
+  String get infoTipsAccountTitle => 'Your account';
+
+  @override
+  String infoTipsAccount1(String site) {
+    return 'Never share your password or a one-time code, even with someone who says they work for $site.';
+  }
+
+  @override
+  String infoTipsAccount2(String site) {
+    return 'Keep conversations on $site until you trust the other person.';
+  }
+
+  @override
+  String get infoTipsAccount3 => 'Log out on shared phones and computers.';
+
+  @override
+  String get infoSafetyTitle => 'Safety tips';
+
+  @override
+  String infoSafetyIntro(String site) {
+    return 'Most people on $site are honest. These habits keep you safe from the few who aren’t.';
+  }
+
+  @override
+  String get infoSomethingWrong => 'Something doesn’t feel right?';
+
+  @override
+  String get infoStopTellUs => 'Stop, don’t pay, and tell us.';
+
+  @override
+  String infoStopTellUsEmail(String email) {
+    return 'Stop, don’t pay, and tell us. Write to $email with the job or ad link.';
+  }
+
+  @override
+  String get infoDisclaimerTitle => 'Disclaimer and sources';
+
+  @override
+  String infoLastUpdated(String date) {
+    return 'Last updated $date';
+  }
+
+  @override
+  String get homeSearch => 'Search';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String homeNotificationsUnread(int count) {
+    return 'Notifications, $count unread';
+  }
+
+  @override
+  String get homeGuestTitle => 'Jobs, homes and deals near you';
+
+  @override
+  String homeGoodMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGoodAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGoodEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeWhatsNew => 'Here\'s what\'s new today.';
+
+  @override
+  String homeWhatsNewIn(String city) {
+    return 'Here\'s what\'s new for you in $city today.';
+  }
+
+  @override
+  String get homeLatestJobs => 'Latest jobs';
+
+  @override
+  String homeJobsIn(String city) {
+    return 'Jobs in $city';
+  }
+
+  @override
+  String get homeAllJobs => 'All jobs';
+
+  @override
+  String get homeFreshAds => 'Fresh ads';
+
+  @override
+  String get homeFreshAdsNear => 'Fresh ads near you';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homePickCity => 'Pick city';
+
+  @override
+  String get homeOneAccount => 'One free account';
+
+  @override
+  String get homeOneAccountBody => 'Apply for jobs, save ads and chat with sellers.';
+
+  @override
+  String get homeNothingYet => 'Nothing here yet';
+}

@@ -9,6 +9,7 @@ import '../../core/config/enums.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import 'chat_format.dart';
 import 'chat_live.dart';
@@ -24,15 +25,15 @@ class ChatsInboxScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(sessionProvider).value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Chats')),
+      appBar: AppBar(title: Text(context.l10n.navChats)),
       body: me == null
           ? EmptyState(
               icon: QjIcons.chat,
-              title: 'Log in to see your chats',
-              message: 'Chat with sellers, buyers and posters without sharing your number.',
+              title: context.l10n.chatLoginTitle,
+              message: context.l10n.chatLoginBody,
               action: FilledButton(
                 onPressed: () => context.push(Uri(path: '/auth/login', queryParameters: {'from': '/chats'}).toString()),
-                child: const Text('Log in or sign up'),
+                child: Text(context.l10n.chatLoginOrSignUp),
               ),
             )
           : _Inbox(key: ValueKey(me.id)),
@@ -166,7 +167,7 @@ class _InboxState extends ConsumerState<_Inbox> {
 
     Widget list;
     if (rows == null) {
-      list = _error != null ? ErrorState(error: _error!, onRetry: _reload) : const LoadingState(label: 'Loading chats');
+      list = _error != null ? ErrorState(error: _error!, onRetry: _reload) : LoadingState(label: context.l10n.chatLoadingChats);
       list = ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         children: [SizedBox(height: 420, child: list)],
@@ -177,13 +178,13 @@ class _InboxState extends ConsumerState<_Inbox> {
         children: [
           EmptyState(
             icon: QjIcons.chat,
-            title: searched ? 'No matches' : 'No chats here',
+            title: searched ? context.l10n.chatNoMatches : context.l10n.chatNoChats,
             message: searched
-                ? 'No chats match your search. Try a name or an ad title.'
+                ? context.l10n.chatNoMatchesBody
                 : _filter == 'all' && _subjectType == null
-                ? 'Tap "Chat" on any ad or local job to start. Your number stays private.'
-                : 'Nothing under ${enums.label(Enums.chatInboxFilter, _filter).toLowerCase()} right now.',
-            action: _filter == 'all' && !searched ? FilledButton(onPressed: () => context.go('/ads'), child: const Text('Browse ads')) : null,
+                ? context.l10n.chatNoChatsBody
+                : context.l10n.chatNothingUnder(enums.label(Enums.chatInboxFilter, _filter).toLowerCase()),
+            action: _filter == 'all' && !searched ? FilledButton(onPressed: () => context.go('/ads'), child: Text(context.l10n.chatBrowseAds)) : null,
           ),
         ],
       );
@@ -201,7 +202,7 @@ class _InboxState extends ConsumerState<_Inbox> {
             if (i < rows.length) return _InboxRow(rows[i], onTap: () => _open(rows[i]));
             if (_error != null) {
               return Center(
-                child: TextButton(onPressed: _more, child: const Text('Could not load more. Try again')),
+                child: TextButton(onPressed: _more, child: Text(context.l10n.commonLoadMoreFailed)),
               );
             }
             return SizedBox(height: 56, child: _loading && rows.length < _total ? const LoadingState() : null);
@@ -219,15 +220,15 @@ class _InboxState extends ConsumerState<_Inbox> {
             maxLength: 120,
             textInputAction: TextInputAction.search,
             onChanged: (_) => _soon(() async => _restart(), const Duration(milliseconds: 300)),
-            decoration: const InputDecoration(
-              hintText: 'Search by name or ad',
+            decoration: InputDecoration(
+              hintText: context.l10n.chatSearchHint,
               counterText: '',
-              prefixIcon: Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
+              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
             ),
           ),
         ),
         _ChipRow(
-          label: 'Show',
+          label: context.l10n.chatFilterShow,
           children: [
             for (final o in enums.options(Enums.chatInboxFilter))
               ChoiceChip(
@@ -238,9 +239,9 @@ class _InboxState extends ConsumerState<_Inbox> {
           ],
         ),
         _ChipRow(
-          label: 'About',
+          label: context.l10n.chatFilterAbout,
           children: [
-            ChoiceChip(label: const Text('Everything'), selected: _subjectType == null, onSelected: (_) => _restart(clearType: true)),
+            ChoiceChip(label: Text(context.l10n.chatEverything), selected: _subjectType == null, onSelected: (_) => _restart(clearType: true)),
             for (final o in enums.options(Enums.chatSubjectType))
               ChoiceChip(
                 label: Text(o.label),
@@ -302,10 +303,10 @@ class _InboxRow extends ConsumerWidget {
         c.other.name,
         preview,
         subject,
-        if (unread) '$count unread',
-        if (c.mutedUntil != null) 'Muted',
-        if (c.blocked) 'Blocked',
-        if (c.openOffer != null) 'An offer is waiting',
+        if (unread) context.l10n.chatUnreadCount(count),
+        if (c.mutedUntil != null) context.l10n.chatMuted,
+        if (c.blocked) context.l10n.chatBlocked,
+        if (c.openOffer != null) context.l10n.chatOfferWaiting,
       ].join('. '),
       child: InkWell(
         onTap: onTap,

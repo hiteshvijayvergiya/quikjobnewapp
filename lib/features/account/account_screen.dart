@@ -3,11 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../app/locale.dart';
 import '../../app/theme_mode.dart';
 import '../../core/config/enums.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 
 /// The Account tab (prototype #/account): who is signed in, the menu, appearance and sign out.
@@ -20,9 +22,10 @@ class AccountScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final enums = ref.watch(enumsProvider);
     final c = context.qj;
+    final l = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Account')),
+      appBar: AppBar(title: Text(l.navAccount)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
@@ -33,15 +36,15 @@ class AccountScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('You are not signed in', style: context.text.titleMedium),
+                    Text(l.accountNotSignedIn, style: context.text.titleMedium),
                     const SizedBox(height: 4),
-                    Text('Sign in to apply, save ads and chat.', style: context.text.bodyMedium),
+                    Text(l.accountSignInPitch, style: context.text.bodyMedium),
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        FilledButton(onPressed: () => context.push('/auth/login'), child: const Text('Log in')),
+                        FilledButton(onPressed: () => context.push('/auth/login'), child: Text(l.commonLogIn)),
                         const SizedBox(width: 8),
-                        OutlinedButton(onPressed: () => context.push('/auth/register'), child: const Text('Create account')),
+                        OutlinedButton(onPressed: () => context.push('/auth/register'), child: Text(l.commonCreateAccount)),
                       ],
                     ),
                   ],
@@ -104,45 +107,47 @@ class AccountScreen extends ConsumerWidget {
           Card(
             child: Column(
               children: [
-                if (me?.isSeeker ?? false) _MenuTile(QjIcons.file, 'My applications', '/employee/applications'),
-                if (me?.isSeeker ?? false) _MenuTile(QjIcons.bookmark, 'Saved jobs', '/employee/saved-jobs'),
+                if (me?.isSeeker ?? false) _MenuTile(QjIcons.file, l.accountMyApplications, '/employee/applications'),
+                if (me?.isSeeker ?? false) _MenuTile(QjIcons.bookmark, l.accountSavedJobs, '/employee/saved-jobs'),
                 if (me != null) ...[
-                  const _MenuTile(QjIcons.heart, 'Saved ads', '/saved/ads'),
-                  const _MenuTile(QjIcons.tag, 'My ads', '/my-ads'),
-                  const _MenuTile(QjIcons.hand, 'My local jobs', '/local-jobs/my'),
+                  _MenuTile(QjIcons.heart, l.accountSavedAds, '/saved/ads'),
+                  _MenuTile(QjIcons.tag, l.accountMyAds, '/my-ads'),
+                  _MenuTile(QjIcons.hand, l.accountMyLocalJobs, '/local-jobs/my'),
                 ],
-                const _MenuTile(QjIcons.help, 'Help and support', '/support'),
-                const _MenuTile(QjIcons.shield, 'Safety tips', '/safety'),
-                const _MenuTile(QjIcons.scale, 'Disclaimer and sources', '/disclaimer'),
+                _MenuTile(QjIcons.help, l.accountHelp, '/support'),
+                _MenuTile(QjIcons.shield, l.accountSafety, '/safety'),
+                _MenuTile(QjIcons.scale, l.accountDisclaimer, '/disclaimer'),
               ],
             ),
           ),
           if (me != null) ...[
             const SizedBox(height: 12),
             // the web's account pages (ACCOUNT_NAV), in the same order
-            const Card(
+            Card(
               child: Column(
                 children: [
-                  _MenuTile(QjIcons.user, 'Profile', '/account/profile'),
-                  _MenuTile(QjIcons.coin, 'Coins and rewards', '/account/rewards'),
-                  _MenuTile(QjIcons.phone, 'Phone and email', '/account/contact'),
-                  _MenuTile(QjIcons.lock, 'Password', '/account/password'),
-                  _MenuTile(QjIcons.monitor, 'Where you are logged in', '/account/sessions'),
-                  _MenuTile(QjIcons.bell, 'Notifications', '/account/notifications'),
-                  _MenuTile(QjIcons.eye, 'Privacy', '/account/privacy'),
-                  _MenuTile(QjIcons.trash, 'Delete account', '/account/delete', danger: true),
+                  _MenuTile(QjIcons.user, l.accountProfile, '/account/profile'),
+                  _MenuTile(QjIcons.coin, l.accountRewards, '/account/rewards'),
+                  _MenuTile(QjIcons.phone, l.accountContact, '/account/contact'),
+                  _MenuTile(QjIcons.lock, l.accountPassword, '/account/password'),
+                  _MenuTile(QjIcons.monitor, l.accountSessions, '/account/sessions'),
+                  _MenuTile(QjIcons.bell, l.accountNotifications, '/account/notifications'),
+                  _MenuTile(QjIcons.eye, l.accountPrivacy, '/account/privacy'),
+                  _MenuTile(QjIcons.trash, l.accountDelete, '/account/delete', danger: true),
                 ],
               ),
             ),
           ],
           const SizedBox(height: 12),
           const _ThemePicker(),
+          const SizedBox(height: 12),
+          const LanguagePicker(),
           if (me != null) ...[
             const SizedBox(height: 12),
             Card(
               child: ListTile(
                 leading: QjIcon(QjIcons.logout, size: 20, color: c.rose),
-                title: Text('Sign out', style: context.text.titleSmall?.copyWith(color: c.rose)),
+                title: Text(l.accountSignOut, style: context.text.titleSmall?.copyWith(color: c.rose)),
                 onTap: () => _signOut(context, ref),
               ),
             ),
@@ -156,17 +161,17 @@ class AccountScreen extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sign out?'),
-        content: const Text('You can sign in again any time.'),
+        title: Text(context.l10n.accountSignOutQ),
+        content: Text(context.l10n.accountSignOutBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Sign out')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(context.l10n.accountSignOut)),
         ],
       ),
     );
     if (ok != true) return;
     await ref.read(sessionProvider.notifier).logout();
-    if (context.mounted) showMessage(context, 'Signed out');
+    if (context.mounted) showMessage(context, context.l10n.accountSignedOut);
   }
 }
 
@@ -181,8 +186,8 @@ class _ContactTile extends StatelessWidget {
     leading: QjIcon(icon, size: 20, color: context.qj.ink2),
     title: Text(value, style: context.text.titleSmall),
     trailing: verified
-        ? const Tag('Verified', icon: QjIcons.check, tone: TagTone.good)
-        : TextButton(onPressed: onVerify, child: const Text('Verify')),
+        ? Tag(context.l10n.commonVerified, icon: QjIcons.check, tone: TagTone.good)
+        : TextButton(onPressed: onVerify, child: Text(context.l10n.commonVerify)),
   );
 }
 
@@ -212,19 +217,54 @@ class _ThemePicker extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Appearance', style: context.text.titleSmall),
+            Text(context.l10n.accountAppearance, style: context.text.titleSmall),
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<ThemeMode>(
                 showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: ThemeMode.system, label: Text('Auto')),
-                  ButtonSegment(value: ThemeMode.light, label: Text('Light'), icon: QjIcon(QjIcons.sun, size: 16)),
-                  ButtonSegment(value: ThemeMode.dark, label: Text('Dark'), icon: QjIcon(QjIcons.moon, size: 16)),
+                segments: [
+                  ButtonSegment(value: ThemeMode.system, label: Text(context.l10n.accountThemeAuto)),
+                  ButtonSegment(value: ThemeMode.light, label: Text(context.l10n.accountThemeLight), icon: const QjIcon(QjIcons.sun, size: 16)),
+                  ButtonSegment(value: ThemeMode.dark, label: Text(context.l10n.accountThemeDark), icon: const QjIcon(QjIcons.moon, size: 16)),
                 ],
                 selected: {mode},
                 onSelectionChanged: (s) => ref.read(themeModeProvider.notifier).set(s.first),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// English, Hindi or the phone's language (null). Language names stay in their own script so anyone can find theirs.
+class LanguagePicker extends ConsumerWidget {
+  const LanguagePicker({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.l10n.accountLanguage, style: context.text.titleSmall),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: '', label: Text(context.l10n.accountLanguageSystem)),
+                  const ButtonSegment(value: 'en', label: Text('English')),
+                  const ButtonSegment(value: 'hi', label: Text('हिन्दी')),
+                ],
+                selected: {locale?.languageCode ?? ''},
+                onSelectionChanged: (s) => ref.read(localeProvider.notifier).set(s.first.isEmpty ? null : Locale(s.first)),
               ),
             ),
           ],

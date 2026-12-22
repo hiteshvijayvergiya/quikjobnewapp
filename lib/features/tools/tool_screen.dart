@@ -6,6 +6,7 @@ import '../../core/api/api_error.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'site_page.dart';
 import 'tools_repository.dart';
 import 'tools_screen.dart' show hexColor;
@@ -21,8 +22,8 @@ class NotFoundState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => EmptyState(
     icon: QjIcons.search,
-    title: 'Page not found',
-    message: 'This link may be old or mistyped.',
+    title: context.l10n.commonPageNotFound,
+    message: context.l10n.commonPageNotFoundBody,
     action: FilledButton(onPressed: () => context.go(backPath), child: Text(backLabel)),
   );
 }
@@ -42,14 +43,14 @@ class ToolScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/tools'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: Text(tool.value?.card.name ?? 'Tool'),
+        title: Text(tool.value?.card.name ?? context.l10n.toolsTool),
       ),
       body: switch (tool) {
-        AsyncError(:final error) when isNotFound(error) => const NotFoundState(backPath: '/tools', backLabel: 'See all tools'),
+        AsyncError(:final error) when isNotFound(error) => NotFoundState(backPath: '/tools', backLabel: context.l10n.toolsSeeAll),
         _ => AsyncBody(value: tool, onRetry: () => ref.invalidate(toolProvider(slug)), data: (t) => _Body(t)),
       },
     );
@@ -100,15 +101,15 @@ class _Body extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         if (t.hidden)
-          const EmptyState(icon: QjIcons.lock, title: 'This tool is not available', message: 'It is being updated. Try another tool for now.')
+          EmptyState(icon: QjIcons.lock, title: context.l10n.toolsNotAvailable, message: context.l10n.toolsNotAvailableBody)
         else ...[
           FilledButton.icon(
             onPressed: () => openSitePage(context, ref, [t.card.slug]),
             icon: const QjIcon(QjIcons.ext, size: 18, color: Colors.white),
-            label: const Text('Open tool'),
+            label: Text(context.l10n.toolsOpen),
           ),
           const SizedBox(height: 8),
-          Text('Opens in a browser tab inside the app.', style: context.text.bodySmall, textAlign: TextAlign.center),
+          Text(context.l10n.gamesOpensInTab, style: context.text.bodySmall, textAlign: TextAlign.center),
         ],
       ],
     );

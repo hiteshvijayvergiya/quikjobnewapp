@@ -49,6 +49,7 @@ import '../features/saved/saved_screen.dart';
 import '../features/tools/tool_screen.dart';
 import '../features/tools/tools_screen.dart';
 import 'providers.dart';
+import '../l10n/l10n.dart';
 
 /// Paths that need a signed-in account. The same paths as the web, so a shared link works in both.
 bool needsAccount(String path) =>
@@ -103,9 +104,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       appBar: AppBar(),
       body: EmptyState(
         icon: QjIcons.search,
-        title: 'Page not found',
-        message: 'This link may be old or mistyped.',
-        action: FilledButton(onPressed: () => context.go('/'), child: const Text('Go home')),
+        title: context.l10n.commonPageNotFound,
+        message: context.l10n.commonPageNotFoundBody,
+        action: FilledButton(onPressed: () => context.go('/'), child: Text(context.l10n.commonGoHome)),
       ),
     ),
     routes: [

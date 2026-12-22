@@ -8,6 +8,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../onboarding/home_city.dart';
 import 'job_card.dart';
 import 'jobs_repository.dart';
@@ -78,7 +79,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-          child: Semantics(header: true, child: Text('Find your next job', style: context.text.headlineMedium)),
+          child: Semantics(header: true, child: Text(context.l10n.jobsFindNext, style: context.text.headlineMedium)),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -101,10 +102,10 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             textInputAction: TextInputAction.search,
             onSubmitted: (v) => _set(_query.copyWith(q: v)),
             decoration: InputDecoration(
-              hintText: 'Job title, skill or company',
+              hintText: context.l10n.jobsSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
               suffixIcon: IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.jobsClearSearch,
                 onPressed: () {
                   _search.clear();
                   _set(_query.copyWith(q: ''));
@@ -145,7 +146,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
           child: Row(
             children: [
-              Expanded(child: Text(_total == null ? '' : '$_total ${_total == 1 ? 'job' : 'jobs'}', style: context.text.titleMedium)),
+              Expanded(child: Text(_total == null ? '' : context.l10n.jobsCount(_total!), style: context.text.titleMedium)),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
@@ -170,7 +171,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             return res;
           },
           itemBuilder: (context, job) => JobCardTile(job),
-          empty: const EmptyState(icon: QjIcons.search, title: 'No jobs match', message: 'Try fewer filters or another search.'),
+          empty: EmptyState(icon: QjIcons.search, title: context.l10n.jobsNoMatch, message: context.l10n.jobsNoMatchBody),
         ),
       ),
     );

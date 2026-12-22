@@ -11,6 +11,7 @@ import '../../core/json.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
 import 'login_screen.dart';
 import 'session.dart';
@@ -82,7 +83,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     try {
       final restored = await ref.read(sessionProvider.notifier).loginWithCode(contact: _sentTo!, code: _code.text);
       if (!mounted) return;
-      if (restored) showMessage(context, 'Welcome back. Your account is active again. The deletion was cancelled.');
+      if (restored) showMessage(context, context.l10n.authRestored);
       context.go(safeNext(widget.from));
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
@@ -108,7 +109,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     final fieldError = _error?.fieldError('email') ?? _error?.fieldError('phone');
     return AuthScaffold(
       children: [
-        AuthHeading('Log in with a code', "We'll send a ${settings.otpLength}-digit code to your email or mobile number. No password needed."),
+        AuthHeading(context.l10n.authCodeTitle, context.l10n.authCodeBody(settings.otpLength)),
         FormErrorBanner(_error == null || fieldError != null ? null : _error!.formMessage),
         Form(
           key: _contactForm,
@@ -121,21 +122,21 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
             onFieldSubmitted: (_) => _send(),
             validator: ref.watch(validatorsProvider).identifier,
             decoration: InputDecoration(
-              labelText: 'Email or mobile number',
-              hintText: 'you@example.com or ${settings.phoneExample}',
+              labelText: context.l10n.authIdentifierLabel,
+              hintText: context.l10n.authIdentifierHint(settings.phoneExample),
               errorText: fieldError,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.user, size: 18)),
             ),
           ),
         ),
         const SizedBox(height: 24),
-        BusyButton(label: 'Send code', busyLabel: 'Sending', busy: _busy, onPressed: _send),
+        BusyButton(label: context.l10n.authSendCode, busyLabel: context.l10n.chatSending, busy: _busy, onPressed: _send),
         const SizedBox(height: 12),
         Center(
           child: TextButton(
             onPressed: () =>
                 context.canPop() ? context.pop() : context.go(Uri(path: '/auth/login', queryParameters: {'from': ?widget.from}).toString()),
-            child: const Text('Log in with password instead'),
+            child: Text(context.l10n.authLoginWithPassword),
           ),
         ),
       ],
@@ -150,7 +151,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     return AuthScaffold(
       onBack: _change,
       children: [
-        AuthHeading('Enter the code', 'We sent a ${settings.otpLength}-digit code to $to.'),
+        AuthHeading(context.l10n.authEnterCode, context.l10n.authCodeSentTo(settings.otpLength, to)),
         FormErrorBanner(_error == null || codeError != null ? null : _error!.formMessage),
         Form(
           key: _codeForm,
@@ -166,19 +167,19 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
             onChanged: (v) {
               if (v.length == settings.otpLength && !_busy) _verify();
             },
-            decoration: InputDecoration(labelText: 'Code', errorText: codeError),
+            decoration: InputDecoration(labelText: context.l10n.authCode, errorText: codeError),
           ),
         ),
         const SizedBox(height: 24),
-        BusyButton(label: 'Verify and log in', busyLabel: 'Checking', busy: _busy, onPressed: _verify),
+        BusyButton(label: context.l10n.authVerifyLogin, busyLabel: context.l10n.authChecking, busy: _busy, onPressed: _verify),
         const SizedBox(height: 12),
         Center(
           child: _wait > 0
-              ? Text('Resend in ${_wait}s', style: context.text.bodySmall)
-              : TextButton(onPressed: _busy ? null : _send, child: const Text('Resend code')),
+              ? Text(context.l10n.authResendIn(_wait), style: context.text.bodySmall)
+              : TextButton(onPressed: _busy ? null : _send, child: Text(context.l10n.authResendCode)),
         ),
         Center(
-          child: TextButton(onPressed: _change, child: const Text('Use a different email or number')),
+          child: TextButton(onPressed: _change, child: Text(context.l10n.authUseDifferent)),
         ),
       ],
     );

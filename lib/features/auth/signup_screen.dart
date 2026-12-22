@@ -8,6 +8,7 @@ import '../../core/config/enums.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../../core/validation/validators.dart';
 import 'auth_widgets.dart';
 import 'session.dart';
@@ -90,10 +91,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
     if (!settings.signupOpen) {
-      return const AuthScaffold(
-        children: [
-          EmptyState(icon: QjIcons.lock, title: 'Sign-ups are paused', message: 'New accounts cannot be made right now. Please try again later.'),
-        ],
+      return AuthScaffold(
+        children: [EmptyState(icon: QjIcons.lock, title: context.l10n.authSignupPaused, message: context.l10n.authSignupPausedBody)],
       );
     }
     return AuthScaffold(
@@ -109,7 +108,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   List<Widget> _typeStep() {
     final options = ref.watch(enumsProvider).options(Enums.accountType);
     return [
-      const AuthHeading('Create your free account', 'What do you want to do first? You can do the rest with the same account.'),
+      AuthHeading(context.l10n.authSignupTitle, context.l10n.authSignupBody),
       if (_error?.fieldError('accountType') case final msg?) FormErrorBanner(msg),
       GridView.count(
         crossAxisCount: 2,
@@ -135,8 +134,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('Already have an account?', style: context.text.bodyMedium),
-          TextButton(onPressed: () => context.pushReplacement('/auth/login'), child: const Text('Log in')),
+          Text(context.l10n.authHaveAccount, style: context.text.bodyMedium),
+          TextButton(onPressed: () => context.pushReplacement('/auth/login'), child: Text(context.l10n.commonLogIn)),
         ],
       ),
     ];
@@ -150,12 +149,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     final top = _error == null || _error!.fieldErrors.keys.any(fieldKeys.contains) ? null : _error!.formMessage;
     String? either(String? value, String? Function(String?) check, TextEditingController other) {
       // email or mobile number: at least one, and any one given must be valid
-      if ((value ?? '').trim().isEmpty) return other.text.trim().isEmpty ? 'Enter your email or mobile number.' : null;
+      if ((value ?? '').trim().isEmpty) return other.text.trim().isEmpty ? context.l10n.valIdentifierEmpty : null;
       return check(value);
     }
 
     return [
-      AuthHeading('A few details', 'Signing up as ${enums.label(Enums.accountType, _type)}.'),
+      AuthHeading(context.l10n.authFewDetails, context.l10n.authSigningUpAs(enums.label(Enums.accountType, _type))),
       FormErrorBanner(top),
       Form(
         key: _form,
@@ -168,7 +167,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 autofillHints: const [AutofillHints.name],
                 textInputAction: TextInputAction.next,
                 validator: v.name,
-                decoration: InputDecoration(labelText: 'Your name', errorText: _error?.fieldError('name')),
+                decoration: InputDecoration(labelText: context.l10n.authYourName, errorText: _error?.fieldError('name')),
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -178,7 +177,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 textInputAction: TextInputAction.next,
                 validator: (s) => either(s, v.phone, _email),
                 decoration: InputDecoration(
-                  labelText: 'Mobile number',
+                  labelText: context.l10n.authMobileNumber,
                   hintText: settings.phoneExample,
                   prefixText: '+${settings.phoneCountryCode} ',
                   errorText: _error?.fieldError('phone'),
@@ -191,12 +190,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 autofillHints: const [AutofillHints.email],
                 textInputAction: TextInputAction.next,
                 validator: (s) => either(s, Validators.email, _phone),
-                decoration: InputDecoration(labelText: 'Email', hintText: 'you@example.com', errorText: _error?.fieldError('email')),
+                decoration: InputDecoration(labelText: context.l10n.authEmail, hintText: 'you@example.com', errorText: _error?.fieldError('email')),
               ),
               const SizedBox(height: 16),
               PasswordField(
                 controller: _password,
-                label: 'Password',
+                label: context.l10n.accountPassword,
                 newPassword: true,
                 validator: v.newPassword,
                 errorText: _error?.fieldError('password'),
@@ -205,14 +204,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               const SizedBox(height: 6),
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Use at least ${settings.passwordMin} characters.', style: context.text.bodySmall),
+                child: Text(context.l10n.valPasswordMin(settings.passwordMin), style: context.text.bodySmall),
               ),
             ],
           ),
         ),
       ),
       const SizedBox(height: 24),
-      BusyButton(label: 'Create account', busyLabel: 'Creating account', busy: _busy, onPressed: _submit),
+      BusyButton(label: context.l10n.commonCreateAccount, busyLabel: context.l10n.authCreatingAccount, busy: _busy, onPressed: _submit),
     ];
   }
 }
@@ -223,7 +222,7 @@ class _Progress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Step ${step + 1} of 2',
+    label: context.l10n.authStepOf(step + 1, 2),
     child: Row(
       children: [
         for (var i = 0; i < 2; i++) ...[

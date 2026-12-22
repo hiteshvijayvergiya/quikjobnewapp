@@ -1,4 +1,5 @@
 import '../config/public_settings.dart';
+import '../../l10n/l10n.dart';
 
 /// Client-side checks that mirror shared/src/validation/core.ts and shared/src/schemas/auth.ts, with the
 /// same messages and the limits from public settings. The API checks again; these only save a round trip.
@@ -11,23 +12,23 @@ class Validators {
   /// text(label, {min, max}) in shared: trims and collapses inner spaces first.
   static String? text(String? raw, String label, {int min = 1, required int max}) {
     final v = collapse(raw ?? '');
-    if (v.length < min) return min <= 1 ? 'Enter $label.' : '${_capital(label)} needs at least $min characters.';
-    if (v.length > max) return '${_capital(label)} can be at most $max characters.';
+    if (v.length < min) return min <= 1 ? appL10n.valEnter(label) : appL10n.valMinChars(_capital(label), min);
+    if (v.length > max) return appL10n.valMaxChars(_capital(label), max);
     return null;
   }
 
   static String collapse(String v) => v.trim().replaceAll(RegExp(r'\s+'), ' ');
 
-  String? name(String? v) => text(v, 'your name', min: 2, max: 80);
+  String? name(String? v) => text(v, appL10n.valYourName, min: 2, max: 80);
 
   // Close to zod's email check; the API has the final word.
   static final _email = RegExp(r"^(?!\.)(?!.*\.\.)[A-Za-z0-9_'+\-.]*[A-Za-z0-9_+\-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$");
 
   static String? email(String? raw) {
     final v = (raw ?? '').trim().toLowerCase();
-    if (v.isEmpty) return 'Enter your email.';
-    if (v.length > 254) return 'This email is too long.';
-    if (!_email.hasMatch(v)) return 'Enter a valid email, like name@example.com.';
+    if (v.isEmpty) return appL10n.valEmailEmpty;
+    if (v.length > 254) return appL10n.valEmailLong;
+    if (!_email.hasMatch(v)) return appL10n.valEmailBad;
     return null;
   }
 
@@ -42,9 +43,9 @@ class Validators {
   }
 
   String? phone(String? raw) {
-    if (raw == null || raw.trim().isEmpty) return 'Enter your mobile number.';
+    if (raw == null || raw.trim().isEmpty) return appL10n.valPhoneEmpty;
     final v = normalizePhone(raw);
-    final bad = 'Enter a valid mobile number, like ${settings.phoneExample}.';
+    final bad = appL10n.valPhoneBad(settings.phoneExample);
     // only short digit strings reach the staff-written pattern, as on the server
     if (!RegExp(r'^\d{4,20}$').hasMatch(v)) return bad;
     final RegExp pattern;
@@ -59,33 +60,33 @@ class Validators {
   /// password(policy) in shared: length from settings and not one repeated character.
   String? newPassword(String? v) {
     final p = v ?? '';
-    if (p.isEmpty) return 'Enter a password.';
-    if (p.length < settings.passwordMin) return 'Use at least ${settings.passwordMin} characters.';
-    if (p.length > settings.passwordMax) return 'Use at most ${settings.passwordMax} characters.';
-    if (p.split('').toSet().length <= 1) return 'Use a mix of characters, not one repeated.';
+    if (p.isEmpty) return appL10n.valPasswordEmpty;
+    if (p.length < settings.passwordMin) return appL10n.valPasswordMin(settings.passwordMin);
+    if (p.length > settings.passwordMax) return appL10n.valPasswordMax(settings.passwordMax);
+    if (p.split('').toSet().length <= 1) return appL10n.valPasswordRepeat;
     return null;
   }
 
   /// Sign-in checks only that it is there and not over the upper length (older passwords may be shorter).
   String? loginPassword(String? v) {
     final p = v ?? '';
-    if (p.isEmpty) return 'Enter your password.';
-    if (p.length > settings.passwordMax) return 'Wrong email, mobile number or password.';
+    if (p.isEmpty) return appL10n.valLoginPasswordEmpty;
+    if (p.length > settings.passwordMax) return appL10n.valLoginWrong;
     return null;
   }
 
   /// An email (has an @) or a mobile number, like parseIdentifier in shared.
   String? identifier(String? raw) {
     final v = (raw ?? '').trim();
-    if (v.isEmpty) return 'Enter your email or mobile number.';
-    if (v.length > 254) return 'Your email or mobile number can be at most 254 characters.';
+    if (v.isEmpty) return appL10n.valIdentifierEmpty;
+    if (v.length > 254) return appL10n.valIdentifierLong;
     return v.contains('@') ? email(v) : phone(v);
   }
 
   String? otp(String? raw) {
     final v = (raw ?? '').trim();
-    if (v.isEmpty) return 'Enter the code.';
-    return RegExp('^\\d{${settings.otpLength}}\$').hasMatch(v) ? null : 'Enter the ${settings.otpLength}-digit code.';
+    if (v.isEmpty) return appL10n.valOtpEmpty;
+    return RegExp('^\\d{${settings.otpLength}}\$').hasMatch(v) ? null : appL10n.valOtpBad(settings.otpLength);
   }
 
   static String _capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);

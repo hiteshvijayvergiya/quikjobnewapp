@@ -1,0 +1,3063 @@
+{
+  "@@locale": "en",
+  "commonBack": "Back",
+  "commonCancel": "Cancel",
+  "commonTryAgain": "Try again",
+  "commonLoading": "Loading",
+  "commonLogIn": "Log in",
+  "commonCreateAccount": "Create account",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonClose": "Close",
+  "commonGoHome": "Go home",
+  "commonShowAll": "Show all",
+  "commonVerified": "Verified",
+  "commonVerify": "Verify",
+  "commonSomethingWrong": "Something went wrong on our side",
+  "commonNotFound": "Not found",
+  "commonOffline": "You are offline",
+  "commonCouldNotLoad": "Could not load this",
+  "commonLoadMoreFailed": "Could not load more. Try again",
+  "commonPageNotFound": "Page not found",
+  "commonPageNotFoundBody": "This link may be old or mistyped.",
+  "commonMaintenance": "We will be back in a few minutes.",
+  "apiUploadFailed": "The upload failed. Try again.",
+  "apiFileLoadFailed": "The file could not be loaded. Try again.",
+  "apiTimeout": "The server took too long. Try again.",
+  "apiNoConnection": "Could not reach the server. Check your connection.",
+  "fmtJustNow": "just now",
+  "fmtMinAgo": "{n} min ago",
+  "@fmtMinAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fmtHoursAgo": "{n} h ago",
+  "@fmtHoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fmtDaysAgo": "{n} d ago",
+  "@fmtDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fmtMonths": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+  "fmtFresher": "Fresher",
+  "fmtYearsPlus": "{n}+ yrs",
+  "@fmtYearsPlus": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fmtYears": "{n} yrs",
+  "@fmtYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fmtYearsRange": "{min}–{max} yrs",
+  "@fmtYearsRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "valEnter": "Enter {label}.",
+  "@valEnter": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "valMinChars": "{label} needs at least {min} characters.",
+  "@valMinChars": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "valMaxChars": "{label} can be at most {max} characters.",
+  "@valMaxChars": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "valYourName": "your name",
+  "valEmailEmpty": "Enter your email.",
+  "valEmailLong": "This email is too long.",
+  "valEmailBad": "Enter a valid email, like name@example.com.",
+  "valPhoneEmpty": "Enter your mobile number.",
+  "valPhoneBad": "Enter a valid mobile number, like {example}.",
+  "@valPhoneBad": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "valPasswordEmpty": "Enter a password.",
+  "valPasswordMin": "Use at least {n} characters.",
+  "@valPasswordMin": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "valPasswordMax": "Use at most {n} characters.",
+  "@valPasswordMax": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "valPasswordRepeat": "Use a mix of characters, not one repeated.",
+  "valLoginPasswordEmpty": "Enter your password.",
+  "valLoginWrong": "Wrong email, mobile number or password.",
+  "valIdentifierEmpty": "Enter your email or mobile number.",
+  "valIdentifierLong": "Your email or mobile number can be at most 254 characters.",
+  "valOtpEmpty": "Enter the code.",
+  "valOtpBad": "Enter the {n}-digit code.",
+  "@valOtpBad": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "attrAsText": "Enter {label} as text.",
+  "@attrAsText": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrAsNumber": "Enter {label} as a number.",
+  "@attrAsNumber": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrAsYear": "Enter {label} as a year, like {year}.",
+  "@attrAsYear": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "attrAsRange": "Enter {label} as from and to.",
+  "@attrAsRange": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrAsNumbers": "Enter {label} as numbers.",
+  "@attrAsNumbers": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrFromMoreThanTo": "In {label}, \"from\" cannot be more than \"to\".",
+  "@attrFromMoreThanTo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrPickOne": "Pick one of the options for {label}.",
+  "@attrPickOne": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrPickListed": "Pick only listed options for {label}.",
+  "@attrPickListed": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrYesNo": "Choose yes or no for {label}.",
+  "@attrYesNo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrAsDate": "Enter {label} as a date.",
+  "@attrAsDate": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "attrPick": "Pick {label}.",
+  "@attrPick": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Home",
+  "navJobs": "Jobs",
+  "navPost": "Post",
+  "navChats": "Chats",
+  "navAccount": "Account",
+  "navUnreadTooltip": "{label}, {count} unread",
+  "@navUnreadTooltip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountNotSignedIn": "You are not signed in",
+  "accountSignInPitch": "Sign in to apply, save ads and chat.",
+  "accountMyApplications": "My applications",
+  "accountSavedJobs": "Saved jobs",
+  "accountSavedAds": "Saved ads",
+  "accountMyAds": "My ads",
+  "accountMyLocalJobs": "My local jobs",
+  "accountHelp": "Help and support",
+  "accountSafety": "Safety tips",
+  "accountDisclaimer": "Disclaimer and sources",
+  "accountProfile": "Profile",
+  "accountRewards": "Coins and rewards",
+  "accountContact": "Phone and email",
+  "accountPassword": "Password",
+  "accountSessions": "Where you are logged in",
+  "accountNotifications": "Notifications",
+  "accountPrivacy": "Privacy",
+  "accountDelete": "Delete account",
+  "accountSignOut": "Sign out",
+  "accountSignOutQ": "Sign out?",
+  "accountSignOutBody": "You can sign in again any time.",
+  "accountSignedOut": "Signed out",
+  "accountAppearance": "Appearance",
+  "accountThemeAuto": "Auto",
+  "accountThemeLight": "Light",
+  "accountThemeDark": "Dark",
+  "accountLanguage": "Language",
+  "accountLanguageSystem": "System default",
+  "accountUnreadTooltip": "Account, {count} unread notifications",
+  "@accountUnreadTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifTitle": "Notifications",
+  "notifLoginTitle": "Log in to see your notifications",
+  "notifEmptyBody": "Updates on your ads, local jobs, applications, offers and coins show up here.",
+  "notifNothingUnread": "Nothing unread",
+  "notifReadEverything": "You have read everything.",
+  "notifEmptyTitle": "No notifications yet",
+  "notifMarkAllRead": "Mark all read",
+  "notifSettings": "Notification settings",
+  "notifUnreadCount": "{count} unread",
+  "@notifUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifAll": "All",
+  "notifUnread": "Unread",
+  "notifToday": "Today",
+  "notifEarlier": "Earlier",
+  "attrAtLeast": "{label} must be at least {value}.",
+  "@attrAtLeast": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "attrAtMost": "{label} can be at most {value}.",
+  "@attrAtMost": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "maintTitle": "{siteName} is being updated",
+  "@maintTitle": {
+    "placeholders": {
+      "siteName": {
+        "type": "String"
+      }
+    }
+  },
+  "adsBuySellRent": "Buy, sell and rent",
+  "adsSearchHint": "Search cars, phones, flats…",
+  "adsClearSearch": "Clear search",
+  "adsCount": "{count, plural, =1{1 ad} other{{count} ads}}",
+  "@adsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsNoMatch": "No ads match",
+  "adsNoMatchBody": "Try another search or fewer filters.",
+  "adsSold": "Sold",
+  "adsPostedViews": "Posted {ago} · {views} views",
+  "@adsPostedViews": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      },
+      "views": {
+        "type": "int"
+      }
+    }
+  },
+  "adsKeyDetails": "Key details",
+  "adsDescription": "Description",
+  "adsSeller": "Seller",
+  "adsSafetyTip": "Stay safe: meet in a public place and check the item before paying. Never pay a token amount online to someone you have not met.",
+  "adsSimilar": "Similar ads",
+  "adsPhotoOf": "Photo {n} of {total}",
+  "@adsPhotoOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adsMemberSince": "Member since {date}",
+  "@adsMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adsLiveCount": "{count, plural, =1{1 live ad} other{{count} live ads}}",
+  "@adsLiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhoneVerified": "Phone verified",
+  "adsSavedMsg": "Saved",
+  "adsNoNumber": "This seller has not shared a number. Chat with them instead.",
+  "adsCallNumber": "Call {phone}",
+  "@adsCallNumber": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "adsRemoveFromSaved": "Remove from saved",
+  "adsCall": "Call",
+  "adsChat": "Chat",
+  "adsMyAdsSummary": "{count, plural, =1{1 ad} other{{count} ads}} · manage, renew and mark sold",
+  "@adsMyAdsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsMyAdsIntro": "Post, manage and renew your ads",
+  "adsExpiresSoon": "\"{title}\" expires soon",
+  "@adsExpiresSoon": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsRenewToKeep": "Renew it free to keep it listed.",
+  "adsPostAnAd": "Post an ad",
+  "adsNothingHere": "Nothing here",
+  "adsNoneYet": "You haven't posted an ad yet",
+  "adsSoldEmpty": "Ads you mark as sold show up here.",
+  "adsStatusEmpty": "No ads with this status. Pick another tab.",
+  "adsNoneYetBody": "Post an ad: it is free and takes a minute.",
+  "adsShowAll": "Show all ads",
+  "adsActPublish": "Publish",
+  "adsActPublishDone": "Sent. It goes live after the quick check.",
+  "adsActRenew": "Renew free",
+  "adsActRenewDone": "Renewed.",
+  "adsActSold": "Mark as sold",
+  "adsActSoldDone": "Marked as sold.",
+  "adsActRented": "Mark as rented",
+  "adsActRentedDone": "Marked as rented.",
+  "adsActPause": "Hide for now",
+  "adsActPauseDone": "Hidden. Only you can see it.",
+  "adsActResume": "Show again",
+  "adsActResumeDone": "Visible again.",
+  "adsActDeleteDone": "Deleted.",
+  "adsDeleteQ": "Delete this ad?",
+  "adsDeleteBody": "It is removed for buyers at once and can't be brought back. A deleted ad still counts towards your free ads.",
+  "adsKeepIt": "Keep it",
+  "adsDeleteAd": "Delete ad",
+  "adsMarkSoldQ": "Mark as sold?",
+  "adsMarkRentedQ": "Mark as rented?",
+  "adsSoldWhere": "Where did it go? This helps us show you better buyers next time.",
+  "adsEditToFix": "{problems} Edit the ad to fix it.",
+  "@adsEditToFix": {
+    "placeholders": {
+      "problems": {
+        "type": "String"
+      }
+    }
+  },
+  "adsNoCity": "No city yet",
+  "adsPostedAgo": "posted {ago}",
+  "@adsPostedAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "adsCreatedAgo": "created {ago}",
+  "@adsCreatedAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "adsViews": "{count, plural, =1{1 view} other{{count} views}}",
+  "@adsViews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsChats": "{count, plural, =1{1 chat} other{{count} chats}}",
+  "@adsChats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsSaves": "{count, plural, =1{1 save} other{{count} saves}}",
+  "@adsSaves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsExpiresToday": "Expires today",
+  "adsExpiresInDays": "{count, plural, =1{Expires in 1 day} other{Expires in {count} days}}",
+  "@adsExpiresInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsLiveForDays": "{count, plural, =1{Live for 1 more day} other{Live for {count} more days}}",
+  "@adsLiveForDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsRemovedByTeam": "Removed by our team.",
+  "adsFixAndPublish": "Fix it and publish again.",
+  "adsPendingNote": "Our team checks new ads quickly. We tell you when it is live.",
+  "adsEdit": "Edit",
+  "adsPickCategory": "Pick a category.",
+  "adsLabelTitle": "the ad title",
+  "adsLabelDescription": "the description",
+  "adsPhotosUploading": "Wait for the photos to finish uploading.",
+  "adsPhotosFailed": "Remove the photos that failed to upload, or add them again.",
+  "adsPhotosMax": "Add at most {max} photos.",
+  "@adsPhotosMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotosMin": "{count, plural, =1{Add at least 1 photo.} other{Add at least {count} photos.}}",
+  "@adsPhotosMin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsEnterPrice": "Enter the price.",
+  "adsPickCity": "Pick a city from the list.",
+  "adsStepCategory": "Category",
+  "adsStepCategoryHead": "What are you posting?",
+  "adsStepDetails": "Details",
+  "adsStepDetailsHead": "Describe what you are selling",
+  "adsStepPhotos": "Photos",
+  "adsAddPhotos": "Add photos",
+  "adsStepPrice": "Price & place",
+  "adsStepPriceHead": "Set a price and place",
+  "adsStepReview": "Review",
+  "adsStepReviewHead": "Check your ad",
+  "adsPostFree": "Post a free ad",
+  "adsEditYourAd": "Edit your ad",
+  "adsFieldsFailed": "The fields for this category could not be loaded. Check your connection and try again.",
+  "adsFieldsLoading": "Loading the fields for this category…",
+  "adsPhotosOpenFailed": "Could not open your photos. Try again.",
+  "adsPhotosUpTo": "An ad takes up to {max} photos.",
+  "@adsPhotosUpTo": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotoWrongType": "{file}: use a {types} photo.",
+  "@adsPhotoWrongType": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "adsPhotoTooBig": "{file}: a photo can be at most {mb} MB.",
+  "@adsPhotoTooBig": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "adsFileEmpty": "The file is empty.",
+  "adsSetCover": "Set as the cover photo.",
+  "adsMovedTo": "Moved to position {n}.",
+  "@adsMovedTo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsStepOf": "Step {n} of {total}: {name}",
+  "@adsStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adsStepShort": "Step {n} of {total} · {name}",
+  "@adsStepShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adsTakesMinute": "Takes about a minute",
+  "adsLimitHit": "You have reached your free ad limit",
+  "adsPleaseCheck": "Please check your ad",
+  "adsGoToMyAds": "Go to my ads",
+  "adsSaveChanges": "Save changes",
+  "adsSaveDraft": "Save as draft",
+  "adsPublishAd": "Publish ad",
+  "adsContinue": "Continue",
+  "adsChange": "Change",
+  "adsChangeCategory": "Change category",
+  "adsTitleLabel": "Ad title *",
+  "adsTitleHint": "Brand, model and the one thing buyers look for",
+  "adsCheckConnection": "Check your connection, then try again.",
+  "adsFieldsFailedTitle": "The fields for this category could not be loaded",
+  "adsDetailsLoading": "Loading the details for this category…",
+  "adsDescriptionLabel": "Description *",
+  "adsDescriptionHint": "Condition, age, what is included, why you are selling",
+  "adsDescriptionHelp": "Don't add phone numbers: buyers reach you safely through chat.",
+  "adsDescriptionHelpMin": "At least {min} characters. Don't add phone numbers: buyers reach you safely through chat.",
+  "@adsDescriptionHelpMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotosIntro": "Add up to {max} photos. The first photo is the cover.",
+  "@adsPhotosIntro": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotosIntroMin": "Add up to {max} photos, at least {min}. The first photo is the cover.",
+  "@adsPhotosIntroMin": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "adsAddPhotosSemantics": "Add photos, {count} of {max} added",
+  "@adsAddPhotosSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotosAdded": "{count}/{max} added",
+  "@adsPhotosAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotosRules": "{types} · up to {mb} MB each. Use the arrows to reorder; the first photo is the cover.",
+  "@adsPhotosRules": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPrice": "Price",
+  "adsAmountLabel": "Amount *",
+  "adsPriceIsFor": "Price is for",
+  "adsYouAre": "You are",
+  "adsYouAreHint": "Optional. Left empty, we use your account type.",
+  "adsCity": "City",
+  "adsCityHint": "Type your city",
+  "adsLocality": "Area or locality",
+  "adsLocalityHint": "Optional, e.g. your area",
+  "adsAreaNote": "Buyers see the area, never your exact address.",
+  "adsYes": "Yes",
+  "adsNo": "No",
+  "adsTitle": "Title",
+  "adsPlace": "Place",
+  "adsNoneYetShort": "None yet",
+  "adsPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@adsPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsAutoPublishNote": "Most ads go live at once; some are checked by our team first.",
+  "adsReviewNote": "Our team checks every ad first, usually within 30 minutes.",
+  "adsCategoryCount": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@adsCategoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotoN": "Photo {n}",
+  "@adsPhotoN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotoCover": "Photo {n}, cover",
+  "@adsPhotoCover": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsPhotoUploading": "{name}, uploading",
+  "@adsPhotoUploading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adsPhotoFailed": "{name}, failed: {error}",
+  "@adsPhotoFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adsUploadFailed": "Upload failed",
+  "adsCover": "Cover",
+  "adsUploading": "Uploading",
+  "adsRemovePhoto": "Remove photo {n}",
+  "@adsRemovePhoto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsMovePhotoEarlier": "Move photo {n} earlier",
+  "@adsMovePhotoEarlier": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsMakeCover": "Make photo {n} the cover",
+  "@adsMakeCover": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsMovePhotoLater": "Move photo {n} later",
+  "@adsMovePhotoLater": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsDoneDraft": "Saved as a draft",
+  "adsDoneChangesLive": "Your changes are live",
+  "adsDoneLive": "Your ad is live",
+  "adsDoneChangesReview": "Your changes are in review",
+  "adsDoneReview": "Your ad is in review",
+  "adsDoneDraftBody": "\"{title}\" is saved. Publish it from My ads when you are ready.",
+  "@adsDoneDraftBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsDoneLiveBody": "\"{title}\" is now visible to buyers.",
+  "@adsDoneLiveBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsDoneReviewBody": "\"{title}\" goes live after a quick check. We will let you know.",
+  "@adsDoneReviewBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsDoneSaved": "Saved",
+  "adsDonePassed": "Passed",
+  "adsDoneAfterPublish": "After you publish",
+  "adsDoneWithin30": "Usually within 30 minutes",
+  "adsDoneLiveStep": "Live",
+  "adsDoneBuyersSee": "Buyers can see it",
+  "adsDoneThenBuyersSee": "Then buyers can see it",
+  "adsSeeYourAd": "See your ad",
+  "adsPostAnother": "Post another ad",
+  "savedRemoved": "Removed from saved",
+  "savedTabAds": "Ads",
+  "savedTabJobs": "Jobs",
+  "savedAdsCount": "{count, plural, =1{1 saved ad} other{{count} saved ads}}",
+  "@savedAdsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedJobsCount": "{count, plural, =1{1 saved job} other{{count} saved jobs}}",
+  "@savedJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedTitle": "Saved",
+  "savedRemoveItem": "Remove {title} from saved",
+  "@savedRemoveItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "savedNoAds": "No saved ads yet",
+  "savedNoAdsBody": "Tap the heart on any ad to keep it here and come back to it later.",
+  "savedBrowseAds": "Browse ads",
+  "savedNoJobs": "No saved jobs yet",
+  "savedNoJobsBody": "Save jobs to compare them and apply later.",
+  "savedFindJobs": "Find jobs",
+  "ljPayOnDiscussion": "Pay on discussion",
+  "ljVerifiedNumber": "Verified number",
+  "ljUrgent": "Urgent",
+  "ljEnterAmount": "Enter an amount.",
+  "ljWholeAmounts": "Use whole amounts.",
+  "ljTooSmall": "Too small: expected number to be >={n}",
+  "@ljTooSmall": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ljTooBig": "Too big: expected number to be <={n}",
+  "@ljTooBig": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ljWriteAtLeast": "Write at least {n} characters.",
+  "@ljWriteAtLeast": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ljPickKind": "Pick the kind of work.",
+  "ljLabelTitle": "the title",
+  "ljLabelDescription": "the description",
+  "ljLabelPosterName": "the employer or shop name",
+  "ljEnterOpenings": "Enter the number of openings.",
+  "ljMaxOpenings": "Use at most {n} openings.",
+  "@ljMaxOpenings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ljLowestPayToo": "Enter the lowest pay too, or leave both empty.",
+  "ljHighestBelowLowest": "The highest pay cannot be less than the lowest.",
+  "ljPickCity": "Pick a city from the list.",
+  "ljListIntro": "Daily and monthly work near you. Call, WhatsApp or show interest in one tap.",
+  "ljSearchHint": "Driver, cook, delivery, security",
+  "ljClearSearch": "Clear search",
+  "ljCount": "{count, plural, =1{1 local job} other{{count} local jobs}}",
+  "@ljCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljNoMatch": "No local jobs match",
+  "ljNothingFor": "Nothing for \"{query}\". Try a shorter word or fewer filters.",
+  "@ljNothingFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "ljTryFewerFilters": "Try fewer filters or another city.",
+  "ljReportJob": "Report this job",
+  "ljReportThanks": "Thanks. Our team checks reported jobs and removes the ones that break the rules.",
+  "ljErrNotOpen": "This job is not open any more. See the similar jobs below.",
+  "ljErrNoNumber": "This poster has not shared a number. Tap \"I am interested\" and they can call you.",
+  "ljErrAlreadyInterested": "You already showed interest. The poster has your number.",
+  "ljErrForbidden": "Your account cannot do this right now. Contact support if this looks wrong.",
+  "ljFactPaid": "Paid",
+  "ljFactShift": "Shift",
+  "ljFactWorkers": "Workers",
+  "ljFactOpenings": "Openings",
+  "ljFactStarts": "Starts",
+  "ljOwnerNote": "This is your post ({status}). Workers see it like this.",
+  "@ljOwnerNote": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ljStaffPreview": "Staff preview: {status}. This post is not public.",
+  "@ljStaffPreview": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ljFilled": "Filled. The poster is not taking calls for it any more.",
+  "ljFilledOn": "Filled on {date}. The poster is not taking calls for it any more.",
+  "@ljFilledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPostIsStatus": "This post is {status}. The poster is not taking calls for it any more.",
+  "@ljPostIsStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPostedAgo": "Posted {ago}",
+  "@ljPostedAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "ljViews": "{count, plural, =1{1 view} other{{count} views}}",
+  "@ljViews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljAboutWorker": "About the worker",
+  "ljAboutWork": "About the work",
+  "ljLocation": "Location",
+  "ljPlaceAddressOnCall": "{place} · the exact address is shared on the call",
+  "@ljPlaceAddressOnCall": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPostedBy": "Posted by",
+  "ljMobileVerified": "Mobile verified",
+  "ljMobileNotVerified": "Mobile not verified",
+  "ljMemberSince": "Member since {year}",
+  "@ljMemberSince": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ljLivePosts": "{count, plural, =1{1 live post} other{{count} live posts}}",
+  "@ljLivePosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljOpenUntil": "Open until {date}",
+  "@ljOpenUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ljStaySafe": "Stay safe: meet at the workplace in daylight. Never pay a fee, deposit or uniform charge to get a job. {site} never asks for an OTP.",
+  "@ljStaySafe": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "ljSimilarNear": "Similar jobs near you",
+  "ljCouldNotOpenDialer": "Could not open the dialer. The number is {phone}",
+  "@ljCouldNotOpenDialer": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "ljCouldNotOpenWhatsapp": "Could not open WhatsApp. The number is {phone}",
+  "@ljCouldNotOpenWhatsapp": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "ljInterestSent": "{name} has your number now. Most posters call within a day.",
+  "@ljInterestSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ljNumberHidden": "Number is hidden: {masked}",
+  "@ljNumberHidden": {
+    "placeholders": {
+      "masked": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPosterNumber": "Poster's number: {phone}",
+  "@ljPosterNumber": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "ljChatPoster": "Chat with the poster",
+  "ljSent": "Sent",
+  "ljInterested": "Interested",
+  "ljIAmInterested": "I am interested",
+  "ljInterestBody": "{name} gets your name and mobile number and can call you.",
+  "@ljInterestBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ljInterestLineLabel": "A line for the poster (optional)",
+  "ljInterestLineHint": "E.g. I have 2 years of experience and live nearby. I can start tomorrow.",
+  "ljNeverPay": "Never pay a fee or deposit to get a job.",
+  "ljSend": "Send",
+  "ljSending": "Sending",
+  "ljPickReason": "Pick a reason.",
+  "ljTellWhatWrong": "Tell us what is wrong.",
+  "ljReportAnonymous": "The poster is not told who reported.",
+  "ljWhatWrong": "What is wrong?",
+  "ljAnythingElse": "Anything else (optional)",
+  "ljSendReport": "Send report",
+  "ljChooseLabel": "Choose {label}",
+  "@ljChooseLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ljYes": "Yes",
+  "ljNo": "No",
+  "ljFrom": "From",
+  "ljTo": "To",
+  "ljPickDate": "Pick a date",
+  "ljEgYear": "e.g. {year}",
+  "@ljEgYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ljPickLabel": "Pick {label}",
+  "@ljPickLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPlaceChange": "{label}: {place}. Change",
+  "@ljPlaceChange": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPick": "Pick",
+  "ljChange": "Change",
+  "ljNoPlaceMatch": "No match",
+  "ljKeepTyping": "Keep typing, or try another spelling.",
+  "ljCheckForm": "Please check the form",
+  "ljStepKind": "Kaam",
+  "ljStepKindHead": "What kind of work?",
+  "ljStepDetails": "Details",
+  "ljStepDetailsHead": "Describe the work",
+  "ljStepPay": "Pay & place",
+  "ljStepPayHead": "Pay and place",
+  "ljStepReview": "Check",
+  "ljStepReviewHead": "Check your post",
+  "ljStepOf": "Step {n} of {total}: {name}",
+  "@ljStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ljStepLine": "Step {n} of {total} · {name}",
+  "@ljStepLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ljFreeMinute": "Free, takes about a minute",
+  "ljPostTitle": "Post a local job",
+  "ljEditTitle": "Edit your post",
+  "ljFieldsFailedLong": "The questions for this kind of work could not be loaded. Check your connection and try again.",
+  "ljFieldsLoading": "Loading the questions for this kind of work…",
+  "ljFieldsFailed": "The questions for this kind of work could not be loaded",
+  "ljCheckConnection": "Check your connection, then try again.",
+  "ljLimitHit": "You have used your free posts",
+  "ljCheckPost": "Please check your post",
+  "ljGoMyPosts": "Go to my posts",
+  "ljSaveChanges": "Save changes",
+  "ljSaveDraft": "Save as draft",
+  "ljPostJob": "Post job",
+  "ljContinue": "Continue",
+  "ljPostingBecause": "I am posting because *",
+  "ljNeedWorker": "I need a worker",
+  "ljNeedWork": "I need work",
+  "ljKindRequired": "Kind of work *",
+  "ljJobTitleLabel": "Job title *",
+  "ljTitleHintSeek": "e.g. Experienced driver looking for full-time work",
+  "ljTitleHintHire": "e.g. Delivery partner with own bike",
+  "ljNameLabelSeek": "Your name *",
+  "ljNameLabelHire": "Your name or shop name *",
+  "ljNameHintSeek": "e.g. Ramesh Kumar",
+  "ljNameHintHire": "e.g. Shree Retail Mart",
+  "ljTiming": "Timing",
+  "ljHowManySeek": "How many workers (you and your team)?",
+  "ljHowManyHire": "How many people?",
+  "ljUpTo": "Up to {n}",
+  "@ljUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ljStartSeek": "Free to start from (optional)",
+  "ljStartHire": "Work starts on (optional)",
+  "ljClearDate": "Clear the date",
+  "ljUrgentSeek": "Urgent: I can start at once",
+  "ljUrgentHire": "Urgent: I need someone today or tomorrow",
+  "ljDescriptionLabel": "Description *",
+  "ljDescHintSeek": "Your experience, the areas you can work in, when you are free…",
+  "ljDescHintHire": "What the work is, timing, pay day, what you provide (meals, stay)…",
+  "ljAtLeastChars": "At least {n} characters.",
+  "@ljAtLeastChars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ljNoPhoneInDesc": "Don't add phone numbers: people reach you safely through the Call and WhatsApp buttons.",
+  "ljPayExpect": "Pay you expect",
+  "ljPay": "Pay",
+  "ljUpToOptional": "Up to (optional)",
+  "ljPayHintSeek": "{preview}. Leave both empty for \"pay on discussion\".",
+  "@ljPayHintSeek": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ljPayHintHire": "{preview}. Leave both empty for \"pay on discussion\", but posts with clear pay get more calls.",
+  "@ljPayHintHire": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ljCity": "City",
+  "ljTypeCity": "Type your city",
+  "ljLocality": "Area or locality",
+  "ljLocalityHint": "Optional, e.g. your area",
+  "ljPrivacyNote": "People see the area, never your exact address. Your number stays hidden until a signed-in person taps Call.",
+  "ljRowPosting": "Posting",
+  "ljRowKind": "Kind of work",
+  "ljRowTitle": "Title",
+  "ljRowName": "Name",
+  "ljRowEmployer": "Employer",
+  "ljRowPlace": "Place",
+  "ljRowDescription": "Description",
+  "ljFreePosts": "You can post {count} jobs free every {days} days.",
+  "@ljFreePosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ljAutoPublish": "Most posts go live at once; some are checked first.",
+  "ljTeamChecks": "Our team checks every post first, usually within 30 minutes.",
+  "ljAddMobileFirst": "Add a mobile number to your account first",
+  "ljAddMobileBody": "Workers call you on it. You can fill the form and save a draft now, then send it once your number is added.",
+  "ljAddNumber": "Add your number",
+  "ljDoneDraft": "Saved as a draft",
+  "ljDoneChangesLive": "Your changes are live",
+  "ljDoneLive": "Your job is live",
+  "ljDoneChangesReview": "Your changes are in review",
+  "ljDoneReview": "Job sent for review",
+  "ljDoneDraftBody": "\"{title}\" is saved. Send it from My posts when you are ready.",
+  "@ljDoneDraftBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ljDoneLiveBody": "\"{title}\" is live. People nearby can call or WhatsApp you now.",
+  "@ljDoneLiveBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ljDoneReviewBody": "\"{title}\" goes live after a quick check, usually within 30 minutes.",
+  "@ljDoneReviewBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ljJustNow": "Just now",
+  "ljQuickCheck": "Quick check by our team",
+  "ljPassed": "Passed",
+  "ljAfterSend": "After you send it",
+  "ljAbout30": "About 30 minutes",
+  "ljLiveCanCall": "Live: people can call you",
+  "ljNow": "Now",
+  "ljWeWillTell": "We will let you know",
+  "ljMyPosts": "My posts",
+  "ljSeeInReview": "See posts in review",
+  "ljSeeYourPost": "See your post",
+  "ljPreviewPost": "Preview your post",
+  "ljPostAnother": "Post another job",
+  "ljEmptyActive": "No live posts right now.",
+  "ljEmptyPending": "Nothing waiting for review. New posts show here while our team checks them.",
+  "ljEmptyDraft": "No drafts.",
+  "ljEmptyClosed": "Posts you mark as filled show up here.",
+  "ljEmptyExpired": "No expired posts.",
+  "ljEmptyRejected": "Nothing was turned down.",
+  "ljEmptyRemoved": "Nothing was removed.",
+  "ljMyIntroCount": "{count, plural, =1{1 post · workers and staff you are hiring nearby} other{{count} posts · workers and staff you are hiring nearby}}",
+  "@ljMyIntroCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljMyIntro": "Daily work and staff you are hiring nearby",
+  "ljInReviewCount": "{count, plural, =1{1 post in review} other{{count} posts in review}}",
+  "@ljInReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljInReviewBody": "Usually live within 30 minutes. We check the pay and details so workers stay safe.",
+  "ljMyLocalPosts": "My local posts",
+  "ljNothingHere": "Nothing here",
+  "ljNotPostedYet": "You haven't posted a job yet",
+  "ljPickAnotherTab": "Pick another tab.",
+  "ljPostFreePitch": "Post a local job free. People nearby call or WhatsApp you directly.",
+  "ljShowAllPosts": "Show all posts",
+  "ljActSubmit": "Send for review",
+  "ljActSubmitDone": "Sent. It goes live after a quick check.",
+  "ljActRenew": "Renew free",
+  "ljActRenewDone": "Renewed.",
+  "ljActClose": "Mark as filled",
+  "ljActCloseDone": "Closed. Workers see it is filled.",
+  "ljActDeleteDone": "Deleted.",
+  "ljCloseQ": "Mark this job as filled?",
+  "ljCloseBody": "It stops showing in search and workers see it is filled. Your number is no longer shown. You can renew it later if you need someone again.",
+  "ljNotYet": "Not yet",
+  "ljDeleteQ": "Delete this post?",
+  "ljDeleteBody": "It is removed for workers at once and can't be brought back. A deleted post still counts towards your free posts.",
+  "ljKeepIt": "Keep it",
+  "ljDeletePost": "Delete post",
+  "ljEditToFix": "Edit the post to fix it.",
+  "ljNoCityYet": "No city yet",
+  "ljPlacePosted": "{place} · posted {ago}",
+  "@ljPlacePosted": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "ljContacts": "{count, plural, =1{1 call or WhatsApp} other{{count} calls and WhatsApps}}",
+  "@ljContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljInterestedCount": "{count} interested",
+  "@ljInterestedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljSaves": "{count, plural, =1{1 save} other{{count} saves}}",
+  "@ljSaves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljExpiresToday": "Expires today",
+  "ljExpiresIn": "{count, plural, =1{Expires in 1 day} other{Expires in {count} days}}",
+  "@ljExpiresIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljLiveFor": "{count, plural, =1{Live for 1 more day} other{Live for {count} more days}}",
+  "@ljLiveFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljRemovedByTeam": "Removed by our team.",
+  "ljFixAndSend": "Fix it and send it again.",
+  "ljTeamChecksPay": "Our team checks the pay and details, usually within 30 minutes.",
+  "ljEdit": "Edit",
+  "ljSeeInterested": "{count, plural, =1{See 1 interested person and their numbers} other{See {count} interested people and their numbers}}",
+  "@ljSeeInterested": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ljCouldNotOpen": "Could not open {link}",
+  "@ljCouldNotOpen": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "ljInterestedPeople": "Interested people",
+  "ljInterestSummary": "{count, plural, =1{1 person · {contacts} so far} other{{count} people · {contacts} so far}}",
+  "@ljInterestSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "contacts": {
+        "type": "String"
+      }
+    }
+  },
+  "ljSharedNumberNote": "They shared their number by tapping \"I am interested\". Call them only about this work.",
+  "ljNoNumber": "No number",
+  "ljCall": "Call",
+  "ljNobodyYet": "Nobody yet",
+  "ljNobodyActive": "When someone taps \"I am interested\", their name and number show here. Share your post on WhatsApp to reach more people.",
+  "ljNobodyNotLive": "People can show interest once the post is live.",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "chatUpdate": "Update",
+  "chatNoMessages": "No messages yet",
+  "chatMessageDeleted": "This message was deleted",
+  "chatOffer": "Offer",
+  "chatPhoto": "Photo",
+  "chatFile": "File",
+  "chatPreviewMine": "You: {text}",
+  "@chatPreviewMine": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMute8h": "Mute for 8 hours",
+  "chatMuteWeek": "Mute for a week",
+  "chatMuteForever": "Mute until I turn it back on",
+  "chatFilesOpenFailed": "Could not open your files. Try again.",
+  "chatFileTypes": "You can send {types} files.",
+  "@chatFileTypes": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "chatFileTooBig": "Files can be at most {mb} MB.",
+  "@chatFileTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFileEmpty": "The file is empty.",
+  "chatAcceptQ": "Accept {amount}?",
+  "@chatAcceptQ": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAcceptBody": "{name} is told at once. Meet in a safe place and check everything before you pay or hand over.",
+  "@chatAcceptBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAcceptOffer": "Accept offer",
+  "chatDeclineQ": "Decline this offer?",
+  "chatDeclineBody": "{name} can send a new offer while offers are left.",
+  "@chatDeclineBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDecline": "Decline",
+  "chatWithdrawQ": "Withdraw your offer?",
+  "chatWithdrawBody": "You can make a new offer afterwards while offers are left.",
+  "chatWithdraw": "Withdraw",
+  "chatUnmute": "Unmute",
+  "chatArchive": "Archive chat",
+  "chatUnarchive": "Move back to inbox",
+  "chatReportWho": "Report {name}",
+  "@chatReportWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatUnblockWho": "Unblock {name}",
+  "@chatUnblockWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBlockWho": "Block {name}",
+  "@chatBlockWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatReportThanks": "Thanks. Our team reads reported chats and blocks people who break the rules.",
+  "chatBlockQ": "Block {name}?",
+  "@chatBlockQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBlockBody": "{name} can't message you or make offers in any chat. They are not told. You can unblock them here later.",
+  "@chatBlockBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBlock": "Block",
+  "chatLoadingChat": "Loading chat",
+  "chatUnavailable": "This chat is not available",
+  "chatUnavailableBody": "It may have been removed, or it is not yours.",
+  "chatPhoneVerified": "Phone verified",
+  "chatMemberSince": "Member since {year}",
+  "@chatMemberSince": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMuted": "Muted",
+  "chatArchived": "Archived",
+  "chatOptions": "Chat options",
+  "chatDismiss": "Dismiss",
+  "chatBackToChats": "Back to chats",
+  "chatShowOlder": "Show older messages",
+  "chatSafetyTip": "Stay safe: meet in public, check the item first, and never share an OTP or pay a token amount in advance.",
+  "chatSayHi": "Say hi to {name}. Ask about the price, condition or a good time to meet.",
+  "@chatSayHi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSubjectClosed": "This {type} is {status}. You can still chat; offers are closed.",
+  "@chatSubjectClosed": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatQuickReplies": "Quick replies",
+  "chatCaptionHint": "Add a caption below, or just send.",
+  "chatRemoveAttachment": "Remove attachment",
+  "chatAttach": "Attach a photo or file",
+  "chatAddCaption": "Add a caption",
+  "chatTypeMessage": "Type a message",
+  "chatSend": "Send",
+  "chatYouBlocked": "You blocked {name}. Unblock to send messages and offers again.",
+  "@chatYouBlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLocked": "You can't send messages in this chat right now. {name} may have blocked you or closed their account, or your messaging may be paused. Contact support if this looks wrong.",
+  "@chatLocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatUnblock": "Unblock",
+  "chatMakeOfferShort": "Make offer",
+  "chatPriceAgreed": "Price agreed",
+  "chatLoginTitle": "Log in to see your chats",
+  "chatLoginBody": "Chat with sellers, buyers and posters without sharing your number.",
+  "chatLoginOrSignUp": "Log in or sign up",
+  "chatLoadingChats": "Loading chats",
+  "chatNoMatches": "No matches",
+  "chatNoChats": "No chats here",
+  "chatNoMatchesBody": "No chats match your search. Try a name or an ad title.",
+  "chatNoChatsBody": "Tap \"Chat\" on any ad or local job to start. Your number stays private.",
+  "chatNothingUnder": "Nothing under {filter} right now.",
+  "@chatNothingUnder": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBrowseAds": "Browse ads",
+  "chatSearchHint": "Search by name or ad",
+  "chatFilterShow": "Show",
+  "chatFilterAbout": "About",
+  "chatEverything": "Everything",
+  "chatUnreadCount": "{count} unread",
+  "@chatUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBlocked": "Blocked",
+  "chatOfferWaiting": "An offer is waiting",
+  "chatSignInEnded": "Your sign-in has ended. Log in again to keep chatting.",
+  "chatNoLongerAvailable": "This is no longer available. Pull down to see the latest.",
+  "chatRiskWarning": "Be careful: this message has {flags}. Keep the chat here, never pay in advance and never share an OTP.",
+  "@chatRiskWarning": {
+    "placeholders": {
+      "flags": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAnd": " and ",
+  "chatNotSent": "Not sent · Tap to retry",
+  "chatEdited": "Edited · ",
+  "chatSending": "Sending",
+  "chatRead": "Read",
+  "chatSent": "Sent",
+  "chatYourOfferSem": "Your offer: {amount}, {status}",
+  "@chatYourOfferSem": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOfferFromSem": "Offer from {name}: {amount}, {status}",
+  "@chatOfferFromSem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatCounterFromYou": "Counter offer from you",
+  "chatCounterFrom": "Counter offer from {name}",
+  "@chatCounterFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOfferFromYou": "Offer from you",
+  "chatOfferFrom": "Offer from {name}",
+  "@chatOfferFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenUntil": "Open until {time}, {day}",
+  "@chatOpenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhotoSem": "Photo {name}",
+  "@chatPhotoSem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSavePhoto": "Save photo",
+  "chatPhotoFailed": "The photo could not be loaded",
+  "chatSavedFile": "Saved {name}",
+  "@chatSavedFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDownloadSem": "Download {name}, {size}",
+  "@chatDownloadSem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOfferBounds": "Between {min} and {max}.",
+  "@chatOfferBounds": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "chatEnterAmount": "Enter an amount.",
+  "chatCounterTitle": "Send a counter offer",
+  "chatMakeOfferTitle": "Make an offer",
+  "chatTheyOffered": "They offered {amount}. What would you accept?",
+  "@chatTheyOffered": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOfferIntro": "The seller can accept, decline or counter it.",
+  "chatYourOfferLabel": "Your offer ({currency})",
+  "@chatYourOfferLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOffersLeft": "{count, plural, =1{This is your last offer in this chat.} other{{count} offers left in this chat.}}",
+  "@chatOffersLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSendCounter": "Send counter offer",
+  "chatSendOffer": "Send offer",
+  "chatPickReason": "Pick a reason.",
+  "chatTellWrong": "Tell us what is wrong.",
+  "chatReportTitle": "Report this chat",
+  "chatReportIntro": "{name} is not told who reported. Our team reads reported chats.",
+  "@chatReportIntro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWhatWrong": "What is wrong?",
+  "chatAnythingElse": "Anything else (optional)",
+  "chatSendReport": "Send report",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authCheckMessages": "Check your messages",
+  "authResetOnWay": "If an account matches, a reset link is on its way.",
+  "authOpenResetLink": "Open the link to set a new password, then log in here.",
+  "authBackToLogin": "Back to log in",
+  "authSendAgainIn": "Send again in {seconds}s",
+  "@authSendAgainIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authSendAgain": "Send again",
+  "authForgotTitle": "Forgot your password?",
+  "authForgotBody": "Enter your email or mobile and we'll send you a reset link.",
+  "authIdentifierLabel": "Email or mobile number",
+  "authIdentifierHint": "you@example.com or {phone}",
+  "@authIdentifierHint": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authSendResetLink": "Send reset link",
+  "authRestored": "Welcome back. Your account is active again. The deletion was cancelled.",
+  "authWelcomeBack": "Welcome back",
+  "authLoginPitch": "Log in to apply for jobs, hire staff, chat with buyers and post free ads.",
+  "authSignInToContinue": "Sign in to continue",
+  "authForgotLink": "Forgot password?",
+  "authLoggingIn": "Logging in",
+  "authLoginWithOtp": "Log in with OTP instead",
+  "authNewHere": "New here?",
+  "authCreateFreeAccount": "Create a free account",
+  "authCodeTitle": "Log in with a code",
+  "authCodeBody": "We'll send a {digits}-digit code to your email or mobile number. No password needed.",
+  "@authCodeBody": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "authSendCode": "Send code",
+  "authLoginWithPassword": "Log in with password instead",
+  "authEnterCode": "Enter the code",
+  "authCodeSentTo": "We sent a {digits}-digit code to {to}.",
+  "@authCodeSentTo": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "authCodeSentToYou": "We sent you a {digits}-digit code.",
+  "@authCodeSentToYou": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "authCode": "Code",
+  "authVerifyLogin": "Verify and log in",
+  "authChecking": "Checking",
+  "authResendIn": "Resend in {seconds}s",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authResendCode": "Resend code",
+  "authUseDifferent": "Use a different email or number",
+  "authPhoneVerified": "Mobile number verified",
+  "authEmailVerified": "Email verified",
+  "authVerifyContinue": "Verify and continue",
+  "authSendNewCode": "Send a new code",
+  "authDoLater": "Do this later",
+  "authSignupPaused": "Sign-ups are paused",
+  "authSignupPausedBody": "New accounts cannot be made right now. Please try again later.",
+  "authSignupTitle": "Create your free account",
+  "authSignupBody": "What do you want to do first? You can do the rest with the same account.",
+  "authHaveAccount": "Already have an account?",
+  "authFewDetails": "A few details",
+  "authSigningUpAs": "Signing up as {type}.",
+  "@authSigningUpAs": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "authYourName": "Your name",
+  "authMobileNumber": "Mobile number",
+  "authEmail": "Email",
+  "authCreatingAccount": "Creating account",
+  "authStepOf": "Step {step} of {total}",
+  "@authStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbSkip": "Skip",
+  "onbContinue": "Continue",
+  "onbGoHome": "Go to my home",
+  "onbWelcomeTitle": "Jobs, homes and deals — all near you",
+  "onbWelcomeBody": "One free account to buy, sell, rent and get hired in your city.",
+  "onbWhereTitle": "Where are you?",
+  "onbWhereBody": "We show ads and jobs near you first. You can change this any time.",
+  "onbSearchCity": "Search your city",
+  "onbNoCity": "No city matches \"{query}\".",
+  "@onbNoCity": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "accMobileSaved": "Mobile number saved",
+  "accEmailSaved": "Email saved",
+  "accContactIntro": "Buyers, employers and workers reach you on your number. You can log in with either.",
+  "accMobileSavedBody": "It is verified and on your account now.",
+  "accEmailSavedBody": "It is verified and on your account now. Log in with it next time.",
+  "accMobileNumber": "Mobile number",
+  "accEmail": "Email",
+  "accNotAddedYet": "Not added yet",
+  "accContactVerified": "{value} · verified",
+  "@accContactVerified": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accContactNotVerified": "{value} · not verified",
+  "@accContactNotVerified": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accChange": "Change",
+  "accAddNumber": "Add number",
+  "accAddEmail": "Add email",
+  "accNewMobileNumber": "New mobile number",
+  "accNewEmail": "New email",
+  "accCodeNoteNumber": "We send a {n}-digit code to it. Your current number stays until you enter the code.",
+  "@accCodeNoteNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "accCodeNoteEmail": "We send a {n}-digit code to it. Your current email stays until you enter the code.",
+  "@accCodeNoteEmail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "accSendCode": "Send code",
+  "accSending": "Sending",
+  "accCheckNewNumber": "Check your new number",
+  "accCheckNewEmail": "Check your new email",
+  "accCodeSentTo": "We sent a {n}-digit code to {target}.",
+  "@accCodeSentTo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "accCode": "Code",
+  "accVerifyAndSave": "Verify and save",
+  "accChecking": "Checking",
+  "accUseDifferentNumber": "Use a different number",
+  "accUseDifferentEmail": "Use a different email",
+  "accResendIn": "Resend in {seconds}s",
+  "@accResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "accSendNewCode": "Send a new code",
+  "accDeleteTypeToConfirmErr": "Type {word} to confirm.",
+  "@accDeleteTypeToConfirmErr": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "accDeleteTypeToConfirm": "Type {word} to confirm",
+  "@accDeleteTypeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "accDeleteForGoodQ": "Delete your account for good?",
+  "accDeleteForGood": "Delete your account for good",
+  "accDeleteConfirmText": "You are logged out on every device. Log in within {days, plural, =1{1 day} other{{days} days}} to cancel. After that it can't be undone.",
+  "@accDeleteConfirmText": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accDeleteMyAccount": "Delete my account",
+  "accDeleteScheduled": "Your account is scheduled for deletion",
+  "accDeleteScheduledBody": "You are logged out everywhere and your profile and posts are hidden. Changed your mind? Log in before {when} and it is cancelled.",
+  "@accDeleteScheduledBody": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "accDeleteUndoWindowEnd": "the end of the undo window",
+  "accGoToHomePage": "Go to the home page",
+  "accDeleteReadWhat": "Read what is deleted and what is kept",
+  "accDeleteBullet1": "Your profile, ads and local job posts are hidden at once, and you are logged out on every device.",
+  "accDeleteBullet2": "Log in within {days, plural, =1{1 day} other{{days} days}} to cancel. After that it can't be undone.",
+  "@accDeleteBullet2": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accDeleteBullet3": "Paid plans are not refunded.",
+  "accYourPassword": "Your password",
+  "accPasswordAgainEmpty": "Type the new password again.",
+  "accPasswordMismatch": "Passwords don't match.",
+  "accCurrentPasswordEmpty": "Enter your current password.",
+  "accCurrentPasswordWrong": "That isn't your current password.",
+  "accSetPassword": "Set a password",
+  "accChangePassword": "Change password",
+  "accPasswordLastChanged": "Last changed {ago}.",
+  "@accPasswordLastChanged": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "accPasswordIntroChange": "Use a password you don't use anywhere else. Other devices are logged out.",
+  "accPasswordIntroSet": "Log in with your email or number and this password.",
+  "accCurrentPassword": "Current password",
+  "accNewPassword": "New password",
+  "accPasswordMustDiffer": "Your new password must be different from the current one.",
+  "accTypeItAgain": "Type it again",
+  "accForgotCurrentPassword": "Forgot your current password?",
+  "accUpdatePassword": "Update password",
+  "accSetPasswordButton": "Set password",
+  "accStrongPasswordHas": "A strong password has",
+  "accRuleMinChars": "At least {min} characters",
+  "@accRuleMinChars": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "accRuleNumber": "A number",
+  "accRuleSymbol": "A symbol, like ! or -",
+  "accPasswordTip": "Three random words with a number, like mango-river-42, are strong and easy to remember.",
+  "accPasswordChanged": "Password changed",
+  "accPasswordChangedBody": "Use your new password next time you log in.",
+  "accLoggedOutOthers": "We logged you out on {count, plural, =1{1 other device} other{{count} other devices}}.",
+  "@accLoggedOutOthers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accSeeWhereLoggedIn": "See where you are logged in",
+  "accRuleDone": "{label}: done",
+  "@accRuleDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "accRuleNotYet": "{label}: not yet",
+  "@accRuleNotYet": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "accPrivacyHelpShowPhone": "Off: buyers reach you by chat only",
+  "accPrivacyHelpShowOnline": "Others see \"Online\" in chat",
+  "accPrivacyHelpPersonalisedAds": "Use my activity to show relevant ads",
+  "accPrivacyHelpSearchable": "Your resume appears in employer search",
+  "accSavedAnnounce": "{what}. Saved.",
+  "@accSavedAnnounce": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "accNotifIntro": "Choose what you hear about, and where. Changes save as you go.",
+  "accTopicByChannel": "{topic} by {channel}",
+  "@accTopicByChannel": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "accTopicByChannelOn": "{topic} by {channel} on",
+  "@accTopicByChannelOn": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "accTopicByChannelOff": "{topic} by {channel} off",
+  "@accTopicByChannelOff": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "accSafetyMessagesAlways": "Messages about your account's safety, like login codes, are always sent.",
+  "accPrivacyIntro": "Decide what others see. Changes save as you go.",
+  "accOptionOn": "{option} on",
+  "@accOptionOn": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "accOptionOff": "{option} off",
+  "@accOptionOff": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "accLabelHeadline": "a headline",
+  "accLabelBio": "a few lines about you",
+  "accPhotosOpenFailed": "Could not open your photos. Try again.",
+  "accPhotoType": "Use a {types} photo.",
+  "@accPhotoType": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "accPhotoTooBig": "The photo can be at most {mb} MB.",
+  "@accPhotoTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "accFileEmpty": "The file is empty.",
+  "accPhotoSaved": "Photo saved",
+  "accAddPhoto": "Add a photo",
+  "accChangePhoto": "Change photo",
+  "accNoMobile": "No mobile number",
+  "accMobileVerified": "Mobile verified",
+  "accMobileNotVerified": "Mobile not verified",
+  "accEmailVerified": "Email verified",
+  "accEmailNotVerified": "Email not verified",
+  "accProfileUpdated": "Profile updated",
+  "accPersonalDetails": "Personal details",
+  "accFullName": "Full name",
+  "accCity": "City",
+  "accTypeYourCity": "Type your city",
+  "accHeadline": "Headline",
+  "accHeadlineHint": "e.g. Driver, 5 years · Sells used phones",
+  "accHeadlineHelp": "What you do, in one line. Shown to people you chat with.",
+  "accAbout": "About",
+  "accAboutHint": "A few lines about you",
+  "accUnsavedChanges": "Unsaved changes",
+  "accAllChangesSaved": "All changes saved",
+  "accSaveChanges": "Save changes",
+  "accSaving": "Saving",
+  "accAddMobileHint": "Add one so buyers, employers and workers can call you",
+  "accAddEmailHint": "Add one to log in with it and get updates",
+  "accDeviceOn": "{browser} on {system}",
+  "@accDeviceOn": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      },
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "accLogOut": "Log out",
+  "accLoggedOutHere": "Logged out on this device",
+  "accLogOutThisDeviceQ": "Log out on this device?",
+  "accLogOutDeviceQ": "Log out {device}?",
+  "@accLogOutDeviceQ": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "accLogOutOneBody": "Anyone using it will need to log in again.",
+  "accDeviceLoggedOut": "That device is logged out.",
+  "accLogOutOthersQ": "Log out {count, plural, =1{1 other device} other{{count} other devices}}?",
+  "@accLogOutOthersQ": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accLogOutOthersBody": "Anyone using them will need to log in again. You stay logged in here.",
+  "accLoggedOutOthersDone": "Logged out on every other device.",
+  "accLogOutEverywhereQ": "Log out everywhere?",
+  "accLogOutEverywhereBody": "Every device, this one too, will need to log in again.",
+  "accLoggedOutEverywhere": "Logged out everywhere",
+  "accSessionsIntro": "Don't recognise a device? Log it out and change your password.",
+  "accLogOutAllOthers": "Log out all other devices",
+  "accLogOutEverywhere": "Log out everywhere",
+  "accActiveNow": "active now",
+  "accLastUsed": "last used {ago}",
+  "@accLastUsed": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "accThisDevice": "This device",
+  "accLogOutDevice": "Log out {device}",
+  "@accLogOutDevice": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "accCheckinPaid": "+{coins} coins",
+  "@accCheckinPaid": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "accEarningPaused": "Earning is paused on your account.",
+  "accCheckinDuplicate": "Already checked in today.",
+  "accCheckinNothing": "Check-in pays nothing right now.",
+  "accEarnCheckin": "Check in every day. Keep a streak for a bonus.",
+  "accEarnGamePlay": "Finish any game while logged in.",
+  "accEarnGameWin": "Reach a new level in a game, or play the daily game.",
+  "accEarnGameBadge": "Earn a game badge. Each badge pays once.",
+  "accEarnInvite": "Paid when your friend joins with your link and verifies their number.",
+  "accPlay": "Play",
+  "accSeeGames": "See games",
+  "accInvite": "Invite",
+  "accTabEarn": "Earn",
+  "accTabHistory": "History",
+  "accTabInvite": "Invite friends",
+  "accRulesNote": "Coins are not money. They can't be cashed out or sent to someone else. Each way to earn pays up to its daily limit.",
+  "accRulesNoteExpiry": "Coins are not money. They can't be cashed out or sent to someone else, and they expire {days} days after you earn them, oldest first. Each way to earn pays up to its daily limit.",
+  "@accRulesNoteExpiry": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accPausedBody": "You keep your coins. If you think this is a mistake, contact support.",
+  "accWaysToEarn": "Ways to earn",
+  "accNoWaysToEarn": "No ways to earn right now",
+  "accNoWaysToEarnBody": "Check back soon: new ways to earn coins are on the way.",
+  "accYourCoinsLabel": "Your coins: {amount}",
+  "@accYourCoinsLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accYourCoins": "Your coins",
+  "accEarnedTotal": "{amount} earned in total",
+  "@accEarnedTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accStreakDays": "{days, plural, =1{1 day in a row} other{{days} days in a row}}",
+  "@accStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accStartStreak": "Start a streak",
+  "accStreakLabel": "Streak: {days} of {length} days",
+  "@accStreakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "accCheckinOff": "Daily check-in is off for now.",
+  "accCheckedInToday": "Checked in today",
+  "accCheckinButton": "Check in · +{coins}",
+  "@accCheckinButton": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "accStreakBonus": "Day {day} of a streak pays {coins} coins.",
+  "@accStreakBonus": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "accPerBadge": "Per badge",
+  "accUsedToday": "{used} of {cap} today",
+  "@accUsedToday": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "accDoneToday": "Done today",
+  "accNoCoinsYet": "No coins yet",
+  "accNoCoinsYetBody": "Check in today, play a game or invite a friend to earn your first coins.",
+  "accCoins": "Coins",
+  "accByTeam": "{ago} · by the {site} team",
+  "@accByTeam": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "accInviteOffer": "{coins} coins for each friend who joins with your link and verifies their mobile number within {days} days.",
+  "@accInviteOffer": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accInvitePaused": "Invite rewards are paused right now. Friends can still join with your link.",
+  "accYourInvites": "Your invites",
+  "accNoInvites": "Nobody yet. Friends who join with your link show up here.",
+  "accInviteJoined": "Joined {ago}",
+  "@accInviteJoined": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "accInviteWaiting": "waiting for them to verify their number",
+  "accInviteShareText": "I find jobs, homes and good deals near me on {site}. It's free. Join with my link: {link}",
+  "@accInviteShareText": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "accLinkCopied": "Link copied",
+  "accCouldNotOpen": "Could not open it. Copy the link instead.",
+  "accInviteCode": "code {code}",
+  "@accInviteCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "accCopied": "Copied",
+  "accCopy": "Copy",
+  "accJoinMeOn": "Join me on {site}",
+  "@accJoinMeOn": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsApplyTitle": "Apply",
+  "jobsOnlyRoleCanApply": "Only {role} accounts can apply",
+  "@jobsOnlyRoleCanApply": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsSignedInAs": "You are signed in as {role}.",
+  "@jobsSignedInAs": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsResumeType": "Use a {types} file.",
+  "@jobsResumeType": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsResumeTooBig": "The file can be at most {mb} MB.",
+  "@jobsResumeTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "jobsResumeEmpty": "The file is empty.",
+  "jobsApplicationSent": "Application sent",
+  "jobsAnswerThis": "Answer this question.",
+  "jobsResume": "Resume",
+  "jobsUploadingFile": "Uploading {name}",
+  "@jobsUploadingFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsUploadResume": "Upload resume (optional)",
+  "jobsCoverNoteName": "a cover note",
+  "jobsCoverNoteLabel": "Cover note (optional)",
+  "jobsCoverNoteHint": "Why are you a good fit?",
+  "jobsSendApplication": "Send application",
+  "jobsSending": "Sending",
+  "jobsYourAnswerName": "your answer",
+  "jobsYes": "Yes",
+  "jobsNo": "No",
+  "jobsVerifiedCompany": "Verified company",
+  "jobsClosed": "Closed",
+  "jobsAppliedCount": "{count} applied",
+  "@jobsAppliedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobsLocation": "Location",
+  "jobsJobType": "Job type",
+  "jobsWorkMode": "Work mode",
+  "jobsExperience": "Experience",
+  "jobsEducation": "Education",
+  "jobsOpenings": "Openings",
+  "jobsHiring": "Hiring",
+  "jobsNoLongerTaking": "No longer taking applications",
+  "jobsSkills": "Skills",
+  "jobsAboutJob": "About the job",
+  "jobsRequirements": "Requirements",
+  "jobsResponsibilities": "Responsibilities",
+  "jobsBenefits": "Benefits",
+  "jobsSimilarJobs": "Similar jobs",
+  "jobsSaved": "Job saved",
+  "jobsRemovedFromSaved": "Removed from saved",
+  "jobsRemoveFromSaved": "Remove from saved",
+  "jobsSaveJob": "Save job",
+  "jobsApplyNow": "Apply now",
+  "jobsApplicationsClosed": "Applications closed",
+  "jobsFindNext": "Find your next job",
+  "jobsSearchHint": "Job title, skill or company",
+  "jobsClearSearch": "Clear search",
+  "jobsCount": "{count, plural, =1{1 job} other{{count} jobs}}",
+  "@jobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobsNoMatch": "No jobs match",
+  "jobsNoMatchBody": "Try fewer filters or another search.",
+  "jobsAppsForSeekers": "Applications are for job seekers",
+  "jobsAppsForSeekersBody": "You are signed in with a business account. Log in with a job seeker account to see your applications.",
+  "jobsTrackEvery": "Track every job you applied to",
+  "jobsAll": "All",
+  "jobsNothingInList": "Nothing in this list",
+  "jobsTryAnotherStage": "Try another stage.",
+  "jobsNoApplications": "No applications yet",
+  "jobsNoApplicationsBody": "Apply to a job and follow every step here: viewed, shortlisted, interview, hired.",
+  "jobsFindJobs": "Find jobs",
+  "jobsMyApplications": "My applications",
+  "jobsWithdrawQ": "Withdraw your application?",
+  "jobsWithdrawBody": "You won't be considered for {title}. This cannot be undone.",
+  "@jobsWithdrawBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsKeepIt": "Keep it",
+  "jobsWithdraw": "Withdraw",
+  "jobsWithdrawn": "Application withdrawn",
+  "jobsRejectedNote": "Not selected this time. The employer moved ahead with other candidates.",
+  "jobsWithdrewNote": "You withdrew this application.",
+  "jobsAppliedAgo": "Applied {ago}",
+  "@jobsAppliedAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsUpdatedAgo": "updated {ago}",
+  "@jobsUpdatedAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsStageLabel": "Stage: {stage}",
+  "@jobsStageLabel": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "companyCity": "City",
+  "companyTypeCity": "Type a city",
+  "companyClearFilter": "Clear {label}",
+  "@companyClearFilter": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "companyIntro": "Profiles and open jobs. Apply directly, free.",
+  "companyNameHint": "Company name",
+  "companyIndustry": "Industry",
+  "companiesFound": "{count, plural, =1{1 company found} other{{count} companies found}}",
+  "@companiesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesTitle": "Companies hiring now",
+  "companiesNoMatch": "No companies match",
+  "companiesNoneYet": "No companies yet",
+  "companiesNoMatchBody": "Try a shorter name or fewer filters.",
+  "companiesNoneYetBody": "Companies show here as they join.",
+  "companiesClearAll": "Clear all filters",
+  "companyOpenJobs": "{count, plural, =1{1 open job} other{{count} open jobs}}",
+  "@companyOpenJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyTitle": "Company",
+  "companyCouldNotOpen": "Couldn't open {url}",
+  "@companyCouldNotOpen": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "companySize": "Company size",
+  "companyFounded": "Founded",
+  "companyHeadquarters": "Headquarters",
+  "companyType": "Type",
+  "companyWebsite": "Website",
+  "companyJobsSummary": "{open} · {posted}",
+  "@companyJobsSummary": {
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "posted": {
+        "type": "String"
+      }
+    }
+  },
+  "companyJobsPosted": "{count, plural, =1{1 job posted} other{{count} jobs posted}}",
+  "@companyJobsPosted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyAbout": "About {name}",
+  "@companyAbout": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyNoDescription": "{name} has not added a description yet.",
+  "@companyNoDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyMission": "Mission",
+  "companyBenefits": "Benefits",
+  "companyJobsAt": "Jobs at {name}",
+  "@companyJobsAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyNoOpenJobs": "No open jobs right now",
+  "companyNoOpenJobsBody": "New jobs from {name} show here and on the jobs page.",
+  "@companyNoOpenJobsBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyBrowseAllJobs": "Browse all jobs",
+  "blogMinRead": "{n} min read",
+  "@blogMinRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "blogAll": "All",
+  "blogIntro": "Tips for your job search, money and everyday work.",
+  "blogSearchHint": "Search the blog",
+  "blogPostCount": "{count, plural, =1{1 post} other{{count} posts}}",
+  "@blogPostCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blogTitle": "Blog",
+  "blogEmptyTitle": "No posts here yet",
+  "blogEmptySearch": "Nothing for \"{q}\". Try a shorter word, or browse a category.",
+  "@blogEmptySearch": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "blogEmptyBody": "Browse a category, or see every post.",
+  "blogReads": "{count, plural, =1{1 read} other{{count} reads}}",
+  "@blogReads": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blogFaq": "Frequently asked questions",
+  "blogWrittenBy": "Written by",
+  "blogReadNext": "Read next",
+  "gamesIntro": "Free brain, word, memory and trivia games. Levels get harder as you climb.",
+  "gamesAll": "All games",
+  "gamesTitle": "Games",
+  "gamesEmptyTitle": "No games here yet",
+  "gamesEmptyBody": "Try another category.",
+  "gamesCoins": "Coins",
+  "gamesDayStreak": "Day streak",
+  "gamesPlayToday": "Play today to keep it",
+  "gamesBestStreak": "Best streak",
+  "gamesPlays": "Plays",
+  "gamesGuestPitch": "Log in to keep a streak, earn coins and join the leaderboards.",
+  "gamesDaily": "Daily challenge · {date}",
+  "@gamesDaily": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesPlayCount": "{count} plays",
+  "@gamesPlayCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesBest": "Best {score}",
+  "@gamesBest": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesGame": "Game",
+  "gamesSeeAll": "See all games",
+  "gamesYourBest": "Your best {score}",
+  "@gamesYourBest": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesNotAvailable": "This game is not available",
+  "gamesTryAnother": "Try another game for now.",
+  "gamesPlay": "Play",
+  "gamesOpensInTab": "Opens in a browser tab inside the app.",
+  "toolsCouldNotOpenPage": "Could not open this page. Try again.",
+  "toolsTool": "Tool",
+  "toolsSeeAll": "See all tools",
+  "toolsNotAvailable": "This tool is not available",
+  "toolsNotAvailableBody": "It is being updated. Try another tool for now.",
+  "toolsOpen": "Open tool",
+  "toolsAllChip": "All",
+  "toolsIntro": "Calculators, converters, text, image and developer tools. No sign-up.",
+  "toolsSearchHint": "Search tools, e.g. EMI or GST",
+  "toolsMostUsed": "Most used",
+  "toolsResultsFor": "Results for “{term}”",
+  "@toolsResultsFor": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsResultsForCount": "Results for “{term}” · {count}",
+  "@toolsResultsForCount": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsAll": "All tools",
+  "toolsAllCount": "All tools · {count}",
+  "@toolsAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsTitle": "Free tools",
+  "toolsEmptyTitle": "No tools here",
+  "toolsEmptySearch": "No tool for \"{term}\" yet. Try another word, or browse a category.",
+  "@toolsEmptySearch": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsEmptyBody": "Browse a category instead.",
+  "toolsUseCount": "{count} uses",
+  "@toolsUseCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "infoCouldNotOpen": "Could not open {url}",
+  "@infoCouldNotOpen": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "infoOfficialSource": "Official source",
+  "infoGovNotice": "{site} is a private platform and does not represent any government entity. This information is for general guidance; check the official source for the latest rules.",
+  "@infoGovNotice": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "infoOfficialSourceLink": "Official source: {name} ({host})",
+  "@infoOfficialSourceLink": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "infoDisclaimerAllSources": "Disclaimer and all official sources",
+  "infoWriteToEmail": "Write to {email}",
+  "@infoWriteToEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "infoHelpTitle": "Help and support",
+  "infoStillNeedHelp": "Still need help?",
+  "infoWriteToUs": "Write to us",
+  "infoNeverPay": "Never pay to get a job",
+  "infoNeverPayBody": "Real employers don't ask for a fee or deposit.",
+  "infoReadSafety": "Read our safety tips",
+  "infoTipsJobTitle": "Looking for a job",
+  "infoTipsJob1": "Never pay a fee, deposit or uniform charge to get a job. Real employers don’t ask for money.",
+  "infoTipsJob2": "Check the company page and its verified badge before you apply.",
+  "infoTipsJob3": "Go to interviews at the workplace in daylight, and tell someone where you are going.",
+  "infoTipsJob4": "Don’t share bank details, OTPs or copies of your ID before you have a written offer.",
+  "infoTipsBuyTitle": "Buying, selling and renting",
+  "infoTipsBuy1": "Meet in a public place, or take someone along for property visits.",
+  "infoTipsBuy2": "Check the item, the property and its papers before you pay.",
+  "infoTipsBuy3": "Never pay a token amount online to someone you haven’t met.",
+  "infoTipsBuy4": "A buyer who “overpays” and asks for the difference back is running a scam.",
+  "infoTipsAccountTitle": "Your account",
+  "infoTipsAccount1": "Never share your password or a one-time code, even with someone who says they work for {site}.",
+  "@infoTipsAccount1": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "infoTipsAccount2": "Keep conversations on {site} until you trust the other person.",
+  "@infoTipsAccount2": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "infoTipsAccount3": "Log out on shared phones and computers.",
+  "infoSafetyTitle": "Safety tips",
+  "infoSafetyIntro": "Most people on {site} are honest. These habits keep you safe from the few who aren’t.",
+  "@infoSafetyIntro": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "infoSomethingWrong": "Something doesn’t feel right?",
+  "infoStopTellUs": "Stop, don’t pay, and tell us.",
+  "infoStopTellUsEmail": "Stop, don’t pay, and tell us. Write to {email} with the job or ad link.",
+  "@infoStopTellUsEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "infoDisclaimerTitle": "Disclaimer and sources",
+  "infoLastUpdated": "Last updated {date}",
+  "@infoLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSearch": "Search",
+  "homeNotifications": "Notifications",
+  "homeNotificationsUnread": "Notifications, {count} unread",
+  "@homeNotificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGuestTitle": "Jobs, homes and deals near you",
+  "homeGoodMorning": "Good morning, {name}",
+  "@homeGoodMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGoodAfternoon": "Good afternoon, {name}",
+  "@homeGoodAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGoodEvening": "Good evening, {name}",
+  "@homeGoodEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWhatsNew": "Here's what's new today.",
+  "homeWhatsNewIn": "Here's what's new for you in {city} today.",
+  "@homeWhatsNewIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLatestJobs": "Latest jobs",
+  "homeJobsIn": "Jobs in {city}",
+  "@homeJobsIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAllJobs": "All jobs",
+  "homeFreshAds": "Fresh ads",
+  "homeFreshAdsNear": "Fresh ads near you",
+  "homeSeeAll": "See all",
+  "homePickCity": "Pick city",
+  "homeOneAccount": "One free account",
+  "homeOneAccountBody": "Apply for jobs, save ads and chat with sellers.",
+  "homeNothingYet": "Nothing here yet"
+}

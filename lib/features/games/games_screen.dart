@@ -9,6 +9,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../account/rewards_repository.dart';
 import '../auth/session.dart';
 import '../tools/site_page.dart';
@@ -43,14 +44,18 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-          child: Text('Free brain, word, memory and trivia games. Levels get harder as you climb.', style: context.text.bodyMedium),
+          child: Text(context.l10n.gamesIntro, style: context.text.bodyMedium),
         ),
         Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: signedIn ? const _MyStats() : const _GuestBanner()),
         if (daily != null) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: _DailyCard(daily)),
-        CategoryChips(categories: categories, selected: _query.category, onSelect: (slug) => setState(() => _query = GameQuery(category: slug))),
+        CategoryChips(
+          categories: categories,
+          selected: _query.category,
+          onSelect: (slug) => setState(() => _query = GameQuery(category: slug)),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-          child: Text('All games', style: context.text.titleMedium),
+          child: Text(context.l10n.gamesAll, style: context.text.titleMedium),
         ),
       ],
     );
@@ -58,18 +63,18 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('Games'),
+        title: Text(context.l10n.gamesTitle),
       ),
       body: PagedList<GameCard>(
         queryKey: _query,
         header: header,
         load: (page) => repo.list(_query, page: page, size: pageSize),
         itemBuilder: (context, game) => GameTile(game, best: best[game.slug]),
-        empty: const EmptyState(icon: QjIcons.game, title: 'No games here yet', message: 'Try another category.'),
+        empty: EmptyState(icon: QjIcons.game, title: context.l10n.gamesEmptyTitle, message: context.l10n.gamesEmptyBody),
       ),
     );
   }
@@ -112,10 +117,14 @@ class _MyStats extends ConsumerWidget {
         padding: const EdgeInsets.all(6),
         child: Row(
           children: [
-            stat(QjIcons.coin, coins == null ? '–' : Fmt.grouped(coins), 'Coins', onTap: () => context.push('/account/rewards')),
-            stat(QjIcons.flame, mine == null ? '–' : '${mine.streak}', mine?.playedToday ?? true ? 'Day streak' : 'Play today to keep it'),
-            stat(QjIcons.trophy, mine == null ? '–' : '${mine.bestStreak}', 'Best streak'),
-            stat(QjIcons.game, mine == null ? '–' : Fmt.grouped(mine.plays), 'Plays'),
+            stat(QjIcons.coin, coins == null ? '–' : Fmt.grouped(coins), context.l10n.gamesCoins, onTap: () => context.push('/account/rewards')),
+            stat(
+              QjIcons.flame,
+              mine == null ? '–' : '${mine.streak}',
+              mine?.playedToday ?? true ? context.l10n.gamesDayStreak : context.l10n.gamesPlayToday,
+            ),
+            stat(QjIcons.trophy, mine == null ? '–' : '${mine.bestStreak}', context.l10n.gamesBestStreak),
+            stat(QjIcons.game, mine == null ? '–' : Fmt.grouped(mine.plays), context.l10n.gamesPlays),
           ],
         ),
       ),
@@ -134,11 +143,12 @@ class _GuestBanner extends StatelessWidget {
         children: [
           const QjIcon(QjIcons.lock, size: 20),
           const SizedBox(width: 12),
-          Expanded(
-            child: Text('Log in to keep a streak, earn coins and join the leaderboards.', style: context.text.bodyMedium),
-          ),
+          Expanded(child: Text(context.l10n.gamesGuestPitch, style: context.text.bodyMedium)),
           const SizedBox(width: 8),
-          FilledButton(onPressed: () => context.push(Uri(path: '/auth/login', queryParameters: {'from': '/games'}).toString()), child: const Text('Log in')),
+          FilledButton(
+            onPressed: () => context.push(Uri(path: '/auth/login', queryParameters: {'from': '/games'}).toString()),
+            child: Text(context.l10n.commonLogIn),
+          ),
         ],
       ),
     ),
@@ -169,7 +179,7 @@ class _DailyCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Daily challenge · ${daily.date}', style: context.text.labelMedium?.copyWith(color: c.cobalt)),
+                    Text(context.l10n.gamesDaily(daily.date), style: context.text.labelMedium?.copyWith(color: c.cobalt)),
                     const SizedBox(height: 2),
                     Text(g.name, style: context.text.titleMedium),
                     Text(g.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -223,7 +233,7 @@ class GameTile extends ConsumerWidget {
                       [
                         game.category.name,
                         ref.watch(enumsProvider).label(Enums.gameDifficulty, game.difficulty),
-                        if (game.playCount > 0) '${Fmt.grouped(game.playCount)} plays',
+                        if (game.playCount > 0) context.l10n.gamesPlayCount(Fmt.grouped(game.playCount)),
                       ].join(' · '),
                       style: context.text.labelSmall?.copyWith(color: c.ink3),
                       maxLines: 1,
@@ -232,7 +242,10 @@ class GameTile extends ConsumerWidget {
                   ],
                 ),
               ),
-              if (best != null) ...[const SizedBox(width: 8), Tag('Best ${Fmt.grouped(best!)}', icon: QjIcons.trophy, tone: TagTone.good)],
+              if (best != null) ...[
+                const SizedBox(width: 8),
+                Tag(context.l10n.gamesBest(Fmt.grouped(best!)), icon: QjIcons.trophy, tone: TagTone.good),
+              ],
             ],
           ),
         ),

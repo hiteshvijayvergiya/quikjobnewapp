@@ -14,6 +14,7 @@ import '../../core/validation/validators.dart';
 import '../auth/session.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// /account/contact: add or change the mobile number and email, each confirmed with a code sent to the new one
 /// (web ContactChange). [next] is where to go once one is saved, e.g. back to a local job that needs the number.
@@ -31,7 +32,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
   void _onSaved(ContactKind kind) {
     final next = widget.next;
     if (next != null && next.startsWith('/') && !next.startsWith('//')) {
-      showMessage(context, kind == ContactKind.phone ? 'Mobile number saved' : 'Email saved');
+      showMessage(context, kind == ContactKind.phone ? context.l10n.accMobileSaved : context.l10n.accEmailSaved);
       return context.go(next);
     }
     setState(() => _saved = kind);
@@ -41,19 +42,18 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
   Widget build(BuildContext context) {
     final profile = ref.watch(profileProvider);
     return AccountPage(
-      title: 'Phone and email',
+      title: context.l10n.accountContact,
       body: KeepData(
         value: profile,
         onRetry: () => ref.invalidate(profileProvider),
         data: (p) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            const PageIntro('Buyers, employers and workers reach you on your number. You can log in with either.'),
-            if (_saved == ContactKind.phone) const Callout(title: 'Mobile number saved', text: 'It is verified and on your account now.'),
-            if (_saved == ContactKind.email)
-              const Callout(title: 'Email saved', text: 'It is verified and on your account now. Log in with it next time.'),
+            PageIntro(context.l10n.accContactIntro),
+            if (_saved == ContactKind.phone) Callout(title: context.l10n.accMobileSaved, text: context.l10n.accMobileSavedBody),
+            if (_saved == ContactKind.email) Callout(title: context.l10n.accEmailSaved, text: context.l10n.accEmailSavedBody),
             SettingsSection(
-              title: 'Mobile number',
+              title: context.l10n.accMobileNumber,
               icon: QjIcons.phone,
               children: [
                 // a new key after a save starts the box over in its "view" step
@@ -61,7 +61,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
               ],
             ),
             SettingsSection(
-              title: 'Email',
+              title: context.l10n.accEmail,
               icon: QjIcons.mail,
               children: [
                 ContactChange(key: ValueKey('e-${p.email}'), kind: ContactKind.email, current: p.email, verified: p.emailVerified, onSaved: _onSaved),
@@ -103,7 +103,6 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
   ApiException? _error;
 
   bool get _phone => widget.kind == ContactKind.phone;
-  String get _noun => _phone ? 'number' : 'email';
 
   @override
   void dispose() {
@@ -192,14 +191,18 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
 
   Widget _viewRow(BuildContext context) {
     final current = widget.current;
-    final label = _phone ? 'Mobile number' : 'Email';
+    final label = _phone ? context.l10n.accMobileNumber : context.l10n.accEmail;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(label, style: context.text.titleSmall),
         const SizedBox(height: 2),
         Text(
-          current == null ? 'Not added yet' : '${_shown(current)} · ${widget.verified ? 'verified' : 'not verified'}',
+          current == null
+              ? context.l10n.accNotAddedYet
+              : widget.verified
+              ? context.l10n.accContactVerified(_shown(current))
+              : context.l10n.accContactNotVerified(_shown(current)),
           style: context.text.bodyMedium?.copyWith(color: context.qj.ink2),
         ),
         const SizedBox(height: 12),
@@ -212,9 +215,12 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
                 onPressed: () => context.push(
                   '/auth/verify-otp?purpose=${_phone ? 'verify_phone' : 'verify_email'}&next=${Uri.encodeComponent('/account/contact')}',
                 ),
-                child: const Text('Verify'),
+                child: Text(context.l10n.commonVerify),
               ),
-            OutlinedButton(onPressed: () => _to(_Step.edit), child: Text(current == null ? 'Add $_noun' : 'Change')),
+            OutlinedButton(
+              onPressed: () => _to(_Step.edit),
+              child: Text(current == null ? (_phone ? context.l10n.accAddNumber : context.l10n.accAddEmail) : context.l10n.accChange),
+            ),
           ],
         ),
       ],
@@ -224,7 +230,7 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
   Widget _editForm(BuildContext context) {
     final s = ref.watch(settingsProvider);
     final v = ref.watch(validatorsProvider);
-    final label = _phone ? 'Mobile number' : 'Email';
+    final label = _phone ? context.l10n.accMobileNumber : context.l10n.accEmail;
     final top = _error == null || _error!.fieldError(widget.kind.name) != null ? null : _error!.formMessage;
     return Form(
       key: _form,
@@ -241,7 +247,7 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
             validator: _phone ? v.phone : Validators.email,
             onFieldSubmitted: (_) => _submitNew(),
             decoration: InputDecoration(
-              labelText: widget.current == null ? label : 'New ${label.toLowerCase()}',
+              labelText: widget.current == null ? label : (_phone ? context.l10n.accNewMobileNumber : context.l10n.accNewEmail),
               hintText: _phone ? s.phoneExample : 'you@example.com',
               prefixText: _phone ? '+${s.phoneCountryCode} ' : null,
               prefixIcon: _phone ? null : const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.mail, size: 18)),
@@ -249,15 +255,15 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
             ),
           ),
           const SizedBox(height: 8),
-          Text('We send a ${s.otpLength}-digit code to it. Your current $_noun stays until you enter the code.', style: context.text.bodySmall),
+          Text(_phone ? context.l10n.accCodeNoteNumber(s.otpLength) : context.l10n.accCodeNoteEmail(s.otpLength), style: context.text.bodySmall),
           const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
-                child: BusyButton(label: 'Send code', busyLabel: 'Sending', busy: _busy, onPressed: _submitNew),
+                child: BusyButton(label: context.l10n.accSendCode, busyLabel: context.l10n.accSending, busy: _busy, onPressed: _submitNew),
               ),
               const SizedBox(width: 8),
-              TextButton(onPressed: _busy ? null : () => _to(_Step.view), child: const Text('Cancel')),
+              TextButton(onPressed: _busy ? null : () => _to(_Step.view), child: Text(context.l10n.commonCancel)),
             ],
           ),
         ],
@@ -275,9 +281,12 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(header: true, child: Text(_phone ? 'Check your new number' : 'Check your new email', style: context.text.titleSmall)),
+          Semantics(
+            header: true,
+            child: Text(_phone ? context.l10n.accCheckNewNumber : context.l10n.accCheckNewEmail, style: context.text.titleSmall),
+          ),
           const SizedBox(height: 4),
-          Text('We sent a ${s.otpLength}-digit code to ${_shown(_target)}.', style: context.text.bodyMedium),
+          Text(context.l10n.accCodeSentTo(s.otpLength, _shown(_target)), style: context.text.bodyMedium),
           const SizedBox(height: 12),
           FormErrorBanner(top),
           TextFormField(
@@ -292,10 +301,10 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
             onChanged: (v) {
               if (v.length == s.otpLength && !_busy) _confirm();
             },
-            decoration: InputDecoration(labelText: 'Code', errorText: codeError),
+            decoration: InputDecoration(labelText: context.l10n.accCode, errorText: codeError),
           ),
           const SizedBox(height: 16),
-          BusyButton(label: 'Verify and save', busyLabel: 'Checking', busy: _busy, onPressed: _confirm),
+          BusyButton(label: context.l10n.accVerifyAndSave, busyLabel: context.l10n.accChecking, busy: _busy, onPressed: _confirm),
           const SizedBox(height: 8),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
@@ -304,14 +313,14 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
               TextButton.icon(
                 onPressed: _busy ? null : () => _to(_Step.edit),
                 icon: const QjIcon(QjIcons.left, size: 16),
-                label: Text('Use a different $_noun'),
+                label: Text(_phone ? context.l10n.accUseDifferentNumber : context.l10n.accUseDifferentEmail),
               ),
               _wait > 0
                   ? Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text('Resend in ${_wait}s', style: context.text.bodySmall),
+                      child: Text(context.l10n.accResendIn(_wait), style: context.text.bodySmall),
                     )
-                  : TextButton(onPressed: _busy ? null : _send, child: const Text('Send a new code')),
+                  : TextButton(onPressed: _busy ? null : _send, child: Text(context.l10n.accSendNewCode)),
             ],
           ),
         ],

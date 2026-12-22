@@ -8,6 +8,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../core/validation/attributes.dart';
 import 'my_local_jobs_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// Option lists this short show as chips; longer ones as a dropdown (CHIP_MAX on the web).
 const _chipMax = 6;
@@ -121,7 +122,12 @@ class AttributeInput extends StatelessWidget {
           isExpanded: true,
           items: [for (final o in f.options) DropdownMenuItem(value: o.value, child: Text(o.label))],
           onChanged: onChanged,
-          decoration: InputDecoration(labelText: label, hintText: 'Choose ${f.label.toLowerCase()}', helperText: hint, errorText: error),
+          decoration: InputDecoration(
+            labelText: label,
+            hintText: context.l10n.ljChooseLabel(f.label.toLowerCase()),
+            helperText: hint,
+            errorText: error,
+          ),
         );
       case 'multiselect':
         final list = value is List ? (value as List).cast<String>() : const <String>[];
@@ -145,7 +151,7 @@ class AttributeInput extends StatelessWidget {
           error: error,
           hint: hint,
           children: [
-            for (final (v, text) in const [(true, 'Yes'), (false, 'No')])
+            for (final (v, text) in [(true, context.l10n.ljYes), (false, context.l10n.ljNo)])
               choiceChip(context, text, value == v, () => onChanged(value == v && !f.required ? null : v)),
           ],
         );
@@ -163,7 +169,7 @@ class AttributeInput extends StatelessWidget {
                   child: TextFormField(
                     initialValue: _str(r['min']),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: deco('From'),
+                    decoration: deco(context.l10n.ljFrom),
                     onChanged: (t) => onChanged({...r, 'min': t}),
                   ),
                 ),
@@ -172,7 +178,7 @@ class AttributeInput extends StatelessWidget {
                   child: TextFormField(
                     initialValue: _str(r['max']),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: deco('To'),
+                    decoration: deco(context.l10n.ljTo),
                     onChanged: (t) => onChanged({...r, 'max': t}),
                   ),
                 ),
@@ -201,7 +207,7 @@ class AttributeInput extends StatelessWidget {
               errorText: error,
               suffixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.cal, size: 18)),
             ),
-            child: Text(day.isEmpty ? 'Pick a date' : day),
+            child: Text(day.isEmpty ? context.l10n.ljPickDate : day),
           ),
         );
       default:
@@ -214,7 +220,7 @@ class AttributeInput extends StatelessWidget {
           onChanged: onChanged,
           decoration: InputDecoration(
             labelText: label,
-            hintText: f.type == 'year' ? 'e.g. ${DateTime.now().year - 2}' : f.hint,
+            hintText: f.type == 'year' ? context.l10n.ljEgYear(DateTime.now().year - 2) : f.hint,
             errorText: error,
             counterText: '',
           ),
@@ -246,7 +252,7 @@ class PlaceField extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: value == null ? 'Pick ${label.toLowerCase()}' : '$label: ${value!.name}. Change',
+    label: value == null ? context.l10n.ljPickLabel(label.toLowerCase()) : context.l10n.ljPlaceChange(label, value!.name),
     excludeSemantics: true,
     child: InkWell(
       borderRadius: BorderRadius.circular(QjRadius.md),
@@ -262,7 +268,7 @@ class PlaceField extends StatelessWidget {
           suffixIcon: Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              value == null ? 'Pick' : 'Change',
+              value == null ? context.l10n.ljPick : context.l10n.ljChange,
               style: TextStyle(color: context.qj.cobalt, fontWeight: FontWeight.w600),
             ),
           ),
@@ -279,13 +285,17 @@ class PlaceField extends StatelessWidget {
 }
 
 /// The search-and-pick sheet behind [PlaceField], also used by list filters. Null when closed without a pick.
-Future<Place?> pickPlace(BuildContext context, {required String title, required String placeholder, required Future<List<Place>> Function(String q) search}) =>
-    showModalBottomSheet<Place>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search),
-    );
+Future<Place?> pickPlace(
+  BuildContext context, {
+  required String title,
+  required String placeholder,
+  required Future<List<Place>> Function(String q) search,
+}) => showModalBottomSheet<Place>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search),
+);
 
 class _PlaceSheet extends StatefulWidget {
   const _PlaceSheet({required this.title, required this.placeholder, required this.search});
@@ -360,7 +370,7 @@ class _PlaceSheetState extends State<_PlaceSheet> {
                   : list == null
                   ? const LoadingState()
                   : list.isEmpty
-                  ? EmptyState(icon: QjIcons.pin, title: 'No match', message: 'Keep typing, or try another spelling.')
+                  ? EmptyState(icon: QjIcons.pin, title: context.l10n.ljNoPlaceMatch, message: context.l10n.ljKeepTyping)
                   : ListView.builder(
                       itemCount: list.length,
                       itemBuilder: (context, i) => ListTile(
@@ -430,7 +440,7 @@ class FormAlert extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title ?? 'Please check the form', style: context.text.titleSmall?.copyWith(color: context.qj.rose)),
+                Text(title ?? context.l10n.ljCheckForm, style: context.text.titleSmall?.copyWith(color: context.qj.rose)),
                 const SizedBox(height: 2),
                 Text(message, style: context.text.bodyMedium),
                 ?action,

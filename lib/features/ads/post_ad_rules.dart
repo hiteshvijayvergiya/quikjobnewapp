@@ -4,6 +4,7 @@ import '../../core/config/public_settings.dart';
 import '../../core/json.dart';
 import '../../core/validation/attributes.dart';
 import '../../core/validation/validators.dart';
+import '../../l10n/l10n.dart';
 import '../local_jobs/local_job_form_rules.dart' show longText, parseAmount;
 
 /// The post-ad form's steps, as on the web (lib/listings/post-steps.ts).
@@ -98,30 +99,30 @@ class AdFormValues {
     if (message != null) errors.putIfAbsent(key, () => message);
   }
 
-  if (v.categoryId == null) add('categoryId', 'Pick a category.');
-  add('title', Validators.text(v.title, 'the ad title', min: l.titleMin, max: l.titleMax));
-  add('description', longText(v.description, 'the description', min: l.descriptionMin, max: l.descriptionMax));
+  if (v.categoryId == null) add('categoryId', appL10n.adsPickCategory);
+  add('title', Validators.text(v.title, appL10n.adsLabelTitle, min: l.titleMin, max: l.titleMax));
+  add('description', longText(v.description, appL10n.adsLabelDescription, min: l.descriptionMin, max: l.descriptionMax));
 
   final attrs = checkAttributes(publish ? fields : [for (final f in fields) f.optional], v.attributes, now: now);
   attrs.errors.forEach(add);
 
   final ready = v.readyPhotoIds;
   if (v.photos.any((p) => p.state == PhotoState.uploading)) {
-    add('photoIds', 'Wait for the photos to finish uploading.');
+    add('photoIds', appL10n.adsPhotosUploading);
   } else if (v.photos.any((p) => p.state == PhotoState.error)) {
-    add('photoIds', 'Remove the photos that failed to upload, or add them again.');
+    add('photoIds', appL10n.adsPhotosFailed);
   } else if (ready.length > l.photosMax) {
-    add('photoIds', 'Add at most ${l.photosMax} photos.');
+    add('photoIds', appL10n.adsPhotosMax(l.photosMax));
   } else if (publish && ready.length < l.photosMin) {
-    add('photoIds', 'Add at least ${l.photosMin} photo${l.photosMin == 1 ? '' : 's'}.');
+    add('photoIds', appL10n.adsPhotosMin(l.photosMin));
   }
 
   final priced = pricedTypes.contains(v.priceType);
   final (amount, amountError) = priced ? parseAmount(v.price, max: _adAmountMax) : (null, null);
   add('price', amountError);
-  if (priced && amountError == null && amount == null) add('price', 'Enter the price.');
+  if (priced && amountError == null && amount == null) add('price', appL10n.adsEnterPrice);
 
-  if (v.cityId == null) add('cityId', 'Pick a city from the list.');
+  if (v.cityId == null) add('cityId', appL10n.adsPickCity);
 
   return (
     body: {

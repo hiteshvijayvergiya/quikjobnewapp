@@ -6,6 +6,7 @@ import 'package:quikjob/core/ui/theme.dart';
 import 'package:quikjob/features/blog/blog_post_screen.dart';
 import 'package:quikjob/features/info/gov_notice.dart';
 import 'package:quikjob/features/info/info_screens.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -38,6 +39,7 @@ const _disclaimer = {
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

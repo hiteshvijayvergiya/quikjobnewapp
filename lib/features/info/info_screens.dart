@@ -11,6 +11,7 @@ import '../../core/json.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../local_jobs/local_job_form_parts.dart' show FormNote;
 import 'gov_notice.dart';
 
@@ -32,7 +33,7 @@ const _topicIcon = {'seeker': QjIcons.user, 'employer': QjIcons.building, 'gener
 
 AppBar _bar(BuildContext context, String title) => AppBar(
   leading: IconButton(
-    tooltip: 'Back',
+    tooltip: context.l10n.commonBack,
     onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
     icon: const QjIcon(QjIcons.arrowL, size: 22),
   ),
@@ -40,7 +41,8 @@ AppBar _bar(BuildContext context, String title) => AppBar(
 );
 
 Future<void> _mail(BuildContext context, String email) async {
-  if (!await launchUrl(Uri(scheme: 'mailto', path: email)) && context.mounted) showMessage(context, 'Write to $email');
+  final fallback = context.l10n.infoWriteToEmail(email);
+  if (!await launchUrl(Uri(scheme: 'mailto', path: email)) && context.mounted) showMessage(context, fallback);
 }
 
 /// Help and support (web `/support`, where /help and /faq redirect): the guides and FAQ by topic, and how to reach us.
@@ -53,7 +55,7 @@ class SupportScreen extends ConsumerWidget {
     final content = ref.watch(supportContentProvider);
     final email = ref.watch(settingsProvider).supportEmail;
     return Scaffold(
-      appBar: _bar(context, 'Help and support'),
+      appBar: _bar(context, context.l10n.infoHelpTitle),
       body: AsyncBody(
         value: content,
         onRetry: () => ref.invalidate(supportContentProvider),
@@ -108,13 +110,13 @@ class SupportScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(contact.strOr('heading') ?? 'Still need help?', style: context.text.titleMedium),
+                      Text(contact.strOr('heading') ?? context.l10n.infoStillNeedHelp, style: context.text.titleMedium),
                       if (contact.strOr('intro') case final intro?) ...[const SizedBox(height: 4), Text(intro, style: context.text.bodySmall)],
                       if (email.isNotEmpty)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: const QjIcon(QjIcons.mail, size: 20),
-                          title: const Text('Write to us'),
+                          title: Text(context.l10n.infoWriteToUs),
                           subtitle: Text(email),
                           trailing: const QjIcon(QjIcons.right, size: 16),
                           onTap: () => _mail(context, email),
@@ -125,9 +127,9 @@ class SupportScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               _SafetyBox(
-                title: 'Never pay to get a job',
-                text: "Real employers don't ask for a fee or deposit.",
-                action: TextButton(onPressed: () => context.push('/safety'), child: const Text('Read our safety tips')),
+                title: context.l10n.infoNeverPay,
+                text: context.l10n.infoNeverPayBody,
+                action: TextButton(onPressed: () => context.push('/safety'), child: Text(context.l10n.infoReadSafety)),
               ),
             ],
           );
@@ -138,36 +140,10 @@ class SupportScreen extends ConsumerWidget {
 }
 
 /// Tip groups of the web's /safety page (the text lives in that page's code, not the API or a content file).
-List<(String icon, String title, List<String> items)> _tips(String site) => [
-  (
-    QjIcons.brief,
-    'Looking for a job',
-    [
-      'Never pay a fee, deposit or uniform charge to get a job. Real employers don’t ask for money.',
-      'Check the company page and its verified badge before you apply.',
-      'Go to interviews at the workplace in daylight, and tell someone where you are going.',
-      'Don’t share bank details, OTPs or copies of your ID before you have a written offer.',
-    ],
-  ),
-  (
-    QjIcons.tag,
-    'Buying, selling and renting',
-    [
-      'Meet in a public place, or take someone along for property visits.',
-      'Check the item, the property and its papers before you pay.',
-      'Never pay a token amount online to someone you haven’t met.',
-      'A buyer who “overpays” and asks for the difference back is running a scam.',
-    ],
-  ),
-  (
-    QjIcons.lock,
-    'Your account',
-    [
-      'Never share your password or a one-time code, even with someone who says they work for $site.',
-      'Keep conversations on $site until you trust the other person.',
-      'Log out on shared phones and computers.',
-    ],
-  ),
+List<(String icon, String title, List<String> items)> _tips(AppLocalizations l, String site) => [
+  (QjIcons.brief, l.infoTipsJobTitle, [l.infoTipsJob1, l.infoTipsJob2, l.infoTipsJob3, l.infoTipsJob4]),
+  (QjIcons.tag, l.infoTipsBuyTitle, [l.infoTipsBuy1, l.infoTipsBuy2, l.infoTipsBuy3, l.infoTipsBuy4]),
+  (QjIcons.lock, l.infoTipsAccountTitle, [l.infoTipsAccount1(site), l.infoTipsAccount2(site), l.infoTipsAccount3]),
 ];
 
 /// Safety tips (web `/safety`).
@@ -179,12 +155,12 @@ class SafetyScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final c = context.qj;
     return Scaffold(
-      appBar: _bar(context, 'Safety tips'),
+      appBar: _bar(context, context.l10n.infoSafetyTitle),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          Text('Most people on ${s.siteName} are honest. These habits keep you safe from the few who aren’t.', style: context.text.bodyMedium),
-          for (final (icon, title, items) in _tips(s.siteName)) ...[
+          Text(context.l10n.infoSafetyIntro(s.siteName), style: context.text.bodyMedium),
+          for (final (icon, title, items) in _tips(context.l10n, s.siteName)) ...[
             const SizedBox(height: 16),
             Card(
               child: Padding(
@@ -209,15 +185,13 @@ class SafetyScreen extends ConsumerWidget {
           ],
           const SizedBox(height: 16),
           _SafetyBox(
-            title: 'Something doesn’t feel right?',
-            text: s.supportEmail.isEmpty
-                ? 'Stop, don’t pay, and tell us.'
-                : 'Stop, don’t pay, and tell us. Write to ${s.supportEmail} with the job or ad link.',
+            title: context.l10n.infoSomethingWrong,
+            text: s.supportEmail.isEmpty ? context.l10n.infoStopTellUs : context.l10n.infoStopTellUsEmail(s.supportEmail),
             action: Wrap(
               spacing: 8,
               children: [
-                if (s.supportEmail.isNotEmpty) TextButton(onPressed: () => _mail(context, s.supportEmail), child: const Text('Write to us')),
-                TextButton(onPressed: () => context.push('/support'), child: const Text('Help and support')),
+                if (s.supportEmail.isNotEmpty) TextButton(onPressed: () => _mail(context, s.supportEmail), child: Text(context.l10n.infoWriteToUs)),
+                TextButton(onPressed: () => context.push('/support'), child: Text(context.l10n.infoHelpTitle)),
               ],
             ),
           ),
@@ -268,7 +242,7 @@ class DisclaimerScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.qj;
     return Scaffold(
-      appBar: _bar(context, 'Disclaimer and sources'),
+      appBar: _bar(context, context.l10n.infoDisclaimerTitle),
       body: AsyncBody(
         value: ref.watch(disclaimerProvider),
         onRetry: () => ref.invalidate(disclaimerProvider),
@@ -279,7 +253,7 @@ class DisclaimerScreen extends ConsumerWidget {
             children: [
               Semantics(header: true, child: Text(d.str('title'), style: context.text.headlineSmall)),
               const SizedBox(height: 4),
-              Text('Last updated ${d.strOr('lastUpdated') ?? ''}', style: context.text.bodySmall),
+              Text(context.l10n.infoLastUpdated(d.strOr('lastUpdated') ?? ''), style: context.text.bodySmall),
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(14),

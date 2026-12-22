@@ -8,12 +8,11 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../jobs/job_card.dart';
 import '../local_jobs/local_job_form_parts.dart' show pickPlace;
 import '../local_jobs/my_local_jobs_repository.dart';
 import 'companies_repository.dart';
-
-String _plural(int n, String one, [String? many]) => '$n ${n == 1 ? one : (many ?? '${one}s')}';
 
 /// Companies (web `/companies`): every active company, searched by name and narrowed by industry and city.
 class CompaniesScreen extends ConsumerStatefulWidget {
@@ -73,8 +72,8 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
   Future<void> _pickCity() async {
     final p = await pickPlace(
       context,
-      title: 'City',
-      placeholder: 'Type a city',
+      title: context.l10n.companyCity,
+      placeholder: context.l10n.companyTypeCity,
       search: ref.read(myLocalJobsRepositoryProvider).cities,
     );
     if (p != null && p.slug != null) _set(CompanyQuery(q: _query.q, industry: _query.industry, city: (slug: p.slug!, name: p.name)));
@@ -95,7 +94,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
       showCheckmark: false,
       onPressed: pick,
       onDeleted: picked != null ? clear : null,
-      deleteButtonTooltipMessage: 'Clear $label',
+      deleteButtonTooltipMessage: context.l10n.companyClearFilter(label),
       labelStyle: TextStyle(color: picked != null ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
     );
 
@@ -104,7 +103,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Text('Profiles and open jobs. Apply directly, free.', style: context.text.bodyMedium),
+          child: Text(context.l10n.companyIntro, style: context.text.bodyMedium),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
@@ -114,11 +113,11 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
             textInputAction: TextInputAction.search,
             onSubmitted: (v) => _set(CompanyQuery(q: v, industry: q.industry, city: q.city)),
             decoration: InputDecoration(
-              hintText: 'Company name',
+              hintText: context.l10n.companyNameHint,
               counterText: '',
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
               suffixIcon: IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.jobsClearSearch,
                 onPressed: () {
                   _search.clear();
                   _set(CompanyQuery(industry: q.industry, city: q.city));
@@ -134,17 +133,14 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              filter('Industry', q.industry?.name, QjIcons.building, _pickIndustry, () => _set(CompanyQuery(q: q.q, city: q.city))),
-              filter('City', q.city?.name, QjIcons.pin, _pickCity, () => _set(CompanyQuery(q: q.q, industry: q.industry))),
+              filter(context.l10n.companyIndustry, q.industry?.name, QjIcons.building, _pickIndustry, () => _set(CompanyQuery(q: q.q, city: q.city))),
+              filter(context.l10n.companyCity, q.city?.name, QjIcons.pin, _pickCity, () => _set(CompanyQuery(q: q.q, industry: q.industry))),
             ],
           ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-          child: Text(
-            _total == null ? '' : '${_plural(_total!, 'company', 'companies')} found',
-            style: context.text.titleMedium,
-          ),
+          child: Text(_total == null ? '' : context.l10n.companiesFound(_total!), style: context.text.titleMedium),
         ),
       ],
     );
@@ -152,11 +148,11 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/jobs'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('Companies hiring now'),
+        title: Text(context.l10n.companiesTitle),
       ),
       body: PagedList<Company>(
         queryKey: _query,
@@ -172,15 +168,15 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
         itemBuilder: (context, co) => CompanyTile(co),
         empty: EmptyState(
           icon: QjIcons.building,
-          title: filtered ? 'No companies match' : 'No companies yet',
-          message: filtered ? 'Try a shorter name or fewer filters.' : 'Companies show here as they join.',
+          title: filtered ? context.l10n.companiesNoMatch : context.l10n.companiesNoneYet,
+          message: filtered ? context.l10n.companiesNoMatchBody : context.l10n.companiesNoneYetBody,
           action: filtered
               ? OutlinedButton(
                   onPressed: () {
                     _search.clear();
                     _set(const CompanyQuery());
                   },
-                  child: const Text('Clear all filters'),
+                  child: Text(context.l10n.companiesClearAll),
                 )
               : null,
         ),
@@ -216,17 +212,19 @@ class CompanyTile extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        Flexible(child: Text(co.name, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        Flexible(
+                          child: Text(co.name, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
                         if (co.verified) ...[
                           const SizedBox(width: 4),
-                          QjIcon(QjIcons.shield, size: 14, color: c.mint, semanticLabel: 'Verified company'),
+                          QjIcon(QjIcons.shield, size: 14, color: c.mint, semanticLabel: context.l10n.jobsVerifiedCompany),
                         ],
                       ],
                     ),
                     if (meta.isNotEmpty) Text(meta, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 4),
                     Text(
-                      _plural(co.openJobs, 'open job'),
+                      context.l10n.companyOpenJobs(co.openJobs),
                       style: context.text.bodySmall?.copyWith(color: co.openJobs > 0 ? c.mint : c.ink3, fontWeight: FontWeight.w600),
                     ),
                   ],

@@ -9,12 +9,13 @@ import 'package:quikjob/features/auth/login_screen.dart';
 import 'package:quikjob/features/chats/chat_live.dart';
 import 'package:quikjob/features/jobs/job_card.dart';
 import 'package:quikjob/features/jobs/jobs_repository.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
 Widget _screen(ProviderContainer c, Widget child) => UncontrolledProviderScope(
   container: c,
-  child: MaterialApp(theme: buildTheme(Brightness.light), home: child),
+  child: MaterialApp(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), home: child),
 );
 
 const _job = {

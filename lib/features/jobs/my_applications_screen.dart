@@ -10,6 +10,7 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../local_jobs/local_job_form_parts.dart' show Spin;
 import 'job_card.dart';
@@ -53,18 +54,14 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
     final Widget body;
     if (!seeker) {
       // the API's applications routes are for job seekers only (403 for others)
-      body = const EmptyState(
-        icon: QjIcons.user,
-        title: 'Applications are for job seekers',
-        message: 'You are signed in with a business account. Log in with a job seeker account to see your applications.',
-      );
+      body = EmptyState(icon: QjIcons.user, title: context.l10n.jobsAppsForSeekers, message: context.l10n.jobsAppsForSeekersBody);
     } else {
       final header = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text('Track every job you applied to', style: context.text.bodyMedium),
+            child: Text(context.l10n.jobsTrackEvery, style: context.text.bodyMedium),
           ),
           if ((_all ?? 0) > 0 || stage != null)
             SizedBox(
@@ -77,7 +74,7 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        label: Text(o?.label ?? 'All'),
+                        label: Text(o?.label ?? context.l10n.jobsAll),
                         selected: stage == o?.value,
                         showCheckmark: false,
                         onSelected: (_) => setState(() => _stage = o?.value),
@@ -102,15 +99,15 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
         empty: stage != null
             ? EmptyState(
                 icon: QjIcons.file,
-                title: 'Nothing in this list',
-                message: 'Try another stage.',
-                action: OutlinedButton(onPressed: () => setState(() => _stage = null), child: const Text('Show all')),
+                title: context.l10n.jobsNothingInList,
+                message: context.l10n.jobsTryAnotherStage,
+                action: OutlinedButton(onPressed: () => setState(() => _stage = null), child: Text(context.l10n.commonShowAll)),
               )
             : EmptyState(
                 icon: QjIcons.file,
-                title: 'No applications yet',
-                message: 'Apply to a job and follow every step here: viewed, shortlisted, interview, hired.',
-                action: FilledButton(onPressed: _findJobs, child: const Text('Find jobs')),
+                title: context.l10n.jobsNoApplications,
+                message: context.l10n.jobsNoApplicationsBody,
+                action: FilledButton(onPressed: _findJobs, child: Text(context.l10n.jobsFindJobs)),
               ),
       );
     }
@@ -118,16 +115,16 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
-        title: const Text('My applications'),
+        title: Text(context.l10n.jobsMyApplications),
         actions: [
           if (seeker)
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: TextButton.icon(onPressed: _findJobs, icon: const QjIcon(QjIcons.search, size: 16), label: const Text('Find jobs')),
+              child: TextButton.icon(onPressed: _findJobs, icon: const QjIcon(QjIcons.search, size: 16), label: Text(context.l10n.jobsFindJobs)),
             ),
         ],
       ),
@@ -152,14 +149,14 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Withdraw your application?'),
-        content: Text("You won't be considered for ${widget.a.job.title}. This cannot be undone."),
+        title: Text(context.l10n.jobsWithdrawQ),
+        content: Text(context.l10n.jobsWithdrawBody(widget.a.job.title)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep it')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.jobsKeepIt)),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: context.qj.rose),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Withdraw'),
+            child: Text(context.l10n.jobsWithdraw),
           ),
         ],
       ),
@@ -169,7 +166,7 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
     try {
       await ref.read(jobsRepositoryProvider).withdraw(widget.a.id);
       if (!mounted) return;
-      showMessage(context, 'Application withdrawn');
+      showMessage(context, context.l10n.jobsWithdrawn);
       widget.onChanged();
     } on ApiException catch (e) {
       if (mounted) showMessage(context, e.formMessage);
@@ -236,7 +233,7 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(color: a.stage == 'rejected' ? c.rose50 : c.surface2, borderRadius: BorderRadius.circular(QjRadius.md)),
                   child: Text(
-                    a.stage == 'rejected' ? 'Not selected this time. The employer moved ahead with other candidates.' : 'You withdrew this application.',
+                    a.stage == 'rejected' ? context.l10n.jobsRejectedNote : context.l10n.jobsWithdrewNote,
                     style: context.text.bodySmall?.copyWith(color: a.stage == 'rejected' ? c.rose : null),
                   ),
                 ),
@@ -247,8 +244,8 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
                   Expanded(
                     child: Text(
                       [
-                        'Applied ${Fmt.ago(a.createdAt)}',
-                        if (a.stage != 'applied' && a.stageChangedAt != null) 'updated ${Fmt.ago(a.stageChangedAt)}',
+                        context.l10n.jobsAppliedAgo(Fmt.ago(a.createdAt)),
+                        if (a.stage != 'applied' && a.stageChangedAt != null) context.l10n.jobsUpdatedAgo(Fmt.ago(a.stageChangedAt)),
                       ].join(' · '),
                       style: context.text.bodySmall,
                     ),
@@ -257,7 +254,7 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
                     TextButton.icon(
                       onPressed: _busy ? null : _withdraw,
                       icon: _busy ? const Spin() : QjIcon(QjIcons.x, size: 16, color: c.rose),
-                      label: Text('Withdraw', style: TextStyle(color: c.rose)),
+                      label: Text(context.l10n.jobsWithdraw, style: TextStyle(color: c.rose)),
                     ),
                 ],
               ),
@@ -281,7 +278,7 @@ class _Steps extends ConsumerWidget {
     final ended = stage == 'rejected' || stage == 'withdrawn';
     final at = _order.indexOf(stage);
     return Semantics(
-      label: 'Stage: ${enums.label(Enums.applicationStage, stage)}',
+      label: context.l10n.jobsStageLabel(enums.label(Enums.applicationStage, stage)),
       excludeSemantics: true,
       child: Row(
         children: [

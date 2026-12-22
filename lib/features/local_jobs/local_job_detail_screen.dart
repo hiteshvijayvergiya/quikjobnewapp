@@ -13,6 +13,7 @@ import '../../core/ui/widgets.dart';
 import '../chats/chat_start.dart';
 import 'local_job_card.dart';
 import 'local_jobs_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// One local job (prototype #/local/:id, web `/local-jobs/post/<slug>`): pay, facts, the work, the poster,
 /// and a sticky bar with call, WhatsApp and "I am interested". The number stays hidden until a tap reveals it.
@@ -28,13 +29,13 @@ class LocalJobDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/local-jobs'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
         actions: [
           if (worker && d.reportReasons.isNotEmpty)
-            IconButton(tooltip: 'Report this job', onPressed: () => _report(context, d), icon: const QjIcon(QjIcons.flag, size: 20)),
+            IconButton(tooltip: context.l10n.ljReportJob, onPressed: () => _report(context, d), icon: const QjIcon(QjIcons.flag, size: 20)),
         ],
       ),
       body: AsyncBody<LocalJobDetail>(value: job, onRetry: () => ref.invalidate(localJobDetailProvider(slug)), data: (d) => _Body(d)),
@@ -44,7 +45,7 @@ class LocalJobDetailScreen extends ConsumerWidget {
 
   Future<void> _report(BuildContext context, LocalJobDetail d) async {
     final sent = await showModalBottomSheet<bool>(context: context, isScrollControlled: true, showDragHandle: true, builder: (_) => _ReportSheet(d));
-    if (sent == true && context.mounted) showMessage(context, 'Thanks. Our team checks reported jobs and removes the ones that break the rules.');
+    if (sent == true && context.mounted) showMessage(context, context.l10n.ljReportThanks);
   }
 }
 
@@ -53,10 +54,10 @@ void _toLogin(BuildContext context, String slug) => context.push(Uri(path: '/aut
 
 /// A friendly line for a failed worker tap (as ljErrorMessage on the web); the API's own words where they say what to do.
 String _tapError(ApiException e, {required bool contact}) => switch (e.code) {
-  ApiErrorCode.notFound => 'This job is not open any more. See the similar jobs below.',
-  ApiErrorCode.badState when contact => 'This poster has not shared a number. Tap "I am interested" and they can call you.',
-  ApiErrorCode.conflict when !contact => 'You already showed interest. The poster has your number.',
-  ApiErrorCode.forbidden => 'Your account cannot do this right now. Contact support if this looks wrong.',
+  ApiErrorCode.notFound => appL10n.ljErrNotOpen,
+  ApiErrorCode.badState when contact => appL10n.ljErrNoNumber,
+  ApiErrorCode.conflict when !contact => appL10n.ljErrAlreadyInterested,
+  ApiErrorCode.forbidden => appL10n.ljErrForbidden,
   _ => e.formMessage,
 };
 
@@ -70,10 +71,10 @@ class _Body extends ConsumerWidget {
     final c = context.qj;
     final j = d.card;
     final facts = <(String, String, String)>[
-      (QjIcons.rupee, 'Paid', enums.label(Enums.localJobPayPeriod, j.pay.period)),
-      if (j.shifts.isNotEmpty) (QjIcons.clock, 'Shift', j.shifts.map((s) => enums.label(Enums.localJobShift, s)).join(', ')),
-      (QjIcons.users, j.seeking ? 'Workers' : 'Openings', '${j.vacancies}'),
-      if (j.startsOn != null) (QjIcons.cal, 'Starts', Fmt.date(j.startsOn!)),
+      (QjIcons.rupee, context.l10n.ljFactPaid, enums.label(Enums.localJobPayPeriod, j.pay.period)),
+      if (j.shifts.isNotEmpty) (QjIcons.clock, context.l10n.ljFactShift, j.shifts.map((s) => enums.label(Enums.localJobShift, s)).join(', ')),
+      (QjIcons.users, j.seeking ? context.l10n.ljFactWorkers : context.l10n.ljFactOpenings, '${j.vacancies}'),
+      if (j.startsOn != null) (QjIcons.cal, context.l10n.ljFactStarts, Fmt.date(j.startsOn!)),
       for (final x in d.details) (QjIcons.info, x.label, x.display),
     ];
 
@@ -84,15 +85,15 @@ class _Body extends ConsumerWidget {
           _Note(
             icon: QjIcons.eyeOff,
             text: d.isOwner
-                ? 'This is your post (${enums.label(Enums.localJobStatus, j.status)}). Workers see it like this.'
-                : 'Staff preview: ${enums.label(Enums.localJobStatus, j.status)}. This post is not public.',
+                ? context.l10n.ljOwnerNote(enums.label(Enums.localJobStatus, j.status))
+                : context.l10n.ljStaffPreview(enums.label(Enums.localJobStatus, j.status)),
           )
         else if (!j.live)
           _Note(
             icon: j.status == 'closed' ? QjIcons.checkCircle : QjIcons.clock,
             text: j.status == 'closed'
-                ? 'Filled${d.closedAt == null ? '' : ' on ${Fmt.date(d.closedAt!)}'}. The poster is not taking calls for it any more.'
-                : 'This post is ${enums.label(Enums.localJobStatus, j.status).toLowerCase()}. The poster is not taking calls for it any more.',
+                ? (d.closedAt == null ? context.l10n.ljFilled : context.l10n.ljFilledOn(Fmt.date(d.closedAt!)))
+                : context.l10n.ljPostIsStatus(enums.label(Enums.localJobStatus, j.status).toLowerCase()),
           ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,8 +118,8 @@ class _Body extends ConsumerWidget {
           runSpacing: 8,
           children: [
             Tag(enums.label(Enums.localJobPostType, j.postType), tone: j.seeking ? TagTone.warn : TagTone.brand),
-            if (j.urgent && j.live) const Tag('Urgent', icon: QjIcons.zap, tone: TagTone.warn),
-            if (j.verifiedPoster) const Tag('Verified number', icon: QjIcons.shield, tone: TagTone.good),
+            if (j.urgent && j.live) Tag(context.l10n.ljUrgent, icon: QjIcons.zap, tone: TagTone.warn),
+            if (j.verifiedPoster) Tag(context.l10n.ljVerifiedNumber, icon: QjIcons.shield, tone: TagTone.good),
           ],
         ),
         const SizedBox(height: 16),
@@ -127,8 +128,8 @@ class _Body extends ConsumerWidget {
         Text(
           [
             if (j.place.isNotEmpty) j.place,
-            if (j.publishedAt != null) 'Posted ${Fmt.ago(j.publishedAt)}',
-            '${d.viewsCount} ${d.viewsCount == 1 ? 'view' : 'views'}',
+            if (j.publishedAt != null) context.l10n.ljPostedAgo(Fmt.ago(j.publishedAt)),
+            context.l10n.ljViews(d.viewsCount),
           ].join(' · '),
           style: context.text.bodySmall,
         ),
@@ -149,13 +150,13 @@ class _Body extends ConsumerWidget {
             ),
           ),
         ),
-        _Heading(j.seeking ? 'About the worker' : 'About the work'),
+        _Heading(j.seeking ? context.l10n.ljAboutWorker : context.l10n.ljAboutWork),
         Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
         if (j.place.isNotEmpty) ...[
-          const _Heading('Location'),
-          Text('${j.place} · the exact address is shared on the call', style: context.text.bodyMedium),
+          _Heading(context.l10n.ljLocation),
+          Text(context.l10n.ljPlaceAddressOnCall(j.place), style: context.text.bodyMedium),
         ],
-        const _Heading('Posted by'),
+        _Heading(context.l10n.ljPostedBy),
         Card(
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -163,9 +164,9 @@ class _Body extends ConsumerWidget {
             title: Text(d.poster.name, style: context.text.titleSmall),
             subtitle: Text(
               [
-                d.poster.phoneVerified ? 'Mobile verified' : 'Mobile not verified',
-                if (d.poster.memberSince != null) 'Member since ${d.poster.memberSince!.year}',
-                '${d.poster.activePosts} live ${d.poster.activePosts == 1 ? 'post' : 'posts'}',
+                d.poster.phoneVerified ? context.l10n.ljMobileVerified : context.l10n.ljMobileNotVerified,
+                if (d.poster.memberSince != null) context.l10n.ljMemberSince(d.poster.memberSince!.year),
+                context.l10n.ljLivePosts(d.poster.activePosts),
               ].join(' · '),
               style: context.text.bodySmall,
             ),
@@ -173,7 +174,7 @@ class _Body extends ConsumerWidget {
         ),
         if (d.expiresAt != null && j.live) ...[
           const SizedBox(height: 8),
-          Text('Open until ${Fmt.date(d.expiresAt!)}', style: context.text.bodySmall),
+          Text(context.l10n.ljOpenUntil(Fmt.date(d.expiresAt!)), style: context.text.bodySmall),
         ],
         const SizedBox(height: 16),
         Container(
@@ -185,17 +186,13 @@ class _Body extends ConsumerWidget {
               QjIcon(QjIcons.shield, size: 18, color: c.mint),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  'Stay safe: meet at the workplace in daylight. Never pay a fee, deposit or uniform charge to get a job. '
-                  '${ref.watch(settingsProvider).siteName} never asks for an OTP.',
-                  style: context.text.bodySmall?.copyWith(color: c.ink2),
-                ),
+                child: Text(context.l10n.ljStaySafe(ref.watch(settingsProvider).siteName), style: context.text.bodySmall?.copyWith(color: c.ink2)),
               ),
             ],
           ),
         ),
         if (d.similar.isNotEmpty) ...[
-          const _Heading('Similar jobs near you'),
+          _Heading(context.l10n.ljSimilarNear),
           for (final s in d.similar) Padding(padding: const EdgeInsets.only(bottom: 12), child: LocalJobCardTile(s)),
         ],
       ],
@@ -285,7 +282,9 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
     final wa = Uri.parse(contact.whatsappUrl);
     final uri = via == 'call' ? Uri.parse(contact.telUrl) : wa.replace(queryParameters: {...wa.queryParameters, 'text': _greeting});
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!opened && mounted) showMessage(context, 'Could not open ${via == 'call' ? 'the dialer' : 'WhatsApp'}. The number is ${contact.phone}');
+    if (!opened && mounted) {
+      showMessage(context, via == 'call' ? context.l10n.ljCouldNotOpenDialer(contact.phone) : context.l10n.ljCouldNotOpenWhatsapp(contact.phone));
+    }
   }
 
   Future<void> _interest() async {
@@ -297,7 +296,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
     );
     if (sent == true && mounted) {
       setState(() => _interested = true);
-      showMessage(context, '${_job.posterName} has your number now. Most posters call within a day.');
+      showMessage(context, context.l10n.ljInterestSent(_job.posterName));
     }
   }
 
@@ -330,7 +329,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    _contact == null ? 'Number is hidden: ${widget.d.poster.phoneMasked}' : "Poster's number: ${_contact!.phone}",
+                    _contact == null ? context.l10n.ljNumberHidden(widget.d.poster.phoneMasked!) : context.l10n.ljPosterNumber(_contact!.phone),
                     style: context.text.bodySmall,
                   ),
                 ),
@@ -340,7 +339,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                     subjectType: 'local_job',
                     subjectId: _job.id,
                     from: localJobPath(_job.slug),
-                    label: 'Chat with the poster',
+                    label: context.l10n.ljChatPoster,
                     vertical: 'local_jobs',
                     category: _job.categorySlug,
                     city: _job.citySlug,
@@ -354,7 +353,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                       style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
                       onPressed: _interested ? null : _interest,
                       icon: QjIcon(_interested ? QjIcons.checkCircle : QjIcons.zap, size: 18, color: Colors.white),
-                      label: Text(_interested ? 'Sent' : 'Interested', maxLines: 1, overflow: TextOverflow.ellipsis),
+                      label: Text(_interested ? context.l10n.ljSent : context.l10n.ljInterested, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                 ],
@@ -413,9 +412,9 @@ class _InterestSheetState extends ConsumerState<_InterestSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(header: true, child: Text('I am interested', style: context.text.titleLarge)),
+        Semantics(header: true, child: Text(context.l10n.ljIAmInterested, style: context.text.titleLarge)),
         const SizedBox(height: 6),
-        Text('${widget.d.card.posterName} gets your name and mobile number and can call you.', style: context.text.bodyMedium),
+        Text(context.l10n.ljInterestBody(widget.d.card.posterName), style: context.text.bodyMedium),
         const SizedBox(height: 16),
         FormErrorBanner(_error),
         TextField(
@@ -423,15 +422,12 @@ class _InterestSheetState extends ConsumerState<_InterestSheet> {
           maxLength: 300,
           minLines: 2,
           maxLines: 4,
-          decoration: const InputDecoration(
-            labelText: 'A line for the poster (optional)',
-            hintText: 'E.g. I have 2 years of experience and live nearby. I can start tomorrow.',
-          ),
+          decoration: InputDecoration(labelText: context.l10n.ljInterestLineLabel, hintText: context.l10n.ljInterestLineHint),
         ),
         const SizedBox(height: 8),
-        Text('Never pay a fee or deposit to get a job.', style: context.text.bodySmall),
+        Text(context.l10n.ljNeverPay, style: context.text.bodySmall),
         const SizedBox(height: 16),
-        BusyButton(label: 'Send', busyLabel: 'Sending', busy: _busy, onPressed: _send),
+        BusyButton(label: context.l10n.ljSend, busyLabel: context.l10n.ljSending, busy: _busy, onPressed: _send),
       ],
     ),
   );
@@ -459,8 +455,8 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
 
   Future<void> _send() async {
     // the same rules as localJobReportSchema, so the person hears about them before sending
-    if (_reason == null) return setState(() => _error = 'Pick a reason.');
-    if (_reason == 'other' && _note.text.trim().isEmpty) return setState(() => _noteError = 'Tell us what is wrong.');
+    if (_reason == null) return setState(() => _error = context.l10n.ljPickReason);
+    if (_reason == 'other' && _note.text.trim().isEmpty) return setState(() => _noteError = context.l10n.ljTellWhatWrong);
     setState(() {
       _busy = true;
       _error = _noteError = null;
@@ -493,9 +489,9 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Semantics(header: true, child: Text('Report this job', style: context.text.titleLarge)),
+            Semantics(header: true, child: Text(context.l10n.ljReportJob, style: context.text.titleLarge)),
             const SizedBox(height: 6),
-            Text('The poster is not told who reported.', style: context.text.bodyMedium),
+            Text(context.l10n.ljReportAnonymous, style: context.text.bodyMedium),
             const SizedBox(height: 12),
             FormErrorBanner(_error),
             RadioGroup<String>(
@@ -516,10 +512,13 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
               maxLength: 500,
               minLines: 2,
               maxLines: 4,
-              decoration: InputDecoration(labelText: _reason == 'other' ? 'What is wrong?' : 'Anything else (optional)', errorText: _noteError),
+              decoration: InputDecoration(
+                labelText: _reason == 'other' ? context.l10n.ljWhatWrong : context.l10n.ljAnythingElse,
+                errorText: _noteError,
+              ),
             ),
             const SizedBox(height: 12),
-            BusyButton(label: 'Send report', busyLabel: 'Sending', busy: _busy, onPressed: _send),
+            BusyButton(label: context.l10n.ljSendReport, busyLabel: context.l10n.ljSending, busy: _busy, onPressed: _send),
           ],
         ),
       ),

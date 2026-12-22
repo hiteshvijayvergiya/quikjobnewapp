@@ -4,6 +4,7 @@ import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/format.dart';
 import '../../core/json.dart';
+import '../../l10n/l10n.dart';
 
 /// One way to earn that is on, with how often it paid today (CoinRuleToday in shared/src/schemas/coins.ts).
 class CoinRule {
@@ -94,10 +95,10 @@ class CheckinResult {
 
   /// What to tell the person, in the web's words.
   String get message => switch (result) {
-    'paid' => '+$coins coins',
-    'paused' => 'Earning is paused on your account.',
-    'duplicate' => 'Already checked in today.',
-    _ => 'Check-in pays nothing right now.',
+    'paid' => appL10n.accCheckinPaid(coins),
+    'paused' => appL10n.accEarningPaused,
+    'duplicate' => appL10n.accCheckinDuplicate,
+    _ => appL10n.accCheckinNothing,
   };
 }
 

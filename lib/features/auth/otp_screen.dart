@@ -12,6 +12,7 @@ import '../../core/json.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
 import 'session.dart';
 
@@ -85,7 +86,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       final me = (await ref.read(apiProvider).post('/v1/auth/otp/confirm', {'purpose': widget.purpose, 'code': _code.text.trim()})).map;
       ref.read(sessionProvider.notifier).setMe(Me.fromJson(me));
       if (!mounted) return;
-      showMessage(context, _phone ? 'Mobile number verified' : 'Email verified');
+      showMessage(context, _phone ? context.l10n.authPhoneVerified : context.l10n.authEmailVerified);
       _leave();
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
@@ -119,7 +120,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
         const SizedBox(height: 16),
         AuthHeading(
           ref.watch(enumsProvider).label(Enums.otpPurpose, widget.purpose),
-          'We sent a ${settings.otpLength}-digit code to ${to ?? 'you'}.',
+          to == null ? context.l10n.authCodeSentToYou(settings.otpLength) : context.l10n.authCodeSentTo(settings.otpLength, to),
         ),
         FormErrorBanner(top),
         Form(
@@ -136,19 +137,19 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             onChanged: (v) {
               if (v.length == settings.otpLength && !_busy) _confirm();
             },
-            decoration: InputDecoration(labelText: 'Code', errorText: _error?.fieldError('code')),
+            decoration: InputDecoration(labelText: context.l10n.authCode, errorText: _error?.fieldError('code')),
           ),
         ),
         const SizedBox(height: 24),
-        BusyButton(label: 'Verify and continue', busyLabel: 'Checking', busy: _busy, onPressed: _confirm),
+        BusyButton(label: context.l10n.authVerifyContinue, busyLabel: context.l10n.authChecking, busy: _busy, onPressed: _confirm),
         const SizedBox(height: 12),
         Center(
           child: _wait > 0
-              ? Text('Resend in ${_wait}s', style: context.text.bodySmall)
-              : TextButton(onPressed: _sending ? null : _send, child: const Text('Send a new code')),
+              ? Text(context.l10n.authResendIn(_wait), style: context.text.bodySmall)
+              : TextButton(onPressed: _sending ? null : _send, child: Text(context.l10n.authSendNewCode)),
         ),
         Center(
-          child: TextButton(onPressed: _leave, child: const Text('Do this later')),
+          child: TextButton(onPressed: _leave, child: Text(context.l10n.authDoLater)),
         ),
       ],
     );

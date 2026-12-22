@@ -10,6 +10,7 @@ import 'package:quikjob/features/auth/forgot_password_screen.dart';
 import 'package:quikjob/features/auth/login_code_screen.dart';
 import 'package:quikjob/features/auth/login_screen.dart';
 import 'package:quikjob/features/auth/session.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -17,6 +18,7 @@ import '../helpers.dart';
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

@@ -19,6 +19,7 @@ import 'package:quikjob/features/chats/chat_live.dart';
 import 'package:quikjob/features/jobs/job_detail_screen.dart';
 import 'package:quikjob/features/media/media_repository.dart';
 import 'package:quikjob/features/saved/saved_screen.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -174,6 +175,7 @@ Future<ProviderContainer> _signedIn(Map<String, http.Response Function(http.Requ
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

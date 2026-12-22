@@ -15,6 +15,7 @@ import 'package:quikjob/features/games/games_screen.dart';
 import 'package:quikjob/features/tools/site_page.dart';
 import 'package:quikjob/features/tools/tool_screen.dart';
 import 'package:quikjob/features/tools/tools_screen.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -68,6 +69,7 @@ List<Map<Object?, Object?>> _mockLauncher(WidgetTester tester) {
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,
@@ -323,7 +325,7 @@ void main() {
       prefs: {'onboarding.done': true},
     );
     final router = c.read(routerProvider);
-    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router)));
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp.router(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), routerConfig: router)));
 
     for (final (path, screen) in [('/tools', ToolsScreen), ('/games', GamesScreen), ('/blog', null), ('/about-us', ToolScreen)]) {
       router.go(path);

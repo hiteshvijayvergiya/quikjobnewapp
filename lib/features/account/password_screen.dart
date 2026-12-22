@@ -11,16 +11,17 @@ import '../../core/ui/widgets.dart';
 import '../auth/auth_widgets.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// "Type it again" and "different from the current one" (passwordChangeSchema's refine), with the web's words.
 String? passwordAgainError(String newPassword, String again) =>
-    again == newPassword ? null : (again.isEmpty ? 'Type the new password again.' : "Passwords don't match.");
+    again == newPassword ? null : (again.isEmpty ? appL10n.accPasswordAgainEmpty : appL10n.accPasswordMismatch);
 
 /// The current password is only checked for being there (older ones may not meet today's rules), with the API's words.
 String? currentPasswordError(String? v, int max) {
   final p = v ?? '';
-  if (p.isEmpty) return 'Enter your current password.';
-  return p.length > max ? "That isn't your current password." : null;
+  if (p.isEmpty) return appL10n.accCurrentPasswordEmpty;
+  return p.length > max ? appL10n.accCurrentPasswordWrong : null;
 }
 
 /// /account/password: change the password, or set the first one. The API checks the current one and signs out
@@ -32,7 +33,7 @@ class PasswordScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider);
     return AccountPage(
-      title: profile.value?.hasPassword == false ? 'Set a password' : 'Change password',
+      title: profile.value?.hasPassword == false ? context.l10n.accSetPassword : context.l10n.accChangePassword,
       body: KeepData(
         value: profile,
         onRetry: () => ref.invalidate(profileProvider),
@@ -107,8 +108,10 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         PageIntro(
-          '${widget.changedAt == null ? '' : 'Last changed ${Fmt.ago(widget.changedAt)}. '}'
-          '${_had ? "Use a password you don't use anywhere else. Other devices are logged out." : 'Log in with your email or number and this password.'}',
+          [
+            if (widget.changedAt != null) context.l10n.accPasswordLastChanged(Fmt.ago(widget.changedAt)),
+            _had ? context.l10n.accPasswordIntroChange : context.l10n.accPasswordIntroSet,
+          ].join(' '),
         ),
         Card(
           child: Padding(
@@ -123,7 +126,7 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                     if (_had) ...[
                       PasswordField(
                         controller: _current,
-                        label: 'Current password',
+                        label: context.l10n.accCurrentPassword,
                         validator: (s) => currentPasswordError(s, ref.read(settingsProvider).passwordMax),
                         errorText: _error?.fieldError('currentPassword'),
                       ),
@@ -131,16 +134,15 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                     ],
                     PasswordField(
                       controller: _new,
-                      label: 'New password',
+                      label: context.l10n.accNewPassword,
                       newPassword: true,
-                      validator: (s) =>
-                          v.newPassword(s) ?? (_had && s == _current.text ? 'Your new password must be different from the current one.' : null),
+                      validator: (s) => v.newPassword(s) ?? (_had && s == _current.text ? context.l10n.accPasswordMustDiffer : null),
                       errorText: _error?.fieldError('newPassword'),
                     ),
                     const SizedBox(height: 16),
                     PasswordField(
                       controller: _again,
-                      label: 'Type it again',
+                      label: context.l10n.accTypeItAgain,
                       newPassword: true,
                       validator: (s) => passwordAgainError(_new.text, s ?? ''),
                       onSubmitted: _submit,
@@ -148,10 +150,15 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                     if (_had)
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: const Text('Forgot your current password?')),
+                        child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: Text(context.l10n.accForgotCurrentPassword)),
                       ),
                     const SizedBox(height: 12),
-                    BusyButton(label: _had ? 'Update password' : 'Set password', busyLabel: 'Checking', busy: _busy, onPressed: _submit),
+                    BusyButton(
+                      label: _had ? context.l10n.accUpdatePassword : context.l10n.accSetPasswordButton,
+                      busyLabel: context.l10n.accChecking,
+                      busy: _busy,
+                      onPressed: _submit,
+                    ),
                   ],
                 ),
               ),
@@ -169,15 +176,15 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                   children: [
                     QjIcon(QjIcons.shield, size: 18, color: context.qj.cobalt),
                     const SizedBox(width: 8),
-                    Text('A strong password has', style: context.text.titleSmall),
+                    Text(context.l10n.accStrongPasswordHas, style: context.text.titleSmall),
                   ],
                 ),
                 const SizedBox(height: 8),
-                _Rule('At least $min characters', value.length >= min),
-                _Rule('A number', RegExp(r'\d').hasMatch(value)),
-                _Rule('A symbol, like ! or -', RegExp('[^A-Za-z0-9]').hasMatch(value)),
+                _Rule(context.l10n.accRuleMinChars(min), value.length >= min),
+                _Rule(context.l10n.accRuleNumber, RegExp(r'\d').hasMatch(value)),
+                _Rule(context.l10n.accRuleSymbol, RegExp('[^A-Za-z0-9]').hasMatch(value)),
                 const SizedBox(height: 8),
-                Text('Three random words with a number, like mango-river-42, are strong and easy to remember.', style: context.text.bodySmall),
+                Text(context.l10n.accPasswordTip, style: context.text.bodySmall),
               ],
             ),
           ),
@@ -191,11 +198,9 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
     children: [
       EmptyState(
         icon: QjIcons.checkCircle,
-        title: 'Password changed',
-        message:
-            'Use your new password next time you log in.'
-            '${ended > 0 ? ' We logged you out on ${ended == 1 ? '1 other device' : '$ended other devices'}.' : ''}',
-        action: OutlinedButton(onPressed: () => context.push('/account/sessions'), child: const Text('See where you are logged in')),
+        title: context.l10n.accPasswordChanged,
+        message: [context.l10n.accPasswordChangedBody, if (ended > 0) context.l10n.accLoggedOutOthers(ended)].join(' '),
+        action: OutlinedButton(onPressed: () => context.push('/account/sessions'), child: Text(context.l10n.accSeeWhereLoggedIn)),
       ),
     ],
   );
@@ -208,7 +213,7 @@ class _Rule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '$label: ${ok ? 'done' : 'not yet'}',
+    label: ok ? context.l10n.accRuleDone(label) : context.l10n.accRuleNotYet(label),
     excludeSemantics: true,
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),

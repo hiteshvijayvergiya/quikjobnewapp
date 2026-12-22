@@ -121,7 +121,9 @@ class GamesRepository {
 
   Future<MyGames> mine() async => MyGames.fromJson((await _api.get('/v1/me/games')).map);
 
-  Future<GameDetail> detail(String slug) async => GameDetail.fromJson((await _api.get('/v1/games/${Uri.encodeComponent(slug)}')).map);
+  /// [lang] 'hi' asks for the game's Hindi copy when it has one; other values are not sent (English).
+  Future<GameDetail> detail(String slug, {String? lang}) async =>
+      GameDetail.fromJson((await _api.get('/v1/games/${Uri.encodeComponent(slug)}', query: {'lang': lang == 'hi' ? lang : null})).map);
 }
 
 final gamesRepositoryProvider = Provider<GamesRepository>((ref) => GamesRepository(ref.watch(apiProvider)));
@@ -136,4 +138,6 @@ final myGamesProvider = FutureProvider.autoDispose<MyGames?>((ref) async {
   return ref.watch(gamesRepositoryProvider).mine();
 });
 
-final gameProvider = FutureProvider.autoDispose.family<GameDetail, String>((ref, slug) => ref.watch(gamesRepositoryProvider).detail(slug));
+final gameProvider = FutureProvider.autoDispose.family<GameDetail, ({String slug, String lang})>(
+  (ref, key) => ref.watch(gamesRepositoryProvider).detail(key.slug, lang: key.lang),
+);

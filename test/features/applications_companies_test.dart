@@ -13,6 +13,7 @@ import 'package:quikjob/features/companies/companies_screen.dart';
 import 'package:quikjob/features/companies/company_screen.dart';
 import 'package:quikjob/features/info/info_screens.dart';
 import 'package:quikjob/features/jobs/my_applications_screen.dart';
+import 'package:quikjob/l10n/l10n.dart';
 
 import '../helpers.dart';
 
@@ -65,6 +66,7 @@ Future<ProviderContainer> _signedIn(_Routes routes) async {
 Widget _host(ProviderContainer c, String start) => UncontrolledProviderScope(
   container: c,
   child: MaterialApp.router(
+    localizationsDelegates: appLocalizationsDelegates,
     theme: buildTheme(Brightness.light),
     routerConfig: GoRouter(
       initialLocation: start,

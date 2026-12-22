@@ -12,13 +12,15 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// Help under each privacy switch, as on the web (labels come from the PrivacyOption enum).
-const privacyHelp = {
-  'show_phone_on_ads': 'Off: buyers reach you by chat only',
-  'show_online': 'Others see "Online" in chat',
-  'personalised_ads': 'Use my activity to show relevant ads',
-  'profile_searchable': 'Your resume appears in employer search',
+String? privacyHelp(AppLocalizations l, String option) => switch (option) {
+  'show_phone_on_ads' => l.accPrivacyHelpShowPhone,
+  'show_online' => l.accPrivacyHelpShowOnline,
+  'personalised_ads' => l.accPrivacyHelpPersonalisedAds,
+  'profile_searchable' => l.accPrivacyHelpSearchable,
+  _ => null,
 };
 
 /// Holds the choices and saves each switch as it is flipped (PATCH /v1/me/preferences). A failure puts the switch
@@ -37,7 +39,7 @@ mixin _PreferencesSaver<W extends ConsumerStatefulWidget> on ConsumerState<W> {
       final saved = await ref.read(accountRepositoryProvider).updatePreferences(change);
       if (!mounted) return;
       setState(() => prefs = saved);
-      unawaited(SemanticsService.sendAnnouncement(View.of(context), '$what. Saved.', Directionality.of(context)));
+      unawaited(SemanticsService.sendAnnouncement(View.of(context), context.l10n.accSavedAnnounce(what), Directionality.of(context)));
     } on ApiException catch (e) {
       if (mounted) {
         setState(() {
@@ -79,13 +81,13 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
     final enums = ref.watch(enumsProvider);
     final channels = enums.options(Enums.notificationChannel);
     return AccountPage(
-      title: 'Notifications',
+      title: context.l10n.accountNotifications,
       body: withPrefs((p) {
         final topics = enums.options(Enums.notificationTopic).where((t) => p.notifications.containsKey(t.value));
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            const PageIntro('Choose what you hear about, and where. Changes save as you go.'),
+            PageIntro(context.l10n.accNotifIntro),
             FormErrorBanner(error),
             for (final t in topics)
               Card(
@@ -104,9 +106,15 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
                           for (final c in channels)
                             FilterChip(
                               label: Text(c.label),
-                              tooltip: '${t.label} by ${c.label}',
+                              tooltip: context.l10n.accTopicByChannel(t.label, c.label),
                               selected: p.notifications[t.value]!.contains(c.value),
-                              onSelected: (on) => _flip(p, t.value, c.value, on, '${t.label} by ${c.label} ${on ? 'on' : 'off'}'),
+                              onSelected: (on) => _flip(
+                                p,
+                                t.value,
+                                c.value,
+                                on,
+                                on ? context.l10n.accTopicByChannelOn(t.label, c.label) : context.l10n.accTopicByChannelOff(t.label, c.label),
+                              ),
                             ),
                         ],
                       ),
@@ -115,7 +123,7 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
                 ),
               ),
             const SizedBox(height: 4),
-            Text("Messages about your account's safety, like login codes, are always sent.", style: context.text.bodySmall),
+            Text(context.l10n.accSafetyMessagesAlways, style: context.text.bodySmall),
           ],
         );
       }),
@@ -136,13 +144,13 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> w
   Widget build(BuildContext context) {
     final enums = ref.watch(enumsProvider);
     return AccountPage(
-      title: 'Privacy',
+      title: context.l10n.accountPrivacy,
       body: withPrefs((p) {
         final options = enums.options(Enums.privacyOption).where((o) => p.privacy.containsKey(o.value));
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            const PageIntro('Decide what others see. Changes save as you go.'),
+            PageIntro(context.l10n.accPrivacyIntro),
             FormErrorBanner(error),
             Card(
               child: Column(
@@ -150,14 +158,17 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> w
                   for (final o in options)
                     SwitchListTile(
                       title: Text(o.label, style: context.text.titleSmall),
-                      subtitle: privacyHelp[o.value] == null ? null : Text(privacyHelp[o.value]!),
+                      subtitle: switch (privacyHelp(context.l10n, o.value)) {
+                        final help? => Text(help),
+                        null => null,
+                      },
                       value: p.privacy[o.value]!,
                       onChanged: (on) => save(
                         {
                           'privacy': {o.value: on},
                         },
                         Preferences(p.notifications, {...p.privacy, o.value: on}),
-                        '${o.label} ${on ? 'on' : 'off'}',
+                        on ? context.l10n.accOptionOn(o.label) : context.l10n.accOptionOff(o.label),
                       ),
                     ),
                 ],

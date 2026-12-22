@@ -10,6 +10,7 @@ import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../chats/chat_start.dart';
 import 'ad_card.dart';
@@ -27,7 +28,7 @@ class AdDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/ads'),
           icon: const QjIcon(QjIcons.arrowL, size: 22),
         ),
@@ -66,9 +67,9 @@ class _Body extends ConsumerWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  if (a.verifiedSeller) const Tag('Verified', icon: QjIcons.shield, tone: TagTone.good),
+                  if (a.verifiedSeller) Tag(context.l10n.commonVerified, icon: QjIcons.shield, tone: TagTone.good),
                   if (a.sellerKind != null) Tag(enums.label(Enums.listingSellerKind, a.sellerKind), tone: TagTone.brand),
-                  if (d.soldAt != null) const Tag('Sold', tone: TagTone.warn),
+                  if (d.soldAt != null) Tag(context.l10n.adsSold, tone: TagTone.warn),
                 ],
               ),
               const SizedBox(height: 10),
@@ -84,11 +85,11 @@ class _Body extends ConsumerWidget {
                 children: [
                   QjIcon(QjIcons.clock, size: 14, color: c.ink3),
                   const SizedBox(width: 4),
-                  Text('Posted ${Fmt.ago(a.publishedAt)} · ${d.viewsCount} views', style: context.text.bodySmall),
+                  Text(context.l10n.adsPostedViews(Fmt.ago(a.publishedAt), d.viewsCount), style: context.text.bodySmall),
                 ],
               ),
               if (d.details.isNotEmpty) ...[
-                const _Heading('Key details'),
+                _Heading(context.l10n.adsKeyDetails),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
@@ -106,10 +107,10 @@ class _Body extends ConsumerWidget {
                 ),
               ],
               if (d.description.isNotEmpty) ...[
-                const _Heading('Description'),
+                _Heading(context.l10n.adsDescription),
                 Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
               ],
-              if (d.seller != null) ...[const _Heading('Seller'), _SellerCard(d.seller!)],
+              if (d.seller != null) ...[_Heading(context.l10n.adsSeller), _SellerCard(d.seller!)],
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(14),
@@ -120,10 +121,7 @@ class _Body extends ConsumerWidget {
                     QjIcon(QjIcons.shield, size: 18, color: c.mint),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
-                        'Stay safe: meet in a public place and check the item before paying. Never pay a token amount online to someone you have not met.',
-                        style: context.text.bodySmall?.copyWith(color: c.ink2),
-                      ),
+                      child: Text(context.l10n.adsSafetyTip, style: context.text.bodySmall?.copyWith(color: c.ink2)),
                     ),
                   ],
                 ),
@@ -132,7 +130,7 @@ class _Body extends ConsumerWidget {
           ),
         ),
         if (d.similar.isNotEmpty) ...[
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: _Heading('Similar ads')),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _Heading(context.l10n.adsSimilar)),
           SizedBox(
             height: MediaQuery.textScalerOf(context).scale(292),
             child: ListView.separated(
@@ -183,7 +181,7 @@ class _GalleryState extends State<_Gallery> {
             Positioned.fill(child: AdPhoto(null, vertical: widget.vertical))
           else
             Semantics(
-              label: 'Photo ${_page + 1} of ${photos.length}',
+              label: context.l10n.adsPhotoOf(_page + 1, photos.length),
               child: PageView.builder(
                 itemCount: photos.length,
                 onPageChanged: (i) => setState(() => _page = i),
@@ -242,12 +240,12 @@ class _SellerCard extends ConsumerWidget {
         subtitle: Text(
           [
             if (s.kind != null) enums.label(Enums.listingSellerKind, s.kind),
-            if (s.memberSince != null) 'Member since ${Fmt.date(s.memberSince!)}',
-            '${s.activeListings} live ${s.activeListings == 1 ? 'ad' : 'ads'}',
+            if (s.memberSince != null) context.l10n.adsMemberSince(Fmt.date(s.memberSince!)),
+            context.l10n.adsLiveCount(s.activeListings),
           ].join(' · '),
           style: context.text.bodySmall,
         ),
-        trailing: s.phoneVerified ? QjIcon(QjIcons.checkCircle, size: 20, color: c.mint, semanticLabel: 'Phone verified') : null,
+        trailing: s.phoneVerified ? QjIcon(QjIcons.checkCircle, size: 20, color: c.mint, semanticLabel: context.l10n.adsPhoneVerified) : null,
       ),
     );
   }
@@ -295,7 +293,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
           'city': card.citySlug,
         });
       }
-      if (mounted) showMessage(context, !current ? 'Saved' : 'Removed from saved');
+      if (mounted) showMessage(context, !current ? context.l10n.adsSavedMsg : context.l10n.savedRemoved);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _saved = current);
@@ -317,12 +315,12 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
       }
     }
     if (_phone == null) {
-      if (mounted) showMessage(context, 'This seller has not shared a number. Chat with them instead.');
+      if (mounted) showMessage(context, context.l10n.adsNoNumber);
       return;
     }
     final settings = ref.read(settingsProvider);
     final uri = Uri(scheme: 'tel', path: '+${settings.phoneCountryCode}$_phone');
-    if (!await launchUrl(uri) && mounted) showMessage(context, 'Call $_phone');
+    if (!await launchUrl(uri) && mounted) showMessage(context, context.l10n.adsCallNumber(_phone!));
   }
 
   @override
@@ -341,7 +339,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
           child: Row(
             children: [
               IconButton.outlined(
-                tooltip: saved ? 'Remove from saved' : 'Save',
+                tooltip: saved ? context.l10n.adsRemoveFromSaved : context.l10n.commonSave,
                 isSelected: saved,
                 onPressed: () => _toggleSave(saved),
                 icon: QjIcon(QjIcons.heart, size: 20, color: saved ? c.rose : c.ink2),
@@ -353,7 +351,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                   icon: _revealing
                       ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
                       : const QjIcon(QjIcons.call, size: 18),
-                  label: Text(_phone ?? 'Call'),
+                  label: Text(_phone ?? context.l10n.adsCall),
                 ),
               ),
               const SizedBox(width: 8),
@@ -362,7 +360,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                   subjectType: 'listing',
                   subjectId: widget.d.card.id,
                   from: '/ad/${widget.d.card.slug}',
-                  label: 'Chat',
+                  label: context.l10n.adsChat,
                   vertical: widget.d.card.vertical,
                   category: widget.d.card.categorySlug,
                   city: widget.d.card.citySlug,
