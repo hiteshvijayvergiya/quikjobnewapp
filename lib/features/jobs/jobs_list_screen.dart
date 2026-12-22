@@ -104,13 +104,16 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             decoration: InputDecoration(
               hintText: context.l10n.jobsSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: IconButton(
-                tooltip: context.l10n.jobsClearSearch,
-                onPressed: () {
-                  _search.clear();
-                  _set(_query.copyWith(q: ''));
-                },
-                icon: const QjIcon(QjIcons.x, size: 16),
+              suffixIcon: ClearIfText(
+                controller: _search,
+                child: IconButton(
+                  tooltip: context.l10n.jobsClearSearch,
+                  onPressed: () {
+                    _search.clear();
+                    _set(_query.copyWith(q: ''));
+                  },
+                  icon: const QjIcon(QjIcons.x, size: 16),
+                ),
               ),
             ),
           ),

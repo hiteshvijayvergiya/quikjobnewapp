@@ -109,6 +109,7 @@ void main() {
           },
           '/v1/jobs': (_) => ok([_job], meta: {'page': 1, 'size': 8, 'total': 1}),
           '/v1/listings': (_) => ok([], meta: {'page': 1, 'size': 8, 'total': 0}),
+          '/v1/local-jobs': (_) => ok([], meta: {'page': 1, 'size': 8, 'total': 0}),
           '/v1/me/chat-unread': (_) => ok({'total': 2}),
         }),
         prefs: {'onboarding.done': true},
@@ -117,10 +118,13 @@ void main() {
       await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const QuikJobApp()));
       await tester.pumpAndSettle();
       expect(find.textContaining('Ravi'), findsOneWidget);
+      // the jobs slider sits below the hero and the categories
+      await tester.scrollUntilVisible(find.text('React Developer'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text('React Developer'), findsOneWidget);
-      // the empty ads slider is further down the page
-      await tester.scrollUntilVisible(find.text('Nothing here yet'), 200, scrollable: find.byType(Scrollable).first);
-      expect(find.text('Nothing here yet'), findsOneWidget);
+      // the empty local work and ads sliders are further down the page
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+      await tester.pumpAndSettle();
+      expect(find.text('Nothing here yet'), findsWidgets);
       // signed in: the Chats tab shows the unread count
       expect(find.text('2'), findsOneWidget);
       await c.read(chatLiveProvider)?.stop();

@@ -212,3 +212,15 @@ void showMessage(BuildContext context, String message) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
 }
+
+/// A search box's clear button that only shows while the box has text.
+class ClearIfText extends StatelessWidget {
+  const ClearIfText({super.key, required this.controller, required this.child});
+
+  final TextEditingController controller;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: controller, builder: (context, _) => controller.text.isEmpty ? const SizedBox.shrink() : child);
+}

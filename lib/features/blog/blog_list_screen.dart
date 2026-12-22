@@ -105,13 +105,16 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
               counterText: '',
               hintText: context.l10n.blogSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: IconButton(
-                tooltip: context.l10n.jobsClearSearch,
-                onPressed: () {
-                  _search.clear();
-                  _set(q.copyWith(q: ''));
-                },
-                icon: const QjIcon(QjIcons.x, size: 16),
+              suffixIcon: ClearIfText(
+                controller: _search,
+                child: IconButton(
+                  tooltip: context.l10n.jobsClearSearch,
+                  onPressed: () {
+                    _search.clear();
+                    _set(q.copyWith(q: ''));
+                  },
+                  icon: const QjIcon(QjIcons.x, size: 16),
+                ),
               ),
             ),
           ),

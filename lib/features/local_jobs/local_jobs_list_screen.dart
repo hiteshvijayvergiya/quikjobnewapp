@@ -111,13 +111,16 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
               counterText: '',
               hintText: context.l10n.ljSearchHint,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: IconButton(
-                tooltip: context.l10n.ljClearSearch,
-                onPressed: () {
-                  _search.clear();
-                  _set(q.copyWith(q: ''));
-                },
-                icon: const QjIcon(QjIcons.x, size: 16),
+              suffixIcon: ClearIfText(
+                controller: _search,
+                child: IconButton(
+                  tooltip: context.l10n.ljClearSearch,
+                  onPressed: () {
+                    _search.clear();
+                    _set(q.copyWith(q: ''));
+                  },
+                  icon: const QjIcon(QjIcons.x, size: 16),
+                ),
               ),
             ),
           ),
