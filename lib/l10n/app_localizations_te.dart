@@ -2434,6 +2434,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get authForgotBody => 'మీ ఇమెయిల్ లేదా మొబైల్ నమోదు చేయండి, మేము మీకు రీసెట్ లింక్ పంపుతాం.';
 
   @override
+  String get authForgotBodyEmail => 'మీ ఇమెయిల్ నమోదు చేయండి, మేము మీకు రీసెట్ లింక్ పంపుతాం.';
+
+  @override
   String get authIdentifierLabel => 'ఇమెయిల్ లేదా మొబైల్ నంబర్';
 
   @override
@@ -2474,6 +2477,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'కోడ్‌తో లాగిన్ చేయండి';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'మీ ఇమెయిల్‌కు $digits అంకెల కోడ్ పంపుతాం. పాస్‌వర్డ్ అవసరం లేదు.';
+  }
 
   @override
   String authCodeBody(int digits) {

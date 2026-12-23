@@ -33,7 +33,18 @@ void main() {
       }
     });
     test('refuses other hosts and tricks', () {
-      for (final p in ['', 'my-ads', '//evil.com', '/.//evil.com', '/x/..//evil.com', 'https://evil.com', r'/\evil.com', '/a\nb', 'javascript:alert(1)', '/${'a' * 2000}']) {
+      for (final p in [
+        '',
+        'my-ads',
+        '//evil.com',
+        '/.//evil.com',
+        '/x/..//evil.com',
+        'https://evil.com',
+        r'/\evil.com',
+        '/a\nb',
+        'javascript:alert(1)',
+        '/${'a' * 2000}',
+      ]) {
         expect(isSafePath(p), isFalse, reason: p);
       }
     });
@@ -61,10 +72,8 @@ void main() {
     final container = await testContainer(
       fakeApi({
         '/v1/auth/me': (_) => ok({'id': 3, 'accountType': 'seeker', 'status': 'active', 'name': 'Ravi Kumar'}),
-        '/v1/me/notifications': (_) => ok(
-          [_n(1), _n(2), _n(3, readAt: '2026-12-21T10:00:00Z', link: null)],
-          meta: {'page': 1, 'size': 20, 'total': 3, 'unreadCount': unread},
-        ),
+        '/v1/me/notifications': (_) =>
+            ok([_n(1), _n(2), _n(3, readAt: '2026-12-21T10:00:00Z', link: null)], meta: {'page': 1, 'size': 20, 'total': 3, 'unreadCount': unread}),
         '/v1/me/notifications/unread-count': (_) => ok({'unreadCount': unread}),
         '/v1/me/notifications/1/read': (http.Request r) {
           posts.add(r.url.path);
@@ -92,7 +101,10 @@ void main() {
             initialLocation: '/notifications',
             routes: [
               GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
-              GoRoute(path: '/my-ads', builder: (_, _) => const Scaffold(body: Text('My ads screen'))),
+              GoRoute(
+                path: '/my-ads',
+                builder: (_, _) => const Scaffold(body: Text('My ads screen')),
+              ),
             ],
           ),
         ),

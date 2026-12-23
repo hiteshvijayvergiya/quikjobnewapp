@@ -25,6 +25,9 @@ class PublicSettings {
   String get phoneCountryCode => _str('accounts.phone_country_code');
   String get phonePattern => _str('accounts.phone_pattern');
   String get phoneExample => _str('accounts.phone_example');
+
+  /// Off: codes and reset links go by email only (AuthPolicy.smsCodes in shared), so screens hide the mobile options.
+  bool get smsCodes => _bool('accounts.sms_enabled');
   int get otpLength => _int('accounts.otp_length');
   int get otpResendSec => _int('accounts.otp_resend_sec');
 

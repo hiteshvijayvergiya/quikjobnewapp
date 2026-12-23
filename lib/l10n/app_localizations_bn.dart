@@ -2428,6 +2428,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get authForgotBody => 'আপনার ইমেল বা মোবাইল দিন, আমরা আপনাকে রিসেট লিংক পাঠাব।';
 
   @override
+  String get authForgotBodyEmail => 'আপনার ইমেল দিন, আমরা আপনাকে রিসেট লিংক পাঠাব।';
+
+  @override
   String get authIdentifierLabel => 'ইমেল বা মোবাইল নম্বর';
 
   @override
@@ -2467,6 +2470,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'কোড দিয়ে লগ ইন করুন';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'আমরা আপনার ইমেলে $digits সংখ্যার একটি কোড পাঠাব। পাসওয়ার্ড লাগবে না।';
+  }
 
   @override
   String authCodeBody(int digits) {

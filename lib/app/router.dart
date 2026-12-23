@@ -129,7 +129,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/auth/verify-otp',
-        builder: (_, s) => OtpScreen(purpose: s.uri.queryParameters['purpose'] ?? 'verify_phone', next: s.uri.queryParameters['next']),
+        builder: (_, s) => OtpScreen(purpose: s.uri.queryParameters['purpose'] ?? 'verify_email', next: s.uri.queryParameters['next']),
       ),
       GoRoute(path: '/auth/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
       StatefulShellRoute.indexedStack(

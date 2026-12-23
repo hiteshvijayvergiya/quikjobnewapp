@@ -84,6 +84,9 @@ class Validators {
     return v.contains('@') ? email(v) : phone(v);
   }
 
+  /// Where a sign-in code or reset link can go: email only while codes by SMS are off.
+  String? codeContact(String? raw) => settings.smsCodes ? identifier(raw) : email(raw);
+
   String? otp(String? raw) {
     final v = (raw ?? '').trim();
     if (v.isEmpty) return appL10n.valOtpEmpty;

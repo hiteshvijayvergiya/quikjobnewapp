@@ -148,6 +148,7 @@ void main() {
       String? phone;
       final sent = <Map<String, dynamic>>[];
       final c = await _signedIn({
+        '/v1/settings/public': (_) => ok({...settingsJson, 'accounts.sms_enabled': true}),
         '/v1/auth/me': (_) => ok(_me(phone: phone)),
         '/v1/me/profile': (_) => ok(_profile(phone: phone, phoneVerified: phone != null)),
         '/v1/me/phone/code': (req) {
@@ -204,6 +205,29 @@ void main() {
       // the session's me has the number now, so the local job form lets them post
       expect(c.read(sessionProvider).value!.phone, '9876543210');
       await tester.pump(const Duration(seconds: 31));
+    });
+
+    testWidgets('codes by SMS off (the default): a number is saved without a code and not called unverified', (tester) async {
+      _tall(tester);
+      String? phone;
+      final c = await _signedIn({
+        '/v1/auth/me': (_) => ok(_me(phone: phone)),
+        '/v1/me/profile': (_) => ok(_profile(phone: phone)),
+        '/v1/me/phone': (req) {
+          expect(_body(req), {'phone': '9876543210'});
+          phone = '9876543210';
+          return ok(_profile(phone: phone));
+        },
+      });
+      await tester.pumpWidget(_app(c, '/account/contact'));
+      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Add number'));
+      await tester.enterText(find.byType(TextFormField), '+91 98765 43210');
+      await _tap(tester, find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mobile number saved'), findsOneWidget);
+      expect(find.text('+91 98765 43210'), findsOneWidget);
+      expect(find.textContaining('not verified'), findsNothing);
     });
 
     testWidgets('a number taken by someone else shows on the box; next goes back after saving', (tester) async {

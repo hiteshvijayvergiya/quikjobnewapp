@@ -2439,6 +2439,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get authForgotBody => 'ਆਪਣਾ ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿਆਂਗੇ।';
 
   @override
+  String get authForgotBodyEmail => 'ਆਪਣਾ ਈਮੇਲ ਪਾਓ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿਆਂਗੇ।';
+
+  @override
   String get authIdentifierLabel => 'ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ';
 
   @override
@@ -2478,6 +2481,11 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'ਕੋਡ ਨਾਲ ਲੌਗ ਇਨ ਕਰੋ';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'ਅਸੀਂ ਤੁਹਾਡੇ ਈਮੇਲ ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
+  }
 
   @override
   String authCodeBody(int digits) {

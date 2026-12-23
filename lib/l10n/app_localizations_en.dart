@@ -2350,6 +2350,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authForgotBody => 'Enter your email or mobile and we\'ll send you a reset link.';
 
   @override
+  String get authForgotBodyEmail => 'Enter your email and we\'ll send you a reset link.';
+
+  @override
   String get authIdentifierLabel => 'Email or mobile number';
 
   @override
@@ -2389,6 +2392,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'Log in with a code';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'We\'ll send a $digits-digit code to your email. No password needed.';
+  }
 
   @override
   String authCodeBody(int digits) {

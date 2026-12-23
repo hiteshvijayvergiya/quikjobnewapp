@@ -2420,6 +2420,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get authForgotBody => 'तुमचा ईमेल किंवा मोबाइल टाका, आम्ही तुम्हाला रीसेट लिंक पाठवू.';
 
   @override
+  String get authForgotBodyEmail => 'तुमचा ईमेल टाका, आम्ही तुम्हाला रीसेट लिंक पाठवू.';
+
+  @override
   String get authIdentifierLabel => 'ईमेल किंवा मोबाइल नंबर';
 
   @override
@@ -2459,6 +2462,11 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'कोडने लॉग इन करा';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'आम्ही तुमच्या ईमेलवर $digits-अंकी कोड पाठवू. पासवर्डची गरज नाही.';
+  }
 
   @override
   String authCodeBody(int digits) {

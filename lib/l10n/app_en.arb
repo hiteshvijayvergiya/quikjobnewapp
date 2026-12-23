@@ -1865,6 +1865,7 @@
   "authSendAgain": "Send again",
   "authForgotTitle": "Forgot your password?",
   "authForgotBody": "Enter your email or mobile and we'll send you a reset link.",
+  "authForgotBodyEmail": "Enter your email and we'll send you a reset link.",
   "authIdentifierLabel": "Email or mobile number",
   "authIdentifierHint": "you@example.com or {phone}",
   "@authIdentifierHint": {
@@ -1885,6 +1886,14 @@
   "authNewHere": "New here?",
   "authCreateFreeAccount": "Create a free account",
   "authCodeTitle": "Log in with a code",
+  "authCodeBodyEmail": "We'll send a {digits}-digit code to your email. No password needed.",
+  "@authCodeBodyEmail": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
   "authCodeBody": "We'll send a {digits}-digit code to your email or mobile number. No password needed.",
   "@authCodeBody": {
     "placeholders": {

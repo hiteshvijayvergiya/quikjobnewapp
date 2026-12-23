@@ -2384,6 +2384,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authForgotBody => 'अपना ईमेल या मोबाइल नंबर डालें, हम आपको रीसेट लिंक भेज देंगे।';
 
   @override
+  String get authForgotBodyEmail => 'अपना ईमेल डालें, हम आपको रीसेट लिंक भेज देंगे।';
+
+  @override
   String get authIdentifierLabel => 'ईमेल या मोबाइल नंबर';
 
   @override
@@ -2423,6 +2426,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'कोड से लॉग इन करें';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'हम आपके ईमेल पर $digits अंकों का कोड भेजेंगे। पासवर्ड की ज़रूरत नहीं।';
+  }
 
   @override
   String authCodeBody(int digits) {
@@ -6853,6 +6861,9 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
   String get authForgotBody => 'Apna email ya mobile daalein, hum aapko reset link bhejenge.';
 
   @override
+  String get authForgotBodyEmail => 'Apna email daalein, hum aapko reset link bhejenge.';
+
+  @override
   String get authIdentifierLabel => 'Email ya mobile number';
 
   @override
@@ -6892,6 +6903,11 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
 
   @override
   String get authCodeTitle => 'Code se log in karein';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'Hum aapke email par $digits digit ka code bhejenge. Password ki zaroorat nahi.';
+  }
 
   @override
   String authCodeBody(int digits) {

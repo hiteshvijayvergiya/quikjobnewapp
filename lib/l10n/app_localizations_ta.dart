@@ -2459,6 +2459,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get authForgotBody => 'உங்கள் மின்னஞ்சல் அல்லது மொபைலை உள்ளிடுங்கள், மீட்டமைப்பு இணைப்பை அனுப்புவோம்.';
 
   @override
+  String get authForgotBodyEmail => 'உங்கள் மின்னஞ்சலை உள்ளிடுங்கள், மீட்டமைப்பு இணைப்பை அனுப்புவோம்.';
+
+  @override
   String get authIdentifierLabel => 'மின்னஞ்சல் அல்லது மொபைல் எண்';
 
   @override
@@ -2499,6 +2502,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'குறியீடு மூலம் உள்நுழை';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'உங்கள் மின்னஞ்சலுக்கு $digits இலக்க குறியீட்டை அனுப்புவோம். கடவுச்சொல் தேவையில்லை.';
+  }
 
   @override
   String authCodeBody(int digits) {

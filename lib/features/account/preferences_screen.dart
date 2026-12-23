@@ -82,7 +82,9 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
   @override
   Widget build(BuildContext context) {
     final enums = ref.watch(enumsProvider);
-    final channels = enums.options(Enums.notificationChannel);
+    // no SMS column while SMS is off (accounts.sms_enabled)
+    final sms = ref.watch(settingsProvider).smsCodes;
+    final channels = enums.options(Enums.notificationChannel).where((c) => c.value != 'sms' || sms).toList();
     return AccountPage(
       title: context.l10n.accountNotifications,
       body: withPrefs((p) {

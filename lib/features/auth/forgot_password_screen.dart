@@ -69,7 +69,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final example = ref.watch(settingsProvider).phoneExample;
+    final settings = ref.watch(settingsProvider);
+    final sms = settings.smsCodes;
     final fieldError = _error?.fieldError('email') ?? _error?.fieldError('phone');
     final top = _error == null || fieldError != null ? null : _error!.formMessage;
 
@@ -101,7 +102,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
     return AuthScaffold(
       children: [
-        AuthHeading(context.l10n.authForgotTitle, context.l10n.authForgotBody),
+        AuthHeading(context.l10n.authForgotTitle, sms ? context.l10n.authForgotBody : context.l10n.authForgotBodyEmail),
         FormErrorBanner(top),
         Form(
           key: _form,
@@ -109,13 +110,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             controller: _contact,
             autofocus: true,
             keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email, AutofillHints.telephoneNumber],
+            autofillHints: [AutofillHints.email, if (sms) AutofillHints.telephoneNumber],
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _send(),
-            validator: ref.watch(validatorsProvider).identifier,
+            validator: ref.watch(validatorsProvider).codeContact,
             decoration: InputDecoration(
-              labelText: context.l10n.authIdentifierLabel,
-              hintText: context.l10n.authIdentifierHint(example),
+              labelText: sms ? context.l10n.authIdentifierLabel : context.l10n.authEmail,
+              hintText: sms ? context.l10n.authIdentifierHint(settings.phoneExample) : 'you@example.com',
               errorText: fieldError,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.user, size: 18)),
             ),

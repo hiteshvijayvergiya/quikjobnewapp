@@ -168,11 +168,12 @@ class _HeaderState extends ConsumerState<_Header> {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            Tag(
-              p.phone == null ? context.l10n.accNoMobile : (p.phoneVerified ? context.l10n.accMobileVerified : context.l10n.accMobileNotVerified),
-              icon: p.phoneVerified ? QjIcons.checkCircle : QjIcons.phone,
-              tone: p.phoneVerified ? TagTone.good : TagTone.warn,
-            ),
+            if (p.phone == null || p.phoneVerified || ref.watch(settingsProvider).smsCodes)
+              Tag(
+                p.phone == null ? context.l10n.accNoMobile : (p.phoneVerified ? context.l10n.accMobileVerified : context.l10n.accMobileNotVerified),
+                icon: p.phoneVerified ? QjIcons.checkCircle : QjIcons.phone,
+                tone: p.phoneVerified ? TagTone.good : TagTone.warn,
+              ),
             if (p.email != null)
               Tag(
                 p.emailVerified ? context.l10n.accEmailVerified : context.l10n.accEmailNotVerified,

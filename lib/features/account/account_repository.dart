@@ -167,6 +167,9 @@ class AccountRepository {
   Future<Profile> confirmContact(ContactKind kind, String value, String code) async =>
       Profile.fromJson((await _api.post('/v1/me/${kind.name}', {kind.name: value, 'code': code.trim()})).map);
 
+  /// While codes by SMS are off: the number is saved without a code, not verified.
+  Future<Profile> savePhone(String phone) async => Profile.fromJson((await _api.post('/v1/me/phone', {'phone': phone})).map);
+
   /// Returns how many other devices were signed out.
   Future<int> changePassword({String? currentPassword, required String newPassword}) async {
     final res = await _api.post('/v1/me/password', {'currentPassword': ?currentPassword, 'newPassword': newPassword});

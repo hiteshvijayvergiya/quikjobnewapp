@@ -12,6 +12,7 @@ const Map<String, Object> settingDefaults = {
   'accounts.phone_country_code': '91',
   'accounts.phone_pattern': '^[6-9]\\d{9}\$',
   'accounts.phone_example': '9876543210',
+  'accounts.sms_enabled': false,
   'accounts.otp_length': 6,
   'accounts.otp_resend_sec': 60,
   'accounts.delete_grace_days': 7,

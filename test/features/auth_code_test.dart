@@ -50,7 +50,7 @@ void main() {
       final verifies = <Map<String, dynamic>>[];
       final c = await testContainer(
         fakeApi({
-          '/v1/settings/public': (_) => ok({...settingsJson, 'accounts.otp_length': 4}),
+          '/v1/settings/public': (_) => ok({...settingsJson, 'accounts.otp_length': 4, 'accounts.sms_enabled': true}),
           '/v1/auth/login/otp/request': (req) {
             requests.add(jsonDecode(req.body) as Map<String, dynamic>);
             return ok(_sent);
@@ -129,7 +129,14 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Send code'));
       await tester.pump();
-      expect(find.text('Enter your email or mobile number.'), findsOneWidget);
+      expect(find.text('Enter your email.'), findsOneWidget);
+
+      // codes by SMS are off by default: a mobile number is not taken here
+      expect(find.text('Email or mobile number'), findsNothing);
+      await tester.enterText(find.byType(TextFormField), '9876543210');
+      await tester.tap(find.text('Send code'));
+      await tester.pump();
+      expect(sentBody, isNull);
 
       await tester.enterText(find.byType(TextFormField), ' Asha@Example.com ');
       await tester.tap(find.text('Send code'));

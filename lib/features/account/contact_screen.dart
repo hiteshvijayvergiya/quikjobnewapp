@@ -1,4 +1,5 @@
 import '../../core/config/shared_consts.g.dart';
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -51,7 +52,8 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
             PageIntro(context.l10n.accContactIntro),
-            if (_saved == ContactKind.phone) Callout(title: context.l10n.accMobileSaved, text: context.l10n.accMobileSavedBody),
+            if (_saved == ContactKind.phone)
+              Callout(title: context.l10n.accMobileSaved, text: ref.watch(settingsProvider).smsCodes ? context.l10n.accMobileSavedBody : ''),
             if (_saved == ContactKind.email) Callout(title: context.l10n.accEmailSaved, text: context.l10n.accEmailSavedBody),
             SettingsSection(
               title: context.l10n.accMobileNumber,
@@ -105,6 +107,9 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
 
   bool get _phone => widget.kind == ContactKind.phone;
 
+  /// No codes by SMS: the number is saved right away, not verified.
+  bool get _direct => _phone && !ref.read(settingsProvider).smsCodes;
+
   @override
   void dispose() {
     _timer?.cancel();
@@ -155,15 +160,20 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
     if (!_form.currentState!.validate()) return;
     final v = ref.read(validatorsProvider);
     _target = _phone ? v.normalizePhone(_value.text) : _value.text.trim().toLowerCase();
+    if (_direct) return _save(() => ref.read(accountRepositoryProvider).savePhone(_target));
     await _send();
   }
 
   Future<void> _confirm() async {
     setState(() => _error = null);
     if (!_form.currentState!.validate()) return;
+    await _save(() => ref.read(accountRepositoryProvider).confirmContact(widget.kind, _target, _code.text));
+  }
+
+  Future<void> _save(Future<Profile> Function() call) async {
     setState(() => _busy = true);
     try {
-      await ref.read(accountRepositoryProvider).confirmContact(widget.kind, _target, _code.text);
+      await call();
       // the rest of the app reads the number from the session (e.g. the local job form)
       await ref.read(sessionProvider.notifier).reload();
       ref.invalidate(profileProvider);
@@ -203,6 +213,8 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
               ? context.l10n.accNotAddedYet
               : widget.verified
               ? context.l10n.accContactVerified(_shown(current))
+              : _direct
+              ? _shown(current)
               : context.l10n.accContactNotVerified(_shown(current)),
           style: context.text.bodyMedium?.copyWith(color: context.qj.ink2),
         ),
@@ -211,7 +223,7 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            if (current != null && !widget.verified)
+            if (current != null && !widget.verified && !_direct)
               FilledButton.tonal(
                 onPressed: () => context.push(
                   '/auth/verify-otp?purpose=${_phone ? 'verify_phone' : 'verify_email'}&next=${Uri.encodeComponent('/account/contact')}',
@@ -255,13 +267,20 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
               errorText: _error?.fieldError(widget.kind.name),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(_phone ? context.l10n.accCodeNoteNumber(s.otpLength) : context.l10n.accCodeNoteEmail(s.otpLength), style: context.text.bodySmall),
+          if (!_direct) ...[
+            const SizedBox(height: 8),
+            Text(_phone ? context.l10n.accCodeNoteNumber(s.otpLength) : context.l10n.accCodeNoteEmail(s.otpLength), style: context.text.bodySmall),
+          ],
           const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
-                child: BusyButton(label: context.l10n.accSendCode, busyLabel: context.l10n.accSending, busy: _busy, onPressed: _submitNew),
+                child: BusyButton(
+                  label: _direct ? context.l10n.commonSave : context.l10n.accSendCode,
+                  busyLabel: _direct ? context.l10n.commonSave : context.l10n.accSending,
+                  busy: _busy,
+                  onPressed: _submitNew,
+                ),
               ),
               const SizedBox(width: 8),
               TextButton(onPressed: _busy ? null : () => _to(_Step.view), child: Text(context.l10n.commonCancel)),

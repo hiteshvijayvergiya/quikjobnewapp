@@ -76,7 +76,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       );
     }
     final v = ref.watch(validatorsProvider);
-    final example = ref.watch(settingsProvider).phoneExample;
+    final settings = ref.watch(settingsProvider);
+    final example = settings.phoneExample;
     // field messages go under their box; the rest at the top
     final top = _error == null || _error!.fieldErrors.keys.any((k) => k == 'identifier' || k == 'password') ? null : _error!.formMessage;
 
@@ -137,7 +138,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () => context.push(Uri(path: '/auth/login/otp', queryParameters: {'from': ?widget.from}).toString()),
-          icon: const QjIcon(QjIcons.phone, size: 18),
+          icon: QjIcon(settings.smsCodes ? QjIcons.phone : QjIcons.mail, size: 18),
           label: Text(context.l10n.authLoginWithOtp),
         ),
         const SizedBox(height: 20),

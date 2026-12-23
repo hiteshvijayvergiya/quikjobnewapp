@@ -2436,6 +2436,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get authForgotBody => 'നിങ്ങളുടെ ഇമെയിലോ മൊബൈൽ നമ്പറോ നൽകുക, ഞങ്ങൾ റീസെറ്റ് ലിങ്ക് അയയ്ക്കാം.';
 
   @override
+  String get authForgotBodyEmail => 'നിങ്ങളുടെ ഇമെയിൽ നൽകുക, ഞങ്ങൾ റീസെറ്റ് ലിങ്ക് അയയ്ക്കാം.';
+
+  @override
   String get authIdentifierLabel => 'ഇമെയിൽ അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ';
 
   @override
@@ -2476,6 +2479,11 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get authCodeTitle => 'കോഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക';
+
+  @override
+  String authCodeBodyEmail(int digits) {
+    return 'നിങ്ങളുടെ ഇമെയിലിലേക്ക് $digits അക്ക കോഡ് അയയ്ക്കും. പാസ്‌വേഡ് വേണ്ട.';
+  }
 
   @override
   String authCodeBody(int digits) {

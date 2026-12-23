@@ -74,7 +74,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           .signup(accountType: _type!, name: _name.text.trim(), email: _email.text.trim(), phone: _phone.text.trim(), password: _password.text);
       if (!mounted) return;
       // verify the contact just given; the code screen lets the person skip
-      final purpose = _phone.text.trim().isNotEmpty ? 'verify_phone' : 'verify_email';
+      final purpose = ref.read(settingsProvider).smsCodes && _phone.text.trim().isNotEmpty ? 'verify_phone' : 'verify_email';
       context.go(Uri(path: '/auth/verify-otp', queryParameters: {'purpose': purpose, 'next': widget.from ?? '/'}).toString());
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -175,7 +175,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 keyboardType: TextInputType.phone,
                 autofillHints: const [AutofillHints.telephoneNumber],
                 textInputAction: TextInputAction.next,
-                validator: (s) => either(s, v.phone, _email),
+                // codes go by email only: the number is optional and the email is not
+                validator: (s) => settings.smsCodes ? either(s, v.phone, _email) : ((s ?? '').trim().isEmpty ? null : v.phone(s)),
                 decoration: InputDecoration(
                   labelText: context.l10n.authMobileNumber,
                   hintText: settings.phoneExample,
@@ -189,7 +190,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 keyboardType: TextInputType.emailAddress,
                 autofillHints: const [AutofillHints.email],
                 textInputAction: TextInputAction.next,
-                validator: (s) => either(s, Validators.email, _phone),
+                validator: (s) => settings.smsCodes ? either(s, Validators.email, _phone) : Validators.email(s),
                 decoration: InputDecoration(labelText: context.l10n.authEmail, hintText: 'you@example.com', errorText: _error?.fieldError('email')),
               ),
               const SizedBox(height: 16),

@@ -119,10 +119,14 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
 
   Widget _contactStep() {
     final settings = ref.watch(settingsProvider);
+    final sms = settings.smsCodes;
     final fieldError = _error?.fieldError('email') ?? _error?.fieldError('phone');
     return AuthScaffold(
       children: [
-        AuthHeading(context.l10n.authCodeTitle, context.l10n.authCodeBody(settings.otpLength)),
+        AuthHeading(
+          context.l10n.authCodeTitle,
+          sms ? context.l10n.authCodeBody(settings.otpLength) : context.l10n.authCodeBodyEmail(settings.otpLength),
+        ),
         FormErrorBanner(_error == null || fieldError != null ? null : _error!.formMessage),
         Form(
           key: _contactForm,
@@ -130,13 +134,13 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
             controller: _contact,
             autofocus: true,
             keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email, AutofillHints.telephoneNumber],
+            autofillHints: [AutofillHints.email, if (sms) AutofillHints.telephoneNumber],
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _send(),
-            validator: ref.watch(validatorsProvider).identifier,
+            validator: ref.watch(validatorsProvider).codeContact,
             decoration: InputDecoration(
-              labelText: context.l10n.authIdentifierLabel,
-              hintText: context.l10n.authIdentifierHint(settings.phoneExample),
+              labelText: sms ? context.l10n.authIdentifierLabel : context.l10n.authEmail,
+              hintText: sms ? context.l10n.authIdentifierHint(settings.phoneExample) : 'you@example.com',
               errorText: fieldError,
               prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.user, size: 18)),
             ),

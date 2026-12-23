@@ -4080,6 +4080,12 @@ abstract class AppLocalizations {
   /// **'Enter your email or mobile and we\'ll send you a reset link.'**
   String get authForgotBody;
 
+  /// No description provided for @authForgotBodyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send you a reset link.'**
+  String get authForgotBodyEmail;
+
   /// No description provided for @authIdentifierLabel.
   ///
   /// In en, this message translates to:
@@ -4157,6 +4163,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log in with a code'**
   String get authCodeTitle;
+
+  /// No description provided for @authCodeBodyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a {digits}-digit code to your email. No password needed.'**
+  String authCodeBodyEmail(int digits);
 
   /// No description provided for @authCodeBody.
   ///

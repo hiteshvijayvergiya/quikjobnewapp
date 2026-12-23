@@ -95,7 +95,7 @@ class AccountScreen extends ConsumerWidget {
                       icon: QjIcons.phone,
                       value: '+${settings.phoneCountryCode} ${me.phone}',
                       verified: me.phoneVerified,
-                      onVerify: () => context.push('/auth/verify-otp?purpose=verify_phone&next=/account'),
+                      onVerify: settings.smsCodes ? () => context.push('/auth/verify-otp?purpose=verify_phone&next=/account') : null,
                     ),
                   if (me.email != null)
                     _ContactTile(
@@ -187,7 +187,9 @@ class _ContactTile extends StatelessWidget {
   const _ContactTile({required this.icon, required this.value, required this.verified, required this.onVerify});
   final String icon, value;
   final bool verified;
-  final VoidCallback onVerify;
+
+  /// null: this contact cannot be verified now.
+  final VoidCallback? onVerify;
 
   @override
   Widget build(BuildContext context) => ListTile(
@@ -195,6 +197,8 @@ class _ContactTile extends StatelessWidget {
     title: Text(value, style: context.text.titleSmall),
     trailing: verified
         ? Tag(context.l10n.commonVerified, icon: QjIcons.check, tone: TagTone.good)
+        : onVerify == null
+        ? null
         : TextButton(onPressed: onVerify, child: Text(context.l10n.commonVerify)),
   );
 }
