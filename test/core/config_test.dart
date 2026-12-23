@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:quikjob/app/config.dart';
 import 'package:quikjob/core/api/api_client.dart';
 import 'package:quikjob/core/config/cached_json.dart';
 import 'package:quikjob/core/config/enums.dart';
@@ -22,6 +23,13 @@ ApiClient _api(MockClientHandler h) =>
     ApiClient(baseUrl: Uri.parse('http://api.test'), readToken: () async => null, httpClient: MockClient(h), retries: 0);
 
 void main() {
+  test('a live build refuses an API address without https', () {
+    AppConfig at(String url, String env) => AppConfig(apiBaseUrl: Uri.parse(url), env: env);
+    expect(() => at('http://api.example.com', 'prod').checked(), throwsStateError);
+    expect(at('https://api.example.com', 'prod').checked().env, 'prod');
+    expect(at('http://192.168.1.5:4000', 'lan').checked().env, 'lan');
+  });
+
   group('EnumRegistry', () {
     final enums = EnumRegistry.fromJson({
       'WorkMode': [

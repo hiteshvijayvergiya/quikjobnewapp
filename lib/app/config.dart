@@ -14,7 +14,13 @@ class AppConfig {
     apiBaseUrl: Uri.parse(const String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:4000')),
     env: const String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
     siteUrl: const String.fromEnvironment('SITE_URL', defaultValue: 'https://quikjob.in'),
-  );
+  ).checked();
+
+  /// A live build must talk https: over plain http anyone on the same Wi-Fi reads passwords and sign-ins.
+  AppConfig checked() {
+    if (!isDev && apiBaseUrl.scheme != 'https') throw StateError('API_BASE_URL must be https when APP_ENV is prod.');
+    return this;
+  }
 
   final Uri apiBaseUrl;
 
