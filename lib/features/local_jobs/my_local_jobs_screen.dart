@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -232,7 +233,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
     final card = j.card;
     final left = j.status == 'active' ? daysLeft(j.expiresAt) : null;
     final soon = left != null && left <= s.localJobRenewWindowDays;
-    final shown = const {'active', 'closed', 'expired'}.contains(j.status);
+    final shown = PublicStatuses.localJob.contains(j.status);
     final interests = '/local-jobs/my/${j.id}/interests';
     final place = card.place.isEmpty ? context.l10n.ljNoCityYet : card.place;
 

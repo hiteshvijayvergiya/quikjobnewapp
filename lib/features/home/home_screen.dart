@@ -112,7 +112,7 @@ class HomeScreen extends ConsumerWidget {
 }
 
 /// Text and icons on sky surfaces are always ink, in both themes (never white on sky).
-const _onSky = Color(0xFF0B1530);
+const _onSky = QjTokensLight.onSky;
 
 /// Rises and fades in once, a little after the one before it. Shown at once when the phone asks for less motion.
 class _Rise extends StatelessWidget {

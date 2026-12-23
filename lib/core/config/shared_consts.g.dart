@@ -28,3 +28,9 @@ abstract final class ApplicationSteps {
   /// The steps a seeker sees; offered counts as the interview step done.
   static const shown = ['applied', 'viewed', 'shortlisted', 'interview', 'hired'];
 }
+
+/// Statuses whose page anyone can open.
+abstract final class PublicStatuses {
+  static const listing = {'active', 'sold', 'expired'};
+  static const localJob = {'active', 'closed', 'expired'};
+}

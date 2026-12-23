@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tokens.g.dart';
 
+export 'tokens.g.dart';
+
 /// Colours from shared/styles/tokens.css (tokens.g.dart, made by tool/gen_shared.mjs), light and dark. v2 is one colour, sky:
 /// the cobalt* names are kept so existing widgets keep working and now hold deep sky shades (AA on white).
 @immutable

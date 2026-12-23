@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/config/public_settings.dart';
 import '../core/ui/theme.dart';
 import '../features/bootstrap/splash_screen.dart';
 import '../features/chats/chat_live.dart';
@@ -54,7 +55,7 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
   Widget build(BuildContext context) {
     final data = ref.watch(appDataProvider).value;
     return MaterialApp.router(
-      title: data?.settings.siteName ?? 'QuikJob',
+      title: (data?.settings ?? const PublicSettings({})).siteName,
       debugShowCheckedModeBanner: false,
       theme: _light,
       darkTheme: _dark,

@@ -61,7 +61,7 @@ class AppShell extends ConsumerWidget {
                         decoration: BoxDecoration(color: c.sky, shape: BoxShape.circle),
                         alignment: Alignment.center,
                         // ink on sky, never white on sky
-                        child: QjIcon(icon, size: 22, color: const Color(0xFF0B1530)),
+                        child: QjIcon(icon, size: 22, color: QjTokensLight.onSky),
                       )
                     : badged(i, QjIcon(icon, size: 22, color: c.ink3)),
                 selectedIcon: i == 2 ? null : badged(i, QjIcon(icon, size: 22, color: c.cobalt)),

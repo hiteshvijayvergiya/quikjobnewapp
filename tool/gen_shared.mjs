@@ -1,6 +1,6 @@
 // Generates the app's copies of shared values, so they are never typed by hand:
 //   lib/core/config/setting_defaults.g.dart  public setting defaults (shared/src/settings.ts)
-//   lib/core/config/shared_consts.g.dart     FIELD_MAX text lengths and application stage orders
+//   lib/core/config/shared_consts.g.dart     FIELD_MAX text lengths, application stage orders, public statuses
 //   lib/core/ui/tokens.g.dart                colour tokens, light and dark (shared/styles/tokens.css)
 //
 // Build shared first (cd ../quikjobnew/shared && pnpm run build), then from the app folder:
@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 const shared = resolve(process.argv[2] ?? '../quikjobnew/shared');
 const { SETTINGS } = await import(pathToFileURL(resolve(shared, 'dist/settings.js')).href);
 const { FIELD_MAX } = await import(pathToFileURL(resolve(shared, 'dist/field-limits.js')).href);
-const { APPLICATION_PROGRESS, APPLICATION_STEPS } = await import(pathToFileURL(resolve(shared, 'dist/enums.js')).href);
+const { APPLICATION_PROGRESS, APPLICATION_STEPS, PUBLIC_LISTING_STATUSES, PUBLIC_LOCAL_JOB_STATUSES } = await import(pathToFileURL(resolve(shared, 'dist/enums.js')).href);
 
 // JSON escapes are valid in Dart; swap to single quotes and escape `$` (Dart interpolation)
 const dartString = (v) => `'${JSON.stringify(v).slice(1, -1).replaceAll('\\"', '"').replaceAll("'", "\\'").replaceAll('$', '\\$')}'`;
@@ -52,6 +52,12 @@ writeFileSync(
     '',
     '  /// The steps a seeker sees; offered counts as the interview step done.',
     `  static const shown = [${APPLICATION_STEPS.map(dartString).join(', ')}];`,
+    '}',
+    '',
+    '/// Statuses whose page anyone can open.',
+    'abstract final class PublicStatuses {',
+    `  static const listing = {${PUBLIC_LISTING_STATUSES.map(dartString).join(', ')}};`,
+    `  static const localJob = {${PUBLIC_LOCAL_JOB_STATUSES.map(dartString).join(', ')}};`,
     '}',
     '',
   ].join('\n'),
