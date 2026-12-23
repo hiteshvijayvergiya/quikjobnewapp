@@ -1,3 +1,4 @@
+import '../../core/config/shared_consts.g.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -217,7 +218,7 @@ class _InboxState extends ConsumerState<_Inbox> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: TextField(
             controller: _search,
-            maxLength: 120,
+            maxLength: FieldMax.search,
             textInputAction: TextInputAction.search,
             onChanged: (_) => _soon(() async => _restart(), const Duration(milliseconds: 300)),
             decoration: InputDecoration(

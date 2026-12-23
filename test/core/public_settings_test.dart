@@ -56,6 +56,7 @@ void main() {
       () => s.adsFeedEvery,
       () => s.chatMessageMax,
       () => s.chatPageSize,
+      () => s.chatPollSec,
     ];
     for (final r in read) {
       expect(r, returnsNormally);

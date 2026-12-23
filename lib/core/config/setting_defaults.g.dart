@@ -138,6 +138,7 @@ const Map<String, Object> settingDefaults = {
   'chats.page_size': 30,
   'chats.page_size_max': 100,
   'chats.events_keep_hours': 72,
+  'chats.poll_sec': 10,
   'chats.stream_max_minutes': 30,
   'tools.title_max': 120,
   'tools.description_max': 400,

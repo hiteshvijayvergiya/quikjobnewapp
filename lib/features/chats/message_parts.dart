@@ -1,3 +1,4 @@
+import '../../core/config/shared_consts.g.dart';
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
@@ -600,7 +601,7 @@ class _ReportChatSheetState extends ConsumerState<ReportChatSheet> {
             ),
             TextField(
               controller: _note,
-              maxLength: 500,
+              maxLength: FieldMax.chatReportNote,
               minLines: 2,
               maxLines: 4,
               decoration: InputDecoration(

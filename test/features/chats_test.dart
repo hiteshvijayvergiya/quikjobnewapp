@@ -303,6 +303,7 @@ void main() {
               }),
               baseUrl: Uri.parse('http://api.test'),
               readToken: () async => 't1',
+              pollEvery: const Duration(seconds: 10),
             );
             unawaited(live.start());
             ref.onDispose(live.dispose);

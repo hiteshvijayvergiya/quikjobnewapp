@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
@@ -419,7 +420,7 @@ class _InterestSheetState extends ConsumerState<_InterestSheet> {
         FormErrorBanner(_error),
         TextField(
           controller: _message,
-          maxLength: 300,
+          maxLength: FieldMax.localJobInterest,
           minLines: 2,
           maxLines: 4,
           decoration: InputDecoration(labelText: context.l10n.ljInterestLineLabel, hintText: context.l10n.ljInterestLineHint),
@@ -509,7 +510,7 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
             ),
             TextField(
               controller: _note,
-              maxLength: 500,
+              maxLength: FieldMax.localJobReportNote,
               minLines: 2,
               maxLines: 4,
               decoration: InputDecoration(

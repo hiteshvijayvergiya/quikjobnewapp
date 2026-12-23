@@ -1,3 +1,4 @@
+import '../config/shared_consts.g.dart';
 import '../config/public_settings.dart';
 import '../../l10n/l10n.dart';
 
@@ -19,7 +20,7 @@ class Validators {
 
   static String collapse(String v) => v.trim().replaceAll(RegExp(r'\s+'), ' ');
 
-  String? name(String? v) => text(v, appL10n.valYourName, min: 2, max: 80);
+  String? name(String? v) => text(v, appL10n.valYourName, min: 2, max: FieldMax.personName);
 
   // Close to zod's email check; the API has the final word.
   static final _email = RegExp(r"^(?!\.)(?!.*\.\.)[A-Za-z0-9_'+\-.]*[A-Za-z0-9_+\-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$");
@@ -27,7 +28,7 @@ class Validators {
   static String? email(String? raw) {
     final v = (raw ?? '').trim().toLowerCase();
     if (v.isEmpty) return appL10n.valEmailEmpty;
-    if (v.length > 254) return appL10n.valEmailLong;
+    if (v.length > FieldMax.signInId) return appL10n.valEmailLong;
     if (!_email.hasMatch(v)) return appL10n.valEmailBad;
     return null;
   }
@@ -79,7 +80,7 @@ class Validators {
   String? identifier(String? raw) {
     final v = (raw ?? '').trim();
     if (v.isEmpty) return appL10n.valIdentifierEmpty;
-    if (v.length > 254) return appL10n.valIdentifierLong;
+    if (v.length > FieldMax.signInId) return appL10n.valIdentifierLong;
     return v.contains('@') ? email(v) : phone(v);
   }
 

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
@@ -110,7 +111,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: TextField(
             controller: _search,
-            maxLength: 120,
+            maxLength: FieldMax.search,
             textInputAction: TextInputAction.search,
             onSubmitted: (v) => _set(CompanyQuery(q: v, industry: q.industry, city: q.city)),
             decoration: InputDecoration(

@@ -1,3 +1,4 @@
+import '../../core/config/shared_consts.g.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -243,7 +244,7 @@ class _ContactChangeState extends ConsumerState<ContactChange> {
             autofocus: true,
             keyboardType: _phone ? TextInputType.phone : TextInputType.emailAddress,
             autofillHints: [_phone ? AutofillHints.telephoneNumber : AutofillHints.email],
-            inputFormatters: [LengthLimitingTextInputFormatter(_phone ? 20 : 254)],
+            inputFormatters: [LengthLimitingTextInputFormatter(_phone ? 20 : FieldMax.signInId)],
             validator: _phone ? v.phone : Validators.email,
             onFieldSubmitted: (_) => _submitNew(),
             decoration: InputDecoration(

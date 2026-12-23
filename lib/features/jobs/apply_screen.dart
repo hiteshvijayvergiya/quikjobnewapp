@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -191,8 +192,8 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
           TextFormField(
             controller: _cover,
             maxLines: 5,
-            maxLength: 3000,
-            validator: (v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsCoverNoteName, max: 3000),
+            maxLength: FieldMax.coverNote,
+            validator: (v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsCoverNoteName, max: FieldMax.coverNote),
             decoration: InputDecoration(
               labelText: context.l10n.jobsCoverNoteLabel,
               hintText: context.l10n.jobsCoverNoteHint,
@@ -224,8 +225,8 @@ class _QuestionField extends StatelessWidget {
     if (q.type == 'text') {
       return TextFormField(
         controller: controller,
-        maxLength: 1000,
-        validator: (v) => !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsYourAnswerName, max: 1000),
+        maxLength: FieldMax.applyAnswer,
+        validator: (v) => !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsYourAnswerName, max: FieldMax.applyAnswer),
         decoration: InputDecoration(labelText: label, errorText: errorText),
       );
     }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -17,8 +18,6 @@ import 'job_card.dart';
 import 'jobs_repository.dart';
 
 /// The happy path an application walks (web `Steps`); "offered" counts as the interview step done.
-const _steps = ['applied', 'viewed', 'shortlisted', 'interview', 'hired'];
-const _order = ['applied', 'viewed', 'shortlisted', 'interview', 'offered', 'hired'];
 
 /// My applications (web `/employee/applications`, prototype #/applications): every job the seeker applied to, by
 /// ApplicationStage, with withdraw while it is still open. Tapping one opens the job.
@@ -276,19 +275,19 @@ class _Steps extends ConsumerWidget {
     final enums = ref.watch(enumsProvider);
     final c = context.qj;
     final ended = stage == 'rejected' || stage == 'withdrawn';
-    final at = _order.indexOf(stage);
+    final at = ApplicationSteps.progress.indexOf(stage);
     return Semantics(
       label: context.l10n.jobsStageLabel(enums.label(Enums.applicationStage, stage)),
       excludeSemantics: true,
       child: Row(
         children: [
-          for (final step in _steps)
+          for (final step in ApplicationSteps.shown)
             Expanded(
               child: Column(
                 children: [
                   Builder(
                     builder: (context) {
-                      final done = !ended && at >= _order.indexOf(step);
+                      final done = !ended && at >= ApplicationSteps.progress.indexOf(step);
                       return Container(
                         width: 22,
                         height: 22,

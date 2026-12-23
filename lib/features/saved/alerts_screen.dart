@@ -1,3 +1,4 @@
+import '../../core/config/shared_consts.g.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,7 +46,7 @@ Future<void> createAlert(BuildContext context, WidgetRef ref, AlertKind kind, Ma
   final summary = alertSummary(query, kind, ref.read(enumsProvider), context.l10n);
   final picked = await showDialog<(String, String)>(
     context: context,
-    builder: (_) => _CreateAlertDialog(kind: kind, name: summary.length > 80 ? summary.substring(0, 80) : summary),
+    builder: (_) => _CreateAlertDialog(kind: kind, name: summary.length > FieldMax.alertName ? summary.substring(0, FieldMax.alertName) : summary),
   );
   if (picked == null || !context.mounted) return;
   final l = context.l10n;
@@ -98,11 +99,11 @@ class _CreateAlertDialogState extends ConsumerState<_CreateAlertDialog> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _name,
-              maxLength: 80,
+              maxLength: FieldMax.alertName,
               autofocus: true,
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _save(),
-              validator: (v) => Validators.text(v, l.alertsNameField, max: 80),
+              validator: (v) => Validators.text(v, l.alertsNameField, max: FieldMax.alertName),
               decoration: InputDecoration(labelText: l.alertsNameLabel),
             ),
             const SizedBox(height: 8),

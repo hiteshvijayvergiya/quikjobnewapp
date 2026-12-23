@@ -84,5 +84,8 @@ class PublicSettings {
   int get chatMessageMax => _int('chats.message_max');
   int get chatPageSize => _int('chats.page_size');
 
+  /// Seconds between checks for new messages while the live connection is down.
+  int get chatPollSec => _int('chats.poll_sec');
+
   List<String> _list(String key) => _str(key).split(',').map((s) => s.trim().toLowerCase()).where((s) => s.isNotEmpty).toList();
 }

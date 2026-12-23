@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -22,7 +23,7 @@ import '../../l10n/l10n.dart';
 /// Profile checks that mirror profileUpdateSchema in shared/src/schemas/account.ts. Headline and about may be empty
 /// (the API clears them); the about length comes from accounts.bio_max.
 abstract final class ProfileRules {
-  static const headlineMax = 80;
+  static const headlineMax = FieldMax.headline;
 
   static String? headline(String? v) => (v ?? '').trim().isEmpty ? null : Validators.text(v, appL10n.accLabelHeadline, max: headlineMax);
 
@@ -270,7 +271,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 controller: _name,
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.name],
-                inputFormatters: [LengthLimitingTextInputFormatter(80)],
+                inputFormatters: [LengthLimitingTextInputFormatter(FieldMax.personName)],
                 validator: v.name,
                 decoration: InputDecoration(labelText: context.l10n.accFullName, errorText: _error?.fieldError('name')),
               ),

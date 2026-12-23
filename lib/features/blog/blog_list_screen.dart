@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
+import '../../core/config/shared_consts.g.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -100,7 +101,7 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
           child: TextField(
             controller: _search,
             textInputAction: TextInputAction.search,
-            maxLength: 120,
+            maxLength: FieldMax.search,
             onSubmitted: (v) => _set(q.copyWith(q: v)),
             decoration: InputDecoration(
               counterText: '',

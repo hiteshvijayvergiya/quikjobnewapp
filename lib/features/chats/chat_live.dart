@@ -63,7 +63,7 @@ class ChatLive {
     required this._client,
     required this._baseUrl,
     required this._readToken,
-    this.pollEvery = const Duration(seconds: 10),
+    required this.pollEvery,
     this.idleTimeout = const Duration(seconds: 150),
     this.backoff = chatBackoff,
   });
@@ -73,7 +73,7 @@ class ChatLive {
   final Uri _baseUrl;
   final Future<String?> Function() _readToken;
 
-  /// How often the fallback polls (POLL_MS on the web).
+  /// How often the fallback polls: the admin setting chats.poll_sec, as on the web.
   final Duration pollEvery;
 
   /// No bytes for this long (not even a ping, which comes every chats.stream_ping_sec, at most 120 s): the
@@ -251,6 +251,7 @@ final chatLiveProvider = Provider<ChatLive?>((ref) {
     client: ref.watch(httpClientProvider),
     baseUrl: config.apiBaseUrl,
     readToken: ref.watch(tokenStoreProvider).read,
+    pollEvery: Duration(seconds: ref.watch(settingsProvider).chatPollSec),
   );
   unawaited(live.start());
   ref.onDispose(live.dispose);
