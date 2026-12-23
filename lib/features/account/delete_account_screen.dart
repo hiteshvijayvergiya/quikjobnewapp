@@ -15,6 +15,7 @@ import '../auth/session.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
 import '../../l10n/l10n.dart';
+import '../tools/site_page.dart';
 import 'password_screen.dart' show currentPasswordError;
 
 /// The word typed to confirm (DELETE_CONFIRM_WORD in shared/src/schemas/account.ts; not served by the API).
@@ -104,7 +105,7 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
   @override
   Widget build(BuildContext context) {
     final grace = ref.watch(settingsProvider).deleteGraceDays;
-    final siteUrl = ref.watch(configProvider).siteUrl;
+    final siteUrl = ref.watch(siteUrlProvider);
     final c = context.qj;
     final top = _error == null || _error!.fieldError('password') != null || _error!.fieldError('confirm') != null ? null : _error!.formMessage;
     Widget bullet(String text) => Padding(

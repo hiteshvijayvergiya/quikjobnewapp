@@ -14,13 +14,14 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../local_jobs/local_job_form_parts.dart' show FormNote;
 import 'gov_notice.dart';
+import '../tools/site_page.dart';
 
 /// The help centre text. The API serves no help content: the web reads web/src/content/info/support.json at build
 /// time, and assets/info/support.json is a byte copy of it.
 /// shortcut: the copy drifts when the web file changes; serve it from the API (or CMS) once one exists.
 final supportContentProvider = FutureProvider<Json>((ref) async {
   final s = ref.watch(settingsProvider);
-  final siteUrl = ref.watch(configProvider).siteUrl.replaceFirst(RegExp(r'/$'), '');
+  final siteUrl = ref.watch(siteUrlProvider).replaceFirst(RegExp(r'/$'), '');
   // the same tokens the web's fill() replaces
   final raw = (await rootBundle.loadString('assets/info/support.json'))
       .replaceAll('{site}', s.siteName)

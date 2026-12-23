@@ -16,6 +16,7 @@ import 'account_widgets.dart';
 import 'coin_shop_tab.dart';
 import 'rewards_repository.dart';
 import '../../l10n/l10n.dart';
+import '../tools/site_page.dart';
 
 /// How each way to earn shows: icon, what to do, and where to do it (EARN_UI on the web). [go] null: no button.
 Map<String, ({String icon, String text, String? go, String? href})> _earnUi(AppLocalizations l) => {
@@ -355,7 +356,7 @@ class _InviteTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enums = ref.watch(enumsProvider);
-    final siteUrl = ref.watch(configProvider).siteUrl.replaceFirst(RegExp(r'/$'), '');
+    final siteUrl = ref.watch(siteUrlProvider).replaceFirst(RegExp(r'/$'), '');
     final siteName = ref.watch(settingsProvider).siteName;
     return KeepData(
       value: ref.watch(inviteProvider),
