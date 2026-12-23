@@ -48,6 +48,7 @@ class ListingCard {
     this.photoCount = 0,
     this.highlights = const [],
     this.verifiedSeller = false,
+    this.boosted = false,
     this.publishedAt,
   });
 
@@ -66,6 +67,7 @@ class ListingCard {
     photoCount: j.intOr('photoCount') ?? 0,
     highlights: Detail.listOf(j.objs('highlights')),
     verifiedSeller: j.flag('verifiedSeller'),
+    boosted: j.flag('boosted'),
     publishedAt: j.time('publishedAt'),
   );
 
@@ -79,6 +81,9 @@ class ListingCard {
   final int photoCount;
   final List<Detail> highlights;
   final bool verifiedSeller;
+
+  /// Boosted with coins: shown as Featured.
+  final bool boosted;
   final DateTime? publishedAt;
 
   String get place => [locality, city].whereType<String>().join(', ');

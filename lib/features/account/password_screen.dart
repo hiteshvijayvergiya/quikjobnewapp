@@ -9,6 +9,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../auth/auth_widgets.dart';
+import '../auth/session.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
 import '../../l10n/l10n.dart';
@@ -87,6 +88,7 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
     try {
       final ended = await ref.read(accountRepositoryProvider).changePassword(currentPassword: _had ? _current.text : null, newPassword: _new.text);
       ref.invalidate(profileProvider);
+      await ref.read(sessionProvider.notifier).refresh();
       if (mounted) setState(() => _ended = ended);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);

@@ -9,7 +9,10 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../auth/session.dart';
 import '../onboarding/home_city.dart';
+import '../saved/alerts_repository.dart';
+import '../saved/alerts_screen.dart';
 import 'job_card.dart';
 import 'jobs_repository.dart';
 
@@ -73,6 +76,10 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
     final repo = ref.watch(jobsRepositoryProvider);
     final city = ref.watch(homeCityProvider);
     final c = context.qj;
+    final me = ref.watch(sessionProvider).value;
+    // job alerts are for job seekers; a guest is asked to log in first
+    final canAlert = me == null || me.isSeeker;
+    final filters = {'q': _query.q, 'city': _query.city, 'workMode': _query.workMode, 'type': _query.type};
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,6 +157,14 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
           child: Row(
             children: [
               Expanded(child: Text(_total == null ? '' : context.l10n.jobsCount(_total!), style: context.text.titleMedium)),
+              if (canAlert)
+                // icon only: with a label the count wrapped onto two lines on a phone
+                IconButton(
+                  tooltip: context.l10n.alertsCreate,
+                  // the API needs at least one filter to alert on
+                  onPressed: alertQuery(filters).isEmpty ? null : () => createAlert(context, ref, AlertKind.jobs, filters, from: '/jobs'),
+                  icon: const QjIcon(QjIcons.bell, size: 20),
+                ),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),

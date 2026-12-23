@@ -21,9 +21,12 @@ import 'notifications_repository.dart';
   'ad_rejected' || 'local_job_rejected' => (QjIcons.alert, c.rose, c.rose50),
   'ad_expired' || 'local_job_expired' => (QjIcons.clock, c.marigold, c.marigold50),
   'new_applicant' => (QjIcons.users, c.cobalt, c.cobalt50),
-  'application_update' => (QjIcons.brief, c.cobalt, c.cobalt50),
+  'application_update' || 'job_alert' => (QjIcons.brief, c.cobalt, c.cobalt50),
+  'search_alert' => (QjIcons.search, c.cobalt, c.cobalt50),
   'chat_offer' => (QjIcons.rupee, c.cobalt, c.cobalt50),
   'coins_invite' => (QjIcons.coin, c.marigold, c.marigold50),
+  'campaign' => (QjIcons.megaphone, c.cobalt, c.cobalt50),
+  'profile_reminder' => (QjIcons.user, c.marigold, c.marigold50),
   _ => (QjIcons.bell, c.cobalt, c.cobalt50),
 };
 
@@ -141,12 +144,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         title: Text(l.notifTitle),
         actions: [
           if (signedIn && unread > 0)
-            TextButton.icon(
+            // icon only: with a label the title was cut to "Notif…" on a phone in Hinglish
+            IconButton(
+              tooltip: l.notifMarkAllRead,
               onPressed: _busy ? null : _markAll,
               icon: _busy
-                  ? const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const QjIcon(QjIcons.check2, size: 16),
-              label: Text(l.notifMarkAllRead),
+                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const QjIcon(QjIcons.check2, size: 20),
             ),
           if (signedIn)
             IconButton(tooltip: l.notifSettings, onPressed: () => context.push('/account/notifications'), icon: const QjIcon(QjIcons.cog, size: 20)),

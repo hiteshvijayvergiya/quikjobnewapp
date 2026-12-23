@@ -10,6 +10,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../games/games_repository.dart';
 import 'tools_repository.dart';
 
 /// A #rrggbb colour from the API, or null when it is not one.
@@ -86,6 +87,7 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
     final q = _query;
     final front = q.term == null && q.category == null;
     final popular = front ? ref.watch(popularToolsProvider).value ?? const [] : const <ToolCard>[];
+    final gamesPay = front && ref.watch(gameCoinRulesProvider).value?['game_play'] != null;
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,6 +140,11 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
             ),
           ),
         ],
+        if (front)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: _GamesBreakCard(earn: gamesPay),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
           child: Text(switch ((q.term, _total)) {
@@ -173,6 +180,49 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
           icon: QjIcons.tools,
           title: context.l10n.toolsEmptyTitle,
           message: q.term != null ? context.l10n.toolsEmptySearch(q.term!) : context.l10n.toolsEmptyBody,
+        ),
+      ),
+    );
+  }
+}
+
+/// A gentle nudge to the games. Tools pay no coins; only the games do, and only when that rule is on.
+class _GamesBreakCard extends StatelessWidget {
+  const _GamesBreakCard({required this.earn});
+  final bool earn;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push('/games'),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(color: c.cobalt50, borderRadius: BorderRadius.circular(12)),
+                child: Center(child: QjIcon(QjIcons.game, size: 20, color: c.cobalt)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(earn ? context.l10n.toolsBreakTitleEarn : context.l10n.toolsBreakTitle, style: context.text.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(context.l10n.toolsBreakBody, style: context.text.bodySmall),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              QjIcon(QjIcons.arrowR, size: 18, color: c.cobalt),
+            ],
+          ),
         ),
       ),
     );

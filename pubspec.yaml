@@ -39,6 +39,7 @@ flutter:
     - assets/images/
     - assets/images/categories/
     - assets/images/photos/
+    - assets/images/intro/
   fonts:
     - family: Onest
       fonts:

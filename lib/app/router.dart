@@ -8,6 +8,7 @@ import '../features/account/account_screen.dart';
 import '../features/account/contact_screen.dart';
 import '../features/account/delete_account_screen.dart';
 import '../features/account/password_screen.dart';
+import '../features/account/two_step_screen.dart';
 import '../features/account/preferences_screen.dart';
 import '../features/account/profile_screen.dart';
 import '../features/account/rewards_screen.dart';
@@ -45,6 +46,8 @@ import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/games/game_screen.dart';
 import '../features/games/games_screen.dart';
+import '../features/saved/alerts_repository.dart';
+import '../features/saved/alerts_screen.dart';
 import '../features/saved/saved_screen.dart';
 import '../features/tools/tool_screen.dart';
 import '../features/tools/tools_screen.dart';
@@ -191,11 +194,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ('profile', (_) => const ProfileScreen()),
                     ('contact', (s) => ContactScreen(next: s.uri.queryParameters['next'])),
                     ('password', (_) => const PasswordScreen()),
+                    ('two-step', (_) => const TwoStepScreen()),
                     ('sessions', (_) => const SessionsScreen()),
                     ('notifications', (_) => const NotificationSettingsScreen()),
                     ('privacy', (_) => const PrivacySettingsScreen()),
                     ('delete', (_) => const DeleteAccountScreen()),
-                    ('rewards', (s) => RewardsScreen(tab: s.uri.queryParameters['tab'])),
+                    ('rewards', (s) => RewardsScreen(tab: s.uri.queryParameters['tab'], boostAd: int.tryParse(s.uri.queryParameters['boost'] ?? ''))),
                   ])
                     GoRoute(path: path, parentNavigatorKey: _rootKey, builder: (_, s) => screen(s)),
                 ],
@@ -264,6 +268,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/employee/saved-jobs',
         builder: (_, _) => const SavedScreen(tab: SavedTab.jobs),
       ),
+      // job alerts and saved ad searches, on the web's paths (the alert notifications link here)
+      for (final kind in AlertKind.values) ...[
+        GoRoute(
+          path: kind.path,
+          builder: (_, _) => AlertsScreen(kind: kind),
+        ),
+        GoRoute(
+          path: '${kind.path}/:id',
+          builder: (_, s) => AlertMatchesScreen(kind: kind, id: int.tryParse(s.pathParameters['id']!) ?? 0, name: s.extra as String?),
+        ),
+      ],
       GoRoute(
         path: '/blog',
         builder: (_, s) => BlogListScreen(initialQuery: s.uri.queryParameters['q'], tag: s.uri.queryParameters['tag']),

@@ -47,7 +47,7 @@ class QjLogoMark extends StatelessWidget {
 
   final double size;
 
-  /// Blue app-icon square with a white mark.
+  /// Sky app-icon square: navy Q, white j (same art as the launcher icon and the web tile).
   final bool tile;
 
   /// On a sky surface the sky j would vanish, so it is drawn white (as the web does with --logo-j).
@@ -64,12 +64,12 @@ class QjLogoMark extends StatelessWidget {
 
   static const _tile =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -16 124 124">'
-      '<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E4BFF"/>'
-      '<stop offset="1" stop-color="#0A2BC0"/></linearGradient></defs>'
+      '<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/>'
+      '<stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs>'
       '<rect x="-11" y="-16" width="124" height="124" rx="27" fill="url(#t)"/>'
-      '<g fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="round">'
-      '<path d="M45 70.4 A24 24 0 1 1 62.6 55.2"/>'
-      '<path d="$_swoosh" stroke="#1238D6" stroke-width="17"/><path d="$_swoosh"/></g>'
+      '<g fill="none" stroke-width="11.5" stroke-linecap="round">'
+      '<path stroke="#0B1530" d="M45 70.4 A24 24 0 1 1 62.6 55.2"/>'
+      '<path d="$_swoosh" stroke="#22AEEF" stroke-width="17"/><path stroke="#fff" d="$_swoosh"/></g>'
       '<circle cx="84" cy="24" r="7.5" fill="#FFB020"/></svg>';
 
   @override

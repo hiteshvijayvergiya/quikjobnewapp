@@ -38,6 +38,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     final daily = _query.category == null ? ref.watch(dailyGameProvider).value : null;
     final signedIn = ref.watch(sessionProvider).value != null;
     final best = ref.watch(myGamesProvider).value?.best ?? const {};
+    final rules = ref.watch(gameCoinRulesProvider).value ?? const {};
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,6 +48,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
           child: Text(context.l10n.gamesIntro, style: context.text.bodyMedium),
         ),
         Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: signedIn ? const _MyStats() : const _GuestBanner()),
+        if (rules.keys.any((t) => t.startsWith('game_'))) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: EarnCoinsCard(rules)),
         if (daily != null) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: _DailyCard(daily)),
         CategoryChips(
           categories: categories,
@@ -73,7 +75,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
         queryKey: _query,
         header: header,
         load: (page) => repo.list(_query, page: page, size: pageSize),
-        itemBuilder: (context, game) => GameTile(game, best: best[game.slug]),
+        itemBuilder: (context, game) => GameTile(game, best: best[game.slug], coins: rules['game_play']?.coins),
         empty: EmptyState(icon: QjIcons.game, title: context.l10n.gamesEmptyTitle, message: context.l10n.gamesEmptyBody),
       ),
     );
@@ -155,6 +157,64 @@ class _GuestBanner extends StatelessWidget {
   );
 }
 
+/// What games pay (GET /v1/games/coin-rules) and where coins go. Coins only unlock in-app extras, never money.
+class EarnCoinsCard extends StatelessWidget {
+  const EarnCoinsCard(this.rules, {super.key});
+
+  /// By CoinEarnType; only the rules that are on.
+  final Map<String, CoinRule> rules;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    final l = context.l10n;
+    final play = rules['game_play'], win = rules['game_win'];
+    Widget line(String text) => Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: QjIcon(QjIcons.check, size: 14, color: c.cobalt),
+          ),
+          const SizedBox(width: 8),
+          Expanded(child: Text(text, style: context.text.bodyMedium)),
+        ],
+      ),
+    );
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                QjIcon(QjIcons.coin, size: 20, color: c.cobalt),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l.gamesEarnTitle, style: context.text.titleMedium)),
+              ],
+            ),
+            if (play != null) line(l.gamesEarnPlay(Fmt.grouped(play.coins), Fmt.grouped(play.dailyCap))),
+            if (win != null) line(l.gamesEarnWin(Fmt.grouped(win.coins))),
+            if (rules.containsKey('game_badge')) line(l.gamesEarnBadge),
+            Padding(
+              padding: const EdgeInsets.only(top: 8, right: 8),
+              child: Text(l.gamesEarnSpend, style: context.text.bodySmall?.copyWith(color: c.ink3)),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(onPressed: () => context.push('/account/rewards?tab=shop'), child: Text(l.gamesEarnShop)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Today's challenge: opens the web's daily game (`/games/<slug>?daily=<date>`, the web's dailyPath).
 class _DailyCard extends ConsumerWidget {
   const _DailyCard(this.daily);
@@ -197,11 +257,14 @@ class _DailyCard extends ConsumerWidget {
 }
 
 class GameTile extends ConsumerWidget {
-  const GameTile(this.game, {super.key, this.best});
+  const GameTile(this.game, {super.key, this.best, this.coins});
   final GameCard game;
 
   /// My best score in it, when signed in and played.
   final int? best;
+
+  /// Coins a finished game pays (the game_play rule), when that rule is on.
+  final int? coins;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -242,9 +305,17 @@ class GameTile extends ConsumerWidget {
                   ],
                 ),
               ),
-              if (best != null) ...[
+              if (best != null || coins != null) ...[
                 const SizedBox(width: 8),
-                Tag(context.l10n.gamesBest(Fmt.grouped(best!)), icon: QjIcons.trophy, tone: TagTone.good),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if (coins != null) Tag(context.l10n.gamesCoinChip(Fmt.grouped(coins!)), icon: QjIcons.coin, tone: TagTone.brand),
+                    if (best != null && coins != null) const SizedBox(height: 6),
+                    if (best != null) Tag(context.l10n.gamesBest(Fmt.grouped(best!)), icon: QjIcons.trophy, tone: TagTone.good),
+                  ],
+                ),
               ],
             ],
           ),

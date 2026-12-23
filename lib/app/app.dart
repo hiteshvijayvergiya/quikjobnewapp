@@ -59,8 +59,8 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
       theme: _light,
       darkTheme: _dark,
       themeMode: ref.watch(themeModeProvider),
-      // null follows the phone; a phone language the app does not have falls back to English
-      locale: ref.watch(localeProvider),
+      // the person's pick, else by country: Hinglish in India, English elsewhere
+      locale: ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       routerConfig: ref.watch(routerProvider),

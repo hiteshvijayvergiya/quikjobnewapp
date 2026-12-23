@@ -97,7 +97,26 @@ void main() {
       final c = await testContainer(fakeApi({'/v1/geo/cities': (_) => ok([])}));
       await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const QuikJobApp()));
       await tester.pumpAndSettle();
-      expect(find.text('Jobs, homes and deals — all near you'), findsOneWidget);
+      expect(find.text('Jobs near you, today'), findsOneWidget);
+
+      // three Next taps walk the slides; the last one says Get started and opens the city step
+      for (final title in ['Daily work, close to home', 'Buy and sell nearby', 'Safe, and fun too']) {
+        await tester.tap(find.text('Next'));
+        await tester.pumpAndSettle();
+        expect(find.text(title), findsOneWidget);
+      }
+      expect(find.text('Next'), findsNothing);
+      await tester.tap(find.text('Get started'));
+      await tester.pumpAndSettle();
+      expect(find.text('Where are you?'), findsOneWidget);
+
+      // Back returns to the last slide; Skip on a slide also jumps to the city step
+      await tester.tap(find.text('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Safe, and fun too'), findsOneWidget);
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
+      expect(find.text('Where are you?'), findsOneWidget);
     });
 
     testWidgets('signed in and onboarded: home greets by name and lists jobs', (tester) async {

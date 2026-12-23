@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
@@ -5,6 +8,7 @@ import '../../core/api/api_client.dart';
 import '../../core/format.dart';
 import '../../core/json.dart';
 import '../../l10n/l10n.dart';
+import '../ads/my_ads_repository.dart';
 
 /// One way to earn that is on, with how often it paid today (CoinRuleToday in shared/src/schemas/coins.ts).
 class CoinRule {
@@ -78,7 +82,7 @@ class CoinEntry {
 
   final int id, amount;
 
-  /// CoinEntryKind (earn, adjust, expire) and CoinEarnType.
+  /// CoinEntryKind (earn, adjust, expire, spend) and CoinEarnType.
   final String kind;
   final String? type, note;
   final DateTime? createdAt;
@@ -134,6 +138,54 @@ class InviteSummary {
   final List<MyInvite> invites;
 }
 
+/// A pack in the coin shop (CoinPack): [price] coins unlock [perk] (CoinPerk: listing_boost or ad_free) for [days].
+class CoinPack {
+  const CoinPack({required this.id, required this.perk, required this.name, required this.description, required this.days, required this.price});
+
+  factory CoinPack.fromJson(Json j) => CoinPack(
+    id: j.integer('id'),
+    perk: j.str('perk'),
+    name: j.str('name'),
+    description: j.str('description'),
+    days: j.integer('days'),
+    price: j.integer('price'),
+  );
+
+  final int id, days, price;
+  final String perk, name, description;
+
+  bool get boost => perk == 'listing_boost';
+}
+
+/// One of the person's ads that is boosted, and until when.
+class PerkBoost {
+  const PerkBoost({required this.listingId, required this.title, required this.until});
+  final int listingId;
+  final String title;
+  final DateTime until;
+}
+
+/// GET /v1/me/perks (MyPerks): what coins have unlocked and until when.
+class MyPerks {
+  const MyPerks({this.adFreeUntil, this.boosts = const []});
+
+  factory MyPerks.fromJson(Json j) => MyPerks(
+    adFreeUntil: j.time('adFreeUntil'),
+    boosts: [for (final b in j.objs('boosts')) PerkBoost(listingId: b.integer('listingId'), title: b.str('title'), until: b.time('until')!)],
+  );
+
+  final DateTime? adFreeUntil;
+  final List<PerkBoost> boosts;
+
+  DateTime? boostUntil(int listingId) => boosts.where((b) => b.listingId == listingId).firstOrNull?.until;
+}
+
+/// A fresh key for one purchase attempt: sending the same attempt again with it spends once.
+String newBuyKey([Random? random]) {
+  final r = random ?? Random.secure();
+  return base64Url.encode([for (var i = 0; i < 16; i++) r.nextInt(256)]).replaceAll('=', '');
+}
+
 /// Coins and rewards (api routes/coins.ts). The server decides every coin; the app only asks and shows.
 class RewardsRepository {
   RewardsRepository(this._api);
@@ -150,11 +202,33 @@ class RewardsRepository {
   Future<CheckinResult> checkin() async => CheckinResult.fromJson((await _api.post('/v1/me/coins/checkin')).map);
 
   Future<InviteSummary> invite() async => InviteSummary.fromJson((await _api.get('/v1/me/invite')).map);
+
+  /// The packs that are on, in the order staff set.
+  Future<List<CoinPack>> packs() async => [for (final p in (await _api.get('/v1/me/coins/packs')).list) CoinPack.fromJson(p as Json)];
+
+  Future<MyPerks> perks() async => MyPerks.fromJson((await _api.get('/v1/me/perks')).map);
+
+  /// Spends the pack's price; a boost names one of the person's own live ads. Returns the new balance and perks.
+  Future<(int, MyPerks)> buy(int packId, {required String key, int? listingId}) async {
+    final j = (await _api.post('/v1/me/coins/packs/$packId/buy', {'key': key, 'listingId': ?listingId})).map;
+    return (j.integer('balance'), MyPerks.fromJson(j.obj('perks')!));
+  }
 }
 
 final rewardsRepositoryProvider = Provider<RewardsRepository>((ref) => RewardsRepository(ref.watch(apiProvider)));
 
 final walletProvider = FutureProvider.autoDispose<CoinWallet>((ref) => ref.watch(rewardsRepositoryProvider).wallet());
+
+final coinPacksProvider = FutureProvider.autoDispose<List<CoinPack>>((ref) => ref.watch(rewardsRepositoryProvider).packs());
+
+final perksProvider = FutureProvider.autoDispose<MyPerks>((ref) => ref.watch(rewardsRepositoryProvider).perks());
+
+/// The person's live ads, the only ones a boost can go on.
+// shortcut: first page only (listingsPageSize ads); add paging to the picker if sellers keep more live ads than that.
+final liveAdsProvider = FutureProvider.autoDispose<List<SellerAd>>((ref) async {
+  final size = ref.watch(settingsProvider).listingsPageSize;
+  return (await ref.watch(myAdsRepositoryProvider).list(status: 'active', page: 1, size: size)).rows;
+});
 
 final inviteProvider = FutureProvider.autoDispose<InviteSummary>((ref) => ref.watch(rewardsRepositoryProvider).invite());
 

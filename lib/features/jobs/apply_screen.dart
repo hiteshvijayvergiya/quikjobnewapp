@@ -13,6 +13,7 @@ import '../../core/validation/validators.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../media/media_repository.dart';
+import 'job_detail_screen.dart' show NeverPayNote;
 import 'jobs_repository.dart';
 
 /// Apply to a job (web `/jobs/<slug>/apply`): screening answers, a cover note and a resume upload.
@@ -199,6 +200,8 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
               errorText: _error?.fieldError('coverNote'),
             ),
           ),
+          const SizedBox(height: 8),
+          const NeverPayNote(),
           const SizedBox(height: 16),
           BusyButton(label: context.l10n.jobsSendApplication, busyLabel: context.l10n.jobsSending, busy: _busy || _uploading, onPressed: _submit),
         ],

@@ -8,6 +8,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../account/profile_nudge.dart';
 import '../ads/ad_card.dart';
 import '../ads/ads_repository.dart';
 import '../auth/session.dart';
@@ -65,7 +66,7 @@ class HomeScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 24),
                 children: [
                   _Hero(greeting: me == null ? null : _greeting(l, me.name.split(' ').first), city: city?.name),
-                  if (me == null) const _GuestCard(),
+                  if (me == null) const _GuestCard() else const ProfileNudgeCard(),
                   SectionHeader(l.homeExplore),
                   _Categories(options: enums.options(Enums.vertical)),
                   SectionHeader(
@@ -81,7 +82,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   SectionHeader(l.homeLocalWork, actionLabel: l.homeAllLocalWork, onAction: () => context.push('/local-jobs')),
                   _Slider(
-                    height: 168,
+                    height: 184,
                     value: ref.watch(homeLocalProvider(city?.slug)),
                     onRetry: () => ref.invalidate(homeLocalProvider(city?.slug)),
                     builder: (job) => LocalJobCardTile(job, width: 290),

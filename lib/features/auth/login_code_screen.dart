@@ -15,6 +15,7 @@ import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
 import 'login_screen.dart';
 import 'session.dart';
+import 'two_factor_step.dart';
 
 /// Sign in without a password (web: the login page's "Log in with OTP instead"): enter an email or mobile number,
 /// then the code sent to it. POST /v1/auth/login/otp/request, then /v1/auth/login/otp/verify.
@@ -40,6 +41,9 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
   var _wait = 0;
   var _busy = false;
   ApiException? _error;
+
+  /// Set when the account has an authenticator app: the second step is showing.
+  String? _challenge;
 
   @override
   void dispose() {
@@ -81,10 +85,10 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     if (!_codeForm.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
-      final restored = await ref.read(sessionProvider.notifier).loginWithCode(contact: _sentTo!, code: _code.text);
+      final step = await ref.read(sessionProvider.notifier).loginWithCode(contact: _sentTo!, code: _code.text);
       if (!mounted) return;
-      if (restored) showMessage(context, context.l10n.authRestored);
-      context.go(safeNext(widget.from));
+      if (step.challenge != null) return setState(() => _challenge = step.challenge);
+      _signedIn(step.restored);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
@@ -98,11 +102,20 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     _sentTo = null;
     _wait = 0;
     _error = null;
+    _challenge = null;
     _code.clear();
   });
 
+  void _signedIn(bool restored) {
+    if (restored) showMessage(context, context.l10n.authRestored);
+    context.go(safeNext(widget.from));
+  }
+
   @override
-  Widget build(BuildContext context) => _sentTo == null ? _contactStep() : _codeStep();
+  Widget build(BuildContext context) {
+    if (_challenge != null) return TwoFactorStep(challenge: _challenge!, onDone: _signedIn, onRestart: _change);
+    return _sentTo == null ? _contactStep() : _codeStep();
+  }
 
   Widget _contactStep() {
     final settings = ref.watch(settingsProvider);

@@ -52,6 +52,7 @@ abstract final class Enums {
   static const questionType = 'QuestionType';
   static const jobSort = 'JobSort';
   static const listingSort = 'ListingSort';
+  static const alertFrequency = 'AlertFrequency';
   static const listingPriceType = 'ListingPriceType';
   static const listingPricePer = 'ListingPricePer';
   static const listingSellerKind = 'ListingSellerKind';

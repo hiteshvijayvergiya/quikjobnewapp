@@ -8,7 +8,9 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:quikjob/app/providers.dart';
 import 'package:quikjob/app/router.dart';
+import 'package:quikjob/core/ui/qj_icon.dart';
 import 'package:quikjob/core/ui/theme.dart';
+import 'package:quikjob/core/ui/widgets.dart';
 import 'package:quikjob/features/auth/session.dart';
 import 'package:quikjob/features/games/game_screen.dart';
 import 'package:quikjob/features/games/games_screen.dart';
@@ -75,9 +77,16 @@ Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
       initialLocation: start,
       routes: [
         GoRoute(path: '/tools', builder: (_, _) => const ToolsScreen()),
+        GoRoute(path: '/account/rewards', builder: (_, s) => Text('rewards tab=${s.uri.queryParameters['tab']}')),
         GoRoute(path: '/games', builder: (_, _) => const GamesScreen()),
-        GoRoute(path: '/games/:slug', builder: (_, s) => GameScreen(slug: s.pathParameters['slug']!)),
-        GoRoute(path: '/:toolSlug', builder: (_, s) => ToolScreen(slug: s.pathParameters['toolSlug']!)),
+        GoRoute(
+          path: '/games/:slug',
+          builder: (_, s) => GameScreen(slug: s.pathParameters['slug']!),
+        ),
+        GoRoute(
+          path: '/:toolSlug',
+          builder: (_, s) => ToolScreen(slug: s.pathParameters['toolSlug']!),
+        ),
       ],
     ),
   ),
@@ -87,7 +96,10 @@ void main() {
   test('site page URLs: the setting as the base, each segment encoded, only http(s)', () {
     expect(sitePageUri('https://site.test/', ['emi-calculator']).toString(), 'https://site.test/emi-calculator');
     expect(sitePageUri('https://site.test/base', ['a b/c?d#e']).toString(), 'https://site.test/base/a%20b%2Fc%3Fd%23e');
-    expect(sitePageUri('https://site.test', ['games', 'quiz'], query: {'daily': '2026-12-19'}).toString(), 'https://site.test/games/quiz?daily=2026-12-19');
+    expect(
+      sitePageUri('https://site.test', ['games', 'quiz'], query: {'daily': '2026-12-19'}).toString(),
+      'https://site.test/games/quiz?daily=2026-12-19',
+    );
     expect(sitePageUri('javascript:alert(1)', ['x']), isNull);
     expect(sitePageUri('not a url', ['x']), isNull);
   });
@@ -104,7 +116,12 @@ void main() {
         ]),
         '/v1/tools': (req) {
           final p = req.url.queryParameters;
-          if (p['sort'] == 'popular') return ok([_tool(slug: 'gst-calculator', name: 'GST Calculator')], meta: {'page': 1, 'size': 8, 'total': 1});
+          if (p['sort'] == 'popular') {
+            return ok(
+              [_tool(slug: 'gst-calculator', name: 'GST Calculator')],
+              meta: {'page': 1, 'size': 8, 'total': 1},
+            );
+          }
           seen.add(p);
           final rows = p['q'] == 'zzz' ? <Object>[] : [_tool()];
           return ok(rows, meta: {'page': 1, 'size': 48, 'total': rows.length});
@@ -180,7 +197,11 @@ void main() {
   group('signed in, a site page opens through the one-time sign-in hand-off', () {
     final me = {'id': 3, 'accountType': 'local', 'status': 'active', 'name': 'Ravi', 'emailVerified': true, 'phoneVerified': false};
 
-    Future<(List<Map<Object?, Object?>>, List<Object?>)> openTool(WidgetTester tester, {String? token, http.Response Function(http.Request)? handoff}) async {
+    Future<(List<Map<Object?, Object?>>, List<Object?>)> openTool(
+      WidgetTester tester, {
+      String? token,
+      http.Response Function(http.Request)? handoff,
+    }) async {
       final launched = _mockLauncher(tester);
       final asked = <Object?>[];
       final c = await testContainer(
@@ -238,13 +259,17 @@ void main() {
     final seen = <Map<String, String>>[];
     final c = await testContainer(
       fakeApi({
-        '/v1/auth/me': (_) => ok({'id': 3, 'accountType': 'local', 'status': 'active', 'name': 'Ravi', 'emailVerified': true, 'phoneVerified': false}),
+        '/v1/auth/me': (_) =>
+            ok({'id': 3, 'accountType': 'local', 'status': 'active', 'name': 'Ravi', 'emailVerified': true, 'phoneVerified': false}),
         '/v1/games/categories': (_) => ok([
           {'id': 1, 'slug': 'word', 'name': 'Word games', 'icon': null, 'description': null, 'sort': 0, 'active': true, 'gameCount': 2},
         ]),
         '/v1/games': (req) {
           seen.add(req.url.queryParameters);
-          return ok([_game(), _game(slug: 'memory-match', name: 'Memory Match')], meta: {'page': 1, 'size': 48, 'total': 2});
+          return ok(
+            [_game(), _game(slug: 'memory-match', name: 'Memory Match')],
+            meta: {'page': 1, 'size': 48, 'total': 2},
+          );
         },
         '/v1/games/daily': (_) => ok({'date': '2026-12-19', 'seed': 'abc', 'game': _game(slug: 'daily-quiz', name: 'Daily Quiz')}),
         '/v1/me/coins': (_) => ok({
@@ -325,7 +350,12 @@ void main() {
       prefs: {'onboarding.done': true},
     );
     final router = c.read(routerProvider);
-    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp.router(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), routerConfig: router)));
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp.router(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), routerConfig: router),
+      ),
+    );
 
     for (final (path, screen) in [('/tools', ToolsScreen), ('/games', GamesScreen), ('/blog', null), ('/about-us', ToolScreen)]) {
       router.go(path);
@@ -335,5 +365,75 @@ void main() {
     }
     expect(find.text('Page not found'), findsOneWidget);
     expect(asked, ['/v1/tools/about-us']);
+  });
+
+  group('play and earn coins', () {
+    final rules = [
+      {'type': 'daily_checkin', 'coins': 5, 'dailyCap': 1},
+      {'type': 'game_play', 'coins': 2, 'dailyCap': 10},
+      {'type': 'game_win', 'coins': 10, 'dailyCap': 3},
+      {'type': 'game_badge', 'coins': 25, 'dailyCap': 5},
+    ];
+
+    Future<ProviderContainer> games(http.Response Function(http.Request) coinRules) => testContainer(
+      fakeApi({
+        '/v1/games/coin-rules': coinRules,
+        '/v1/games/categories': (_) => ok(<Object>[]),
+        '/v1/games': (_) => ok([_game()], meta: {'page': 1, 'size': 48, 'total': 1}),
+        '/v1/games/daily': (_) => apiError(404, 'not_found', 'No daily game today.'),
+        '/v1/tools/categories': (_) => ok(<Object>[]),
+        '/v1/tools': (_) => ok([_tool()], meta: {'page': 1, 'size': 48, 'total': 1}),
+      }),
+    );
+
+    testWidgets('games: the earn card and a coin chip on each game; the button opens the coin shop', (tester) async {
+      final c = await games((_) => ok(rules));
+      await tester.pumpWidget(_app(c, '/games'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Play and earn coins'), findsOneWidget);
+      expect(find.text('+2 coins for each game you finish (up to 10 games a day)'), findsOneWidget);
+      expect(find.text('+10 coins for a new level or the daily challenge'), findsOneWidget);
+      expect(find.text('Extra coins when you win a badge'), findsOneWidget);
+      expect(find.widgetWithText(Tag, '+2 coins'), findsOneWidget);
+
+      await tester.tap(find.text('What coins unlock'));
+      await tester.pumpAndSettle();
+      expect(find.text('rewards tab=shop'), findsOneWidget);
+    });
+
+    testWidgets('games: nothing about coins when the rules call fails or no game rule is on', (tester) async {
+      for (final answer in [
+        (_) => apiError(500, 'internal', 'Down.'),
+        (_) => ok([rules.first]),
+      ]) {
+        final c = await games(answer);
+        await tester.pumpWidget(_app(c, '/games'));
+        await tester.pumpAndSettle();
+        expect(find.text('Word Quiz'), findsOneWidget);
+        expect(find.text('Play and earn coins'), findsNothing);
+        expect(find.byWidgetPredicate((w) => w is Tag && w.icon == QjIcons.coin), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+        c.dispose();
+      }
+    });
+
+    testWidgets('tools: the take-a-break card opens the games and only promises coins when games pay', (tester) async {
+      var c = await games((_) => ok(rules));
+      await tester.pumpWidget(_app(c, '/tools'));
+      await tester.pumpAndSettle();
+      expect(find.text('Take a break: play a game and earn coins'), findsOneWidget);
+      await tester.tap(find.text('Take a break: play a game and earn coins'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GamesScreen), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      c.dispose();
+      c = await games((_) => apiError(500, 'internal', 'Down.'));
+      await tester.pumpWidget(_app(c, '/tools'));
+      await tester.pumpAndSettle();
+      expect(find.text('Take a break: play a game'), findsOneWidget);
+      expect(find.textContaining('earn coins'), findsNothing);
+    });
   });
 }

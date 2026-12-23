@@ -11,6 +11,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import 'profile_nudge.dart';
 
 /// The Account tab (prototype #/account): who is signed in, the menu, appearance and sign out.
 class AccountScreen extends ConsumerWidget {
@@ -82,6 +83,8 @@ class AccountScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
+            const ProfileStepsCard(),
+            const SizedBox(height: 12),
             Card(
               child: Column(
                 children: [
@@ -109,8 +112,10 @@ class AccountScreen extends ConsumerWidget {
               children: [
                 if (me?.isSeeker ?? false) _MenuTile(QjIcons.file, l.accountMyApplications, '/employee/applications'),
                 if (me?.isSeeker ?? false) _MenuTile(QjIcons.bookmark, l.accountSavedJobs, '/employee/saved-jobs'),
+                if (me?.isSeeker ?? false) _MenuTile(QjIcons.bell, l.alertsJobTitle, '/employee/alerts'),
                 if (me != null) ...[
                   _MenuTile(QjIcons.heart, l.accountSavedAds, '/saved/ads'),
+                  _MenuTile(QjIcons.search, l.alertsAdTitle, '/saved/searches'),
                   _MenuTile(QjIcons.tag, l.accountMyAds, '/my-ads'),
                   _MenuTile(QjIcons.hand, l.accountMyLocalJobs, '/local-jobs/my'),
                 ],
@@ -130,6 +135,7 @@ class AccountScreen extends ConsumerWidget {
                   _MenuTile(QjIcons.coin, l.accountRewards, '/account/rewards'),
                   _MenuTile(QjIcons.phone, l.accountContact, '/account/contact'),
                   _MenuTile(QjIcons.lock, l.accountPassword, '/account/password'),
+                  _MenuTile(QjIcons.shield, l.tfTitle, '/account/two-step'),
                   _MenuTile(QjIcons.monitor, l.accountSessions, '/account/sessions'),
                   _MenuTile(QjIcons.bell, l.accountNotifications, '/account/notifications'),
                   _MenuTile(QjIcons.eye, l.accountPrivacy, '/account/privacy'),
@@ -239,13 +245,19 @@ class _ThemePicker extends ConsumerWidget {
   }
 }
 
-/// English, Hindi or the phone's language (null). Language names stay in their own script so anyone can find theirs.
+/// Auto (by country, [autoLocale]), English, Hinglish or Hindi. Names stay in their own script so anyone can find theirs.
 class LanguagePicker extends ConsumerWidget {
   const LanguagePicker({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final locale = ref.watch(localeProvider);
+    final picked = ref.watch(localeProvider);
+    final options = <(Locale?, String)>[
+      (null, context.l10n.accountLanguageSystem),
+      (const Locale('en'), 'English'),
+      (hinglish, 'Hinglish'),
+      (const Locale('hi'), 'हिन्दी'),
+    ];
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -254,18 +266,20 @@ class LanguagePicker extends ConsumerWidget {
           children: [
             Text(context.l10n.accountLanguage, style: context.text.titleSmall),
             const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(value: '', label: Text(context.l10n.accountLanguageSystem)),
-                  const ButtonSegment(value: 'en', label: Text('English')),
-                  const ButtonSegment(value: 'hi', label: Text('हिन्दी')),
-                ],
-                selected: {locale?.languageCode ?? ''},
-                onSelectionChanged: (s) => ref.read(localeProvider.notifier).set(s.first.isEmpty ? null : Locale(s.first)),
-              ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 8,
+              children: [
+                for (final (locale, label) in options)
+                  ChoiceChip(
+                    // compact, so all four fit one row on a 360 dp phone
+                    visualDensity: VisualDensity.compact,
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    label: Text(label),
+                    selected: picked == locale,
+                    onSelected: (_) => ref.read(localeProvider.notifier).set(locale),
+                  ),
+              ],
             ),
           ],
         ),

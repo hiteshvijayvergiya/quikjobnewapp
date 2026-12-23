@@ -287,7 +287,7 @@
   "accountThemeLight": "Light",
   "accountThemeDark": "Dark",
   "accountLanguage": "Language",
-  "accountLanguageSystem": "System default",
+  "accountLanguageSystem": "Auto",
   "accountUnreadTooltip": "Account, {count} unread notifications",
   "@accountUnreadTooltip": {
     "placeholders": {
@@ -1963,10 +1963,17 @@
     }
   },
   "onbSkip": "Skip",
-  "onbContinue": "Continue",
   "onbGoHome": "Go to my home",
-  "onbWelcomeTitle": "Jobs, homes and deals — all near you",
-  "onbWelcomeBody": "One free account to buy, sell, rent and get hired in your city.",
+  "onbNext": "Next",
+  "onbGetStarted": "Get started",
+  "onbJobsTitle": "Jobs near you, today",
+  "onbJobsBody": "Full-time and part-time jobs in your city. Apply in one tap and chat with the employer.",
+  "onbLocalTitle": "Daily work, close to home",
+  "onbLocalBody": "Cook, driver, electrician, helper: find local work or a worker in minutes.",
+  "onbSellTitle": "Buy and sell nearby",
+  "onbSellBody": "Sell what you no longer need and find good deals from people in your area.",
+  "onbSafeTitle": "Safe, and fun too",
+  "onbSafeBody": "Look for the verified badge, chat inside the app, and play games to earn coins for premium.",
   "onbWhereTitle": "Where are you?",
   "onbWhereBody": "We show ads and jobs near you first. You can change this any time.",
   "onbSearchCity": "Search your city",
@@ -3074,5 +3081,319 @@
   "homeTrust2Title": "Chat without sharing your number",
   "homeTrust2": "Talk inside QuikJob first; share your number only when you want.",
   "homeTrust3Title": "Always free to post",
-  "homeTrust3": "Jobs, daily work and ads, posted in a minute at no cost."
+  "homeTrust3": "Jobs, daily work and ads, posted in a minute at no cost.",
+  "tfTitle": "Two-step verification",
+  "tfAppBody": "Open your authenticator app and enter the 6-digit code it shows for this account.",
+  "tfBackupBody": "Enter one of the backup codes you saved when you turned this on. Each code works once.",
+  "tfAppLabel": "Code from the app",
+  "tfBackupLabel": "Backup code",
+  "tfUseBackup": "Lost your phone? Use a backup code",
+  "tfUseApp": "Use the authenticator app instead",
+  "tfExpiredTitle": "Sign in again",
+  "tfExpiredBody": "This sign-in took too long or had too many wrong codes. Enter your details again to get a new chance.",
+  "tfBackToLogin": "Back to log in",
+  "valSecondFactor": "Enter the 6-digit code from your authenticator app, or a backup code.",
+  "valTotp": "Enter the 6-digit code from the app.",
+  "tfPitch": "A code from your phone at every login, so your password alone is not enough to get in.",
+  "tfOnTitle": "Two-step verification is on",
+  "tfOffTitle": "Two-step verification is off",
+  "tfOffBody": "Turn it on with a free authenticator app. Even if someone learns your password, they can't log in without your phone.",
+  "tfUnavailable": "Two-step verification is not available right now. Please check again later.",
+  "tfTurnOn": "Turn on",
+  "tfTurnOff": "Turn off",
+  "tfTurnedOff": "Two-step verification is off.",
+  "tfAppRow": "Authenticator app",
+  "tfOnSince": "Turned on {when}. Every login asks for its code.",
+  "@tfOnSince": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "tfBackupRow": "Backup codes",
+  "tfCodesLeft": "{n} unused codes left.",
+  "@tfCodesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tfNoneLeft": "None left. Get new ones now.",
+  "tfNewCodes": "New backup codes",
+  "tfOffWarning": "Your account will be protected by your password or login code only.",
+  "tfSetupTitle": "Set up your authenticator app",
+  "tfStep1": "Install an authenticator app",
+  "tfStep1Body": "Google Authenticator, Microsoft Authenticator or Authy, free on Play Store and App Store.",
+  "tfStep2": "Add {site} to the app",
+  "@tfStep2": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "tfStep2Body": "Tap the button to open the app. If it doesn't open, copy the key and add it in the app by hand.",
+  "tfOpenApp": "Open in authenticator app",
+  "tfNoApp": "No authenticator app found. Install one from Play Store, then try again.",
+  "tfKeyLabel": "Key",
+  "tfCopyKey": "Copy key",
+  "tfKeyCopied": "Key copied",
+  "tfStep3": "Enter the 6-digit code the app shows",
+  "tfSaveTitle": "Save your backup codes",
+  "tfSaveBody": "If you lose your phone, each of these codes lets you log in once. Keep them somewhere safe, like a password manager or a printed copy. We will not show them again.",
+  "tfCopyAll": "Copy all",
+  "tfCodesCopied": "Backup codes copied",
+  "tfSaved": "I saved them",
+  "tfConfirmOffTitle": "Turn off two-step verification",
+  "tfConfirmOffBody": "To make sure it is you, enter a code from your authenticator app or a backup code.",
+  "tfConfirmNewTitle": "Get new backup codes",
+  "tfConfirmNewBody": "Your old backup codes will stop working. Enter a code from your authenticator app or one of your backup codes.",
+  "tfConfirmLabel": "App code or backup code",
+  "pnTitle": "Your profile is {percent}% done",
+  "@pnTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pnNext": "Next: {step}",
+  "@pnNext": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "pnNotNow": "Not now",
+  "pnFinish": "Finish your profile",
+  "pnPhone": "Verify your mobile number",
+  "pnPhoneHint": "Buyers and employers trust a verified number.",
+  "pnPhoto": "Add a profile photo",
+  "pnPhotoHint": "A face makes chats feel safer.",
+  "pnCity": "Choose your city",
+  "pnCityHint": "We show jobs and ads near you first.",
+  "pnHeadline": "Add a headline",
+  "pnHeadlineHint": "One line, like \"Driver, 5 years\".",
+  "pnAbout": "Write a few lines about you",
+  "pnAboutHint": "Your work, skills or what you sell.",
+  "pnEmail": "Verify your email",
+  "pnEmailHint": "For updates and to get back into your account.",
+  "pnPassword": "Set a password",
+  "pnPasswordHint": "Log in without waiting for a code.",
+  "accTabShop": "Spend",
+  "shopTitle": "Spend your coins",
+  "shopIntro": "Coins unlock extras in the app for a few days. They have no money value.",
+  "shopBalance": "You have {coins} coins",
+  "@shopBalance": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@shopDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "shopPrice": "{price} coins",
+  "@shopPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopUse": "Use {price} coins",
+  "@shopUse": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopShort": "{coins, plural, =1{1 more coin} other{{coins} more coins}}",
+  "@shopShort": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "shopEmpty": "Nothing in the shop right now",
+  "shopEmptyBody": "Check back soon.",
+  "shopOnNow": "On now",
+  "shopAdFreeUntil": "No ads until {date}",
+  "@shopAdFreeUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopBoostedUntil": "Boosted: {title} until {date}",
+  "@shopBoostedUntil": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopConfirmTitle": "Spend {price} coins?",
+  "@shopConfirmTitle": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopConfirmBody": "{name} for {days}.",
+  "@shopConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "shopConfirmAd": "Ad: {title}",
+  "@shopConfirmAd": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shopConfirmNote": "Spent coins don't come back.",
+  "shopSpend": "Spend coins",
+  "shopDoneBoost": "Your ad is boosted until {date}.",
+  "@shopDoneBoost": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDoneAdFree": "No ads until {date}.",
+  "@shopDoneAdFree": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopPickAd": "Pick the ad to boost",
+  "shopNoLiveAds": "No live ads",
+  "shopNoLiveAdsBody": "Only a live ad can be boosted. Post one first.",
+  "shopBoosting": "Boosting: {title}",
+  "@shopBoosting": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shopPickAnother": "Pick another",
+  "adsBoost": "Boost",
+  "adsBoostedUntil": "Boosted until {date}",
+  "@adsBoostedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adsFeatured": "Featured",
+  "accSpentAgo": "Spent in the shop · {ago}",
+  "@accSpentAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsJobTitle": "Job alerts",
+  "alertsAdTitle": "Saved searches",
+  "alertsCreate": "Create alert",
+  "alertsSaveSearch": "Save search",
+  "alertsCreateJobTitle": "Create job alert",
+  "alertsSaveSearchTitle": "Save this search",
+  "alertsJobHint": "We tell you when new jobs match these filters.",
+  "alertsAdHint": "We tell you when new ads match this search.",
+  "alertsNameLabel": "Name",
+  "alertsNameField": "a name",
+  "alertsHowOftenLabel": "How often",
+  "alertsJobCreated": "Job alert created",
+  "alertsSearchSaved": "Search saved",
+  "alertsAllJobs": "All jobs",
+  "alertsAllAds": "All ads",
+  "alertsForSeekers": "Job alerts are for job seekers",
+  "alertsForSeekersBody": "You are signed in with a business account. Log in with a job seeker account to get job alerts.",
+  "alertsJobEmpty": "No job alerts yet",
+  "alertsJobEmptyBody": "Search for jobs, then tap “Create alert”. We tell you when new jobs match.",
+  "alertsAdEmpty": "No saved searches",
+  "alertsAdEmptyBody": "Search for ads, then tap “Save search”. We tell you when something new matches.",
+  "alertsSearchAds": "Search ads",
+  "alertsLastSent": "Last alert {date}",
+  "@alertsLastSent": {"placeholders": {"date": {"type": "String"}}},
+  "alertsSavedOn": "Saved {date}",
+  "@alertsSavedOn": {"placeholders": {"date": {"type": "String"}}},
+  "alertsOnFor": "Alerts for {name}",
+  "@alertsOnFor": {"placeholders": {"name": {"type": "String"}}},
+  "alertsDelete": "Delete {name}",
+  "@alertsDelete": {"placeholders": {"name": {"type": "String"}}},
+  "alertsDeleteQ": "Delete “{name}”?",
+  "@alertsDeleteQ": {"placeholders": {"name": {"type": "String"}}},
+  "alertsDeleteBody": "You will stop getting alerts for it.",
+  "alertsDeleted": "Deleted",
+  "alertsJobMatches": "Matching jobs",
+  "alertsAdMatches": "Matching ads",
+  "alertsNoMatches": "Nothing matches right now",
+  "alertsNoMatchesBody": "We tell you when something new comes in.",
+  "jobsNeverPay": "Never pay to get a job. Real employers don't ask for fees, deposits or uniform charges.",
+  "gamesEarnTitle": "Play and earn coins",
+  "gamesEarnPlay": "+{coins} coins for each game you finish (up to {cap} games a day)",
+  "@gamesEarnPlay": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesEarnWin": "+{coins} coins for a new level or the daily challenge",
+  "@gamesEarnWin": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesEarnBadge": "Extra coins when you win a badge",
+  "gamesEarnSpend": "Coins are not money. Use them in the app for ad-free time and to boost your ads.",
+  "gamesEarnShop": "What coins unlock",
+  "gamesCoinChip": "+{coins} coins",
+  "@gamesCoinChip": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsBreakTitle": "Take a break: play a game",
+  "toolsBreakTitleEarn": "Take a break: play a game and earn coins",
+  "toolsBreakBody": "Quick word, memory and brain games."
 }

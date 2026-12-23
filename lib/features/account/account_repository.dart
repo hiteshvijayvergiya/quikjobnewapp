@@ -129,6 +129,27 @@ class Preferences {
 enum ContactKind { phone, email }
 
 /// The account screens' API (api routes/account.ts, all under /v1/me).
+/// Two-step verification state (TwoFactorStatus in shared). [available] false: set-ups are switched off for now.
+class TwoFactorStatus {
+  const TwoFactorStatus({required this.enabled, this.enabledAt, this.backupCodesLeft = 0, this.available = true, this.needsPassword = false});
+
+  factory TwoFactorStatus.fromJson(Json j) => TwoFactorStatus(
+    enabled: j.flag('enabled'),
+    enabledAt: j.time('enabledAt'),
+    backupCodesLeft: j.intOr('backupCodesLeft') ?? 0,
+    available: j.flag('available'),
+    needsPassword: j.flag('needsPassword'),
+  );
+
+  final bool enabled;
+  final DateTime? enabledAt;
+  final int backupCodesLeft;
+
+  /// Turning it on asks for the current password (accounts that have one).
+  final bool needsPassword;
+  final bool available;
+}
+
 class AccountRepository {
   AccountRepository(this._api);
   final ApiClient _api;
@@ -159,6 +180,26 @@ class AccountRepository {
 
   Future<int> revokeOtherSessions() async => (await _api.post('/v1/me/sessions/revoke-others')).map.intOr('sessionsEnded') ?? 0;
 
+  Future<TwoFactorStatus> twoFactor() async => TwoFactorStatus.fromJson((await _api.get('/v1/me/2fa')).map);
+
+  /// A new secret for the authenticator app: (key to type in, otpauth:// link that opens the app).
+  Future<({String secret, String url})> twoFactorSetup() async {
+    final j = (await _api.post('/v1/me/2fa/setup')).map;
+    return (secret: j.str('secret'), url: j.str('otpauthUrl'));
+  }
+
+  /// Turns it on with the app's first code; gives the backup codes, shown once.
+  Future<List<String>> twoFactorEnable(String code, {String? password}) async =>
+      (await _api.post('/v1/me/2fa/enable', {'code': code.trim(), 'password': ?password})).map.strs('backupCodes');
+
+  Future<void> twoFactorDisable(String code) async {
+    await _api.post('/v1/me/2fa/disable', {'code': code.trim()});
+  }
+
+  /// Replaces the backup codes; the old ones stop working.
+  Future<List<String>> twoFactorNewCodes(String code) async =>
+      (await _api.post('/v1/me/2fa/backup-codes', {'code': code.trim()})).map.strs('backupCodes');
+
   Future<Preferences> preferences() async => Preferences.fromJson((await _api.get('/v1/me/preferences')).map);
 
   /// A partial change ({notifications: {topic: channels}} or {privacy: {option: on}}); returns all choices.
@@ -176,5 +217,7 @@ final accountRepositoryProvider = Provider<AccountRepository>((ref) => AccountRe
 final profileProvider = FutureProvider.autoDispose<Profile>((ref) => ref.watch(accountRepositoryProvider).profile());
 
 final accountSessionsProvider = FutureProvider.autoDispose<List<AccountSession>>((ref) => ref.watch(accountRepositoryProvider).sessions());
+
+final twoFactorProvider = FutureProvider.autoDispose<TwoFactorStatus>((ref) => ref.watch(accountRepositoryProvider).twoFactor());
 
 final preferencesProvider = FutureProvider.autoDispose<Preferences>((ref) => ref.watch(accountRepositoryProvider).preferences());

@@ -4,6 +4,7 @@ import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_error.dart';
 import '../../core/json.dart';
+import '../account/rewards_repository.dart' show CoinRule;
 import '../auth/session.dart';
 import '../info/gov_notice.dart';
 import '../tools/tools_repository.dart' show CategoryRef;
@@ -119,6 +120,12 @@ class GamesRepository {
     }
   }
 
+  /// GET /v1/games/coin-rules: the ways to earn that are on, for everyone (no sign-in, so no usedToday).
+  Future<List<CoinRule>> coinRules() async => [
+    for (final j in (await _api.get('/v1/games/coin-rules')).list.cast<Json>())
+      CoinRule(type: j.str('type'), coins: j.integer('coins'), dailyCap: j.integer('dailyCap'), usedToday: 0),
+  ];
+
   Future<MyGames> mine() async => MyGames.fromJson((await _api.get('/v1/me/games')).map);
 
   /// [lang] 'hi' asks for the game's Hindi copy when it has one; other values are not sent (English).
@@ -131,6 +138,11 @@ final gamesRepositoryProvider = Provider<GamesRepository>((ref) => GamesReposito
 final gameCategoriesProvider = FutureProvider.autoDispose<List<CategoryRef>>((ref) => ref.watch(gamesRepositoryProvider).categories());
 
 final dailyGameProvider = FutureProvider.autoDispose<DailyGame?>((ref) => ref.watch(gamesRepositoryProvider).daily());
+
+/// Coin rules by CoinEarnType. Callers read `.value`, so a failed call shows nothing rather than an error.
+final gameCoinRulesProvider = FutureProvider.autoDispose<Map<String, CoinRule>>(
+  (ref) async => {for (final r in await ref.watch(gamesRepositoryProvider).coinRules()) r.type: r},
+);
 
 /// Null when signed out: a visitor's bests stay on the web page's device storage.
 final myGamesProvider = FutureProvider.autoDispose<MyGames?>((ref) async {

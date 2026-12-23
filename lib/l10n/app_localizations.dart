@@ -90,7 +90,7 @@ abstract class AppLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi'), Locale.fromSubtags(languageCode: 'hi', scriptCode: 'Latn')];
 
   /// No description provided for @commonBack.
   ///
@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountLanguageSystem.
   ///
   /// In en, this message translates to:
-  /// **'System default'**
+  /// **'Auto'**
   String get accountLanguageSystem;
 
   /// No description provided for @accountUnreadTooltip.
@@ -4316,29 +4316,71 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get onbSkip;
 
-  /// No description provided for @onbContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get onbContinue;
-
   /// No description provided for @onbGoHome.
   ///
   /// In en, this message translates to:
   /// **'Go to my home'**
   String get onbGoHome;
 
-  /// No description provided for @onbWelcomeTitle.
+  /// No description provided for @onbNext.
   ///
   /// In en, this message translates to:
-  /// **'Jobs, homes and deals — all near you'**
-  String get onbWelcomeTitle;
+  /// **'Next'**
+  String get onbNext;
 
-  /// No description provided for @onbWelcomeBody.
+  /// No description provided for @onbGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'One free account to buy, sell, rent and get hired in your city.'**
-  String get onbWelcomeBody;
+  /// **'Get started'**
+  String get onbGetStarted;
+
+  /// No description provided for @onbJobsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs near you, today'**
+  String get onbJobsTitle;
+
+  /// No description provided for @onbJobsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-time and part-time jobs in your city. Apply in one tap and chat with the employer.'**
+  String get onbJobsBody;
+
+  /// No description provided for @onbLocalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily work, close to home'**
+  String get onbLocalTitle;
+
+  /// No description provided for @onbLocalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook, driver, electrician, helper: find local work or a worker in minutes.'**
+  String get onbLocalBody;
+
+  /// No description provided for @onbSellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy and sell nearby'**
+  String get onbSellTitle;
+
+  /// No description provided for @onbSellBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell what you no longer need and find good deals from people in your area.'**
+  String get onbSellBody;
+
+  /// No description provided for @onbSafeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe, and fun too'**
+  String get onbSafeTitle;
+
+  /// No description provided for @onbSafeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for the verified badge, chat inside the app, and play games to earn coins for premium.'**
+  String get onbSafeBody;
 
   /// No description provided for @onbWhereTitle.
   ///
@@ -6787,6 +6829,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jobs, daily work and ads, posted in a minute at no cost.'**
   String get homeTrust3;
+
+  /// No description provided for @tfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification'**
+  String get tfTitle;
+
+  /// No description provided for @tfAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your authenticator app and enter the 6-digit code it shows for this account.'**
+  String get tfAppBody;
+
+  /// No description provided for @tfBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one of the backup codes you saved when you turned this on. Each code works once.'**
+  String get tfBackupBody;
+
+  /// No description provided for @tfAppLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from the app'**
+  String get tfAppLabel;
+
+  /// No description provided for @tfBackupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup code'**
+  String get tfBackupLabel;
+
+  /// No description provided for @tfUseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost your phone? Use a backup code'**
+  String get tfUseBackup;
+
+  /// No description provided for @tfUseApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the authenticator app instead'**
+  String get tfUseApp;
+
+  /// No description provided for @tfExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get tfExpiredTitle;
+
+  /// No description provided for @tfExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This sign-in took too long or had too many wrong codes. Enter your details again to get a new chance.'**
+  String get tfExpiredBody;
+
+  /// No description provided for @tfBackToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get tfBackToLogin;
+
+  /// No description provided for @valSecondFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app, or a backup code.'**
+  String get valSecondFactor;
+
+  /// No description provided for @valTotp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from the app.'**
+  String get valTotp;
+
+  /// No description provided for @tfPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'A code from your phone at every login, so your password alone is not enough to get in.'**
+  String get tfPitch;
+
+  /// No description provided for @tfOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is on'**
+  String get tfOnTitle;
+
+  /// No description provided for @tfOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is off'**
+  String get tfOffTitle;
+
+  /// No description provided for @tfOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on with a free authenticator app. Even if someone learns your password, they can\'t log in without your phone.'**
+  String get tfOffBody;
+
+  /// No description provided for @tfUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is not available right now. Please check again later.'**
+  String get tfUnavailable;
+
+  /// No description provided for @tfTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get tfTurnOn;
+
+  /// No description provided for @tfTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get tfTurnOff;
+
+  /// No description provided for @tfTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is off.'**
+  String get tfTurnedOff;
+
+  /// No description provided for @tfAppRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator app'**
+  String get tfAppRow;
+
+  /// No description provided for @tfOnSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned on {when}. Every login asks for its code.'**
+  String tfOnSince(String when);
+
+  /// No description provided for @tfBackupRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup codes'**
+  String get tfBackupRow;
+
+  /// No description provided for @tfCodesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} unused codes left.'**
+  String tfCodesLeft(int n);
+
+  /// No description provided for @tfNoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'None left. Get new ones now.'**
+  String get tfNoneLeft;
+
+  /// No description provided for @tfNewCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'New backup codes'**
+  String get tfNewCodes;
+
+  /// No description provided for @tfOffWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be protected by your password or login code only.'**
+  String get tfOffWarning;
+
+  /// No description provided for @tfSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your authenticator app'**
+  String get tfSetupTitle;
+
+  /// No description provided for @tfStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Install an authenticator app'**
+  String get tfStep1;
+
+  /// No description provided for @tfStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Authenticator, Microsoft Authenticator or Authy, free on Play Store and App Store.'**
+  String get tfStep1Body;
+
+  /// No description provided for @tfStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {site} to the app'**
+  String tfStep2(String site);
+
+  /// No description provided for @tfStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button to open the app. If it doesn\'t open, copy the key and add it in the app by hand.'**
+  String get tfStep2Body;
+
+  /// No description provided for @tfOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in authenticator app'**
+  String get tfOpenApp;
+
+  /// No description provided for @tfNoApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No authenticator app found. Install one from Play Store, then try again.'**
+  String get tfNoApp;
+
+  /// No description provided for @tfKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get tfKeyLabel;
+
+  /// No description provided for @tfCopyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy key'**
+  String get tfCopyKey;
+
+  /// No description provided for @tfKeyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Key copied'**
+  String get tfKeyCopied;
+
+  /// No description provided for @tfStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code the app shows'**
+  String get tfStep3;
+
+  /// No description provided for @tfSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your backup codes'**
+  String get tfSaveTitle;
+
+  /// No description provided for @tfSaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lose your phone, each of these codes lets you log in once. Keep them somewhere safe, like a password manager or a printed copy. We will not show them again.'**
+  String get tfSaveBody;
+
+  /// No description provided for @tfCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get tfCopyAll;
+
+  /// No description provided for @tfCodesCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup codes copied'**
+  String get tfCodesCopied;
+
+  /// No description provided for @tfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'I saved them'**
+  String get tfSaved;
+
+  /// No description provided for @tfConfirmOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off two-step verification'**
+  String get tfConfirmOffTitle;
+
+  /// No description provided for @tfConfirmOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To make sure it is you, enter a code from your authenticator app or a backup code.'**
+  String get tfConfirmOffBody;
+
+  /// No description provided for @tfConfirmNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get new backup codes'**
+  String get tfConfirmNewTitle;
+
+  /// No description provided for @tfConfirmNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your old backup codes will stop working. Enter a code from your authenticator app or one of your backup codes.'**
+  String get tfConfirmNewBody;
+
+  /// No description provided for @tfConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App code or backup code'**
+  String get tfConfirmLabel;
+
+  /// No description provided for @pnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is {percent}% done'**
+  String pnTitle(int percent);
+
+  /// No description provided for @pnNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {step}'**
+  String pnNext(String step);
+
+  /// No description provided for @pnNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pnNotNow;
+
+  /// No description provided for @pnFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your profile'**
+  String get pnFinish;
+
+  /// No description provided for @pnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your mobile number'**
+  String get pnPhone;
+
+  /// No description provided for @pnPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers and employers trust a verified number.'**
+  String get pnPhoneHint;
+
+  /// No description provided for @pnPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile photo'**
+  String get pnPhoto;
+
+  /// No description provided for @pnPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A face makes chats feel safer.'**
+  String get pnPhotoHint;
+
+  /// No description provided for @pnCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city'**
+  String get pnCity;
+
+  /// No description provided for @pnCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We show jobs and ads near you first.'**
+  String get pnCityHint;
+
+  /// No description provided for @pnHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a headline'**
+  String get pnHeadline;
+
+  /// No description provided for @pnHeadlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One line, like \"Driver, 5 years\".'**
+  String get pnHeadlineHint;
+
+  /// No description provided for @pnAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a few lines about you'**
+  String get pnAbout;
+
+  /// No description provided for @pnAboutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work, skills or what you sell.'**
+  String get pnAboutHint;
+
+  /// No description provided for @pnEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get pnEmail;
+
+  /// No description provided for @pnEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For updates and to get back into your account.'**
+  String get pnEmailHint;
+
+  /// No description provided for @pnPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a password'**
+  String get pnPassword;
+
+  /// No description provided for @pnPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in without waiting for a code.'**
+  String get pnPasswordHint;
+
+  /// No description provided for @accTabShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend'**
+  String get accTabShop;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend your coins'**
+  String get shopTitle;
+
+  /// No description provided for @shopIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins unlock extras in the app for a few days. They have no money value.'**
+  String get shopIntro;
+
+  /// No description provided for @shopBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {coins} coins'**
+  String shopBalance(String coins);
+
+  /// No description provided for @shopDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String shopDays(int days);
+
+  /// No description provided for @shopPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} coins'**
+  String shopPrice(String price);
+
+  /// No description provided for @shopUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {price} coins'**
+  String shopUse(String price);
+
+  /// No description provided for @shopShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins, plural, =1{1 more coin} other{{coins} more coins}}'**
+  String shopShort(int coins);
+
+  /// No description provided for @shopEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the shop right now'**
+  String get shopEmpty;
+
+  /// No description provided for @shopEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back soon.'**
+  String get shopEmptyBody;
+
+  /// No description provided for @shopOnNow.
+  ///
+  /// In en, this message translates to:
+  /// **'On now'**
+  String get shopOnNow;
+
+  /// No description provided for @shopAdFreeUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads until {date}'**
+  String shopAdFreeUntil(String date);
+
+  /// No description provided for @shopBoostedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosted: {title} until {date}'**
+  String shopBoostedUntil(String title, String date);
+
+  /// No description provided for @shopConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend {price} coins?'**
+  String shopConfirmTitle(String price);
+
+  /// No description provided for @shopConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} for {days}.'**
+  String shopConfirmBody(String name, String days);
+
+  /// No description provided for @shopConfirmAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad: {title}'**
+  String shopConfirmAd(String title);
+
+  /// No description provided for @shopConfirmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent coins don\'t come back.'**
+  String get shopConfirmNote;
+
+  /// No description provided for @shopSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend coins'**
+  String get shopSpend;
+
+  /// No description provided for @shopDoneBoost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ad is boosted until {date}.'**
+  String shopDoneBoost(String date);
+
+  /// No description provided for @shopDoneAdFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads until {date}.'**
+  String shopDoneAdFree(String date);
+
+  /// No description provided for @shopPickAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the ad to boost'**
+  String get shopPickAd;
+
+  /// No description provided for @shopNoLiveAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No live ads'**
+  String get shopNoLiveAds;
+
+  /// No description provided for @shopNoLiveAdsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a live ad can be boosted. Post one first.'**
+  String get shopNoLiveAdsBody;
+
+  /// No description provided for @shopBoosting.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosting: {title}'**
+  String shopBoosting(String title);
+
+  /// No description provided for @shopPickAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another'**
+  String get shopPickAnother;
+
+  /// No description provided for @adsBoost.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost'**
+  String get adsBoost;
+
+  /// No description provided for @adsBoostedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosted until {date}'**
+  String adsBoostedUntil(String date);
+
+  /// No description provided for @adsFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get adsFeatured;
+
+  /// No description provided for @accSpentAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent in the shop · {ago}'**
+  String accSpentAgo(String ago);
+
+  /// No description provided for @alertsJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job alerts'**
+  String get alertsJobTitle;
+
+  /// No description provided for @alertsAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get alertsAdTitle;
+
+  /// No description provided for @alertsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create alert'**
+  String get alertsCreate;
+
+  /// No description provided for @alertsSaveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Save search'**
+  String get alertsSaveSearch;
+
+  /// No description provided for @alertsCreateJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create job alert'**
+  String get alertsCreateJobTitle;
+
+  /// No description provided for @alertsSaveSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this search'**
+  String get alertsSaveSearchTitle;
+
+  /// No description provided for @alertsJobHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We tell you when new jobs match these filters.'**
+  String get alertsJobHint;
+
+  /// No description provided for @alertsAdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We tell you when new ads match this search.'**
+  String get alertsAdHint;
+
+  /// No description provided for @alertsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get alertsNameLabel;
+
+  /// No description provided for @alertsNameField.
+  ///
+  /// In en, this message translates to:
+  /// **'a name'**
+  String get alertsNameField;
+
+  /// No description provided for @alertsHowOftenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get alertsHowOftenLabel;
+
+  /// No description provided for @alertsJobCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Job alert created'**
+  String get alertsJobCreated;
+
+  /// No description provided for @alertsSearchSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Search saved'**
+  String get alertsSearchSaved;
+
+  /// No description provided for @alertsAllJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'All jobs'**
+  String get alertsAllJobs;
+
+  /// No description provided for @alertsAllAds.
+  ///
+  /// In en, this message translates to:
+  /// **'All ads'**
+  String get alertsAllAds;
+
+  /// No description provided for @alertsForSeekers.
+  ///
+  /// In en, this message translates to:
+  /// **'Job alerts are for job seekers'**
+  String get alertsForSeekers;
+
+  /// No description provided for @alertsForSeekersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in with a business account. Log in with a job seeker account to get job alerts.'**
+  String get alertsForSeekersBody;
+
+  /// No description provided for @alertsJobEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No job alerts yet'**
+  String get alertsJobEmpty;
+
+  /// No description provided for @alertsJobEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for jobs, then tap “Create alert”. We tell you when new jobs match.'**
+  String get alertsJobEmptyBody;
+
+  /// No description provided for @alertsAdEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved searches'**
+  String get alertsAdEmpty;
+
+  /// No description provided for @alertsAdEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for ads, then tap “Save search”. We tell you when something new matches.'**
+  String get alertsAdEmptyBody;
+
+  /// No description provided for @alertsSearchAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Search ads'**
+  String get alertsSearchAds;
+
+  /// No description provided for @alertsLastSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Last alert {date}'**
+  String alertsLastSent(String date);
+
+  /// No description provided for @alertsSavedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {date}'**
+  String alertsSavedOn(String date);
+
+  /// No description provided for @alertsOnFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts for {name}'**
+  String alertsOnFor(String name);
+
+  /// No description provided for @alertsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String alertsDelete(String name);
+
+  /// No description provided for @alertsDeleteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String alertsDeleteQ(String name);
+
+  /// No description provided for @alertsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will stop getting alerts for it.'**
+  String get alertsDeleteBody;
+
+  /// No description provided for @alertsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get alertsDeleted;
+
+  /// No description provided for @alertsJobMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching jobs'**
+  String get alertsJobMatches;
+
+  /// No description provided for @alertsAdMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching ads'**
+  String get alertsAdMatches;
+
+  /// No description provided for @alertsNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches right now'**
+  String get alertsNoMatches;
+
+  /// No description provided for @alertsNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We tell you when something new comes in.'**
+  String get alertsNoMatchesBody;
+
+  /// No description provided for @jobsNeverPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Never pay to get a job. Real employers don\'t ask for fees, deposits or uniform charges.'**
+  String get jobsNeverPay;
+
+  /// No description provided for @gamesEarnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play and earn coins'**
+  String get gamesEarnTitle;
+
+  /// No description provided for @gamesEarnPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins for each game you finish (up to {cap} games a day)'**
+  String gamesEarnPlay(String coins, String cap);
+
+  /// No description provided for @gamesEarnWin.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins for a new level or the daily challenge'**
+  String gamesEarnWin(String coins);
+
+  /// No description provided for @gamesEarnBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra coins when you win a badge'**
+  String get gamesEarnBadge;
+
+  /// No description provided for @gamesEarnSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins are not money. Use them in the app for ad-free time and to boost your ads.'**
+  String get gamesEarnSpend;
+
+  /// No description provided for @gamesEarnShop.
+  ///
+  /// In en, this message translates to:
+  /// **'What coins unlock'**
+  String get gamesEarnShop;
+
+  /// No description provided for @gamesCoinChip.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins'**
+  String gamesCoinChip(String coins);
+
+  /// No description provided for @toolsBreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break: play a game'**
+  String get toolsBreakTitle;
+
+  /// No description provided for @toolsBreakTitleEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break: play a game and earn coins'**
+  String get toolsBreakTitleEarn;
+
+  /// No description provided for @toolsBreakBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick word, memory and brain games.'**
+  String get toolsBreakBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -6805,6 +7681,18 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'hi':
+      {
+        switch (locale.scriptCode) {
+          case 'Latn':
+            return AppLocalizationsHiLatn();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'en':

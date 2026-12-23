@@ -12,6 +12,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../local_jobs/my_local_jobs_repository.dart' show daysLeft;
+import '../account/rewards_repository.dart';
 import 'ad_card.dart';
 import 'my_ads_repository.dart';
 
@@ -255,6 +256,12 @@ class _AdRowState extends ConsumerState<_AdRow> {
     if (mounted) widget.onChanged();
   }
 
+  /// The coin shop with this ad picked.
+  Future<void> _boost() async {
+    await context.push('/account/rewards?tab=shop&boost=${widget.ad.id}');
+    if (mounted) widget.onChanged();
+  }
+
   @override
   Widget build(BuildContext context) {
     final enums = ref.watch(enumsProvider);
@@ -263,6 +270,7 @@ class _AdRowState extends ConsumerState<_AdRow> {
     final a = widget.ad;
     final card = a.card;
     final left = a.status == 'active' ? daysLeft(a.expiresAt) : null;
+    final boostedUntil = ref.watch(perksProvider).value?.boostUntil(a.id);
     final soon = left != null && left <= s.listingRenewWindowDays;
     final shown = const {'active', 'paused', 'sold', 'expired'}.contains(a.status);
     final place = card.place.isEmpty ? context.l10n.adsNoCity : card.place;
@@ -344,6 +352,16 @@ class _AdRowState extends ConsumerState<_AdRow> {
                 ],
               ),
             ],
+            if (boostedUntil != null) ...[
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  QjIcon(QjIcons.zap, size: 14, color: c.cobalt),
+                  const SizedBox(width: 4),
+                  Text(context.l10n.adsBoostedUntil(Fmt.date(boostedUntil)), style: context.text.bodySmall?.copyWith(color: c.cobalt)),
+                ],
+              ),
+            ],
             if ((a.status == 'rejected' || a.status == 'removed') && (a.rejectReason != null || a.statusNote != null)) ...[
               const SizedBox(height: 8),
               Container(
@@ -375,6 +393,12 @@ class _AdRowState extends ConsumerState<_AdRow> {
                     )
                   else
                     _actionButton(SellerAction.values.byName(step)),
+                if (a.status == 'active')
+                  OutlinedButton.icon(
+                    onPressed: _busy == null ? _boost : null,
+                    icon: const QjIcon(QjIcons.zap, size: 16),
+                    label: Text(context.l10n.adsBoost),
+                  ),
               ],
             ),
           ],

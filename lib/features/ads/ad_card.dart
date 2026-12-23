@@ -7,6 +7,8 @@ import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
+import '../../l10n/l10n.dart';
 import 'ads_repository.dart';
 
 /// "₹11.4 L", "₹25,000 Per month", or the price type label (Free, Price on request).
@@ -55,6 +57,28 @@ class AdPhoto extends ConsumerWidget {
   }
 }
 
+/// The photo with a "Featured" tag on its corner when the ad is boosted; on the photo so the card keeps its height.
+class _WithFeatured extends StatelessWidget {
+  const _WithFeatured(this.ad, {required this.child});
+  final ListingCard ad;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => !ad.boosted
+      ? child
+      : Stack(
+          fit: StackFit.expand,
+          children: [
+            child,
+            Positioned(
+              top: 8,
+              left: 8,
+              child: Tag(context.l10n.adsFeatured, icon: QjIcons.zap, tone: TagTone.warn),
+            ),
+          ],
+        );
+}
+
 class AdCardTile extends ConsumerWidget {
   const AdCardTile(this.ad, {super.key, this.width});
   final ListingCard ad;
@@ -77,7 +101,7 @@ class AdCardTile extends ConsumerWidget {
             children: [
               AspectRatio(
                 aspectRatio: 4 / 3,
-                child: AdPhoto(ad.coverUrl, vertical: ad.vertical),
+                child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -148,7 +172,10 @@ class AdRowTile extends ConsumerWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SizedBox(width: 128, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
+                SizedBox(
+                  width: 128,
+                  child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
+                ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(12),

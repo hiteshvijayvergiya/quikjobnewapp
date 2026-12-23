@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:quikjob/app/providers.dart';
 import 'package:quikjob/core/ui/theme.dart';
+import 'package:quikjob/features/local_jobs/local_job_card.dart';
 import 'package:quikjob/features/local_jobs/local_job_detail_screen.dart';
 import 'package:quikjob/features/local_jobs/local_jobs_list_screen.dart';
 import 'package:quikjob/features/local_jobs/local_jobs_repository.dart';
@@ -88,6 +89,30 @@ Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
 );
 
 void main() {
+  testWidgets('slider card keeps its tags on one line inside the home slider height', (tester) async {
+    final c = await testContainer(fakeApi({}));
+    final job = LocalJobCard.fromJson({
+      ..._card(),
+      'shifts': ['morning', 'evening', 'flexible'],
+    });
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          theme: buildTheme(Brightness.light),
+          // same size as the home "daily work" slider (home_screen.dart)
+          home: Scaffold(
+            body: Center(child: SizedBox(height: 184, child: LocalJobCardTile(job, width: 290))),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Urgent'), findsOneWidget);
+  });
+
   group('list', () {
     testWidgets('shows cards with served labels, searches and filters, and reports the search', (tester) async {
       final seen = <Map<String, String>>[];

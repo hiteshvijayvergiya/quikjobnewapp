@@ -13,6 +13,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import 'account_widgets.dart';
+import 'coin_shop_tab.dart';
 import 'rewards_repository.dart';
 import '../../l10n/l10n.dart';
 
@@ -25,13 +26,15 @@ Map<String, ({String icon, String text, String? go, String? href})> _earnUi(AppL
   'invite': (icon: QjIcons.users, text: l.accEarnInvite, go: l.accInvite, href: null),
 };
 
-const _tabs = ['earn', 'history', 'invite'];
+const _tabs = ['earn', 'shop', 'history', 'invite'];
 
 /// /account/rewards (the design's /rewards): coins, the daily check-in and ways to earn, the history, and the invite
-/// link (web /account/rewards). [tab] is earn, history or invite, as ?tab= on the web.
+/// link (web /account/rewards). [tab] is earn, shop, history or invite, as ?tab= on the web; [boostAd] is the ad
+/// My ads sent to the shop to boost.
 class RewardsScreen extends ConsumerStatefulWidget {
-  const RewardsScreen({super.key, this.tab});
+  const RewardsScreen({super.key, this.tab, this.boostAd});
   final String? tab;
+  final int? boostAd;
 
   @override
   ConsumerState<RewardsScreen> createState() => _RewardsScreenState();
@@ -51,8 +54,12 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> with SingleTicker
     title: context.l10n.accountRewards,
     bottom: TabBar(
       controller: _tab,
+      // four tabs do not fit a small phone in Hindi
+      isScrollable: true,
+      tabAlignment: TabAlignment.start,
       tabs: [
         Tab(text: context.l10n.accTabEarn),
+        Tab(text: context.l10n.accTabShop),
         Tab(text: context.l10n.accTabHistory),
         Tab(text: context.l10n.accTabInvite),
       ],
@@ -60,7 +67,8 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> with SingleTicker
     body: TabBarView(
       controller: _tab,
       children: [
-        _EarnTab(onInvite: () => _tab.animateTo(2)),
+        _EarnTab(onInvite: () => _tab.animateTo(_tabs.indexOf('invite'))),
+        CoinShopTab(boostAd: widget.boostAd),
         const _HistoryTab(),
         const _InviteTab(),
       ],
@@ -319,12 +327,22 @@ class _HistoryTab extends ConsumerWidget {
       itemBuilder: (context, e) => ListTile(
         contentPadding: EdgeInsets.zero,
         leading: QjIcon(
-          e.type != null ? (_earnUi(context.l10n)[e.type]?.icon ?? QjIcons.coin) : (e.kind == 'expire' ? QjIcons.clock : QjIcons.coin),
+          e.type != null
+              ? (_earnUi(context.l10n)[e.type]?.icon ?? QjIcons.coin)
+              : switch (e.kind) {
+                  'expire' => QjIcons.clock,
+                  'spend' => QjIcons.store,
+                  _ => QjIcons.coin,
+                },
           size: 20,
           color: c.cobalt,
         ),
         title: Text(e.note ?? (e.type != null ? enums.label(Enums.coinEarnType, e.type) : context.l10n.accCoins), style: context.text.titleSmall),
-        subtitle: Text(e.kind == 'adjust' ? context.l10n.accByTeam(Fmt.ago(e.createdAt), ref.read(settingsProvider).siteName) : Fmt.ago(e.createdAt)),
+        subtitle: Text(switch (e.kind) {
+          'adjust' => context.l10n.accByTeam(Fmt.ago(e.createdAt), ref.read(settingsProvider).siteName),
+          'spend' => context.l10n.accSpentAgo(Fmt.ago(e.createdAt)),
+          _ => Fmt.ago(e.createdAt),
+        }),
         trailing: Text(signedCoins(e.amount), style: context.text.titleSmall?.copyWith(color: e.amount > 0 ? c.mint : c.ink2)),
       ),
     );

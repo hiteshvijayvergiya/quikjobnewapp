@@ -54,6 +54,10 @@ class LocalJobCardTile extends ConsumerWidget {
     final c = context.qj;
     final meta = [job.place, Fmt.ago(job.publishedAt)].where((s) => s.isNotEmpty).join(' · ');
     final highlights = job.highlights.map((h) => h.display).join(' · ');
+    final tags = [
+      Tag(enums.label(Enums.localJobPostType, job.postType), tone: job.seeking ? TagTone.warn : TagTone.brand),
+      if (job.urgent && job.live) Tag(context.l10n.ljUrgent, icon: QjIcons.zap, tone: TagTone.warn),
+    ];
 
     return SizedBox(
       width: width,
@@ -97,6 +101,8 @@ class LocalJobCardTile extends ConsumerWidget {
                 Text(
                   payText(job.pay, enums),
                   style: context.text.titleSmall?.copyWith(color: c.ink, fontWeight: FontWeight.w700),
+                  maxLines: width == null ? null : 1,
+                  overflow: width == null ? null : TextOverflow.ellipsis,
                 ),
                 if (meta.isNotEmpty) ...[
                   const SizedBox(height: 4),
@@ -107,15 +113,17 @@ class LocalJobCardTile extends ConsumerWidget {
                   Text(highlights, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                 ],
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    Tag(enums.label(Enums.localJobPostType, job.postType), tone: job.seeking ? TagTone.warn : TagTone.brand),
-                    if (job.urgent && job.live) Tag(context.l10n.ljUrgent, icon: QjIcons.zap, tone: TagTone.warn),
-                    for (final s in job.shifts.take(2)) Tag(enums.label(Enums.localJobShift, s)),
-                  ],
-                ),
+                if (width == null)
+                  Wrap(spacing: 6, runSpacing: 6, children: [...tags, for (final s in job.shifts.take(2)) Tag(enums.label(Enums.localJobShift, s))])
+                else
+                  // fixed-height slider card: one line only, clipped (not overflowing) at large text sizes
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    physics: const NeverScrollableScrollPhysics(),
+                    child: Row(
+                      children: [for (final t in tags) Padding(padding: const EdgeInsets.only(right: 6), child: t)],
+                    ),
+                  ),
               ],
             ),
           ),

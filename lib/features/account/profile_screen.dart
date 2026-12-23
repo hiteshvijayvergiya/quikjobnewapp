@@ -103,6 +103,7 @@ class _HeaderState extends ConsumerState<_Header> {
       final id = await ref.read(mediaRepositoryProvider).upload(purpose: 'avatar', fileName: file.name, bytes: bytes, mime: mime!);
       await ref.read(accountRepositoryProvider).updateProfile({'avatarMediaId': id});
       ref.invalidate(profileProvider);
+      await ref.read(sessionProvider.notifier).refresh();
       if (mounted) showMessage(context, context.l10n.accPhotoSaved);
     } on ApiException catch (e) {
       if (mounted) setState(() => _problem = e.formMessage);

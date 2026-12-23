@@ -89,5 +89,11 @@ class Validators {
     return RegExp('^\\d{${settings.otpLength}}\$').hasMatch(v) ? null : appL10n.valOtpBad(settings.otpLength);
   }
 
+  /// An authenticator code or a backup code, as secondFactorCode in shared reads them (spaces and dashes ignored).
+  String? secondFactor(String? raw) {
+    final v = (raw ?? '').replaceAll(RegExp(r'[\s-]'), '').toLowerCase();
+    return RegExp(r'^(\d{6}|[a-z2-7]{10})$').hasMatch(v) ? null : appL10n.valSecondFactor;
+  }
+
   static String _capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 }

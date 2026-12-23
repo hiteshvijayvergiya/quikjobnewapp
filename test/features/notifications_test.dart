@@ -116,11 +116,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('unread-dot')), findsOneWidget);
 
-    await tester.tap(find.text('Mark all read'));
+    await tester.tap(find.byTooltip('Mark all read'));
     await tester.pumpAndSettle();
     expect(posts.last, '/v1/me/notifications/read-all');
     expect(container.read(notificationUnreadProvider), 0);
-    expect(find.text('Mark all read'), findsNothing);
+    expect(find.byTooltip('Mark all read'), findsNothing);
     expect(find.text('Nothing unread'), findsOneWidget);
   });
 

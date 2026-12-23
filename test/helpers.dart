@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Locale;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:quikjob/app/config.dart';
+import 'package:quikjob/app/locale.dart';
 import 'package:quikjob/app/providers.dart';
 import 'package:quikjob/core/api/token_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +42,7 @@ Future<ProviderContainer> testContainer(
   Map<String, Object> prefs = const {},
   String? token,
   List<Override> overrides = const [],
+  Locale autoLocale = const Locale('en'),
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   final container = ProviderContainer(
@@ -47,6 +50,8 @@ Future<ProviderContainer> testContainer(
       prefsProvider.overrideWithValue(await SharedPreferences.getInstance()),
       tokenStoreProvider.overrideWithValue(MemoryTokenStore(token)),
       httpClientProvider.overrideWithValue(MockClient(api)),
+      // the auto language depends on the machine's region and clock: pin it
+      autoLocaleProvider.overrideWithValue(autoLocale),
       configProvider.overrideWithValue(AppConfig(apiBaseUrl: Uri.parse('http://api.test'), env: 'test', retries: 0)),
       ...overrides,
     ],

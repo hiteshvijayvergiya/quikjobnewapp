@@ -351,7 +351,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLanguage => 'Language';
 
   @override
-  String get accountLanguageSystem => 'System default';
+  String get accountLanguageSystem => 'Auto';
 
   @override
   String accountUnreadTooltip(int count) {
@@ -2493,16 +2493,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbSkip => 'Skip';
 
   @override
-  String get onbContinue => 'Continue';
-
-  @override
   String get onbGoHome => 'Go to my home';
 
   @override
-  String get onbWelcomeTitle => 'Jobs, homes and deals — all near you';
+  String get onbNext => 'Next';
 
   @override
-  String get onbWelcomeBody => 'One free account to buy, sell, rent and get hired in your city.';
+  String get onbGetStarted => 'Get started';
+
+  @override
+  String get onbJobsTitle => 'Jobs near you, today';
+
+  @override
+  String get onbJobsBody => 'Full-time and part-time jobs in your city. Apply in one tap and chat with the employer.';
+
+  @override
+  String get onbLocalTitle => 'Daily work, close to home';
+
+  @override
+  String get onbLocalBody => 'Cook, driver, electrician, helper: find local work or a worker in minutes.';
+
+  @override
+  String get onbSellTitle => 'Buy and sell nearby';
+
+  @override
+  String get onbSellBody => 'Sell what you no longer need and find good deals from people in your area.';
+
+  @override
+  String get onbSafeTitle => 'Safe, and fun too';
+
+  @override
+  String get onbSafeBody => 'Look for the verified badge, chat inside the app, and play games to earn coins for premium.';
 
   @override
   String get onbWhereTitle => 'Where are you?';
@@ -3926,4 +3947,480 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTrust3 => 'Jobs, daily work and ads, posted in a minute at no cost.';
+
+  @override
+  String get tfTitle => 'Two-step verification';
+
+  @override
+  String get tfAppBody => 'Open your authenticator app and enter the 6-digit code it shows for this account.';
+
+  @override
+  String get tfBackupBody => 'Enter one of the backup codes you saved when you turned this on. Each code works once.';
+
+  @override
+  String get tfAppLabel => 'Code from the app';
+
+  @override
+  String get tfBackupLabel => 'Backup code';
+
+  @override
+  String get tfUseBackup => 'Lost your phone? Use a backup code';
+
+  @override
+  String get tfUseApp => 'Use the authenticator app instead';
+
+  @override
+  String get tfExpiredTitle => 'Sign in again';
+
+  @override
+  String get tfExpiredBody => 'This sign-in took too long or had too many wrong codes. Enter your details again to get a new chance.';
+
+  @override
+  String get tfBackToLogin => 'Back to log in';
+
+  @override
+  String get valSecondFactor => 'Enter the 6-digit code from your authenticator app, or a backup code.';
+
+  @override
+  String get valTotp => 'Enter the 6-digit code from the app.';
+
+  @override
+  String get tfPitch => 'A code from your phone at every login, so your password alone is not enough to get in.';
+
+  @override
+  String get tfOnTitle => 'Two-step verification is on';
+
+  @override
+  String get tfOffTitle => 'Two-step verification is off';
+
+  @override
+  String get tfOffBody => 'Turn it on with a free authenticator app. Even if someone learns your password, they can\'t log in without your phone.';
+
+  @override
+  String get tfUnavailable => 'Two-step verification is not available right now. Please check again later.';
+
+  @override
+  String get tfTurnOn => 'Turn on';
+
+  @override
+  String get tfTurnOff => 'Turn off';
+
+  @override
+  String get tfTurnedOff => 'Two-step verification is off.';
+
+  @override
+  String get tfAppRow => 'Authenticator app';
+
+  @override
+  String tfOnSince(String when) {
+    return 'Turned on $when. Every login asks for its code.';
+  }
+
+  @override
+  String get tfBackupRow => 'Backup codes';
+
+  @override
+  String tfCodesLeft(int n) {
+    return '$n unused codes left.';
+  }
+
+  @override
+  String get tfNoneLeft => 'None left. Get new ones now.';
+
+  @override
+  String get tfNewCodes => 'New backup codes';
+
+  @override
+  String get tfOffWarning => 'Your account will be protected by your password or login code only.';
+
+  @override
+  String get tfSetupTitle => 'Set up your authenticator app';
+
+  @override
+  String get tfStep1 => 'Install an authenticator app';
+
+  @override
+  String get tfStep1Body => 'Google Authenticator, Microsoft Authenticator or Authy, free on Play Store and App Store.';
+
+  @override
+  String tfStep2(String site) {
+    return 'Add $site to the app';
+  }
+
+  @override
+  String get tfStep2Body => 'Tap the button to open the app. If it doesn\'t open, copy the key and add it in the app by hand.';
+
+  @override
+  String get tfOpenApp => 'Open in authenticator app';
+
+  @override
+  String get tfNoApp => 'No authenticator app found. Install one from Play Store, then try again.';
+
+  @override
+  String get tfKeyLabel => 'Key';
+
+  @override
+  String get tfCopyKey => 'Copy key';
+
+  @override
+  String get tfKeyCopied => 'Key copied';
+
+  @override
+  String get tfStep3 => 'Enter the 6-digit code the app shows';
+
+  @override
+  String get tfSaveTitle => 'Save your backup codes';
+
+  @override
+  String get tfSaveBody =>
+      'If you lose your phone, each of these codes lets you log in once. Keep them somewhere safe, like a password manager or a printed copy. We will not show them again.';
+
+  @override
+  String get tfCopyAll => 'Copy all';
+
+  @override
+  String get tfCodesCopied => 'Backup codes copied';
+
+  @override
+  String get tfSaved => 'I saved them';
+
+  @override
+  String get tfConfirmOffTitle => 'Turn off two-step verification';
+
+  @override
+  String get tfConfirmOffBody => 'To make sure it is you, enter a code from your authenticator app or a backup code.';
+
+  @override
+  String get tfConfirmNewTitle => 'Get new backup codes';
+
+  @override
+  String get tfConfirmNewBody => 'Your old backup codes will stop working. Enter a code from your authenticator app or one of your backup codes.';
+
+  @override
+  String get tfConfirmLabel => 'App code or backup code';
+
+  @override
+  String pnTitle(int percent) {
+    return 'Your profile is $percent% done';
+  }
+
+  @override
+  String pnNext(String step) {
+    return 'Next: $step';
+  }
+
+  @override
+  String get pnNotNow => 'Not now';
+
+  @override
+  String get pnFinish => 'Finish your profile';
+
+  @override
+  String get pnPhone => 'Verify your mobile number';
+
+  @override
+  String get pnPhoneHint => 'Buyers and employers trust a verified number.';
+
+  @override
+  String get pnPhoto => 'Add a profile photo';
+
+  @override
+  String get pnPhotoHint => 'A face makes chats feel safer.';
+
+  @override
+  String get pnCity => 'Choose your city';
+
+  @override
+  String get pnCityHint => 'We show jobs and ads near you first.';
+
+  @override
+  String get pnHeadline => 'Add a headline';
+
+  @override
+  String get pnHeadlineHint => 'One line, like \"Driver, 5 years\".';
+
+  @override
+  String get pnAbout => 'Write a few lines about you';
+
+  @override
+  String get pnAboutHint => 'Your work, skills or what you sell.';
+
+  @override
+  String get pnEmail => 'Verify your email';
+
+  @override
+  String get pnEmailHint => 'For updates and to get back into your account.';
+
+  @override
+  String get pnPassword => 'Set a password';
+
+  @override
+  String get pnPasswordHint => 'Log in without waiting for a code.';
+
+  @override
+  String get accTabShop => 'Spend';
+
+  @override
+  String get shopTitle => 'Spend your coins';
+
+  @override
+  String get shopIntro => 'Coins unlock extras in the app for a few days. They have no money value.';
+
+  @override
+  String shopBalance(String coins) {
+    return 'You have $coins coins';
+  }
+
+  @override
+  String shopDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String shopPrice(String price) {
+    return '$price coins';
+  }
+
+  @override
+  String shopUse(String price) {
+    return 'Use $price coins';
+  }
+
+  @override
+  String shopShort(int coins) {
+    String _temp0 = intl.Intl.pluralLogic(coins, locale: localeName, other: '$coins more coins', one: '1 more coin');
+    return '$_temp0';
+  }
+
+  @override
+  String get shopEmpty => 'Nothing in the shop right now';
+
+  @override
+  String get shopEmptyBody => 'Check back soon.';
+
+  @override
+  String get shopOnNow => 'On now';
+
+  @override
+  String shopAdFreeUntil(String date) {
+    return 'No ads until $date';
+  }
+
+  @override
+  String shopBoostedUntil(String title, String date) {
+    return 'Boosted: $title until $date';
+  }
+
+  @override
+  String shopConfirmTitle(String price) {
+    return 'Spend $price coins?';
+  }
+
+  @override
+  String shopConfirmBody(String name, String days) {
+    return '$name for $days.';
+  }
+
+  @override
+  String shopConfirmAd(String title) {
+    return 'Ad: $title';
+  }
+
+  @override
+  String get shopConfirmNote => 'Spent coins don\'t come back.';
+
+  @override
+  String get shopSpend => 'Spend coins';
+
+  @override
+  String shopDoneBoost(String date) {
+    return 'Your ad is boosted until $date.';
+  }
+
+  @override
+  String shopDoneAdFree(String date) {
+    return 'No ads until $date.';
+  }
+
+  @override
+  String get shopPickAd => 'Pick the ad to boost';
+
+  @override
+  String get shopNoLiveAds => 'No live ads';
+
+  @override
+  String get shopNoLiveAdsBody => 'Only a live ad can be boosted. Post one first.';
+
+  @override
+  String shopBoosting(String title) {
+    return 'Boosting: $title';
+  }
+
+  @override
+  String get shopPickAnother => 'Pick another';
+
+  @override
+  String get adsBoost => 'Boost';
+
+  @override
+  String adsBoostedUntil(String date) {
+    return 'Boosted until $date';
+  }
+
+  @override
+  String get adsFeatured => 'Featured';
+
+  @override
+  String accSpentAgo(String ago) {
+    return 'Spent in the shop · $ago';
+  }
+
+  @override
+  String get alertsJobTitle => 'Job alerts';
+
+  @override
+  String get alertsAdTitle => 'Saved searches';
+
+  @override
+  String get alertsCreate => 'Create alert';
+
+  @override
+  String get alertsSaveSearch => 'Save search';
+
+  @override
+  String get alertsCreateJobTitle => 'Create job alert';
+
+  @override
+  String get alertsSaveSearchTitle => 'Save this search';
+
+  @override
+  String get alertsJobHint => 'We tell you when new jobs match these filters.';
+
+  @override
+  String get alertsAdHint => 'We tell you when new ads match this search.';
+
+  @override
+  String get alertsNameLabel => 'Name';
+
+  @override
+  String get alertsNameField => 'a name';
+
+  @override
+  String get alertsHowOftenLabel => 'How often';
+
+  @override
+  String get alertsJobCreated => 'Job alert created';
+
+  @override
+  String get alertsSearchSaved => 'Search saved';
+
+  @override
+  String get alertsAllJobs => 'All jobs';
+
+  @override
+  String get alertsAllAds => 'All ads';
+
+  @override
+  String get alertsForSeekers => 'Job alerts are for job seekers';
+
+  @override
+  String get alertsForSeekersBody => 'You are signed in with a business account. Log in with a job seeker account to get job alerts.';
+
+  @override
+  String get alertsJobEmpty => 'No job alerts yet';
+
+  @override
+  String get alertsJobEmptyBody => 'Search for jobs, then tap “Create alert”. We tell you when new jobs match.';
+
+  @override
+  String get alertsAdEmpty => 'No saved searches';
+
+  @override
+  String get alertsAdEmptyBody => 'Search for ads, then tap “Save search”. We tell you when something new matches.';
+
+  @override
+  String get alertsSearchAds => 'Search ads';
+
+  @override
+  String alertsLastSent(String date) {
+    return 'Last alert $date';
+  }
+
+  @override
+  String alertsSavedOn(String date) {
+    return 'Saved $date';
+  }
+
+  @override
+  String alertsOnFor(String name) {
+    return 'Alerts for $name';
+  }
+
+  @override
+  String alertsDelete(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String alertsDeleteQ(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get alertsDeleteBody => 'You will stop getting alerts for it.';
+
+  @override
+  String get alertsDeleted => 'Deleted';
+
+  @override
+  String get alertsJobMatches => 'Matching jobs';
+
+  @override
+  String get alertsAdMatches => 'Matching ads';
+
+  @override
+  String get alertsNoMatches => 'Nothing matches right now';
+
+  @override
+  String get alertsNoMatchesBody => 'We tell you when something new comes in.';
+
+  @override
+  String get jobsNeverPay => 'Never pay to get a job. Real employers don\'t ask for fees, deposits or uniform charges.';
+
+  @override
+  String get gamesEarnTitle => 'Play and earn coins';
+
+  @override
+  String gamesEarnPlay(String coins, String cap) {
+    return '+$coins coins for each game you finish (up to $cap games a day)';
+  }
+
+  @override
+  String gamesEarnWin(String coins) {
+    return '+$coins coins for a new level or the daily challenge';
+  }
+
+  @override
+  String get gamesEarnBadge => 'Extra coins when you win a badge';
+
+  @override
+  String get gamesEarnSpend => 'Coins are not money. Use them in the app for ad-free time and to boost your ads.';
+
+  @override
+  String get gamesEarnShop => 'What coins unlock';
+
+  @override
+  String gamesCoinChip(String coins) {
+    return '+$coins coins';
+  }
+
+  @override
+  String get toolsBreakTitle => 'Take a break: play a game';
+
+  @override
+  String get toolsBreakTitleEarn => 'Take a break: play a game and earn coins';
+
+  @override
+  String get toolsBreakBody => 'Quick word, memory and brain games.';
 }

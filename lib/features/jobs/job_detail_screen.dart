@@ -113,6 +113,8 @@ class _Body extends ConsumerWidget {
             ),
           ),
         ),
+        const SizedBox(height: 12),
+        const NeverPayNote(),
         if (j.skills.isNotEmpty) ...[
           _Heading(l10n.jobsSkills),
           Wrap(spacing: 8, runSpacing: 8, children: [for (final s in j.skills) Tag(s, tone: TagTone.brand)]),
@@ -130,6 +132,30 @@ class _Body extends ConsumerWidget {
           for (final r in d.related) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(r)),
         ],
       ],
+    );
+  }
+}
+
+/// A calm safety line on the job and apply screens, drawn like the local job's "Stay safe" box.
+class NeverPayNote extends StatelessWidget {
+  const NeverPayNote({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.qj;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: c.mint50, borderRadius: BorderRadius.circular(QjRadius.md)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          QjIcon(QjIcons.shield, size: 18, color: c.mint),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(context.l10n.jobsNeverPay, style: context.text.bodySmall?.copyWith(color: c.ink2)),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -10,6 +10,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
 import 'session.dart';
+import 'two_factor_step.dart';
 
 /// Sign in with email or mobile number and password (POST /v1/auth/login, client android/ios).
 /// "Log in with OTP instead" opens [LoginCodeScreen] (/auth/login/otp).
@@ -30,6 +31,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   var _busy = false;
   ApiException? _error;
 
+  /// Set when the account has an authenticator app: the second step is showing.
+  String? _challenge;
+
   @override
   void dispose() {
     _identifier.dispose();
@@ -42,10 +46,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
-      final restored = await ref.read(sessionProvider.notifier).login(identifier: _identifier.text, password: _password.text);
+      final step = await ref.read(sessionProvider.notifier).login(identifier: _identifier.text, password: _password.text);
       if (!mounted) return;
-      if (restored) showMessage(context, context.l10n.authRestored);
-      context.go(safeNext(widget.from));
+      if (step.challenge != null) return setState(() => _challenge = step.challenge);
+      _signedIn(step.restored);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
@@ -53,8 +57,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
+  void _signedIn(bool restored) {
+    if (restored) showMessage(context, context.l10n.authRestored);
+    context.go(safeNext(widget.from));
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_challenge != null) {
+      // back to the first step keeps what was typed; the password is asked again for a fresh challenge
+      return TwoFactorStep(
+        challenge: _challenge!,
+        onDone: _signedIn,
+        onRestart: () => setState(() {
+          _challenge = null;
+          _password.clear();
+        }),
+      );
+    }
     final v = ref.watch(validatorsProvider);
     final example = ref.watch(settingsProvider).phoneExample;
     // field messages go under their box; the rest at the top

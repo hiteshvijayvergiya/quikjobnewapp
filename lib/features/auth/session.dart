@@ -18,6 +18,7 @@ class Me {
     this.phone,
     this.emailVerified = false,
     this.phoneVerified = false,
+    this.completeness = const ProfileCompleteness(percent: 100, missing: []),
   });
 
   factory Me.fromJson(Json j) => Me(
@@ -29,6 +30,7 @@ class Me {
     phone: j.strOr('phone'),
     emailVerified: j.flag('emailVerified'),
     phoneVerified: j.flag('phoneVerified'),
+    completeness: ProfileCompleteness.fromJson(j.obj('completeness')),
   );
 
   final int id;
@@ -39,8 +41,22 @@ class Me {
   final String? phone;
   final bool emailVerified;
   final bool phoneVerified;
+  final ProfileCompleteness completeness;
 
   bool get isSeeker => accountType == 'seeker';
+}
+
+/// How much of the profile is filled in (ProfileCompleteness in shared): [missing] steps, most useful first.
+class ProfileCompleteness {
+  const ProfileCompleteness({required this.percent, required this.missing});
+
+  /// An older API without the field counts as complete, so no nudge shows by mistake.
+  factory ProfileCompleteness.fromJson(Json? j) => j == null
+      ? const ProfileCompleteness(percent: 100, missing: [])
+      : ProfileCompleteness(percent: j.integer('percent'), missing: j.strs('missing'));
+
+  final int percent;
+  final List<String> missing;
 }
 
 /// `{email}` or `{phone}` for the sign-in code and reset routes (contactFields in shared), in stored form
@@ -49,6 +65,10 @@ Json contactBody(String raw, Validators v) {
   final value = raw.trim();
   return value.contains('@') ? {'email': value.toLowerCase()} : {'phone': v.normalizePhone(value)};
 }
+
+/// What a sign-in call gave back: a session (and whether it cancelled a pending deletion), or, for an account
+/// with an authenticator app, the [challenge] to answer with its code at /v1/auth/2fa/verify.
+typedef SignInStep = ({bool restored, String? challenge});
 
 /// Who is signed in: null when signed out. Loads /auth/me at start when a token is stored.
 final sessionProvider = AsyncNotifierProvider<SessionController, Me?>(SessionController.new);
@@ -70,17 +90,20 @@ class SessionController extends AsyncNotifier<Me?> {
     }
   }
 
-  /// True when this sign-in cancelled a pending account deletion (`restored` in the answer).
-  Future<bool> login({required String identifier, required String password}) =>
+  Future<SignInStep> login({required String identifier, required String password}) =>
       _start('/v1/auth/login', {'identifier': identifier.trim(), 'password': password, 'client': clientKind});
 
   /// Sign in with the code sent by /v1/auth/login/otp/request; [contact] is from [contactBody].
-  Future<bool> loginWithCode({required Json contact, required String code}) =>
+  Future<SignInStep> loginWithCode({required Json contact, required String code}) =>
       _start('/v1/auth/login/otp/verify', {...contact, 'code': code.trim(), 'client': clientKind});
 
+  /// Second step for an account with an authenticator app: its 6-digit code or a backup code.
+  Future<SignInStep> verifyTwoFactor({required String challenge, required String code}) =>
+      _start('/v1/auth/2fa/verify', {'challenge': challenge, 'code': code.trim(), 'client': clientKind});
+
   /// Fields as signupSchema expects; empty optional fields are left out.
-  Future<void> signup({required String accountType, required String name, String? email, String? phone, required String password}) =>
-      _start('/v1/auth/signup', {
+  Future<void> signup({required String accountType, required String name, String? email, String? phone, required String password}) async =>
+      await _start('/v1/auth/signup', {
         'accountType': accountType,
         'name': name,
         if (email != null && email.isNotEmpty) 'email': email,
@@ -89,15 +112,26 @@ class SessionController extends AsyncNotifier<Me?> {
         'client': clientKind,
       });
 
-  Future<bool> _start(String path, Json body) async {
+  Future<SignInStep> _start(String path, Json body) async {
     final data = (await ref.read(apiProvider).post(path, body)).map;
+    final challenge = data.obj('twoFactor')?.strOr('challenge');
+    if (challenge != null) return (restored: false, challenge: challenge);
     await ref.read(tokenStoreProvider).write(data.str('token'));
     state = AsyncData(Me.fromJson(data.obj('user')!));
-    return data.flag('restored');
+    return (restored: data.flag('restored'), challenge: null);
   }
 
   /// After a change on the server (a verified phone): show the fresh account.
   void setMe(Me me) => state = AsyncData(me);
+
+  /// After a save that changes the profile checklist. Best effort: the save itself already worked.
+  Future<void> refresh() async {
+    try {
+      await reload();
+    } on ApiException {
+      // the next start loads it again
+    }
+  }
 
   /// Fetches /v1/auth/me again after an account screen changed it (name, number, email).
   Future<void> reload() async => setMe(Me.fromJson((await ref.read(apiProvider).get('/v1/auth/me')).map));

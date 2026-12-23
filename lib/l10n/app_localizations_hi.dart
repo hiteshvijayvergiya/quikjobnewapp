@@ -351,7 +351,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get accountLanguage => 'भाषा';
 
   @override
-  String get accountLanguageSystem => 'फ़ोन की भाषा';
+  String get accountLanguageSystem => 'अपने-आप';
 
   @override
   String accountUnreadTooltip(int count) {
@@ -425,7 +425,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count विज्ञापन', one: '1 विज्ञापन');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count विज्ञापन', one: '$count विज्ञापन');
     return '$_temp0';
   }
 
@@ -471,7 +471,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsLiveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count चालू विज्ञापन', one: '1 चालू विज्ञापन');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count चालू विज्ञापन', one: '$count चालू विज्ञापन');
     return '$_temp0';
   }
 
@@ -500,7 +500,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsMyAdsSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count विज्ञापन', one: '1 विज्ञापन');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count विज्ञापन', one: '$count विज्ञापन');
     return '$_temp0 · संभालें, रिन्यू करें और बिका हुआ मार्क करें';
   }
 
@@ -617,19 +617,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsViews(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार देखा', one: '1 बार देखा');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार देखा', one: '$count बार देखा');
     return '$_temp0';
   }
 
   @override
   String adsChats(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count चैट', one: '1 चैट');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count चैट', one: '$count चैट');
     return '$_temp0';
   }
 
   @override
   String adsSaves(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार सेव', one: '1 बार सेव');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार सेव', one: '$count बार सेव');
     return '$_temp0';
   }
 
@@ -638,13 +638,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsExpiresInDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन में खत्म होगा', one: '1 दिन में खत्म होगा');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन में खत्म होगा', one: '$count दिन में खत्म होगा');
     return '$_temp0';
   }
 
   @override
   String adsLiveForDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन और लाइव रहेगा', one: '1 दिन और लाइव रहेगा');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन और लाइव रहेगा', one: '$count दिन और लाइव रहेगा');
     return '$_temp0';
   }
 
@@ -682,7 +682,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsPhotosMin(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'कम से कम $count फ़ोटो जोड़ें।', one: 'कम से कम 1 फ़ोटो जोड़ें।');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'कम से कम $count फ़ोटो जोड़ें।', one: 'कम से कम $count फ़ोटो जोड़ें।');
     return '$_temp0';
   }
 
@@ -904,7 +904,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsPhotoCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count फ़ोटो', one: '1 फ़ोटो');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count फ़ोटो', one: '$count फ़ोटो');
     return '$_temp0';
   }
 
@@ -916,7 +916,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String adsCategoryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count कैटेगरी', one: '1 कैटेगरी');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count कैटेगरी', one: '$count कैटेगरी');
     return '$_temp0';
   }
 
@@ -1037,13 +1037,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String savedAdsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count सेव किए गए विज्ञापन', one: '1 सेव किया गया विज्ञापन');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सेव किए गए विज्ञापन',
+      one: '$count सेव किया गया विज्ञापन',
+      zero: '$count सेव किए गए विज्ञापन',
+    );
     return '$_temp0';
   }
 
   @override
   String savedJobsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count सेव की गई नौकरियां', one: '1 सेव की गई नौकरी');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सेव की गई नौकरियां',
+      one: '$count सेव की गई नौकरी',
+      zero: '$count सेव की गई नौकरियां',
+    );
     return '$_temp0';
   }
 
@@ -1143,7 +1155,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count लोकल नौकरियां', one: '1 लोकल नौकरी');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लोकल नौकरियां',
+      one: '$count लोकल नौकरी',
+      zero: '$count लोकल नौकरियां',
+    );
     return '$_temp0';
   }
 
@@ -1221,7 +1239,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljViews(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार देखी गई', one: '1 बार देखी गई');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार देखी गई', one: '$count बार देखी गई');
     return '$_temp0';
   }
 
@@ -1255,7 +1273,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljLivePosts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count चालू पोस्ट', one: '1 चालू पोस्ट');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count चालू पोस्ट', one: '$count चालू पोस्ट');
     return '$_temp0';
   }
 
@@ -1724,7 +1742,7 @@ class AppLocalizationsHi extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count पोस्ट · आस-पास के कामगार और स्टाफ़ जिन्हें आप रख रहे हैं',
-      one: '1 पोस्ट · आस-पास के कामगार और स्टाफ़ जिन्हें आप रख रहे हैं',
+      one: '$count पोस्ट · आस-पास के कामगार और स्टाफ़ जिन्हें आप रख रहे हैं',
     );
     return '$_temp0';
   }
@@ -1734,7 +1752,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljInReviewCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count पोस्ट जांच में', one: '1 पोस्ट जांच में');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count पोस्ट जांच में', one: '$count पोस्ट जांच में');
     return '$_temp0';
   }
 
@@ -1815,7 +1833,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljContacts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count कॉल और WhatsApp', one: '1 कॉल या WhatsApp');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कॉल और WhatsApp',
+      one: '$count कॉल या WhatsApp',
+      zero: '$count कॉल और WhatsApp',
+    );
     return '$_temp0';
   }
 
@@ -1826,7 +1850,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljSaves(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार सेव', one: '1 बार सेव');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार सेव', one: '$count बार सेव');
     return '$_temp0';
   }
 
@@ -1835,13 +1859,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljExpiresIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन में एक्सपायर होगी', one: '1 दिन में एक्सपायर होगी');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन में एक्सपायर होगी', one: '$count दिन में एक्सपायर होगी');
     return '$_temp0';
   }
 
   @override
   String ljLiveFor(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन और लाइव रहेगी', one: '1 दिन और लाइव रहेगी');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count दिन और लाइव रहेगी', one: '$count दिन और लाइव रहेगी');
     return '$_temp0';
   }
 
@@ -1863,7 +1887,8 @@ class AppLocalizationsHi extends AppLocalizations {
       count,
       locale: localeName,
       other: 'दिलचस्पी दिखाने वाले $count लोग और उनके नंबर देखें',
-      one: 'दिलचस्पी दिखाने वाले 1 व्यक्ति और उनका नंबर देखें',
+      one: 'दिलचस्पी दिखाने वाले $count व्यक्ति और उनका नंबर देखें',
+      zero: 'दिलचस्पी दिखाने वाले $count लोग और उनके नंबर देखें',
     );
     return '$_temp0';
   }
@@ -1878,7 +1903,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ljInterestSummary(int count, String contacts) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'अब तक $count लोग · $contacts', one: 'अब तक 1 व्यक्ति · $contacts');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अब तक $count लोग · $contacts',
+      one: 'अब तक $count व्यक्ति · $contacts',
+      zero: 'अब तक $count लोग · $contacts',
+    );
     return '$_temp0';
   }
 
@@ -2286,6 +2317,7 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: 'इस चैट में $count ऑफ़र बाकी हैं।',
       one: 'इस चैट में यह आपका आखिरी ऑफ़र है।',
+      zero: 'इस चैट में कोई ऑफ़र बाकी नहीं है।',
     );
     return '$_temp0';
   }
@@ -2495,16 +2527,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onbSkip => 'छोड़ें';
 
   @override
-  String get onbContinue => 'जारी रखें';
-
-  @override
   String get onbGoHome => 'मेरे होम पर जाएं';
 
   @override
-  String get onbWelcomeTitle => 'नौकरी, घर और डील — सब आपके आस-पास';
+  String get onbNext => 'आगे';
 
   @override
-  String get onbWelcomeBody => 'अपने शहर में खरीदने, बेचने, किराये पर लेने-देने और नौकरी पाने के लिए एक मुफ़्त अकाउंट।';
+  String get onbGetStarted => 'शुरू करें';
+
+  @override
+  String get onbJobsTitle => 'आपके पास की नौकरियां, आज ही';
+
+  @override
+  String get onbJobsBody => 'आपके शहर में फुल-टाइम और पार्ट-टाइम नौकरियां। एक टैप में अप्लाई करें और कंपनी से चैट करें।';
+
+  @override
+  String get onbLocalTitle => 'रोज़ का काम, घर के पास';
+
+  @override
+  String get onbLocalBody => 'कुक, ड्राइवर, इलेक्ट्रीशियन, हेल्पर: मिनटों में लोकल काम या कामगार पाएं।';
+
+  @override
+  String get onbSellTitle => 'आस-पास खरीदें और बेचें';
+
+  @override
+  String get onbSellBody => 'जो चीज़ काम की नहीं, उसे बेचें और अपने इलाके के लोगों से अच्छी डील पाएं।';
+
+  @override
+  String get onbSafeTitle => 'सुरक्षित भी, मज़ेदार भी';
+
+  @override
+  String get onbSafeBody => 'वेरिफ़ाइड बैज देखें, ऐप के अंदर ही चैट करें, और गेम खेलकर प्रीमियम के लिए कॉइन कमाएं।';
 
   @override
   String get onbWhereTitle => 'आप कहां हैं?';
@@ -3313,7 +3366,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String jobsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count नौकरियां', one: '1 नौकरी');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count नौकरियां', one: '$count नौकरी', zero: '$count नौकरियां');
     return '$_temp0';
   }
 
@@ -3413,7 +3466,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String companiesFound(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count कंपनियां मिलीं', one: '1 कंपनी मिली');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कंपनियां मिलीं',
+      one: '$count कंपनी मिली',
+      zero: '$count कंपनियां मिलीं',
+    );
     return '$_temp0';
   }
 
@@ -3437,7 +3496,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String companyOpenJobs(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count खुली नौकरियां', one: '1 खुली नौकरी');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खुली नौकरियां',
+      one: '$count खुली नौकरी',
+      zero: '$count खुली नौकरियां',
+    );
     return '$_temp0';
   }
 
@@ -3471,7 +3536,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String companyJobsPosted(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count नौकरियां पोस्ट कीं', one: '1 नौकरी पोस्ट की');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count नौकरियां पोस्ट कीं',
+      one: '$count नौकरी पोस्ट की',
+      zero: '$count नौकरियां पोस्ट कीं',
+    );
     return '$_temp0';
   }
 
@@ -3523,7 +3594,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String blogPostCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count पोस्ट', one: '1 पोस्ट');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count पोस्ट', one: '$count पोस्ट');
     return '$_temp0';
   }
 
@@ -3543,7 +3614,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String blogReads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार पढ़ा गया', one: '1 बार पढ़ा गया');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count बार पढ़ा गया', one: '$count बार पढ़ा गया');
     return '$_temp0';
   }
 
@@ -3924,4 +3995,4966 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeTrust3 => 'नौकरी, रोज़ का काम और विज्ञापन, एक मिनट में बिना किसी खर्च के।';
+
+  @override
+  String get tfTitle => 'टू-स्टेप वेरिफ़िकेशन';
+
+  @override
+  String get tfAppBody => 'अपना ऑथेंटिकेटर ऐप खोलें और इस अकाउंट के लिए दिख रहा 6 अंकों का कोड डालें।';
+
+  @override
+  String get tfBackupBody => 'इसे चालू करते समय सेव किए गए बैकअप कोड में से एक डालें। हर कोड एक ही बार चलता है।';
+
+  @override
+  String get tfAppLabel => 'ऐप वाला कोड';
+
+  @override
+  String get tfBackupLabel => 'बैकअप कोड';
+
+  @override
+  String get tfUseBackup => 'फ़ोन खो गया? बैकअप कोड इस्तेमाल करें';
+
+  @override
+  String get tfUseApp => 'ऑथेंटिकेटर ऐप से कोड डालें';
+
+  @override
+  String get tfExpiredTitle => 'फिर से लॉग इन करें';
+
+  @override
+  String get tfExpiredBody => 'इस लॉग इन में बहुत देर हुई या कई बार गलत कोड डाला गया। नया मौका पाने के लिए अपनी जानकारी फिर से डालें।';
+
+  @override
+  String get tfBackToLogin => 'लॉग इन पर वापस जाएँ';
+
+  @override
+  String get valSecondFactor => 'ऑथेंटिकेटर ऐप का 6 अंकों का कोड या बैकअप कोड डालें।';
+
+  @override
+  String get valTotp => 'ऐप का 6 अंकों का कोड डालें।';
+
+  @override
+  String get tfPitch => 'हर लॉग इन पर आपके फ़ोन का एक कोड, ताकि सिर्फ़ पासवर्ड से कोई अंदर न आ सके।';
+
+  @override
+  String get tfOnTitle => 'टू-स्टेप वेरिफ़िकेशन चालू है';
+
+  @override
+  String get tfOffTitle => 'टू-स्टेप वेरिफ़िकेशन बंद है';
+
+  @override
+  String get tfOffBody =>
+      'किसी मुफ़्त ऑथेंटिकेटर ऐप से इसे चालू करें। किसी को आपका पासवर्ड पता चल भी जाए, तो आपके फ़ोन के बिना वह लॉग इन नहीं कर पाएगा।';
+
+  @override
+  String get tfUnavailable => 'टू-स्टेप वेरिफ़िकेशन अभी उपलब्ध नहीं है। कुछ देर बाद फिर देखें।';
+
+  @override
+  String get tfTurnOn => 'चालू करें';
+
+  @override
+  String get tfTurnOff => 'बंद करें';
+
+  @override
+  String get tfTurnedOff => 'टू-स्टेप वेरिफ़िकेशन बंद हो गया।';
+
+  @override
+  String get tfAppRow => 'ऑथेंटिकेटर ऐप';
+
+  @override
+  String tfOnSince(String when) {
+    return '$when चालू किया। हर लॉग इन पर इसका कोड माँगा जाता है।';
+  }
+
+  @override
+  String get tfBackupRow => 'बैकअप कोड';
+
+  @override
+  String tfCodesLeft(int n) {
+    return '$n कोड अभी बाकी हैं।';
+  }
+
+  @override
+  String get tfNoneLeft => 'कोई कोड बाकी नहीं। अभी नए कोड लें।';
+
+  @override
+  String get tfNewCodes => 'नए बैकअप कोड';
+
+  @override
+  String get tfOffWarning => 'तब आपका अकाउंट सिर्फ़ पासवर्ड या लॉग इन कोड से सुरक्षित रहेगा।';
+
+  @override
+  String get tfSetupTitle => 'अपना ऑथेंटिकेटर ऐप सेट करें';
+
+  @override
+  String get tfStep1 => 'एक ऑथेंटिकेटर ऐप इंस्टॉल करें';
+
+  @override
+  String get tfStep1Body => 'Google Authenticator, Microsoft Authenticator या Authy, Play Store और App Store पर मुफ़्त।';
+
+  @override
+  String tfStep2(String site) {
+    return 'ऐप में $site जोड़ें';
+  }
+
+  @override
+  String get tfStep2Body => 'ऐप खोलने के लिए बटन दबाएँ। अगर न खुले, तो की कॉपी करके ऐप में खुद डालें।';
+
+  @override
+  String get tfOpenApp => 'ऑथेंटिकेटर ऐप में खोलें';
+
+  @override
+  String get tfNoApp => 'कोई ऑथेंटिकेटर ऐप नहीं मिला। Play Store से एक इंस्टॉल करें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get tfKeyLabel => 'की';
+
+  @override
+  String get tfCopyKey => 'की कॉपी करें';
+
+  @override
+  String get tfKeyCopied => 'की कॉपी हो गई';
+
+  @override
+  String get tfStep3 => 'ऐप में दिख रहा 6 अंकों का कोड डालें';
+
+  @override
+  String get tfSaveTitle => 'अपने बैकअप कोड सेव करें';
+
+  @override
+  String get tfSaveBody =>
+      'फ़ोन खो जाए तो इनमें से हर कोड से एक बार लॉग इन कर सकते हैं। इन्हें किसी सुरक्षित जगह रखें, जैसे पासवर्ड मैनेजर या प्रिंट की हुई कॉपी। ये दोबारा नहीं दिखाए जाएँगे।';
+
+  @override
+  String get tfCopyAll => 'सब कॉपी करें';
+
+  @override
+  String get tfCodesCopied => 'बैकअप कोड कॉपी हो गए';
+
+  @override
+  String get tfSaved => 'मैंने सेव कर लिए';
+
+  @override
+  String get tfConfirmOffTitle => 'टू-स्टेप वेरिफ़िकेशन बंद करें';
+
+  @override
+  String get tfConfirmOffBody => 'यह आप ही हैं, यह पक्का करने के लिए ऑथेंटिकेटर ऐप का कोड या बैकअप कोड डालें।';
+
+  @override
+  String get tfConfirmNewTitle => 'नए बैकअप कोड लें';
+
+  @override
+  String get tfConfirmNewBody => 'आपके पुराने बैकअप कोड काम करना बंद कर देंगे। ऑथेंटिकेटर ऐप का कोड या कोई बैकअप कोड डालें।';
+
+  @override
+  String get tfConfirmLabel => 'ऐप कोड या बैकअप कोड';
+
+  @override
+  String pnTitle(int percent) {
+    return 'आपकी प्रोफ़ाइल $percent% पूरी है';
+  }
+
+  @override
+  String pnNext(String step) {
+    return 'अगला कदम: $step';
+  }
+
+  @override
+  String get pnNotNow => 'अभी नहीं';
+
+  @override
+  String get pnFinish => 'अपनी प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get pnPhone => 'अपना मोबाइल नंबर वेरिफ़ाई करें';
+
+  @override
+  String get pnPhoneHint => 'खरीदार और नौकरी देने वाले वेरिफ़ाइड नंबर पर भरोसा करते हैं।';
+
+  @override
+  String get pnPhoto => 'प्रोफ़ाइल फ़ोटो लगाएँ';
+
+  @override
+  String get pnPhotoHint => 'फ़ोटो से चैट ज़्यादा भरोसेमंद लगती है।';
+
+  @override
+  String get pnCity => 'अपना शहर चुनें';
+
+  @override
+  String get pnCityHint => 'हम पहले आपके पास की नौकरियाँ और विज्ञापन दिखाते हैं।';
+
+  @override
+  String get pnHeadline => 'एक लाइन में अपना परिचय लिखें';
+
+  @override
+  String get pnHeadlineHint => 'एक लाइन, जैसे \"ड्राइवर, 5 साल\"।';
+
+  @override
+  String get pnAbout => 'अपने बारे में कुछ लाइनें लिखें';
+
+  @override
+  String get pnAboutHint => 'आपका काम, हुनर या आप क्या बेचते हैं।';
+
+  @override
+  String get pnEmail => 'अपना ईमेल वेरिफ़ाई करें';
+
+  @override
+  String get pnEmailHint => 'अपडेट के लिए और अकाउंट वापस पाने के लिए।';
+
+  @override
+  String get pnPassword => 'पासवर्ड बनाएँ';
+
+  @override
+  String get pnPasswordHint => 'कोड का इंतज़ार किए बिना लॉग इन करें।';
+
+  @override
+  String get accTabShop => 'खर्च करें';
+
+  @override
+  String get shopTitle => 'अपने कॉइन खर्च करें';
+
+  @override
+  String get shopIntro => 'कॉइन से ऐप में कुछ दिनों के लिए खास सुविधाएँ मिलती हैं। इनकी कोई पैसे वाली कीमत नहीं है।';
+
+  @override
+  String shopBalance(String coins) {
+    return 'आपके पास $coins कॉइन हैं';
+  }
+
+  @override
+  String shopDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days दिन', one: '$days दिन');
+    return '$_temp0';
+  }
+
+  @override
+  String shopPrice(String price) {
+    return '$price कॉइन';
+  }
+
+  @override
+  String shopUse(String price) {
+    return '$price कॉइन लगाएँ';
+  }
+
+  @override
+  String shopShort(int coins) {
+    String _temp0 = intl.Intl.pluralLogic(coins, locale: localeName, other: '$coins कॉइन और चाहिए', one: '$coins कॉइन और चाहिए');
+    return '$_temp0';
+  }
+
+  @override
+  String get shopEmpty => 'अभी दुकान में कुछ नहीं है';
+
+  @override
+  String get shopEmptyBody => 'थोड़ी देर बाद देखें।';
+
+  @override
+  String get shopOnNow => 'अभी चालू';
+
+  @override
+  String shopAdFreeUntil(String date) {
+    return '$date तक कोई विज्ञापन नहीं दिखेगा';
+  }
+
+  @override
+  String shopBoostedUntil(String title, String date) {
+    return 'बूस्ट: $title, $date तक';
+  }
+
+  @override
+  String shopConfirmTitle(String price) {
+    return '$price कॉइन खर्च करें?';
+  }
+
+  @override
+  String shopConfirmBody(String name, String days) {
+    return '$name, $days के लिए।';
+  }
+
+  @override
+  String shopConfirmAd(String title) {
+    return 'विज्ञापन: $title';
+  }
+
+  @override
+  String get shopConfirmNote => 'खर्च किए गए कॉइन वापस नहीं मिलते।';
+
+  @override
+  String get shopSpend => 'कॉइन खर्च करें';
+
+  @override
+  String shopDoneBoost(String date) {
+    return 'आपका विज्ञापन $date तक बूस्ट है।';
+  }
+
+  @override
+  String shopDoneAdFree(String date) {
+    return '$date तक कोई विज्ञापन नहीं दिखेगा।';
+  }
+
+  @override
+  String get shopPickAd => 'बूस्ट के लिए विज्ञापन चुनें';
+
+  @override
+  String get shopNoLiveAds => 'कोई चालू विज्ञापन नहीं';
+
+  @override
+  String get shopNoLiveAdsBody => 'सिर्फ़ चालू विज्ञापन ही बूस्ट हो सकता है। पहले एक पोस्ट करें।';
+
+  @override
+  String shopBoosting(String title) {
+    return 'बूस्ट होगा: $title';
+  }
+
+  @override
+  String get shopPickAnother => 'दूसरा चुनें';
+
+  @override
+  String get adsBoost => 'बूस्ट करें';
+
+  @override
+  String adsBoostedUntil(String date) {
+    return '$date तक बूस्ट';
+  }
+
+  @override
+  String get adsFeatured => 'फ़ीचर्ड';
+
+  @override
+  String accSpentAgo(String ago) {
+    return 'दुकान में खर्च · $ago';
+  }
+
+  @override
+  String get alertsJobTitle => 'जॉब अलर्ट';
+
+  @override
+  String get alertsAdTitle => 'सेव की गई खोजें';
+
+  @override
+  String get alertsCreate => 'अलर्ट बनाएं';
+
+  @override
+  String get alertsSaveSearch => 'खोज सेव करें';
+
+  @override
+  String get alertsCreateJobTitle => 'जॉब अलर्ट बनाएं';
+
+  @override
+  String get alertsSaveSearchTitle => 'यह खोज सेव करें';
+
+  @override
+  String get alertsJobHint => 'इन फ़िल्टर से मिलती नई नौकरियां आने पर हम आपको बताएंगे।';
+
+  @override
+  String get alertsAdHint => 'इस खोज से मिलते नए विज्ञापन आने पर हम आपको बताएंगे।';
+
+  @override
+  String get alertsNameLabel => 'नाम';
+
+  @override
+  String get alertsNameField => 'नाम';
+
+  @override
+  String get alertsHowOftenLabel => 'कितनी बार';
+
+  @override
+  String get alertsJobCreated => 'जॉब अलर्ट बन गया';
+
+  @override
+  String get alertsSearchSaved => 'खोज सेव हो गई';
+
+  @override
+  String get alertsAllJobs => 'सभी नौकरियां';
+
+  @override
+  String get alertsAllAds => 'सभी विज्ञापन';
+
+  @override
+  String get alertsForSeekers => 'जॉब अलर्ट नौकरी खोजने वालों के लिए हैं';
+
+  @override
+  String get alertsForSeekersBody => 'आप बिज़नेस अकाउंट से लॉग इन हैं। जॉब अलर्ट पाने के लिए नौकरी खोजने वाले अकाउंट से लॉग इन करें।';
+
+  @override
+  String get alertsJobEmpty => 'अभी कोई जॉब अलर्ट नहीं';
+
+  @override
+  String get alertsJobEmptyBody => 'नौकरियां खोजें, फिर “अलर्ट बनाएं” दबाएं। नई नौकरियां मिलने पर हम आपको बताएंगे।';
+
+  @override
+  String get alertsAdEmpty => 'कोई सेव की गई खोज नहीं';
+
+  @override
+  String get alertsAdEmptyBody => 'विज्ञापन खोजें, फिर “खोज सेव करें” दबाएं। कुछ नया मिलने पर हम आपको बताएंगे।';
+
+  @override
+  String get alertsSearchAds => 'विज्ञापन खोजें';
+
+  @override
+  String alertsLastSent(String date) {
+    return 'आख़िरी अलर्ट $date';
+  }
+
+  @override
+  String alertsSavedOn(String date) {
+    return '$date को सेव किया';
+  }
+
+  @override
+  String alertsOnFor(String name) {
+    return '$name के अलर्ट';
+  }
+
+  @override
+  String alertsDelete(String name) {
+    return '$name हटाएं';
+  }
+
+  @override
+  String alertsDeleteQ(String name) {
+    return '“$name” हटाएं?';
+  }
+
+  @override
+  String get alertsDeleteBody => 'इसके अलर्ट आने बंद हो जाएंगे।';
+
+  @override
+  String get alertsDeleted => 'हटा दिया';
+
+  @override
+  String get alertsJobMatches => 'मिलती नौकरियां';
+
+  @override
+  String get alertsAdMatches => 'मिलते विज्ञापन';
+
+  @override
+  String get alertsNoMatches => 'अभी कुछ नहीं मिला';
+
+  @override
+  String get alertsNoMatchesBody => 'कुछ नया आने पर हम आपको बताएंगे।';
+
+  @override
+  String get jobsNeverPay => 'नौकरी पाने के लिए कभी पैसे न दें। असली नियोक्ता फ़ीस, डिपॉज़िट या यूनिफ़ॉर्म का पैसा नहीं मांगते।';
+
+  @override
+  String get gamesEarnTitle => 'खेलें और कॉइन कमाएँ';
+
+  @override
+  String gamesEarnPlay(String coins, String cap) {
+    return 'हर पूरे किए गेम पर +$coins कॉइन (दिन में $cap गेम तक)';
+  }
+
+  @override
+  String gamesEarnWin(String coins) {
+    return 'नया लेवल या डेली चैलेंज पूरा करने पर +$coins कॉइन';
+  }
+
+  @override
+  String get gamesEarnBadge => 'बैज जीतने पर एक्स्ट्रा कॉइन';
+
+  @override
+  String get gamesEarnSpend => 'कॉइन पैसे नहीं हैं। इन्हें ऐप में विज्ञापन-मुक्त समय और अपने विज्ञापन बूस्ट करने में इस्तेमाल करें।';
+
+  @override
+  String get gamesEarnShop => 'कॉइन से क्या मिलता है';
+
+  @override
+  String gamesCoinChip(String coins) {
+    return '+$coins कॉइन';
+  }
+
+  @override
+  String get toolsBreakTitle => 'थोड़ा ब्रेक लें: एक गेम खेलें';
+
+  @override
+  String get toolsBreakTitleEarn => 'थोड़ा ब्रेक लें: गेम खेलें और कॉइन कमाएँ';
+
+  @override
+  String get toolsBreakBody => 'छोटे वर्ड, मेमोरी और दिमागी गेम।';
+}
+
+/// The translations for Hindi, using the Latin script (`hi_Latn`).
+class AppLocalizationsHiLatn extends AppLocalizationsHi {
+  AppLocalizationsHiLatn() : super('hi_Latn');
+
+  @override
+  String get commonBack => 'Peeche';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonTryAgain => 'Phir try karein';
+
+  @override
+  String get commonLoading => 'Load ho raha hai';
+
+  @override
+  String get commonLogIn => 'Log in';
+
+  @override
+  String get commonCreateAccount => 'Account banayein';
+
+  @override
+  String get commonSave => 'Save karein';
+
+  @override
+  String get commonDelete => 'Delete karein';
+
+  @override
+  String get commonClose => 'Band karein';
+
+  @override
+  String get commonGoHome => 'Home par jaayein';
+
+  @override
+  String get commonShowAll => 'Sab dekhein';
+
+  @override
+  String get commonVerified => 'Verified';
+
+  @override
+  String get commonVerify => 'Verify karein';
+
+  @override
+  String get commonSomethingWrong => 'Hamari taraf kuch gadbad ho gayi';
+
+  @override
+  String get commonNotFound => 'Nahi mila';
+
+  @override
+  String get commonOffline => 'Aap offline hain';
+
+  @override
+  String get commonCouldNotLoad => 'Ye load nahi ho saka';
+
+  @override
+  String get commonLoadMoreFailed => 'Aur load nahi ho saka. Phir try karein';
+
+  @override
+  String get commonPageNotFound => 'Page nahi mila';
+
+  @override
+  String get commonPageNotFoundBody => 'Ye link purana ya galat type kiya hua ho sakta hai.';
+
+  @override
+  String get commonMaintenance => 'Hum kuch minute mein wapas aayenge.';
+
+  @override
+  String get apiUploadFailed => 'Upload nahi hua. Phir try karein.';
+
+  @override
+  String get apiFileLoadFailed => 'File load nahi ho saki. Phir try karein.';
+
+  @override
+  String get apiTimeout => 'Server ne bahut der lagayi. Phir try karein.';
+
+  @override
+  String get apiNoConnection => 'Server tak nahi pahunch sake. Apna connection check karein.';
+
+  @override
+  String get fmtJustNow => 'abhi abhi';
+
+  @override
+  String fmtMinAgo(int n) {
+    return '$n min pehle';
+  }
+
+  @override
+  String fmtHoursAgo(int n) {
+    return '$n ghante pehle';
+  }
+
+  @override
+  String fmtDaysAgo(int n) {
+    return '$n din pehle';
+  }
+
+  @override
+  String get fmtMonths => 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec';
+
+  @override
+  String get fmtFresher => 'Fresher';
+
+  @override
+  String fmtYearsPlus(int n) {
+    return '$n+ saal';
+  }
+
+  @override
+  String fmtYears(int n) {
+    return '$n saal';
+  }
+
+  @override
+  String fmtYearsRange(int min, int max) {
+    return '$min–$max saal';
+  }
+
+  @override
+  String valEnter(String label) {
+    return '$label daalein.';
+  }
+
+  @override
+  String valMinChars(String label, int min) {
+    return '$label mein kam se kam $min characters chahiye.';
+  }
+
+  @override
+  String valMaxChars(String label, int max) {
+    return '$label mein zyada se zyada $max characters ho sakte hain.';
+  }
+
+  @override
+  String get valYourName => 'apna naam';
+
+  @override
+  String get valEmailEmpty => 'Apna email daalein.';
+
+  @override
+  String get valEmailLong => 'Ye email bahut lamba hai.';
+
+  @override
+  String get valEmailBad => 'Sahi email daalein, jaise name@example.com.';
+
+  @override
+  String get valPhoneEmpty => 'Apna mobile number daalein.';
+
+  @override
+  String valPhoneBad(String example) {
+    return 'Sahi mobile number daalein, jaise $example.';
+  }
+
+  @override
+  String get valPasswordEmpty => 'Password daalein.';
+
+  @override
+  String valPasswordMin(int n) {
+    return 'Kam se kam $n characters rakhein.';
+  }
+
+  @override
+  String valPasswordMax(int n) {
+    return 'Zyada se zyada $n characters rakhein.';
+  }
+
+  @override
+  String get valPasswordRepeat => 'Alag alag characters rakhein, ek hi character baar baar nahi.';
+
+  @override
+  String get valLoginPasswordEmpty => 'Apna password daalein.';
+
+  @override
+  String get valLoginWrong => 'Email, mobile number ya password galat hai.';
+
+  @override
+  String get valIdentifierEmpty => 'Apna email ya mobile number daalein.';
+
+  @override
+  String get valIdentifierLong => 'Email ya mobile number zyada se zyada 254 characters ka ho sakta hai.';
+
+  @override
+  String get valOtpEmpty => 'Code daalein.';
+
+  @override
+  String valOtpBad(int n) {
+    return '$n digit ka code daalein.';
+  }
+
+  @override
+  String attrAsText(String label) {
+    return '$label text mein daalein.';
+  }
+
+  @override
+  String attrAsNumber(String label) {
+    return '$label number mein daalein.';
+  }
+
+  @override
+  String attrAsYear(String label, int year) {
+    return '$label saal mein daalein, jaise $year.';
+  }
+
+  @override
+  String attrAsRange(String label) {
+    return '$label mein se aur tak daalein.';
+  }
+
+  @override
+  String attrAsNumbers(String label) {
+    return '$label numbers mein daalein.';
+  }
+
+  @override
+  String attrFromMoreThanTo(String label) {
+    return '$label mein \"se\" wala number \"tak\" se zyada nahi ho sakta.';
+  }
+
+  @override
+  String attrPickOne(String label) {
+    return '$label ke liye ek option chunein.';
+  }
+
+  @override
+  String attrPickListed(String label) {
+    return '$label ke liye sirf list wale options chunein.';
+  }
+
+  @override
+  String attrYesNo(String label) {
+    return '$label ke liye haan ya nahi chunein.';
+  }
+
+  @override
+  String attrAsDate(String label) {
+    return '$label date mein daalein.';
+  }
+
+  @override
+  String attrPick(String label) {
+    return '$label chunein.';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navJobs => 'Jobs';
+
+  @override
+  String get navPost => 'Post';
+
+  @override
+  String get navChats => 'Chats';
+
+  @override
+  String get navAccount => 'Account';
+
+  @override
+  String navUnreadTooltip(String label, int count) {
+    return '$label, $count unread';
+  }
+
+  @override
+  String get accountNotSignedIn => 'Aap sign in nahi hain';
+
+  @override
+  String get accountSignInPitch => 'Apply karne, ads save karne aur chat ke liye sign in karein.';
+
+  @override
+  String get accountMyApplications => 'Meri applications';
+
+  @override
+  String get accountSavedJobs => 'Saved jobs';
+
+  @override
+  String get accountSavedAds => 'Saved ads';
+
+  @override
+  String get accountMyAds => 'Mere ads';
+
+  @override
+  String get accountMyLocalJobs => 'Mere local jobs';
+
+  @override
+  String get accountHelp => 'Madad aur support';
+
+  @override
+  String get accountSafety => 'Safety tips';
+
+  @override
+  String get accountDisclaimer => 'Disclaimer aur sources';
+
+  @override
+  String get accountProfile => 'Profile';
+
+  @override
+  String get accountRewards => 'Coins aur rewards';
+
+  @override
+  String get accountContact => 'Phone aur email';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountSessions => 'Aap kahan logged in hain';
+
+  @override
+  String get accountNotifications => 'Notifications';
+
+  @override
+  String get accountPrivacy => 'Privacy';
+
+  @override
+  String get accountDelete => 'Account delete karein';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountSignOutQ => 'Sign out karein?';
+
+  @override
+  String get accountSignOutBody => 'Aap kabhi bhi dobara sign in kar sakte hain.';
+
+  @override
+  String get accountSignedOut => 'Sign out ho gaye';
+
+  @override
+  String get accountAppearance => 'Theme';
+
+  @override
+  String get accountThemeAuto => 'Auto';
+
+  @override
+  String get accountThemeLight => 'Light';
+
+  @override
+  String get accountThemeDark => 'Dark';
+
+  @override
+  String get accountLanguage => 'Bhasha';
+
+  @override
+  String get accountLanguageSystem => 'Auto';
+
+  @override
+  String accountUnreadTooltip(int count) {
+    return 'Account, $count unread notifications';
+  }
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifLoginTitle => 'Apni notifications dekhne ke liye log in karein';
+
+  @override
+  String get notifEmptyBody => 'Aapke ads, local jobs, applications, offers aur coins ki updates yahan dikhengi.';
+
+  @override
+  String get notifNothingUnread => 'Kuch bhi unread nahi';
+
+  @override
+  String get notifReadEverything => 'Aapne sab padh liya hai.';
+
+  @override
+  String get notifEmptyTitle => 'Abhi koi notification nahi';
+
+  @override
+  String get notifMarkAllRead => 'Sab read karein';
+
+  @override
+  String get notifSettings => 'Notification settings';
+
+  @override
+  String notifUnreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get notifAll => 'Sab';
+
+  @override
+  String get notifUnread => 'Unread';
+
+  @override
+  String get notifToday => 'Aaj';
+
+  @override
+  String get notifEarlier => 'Pehle ke';
+
+  @override
+  String attrAtLeast(String label, String value) {
+    return '$label kam se kam $value hona chahiye.';
+  }
+
+  @override
+  String attrAtMost(String label, String value) {
+    return '$label zyada se zyada $value ho sakta hai.';
+  }
+
+  @override
+  String maintTitle(String siteName) {
+    return '$siteName update ho raha hai';
+  }
+
+  @override
+  String get adsBuySellRent => 'Khareedein, bechein aur kiraye par dein';
+
+  @override
+  String get adsSearchHint => 'Car, phone, flat search karein…';
+
+  @override
+  String get adsClearSearch => 'Search saaf karein';
+
+  @override
+  String adsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ads', one: '$count ad', zero: '$count ads');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsNoMatch => 'Koi ad match nahi hua';
+
+  @override
+  String get adsNoMatchBody => 'Kuch aur search karein ya filters kam karein.';
+
+  @override
+  String get adsSold => 'Bik gaya';
+
+  @override
+  String adsPostedViews(String ago, int views) {
+    return '$ago post hua · $views views';
+  }
+
+  @override
+  String get adsKeyDetails => 'Khaas details';
+
+  @override
+  String get adsDescription => 'Description';
+
+  @override
+  String get adsSeller => 'Seller';
+
+  @override
+  String get adsSafetyTip =>
+      'Safe rahein: kisi public jagah par milein aur paise dene se pehle saamaan check karein. Jisse mile nahi, use kabhi online token amount na bhejein.';
+
+  @override
+  String get adsSimilar => 'Milte julte ads';
+
+  @override
+  String adsPhotoOf(int n, int total) {
+    return 'Photo $n / $total';
+  }
+
+  @override
+  String adsMemberSince(String date) {
+    return '$date se member';
+  }
+
+  @override
+  String adsLiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count live ads', one: '$count live ad', zero: '$count live ads');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsPhoneVerified => 'Phone verified';
+
+  @override
+  String get adsSavedMsg => 'Save ho gaya';
+
+  @override
+  String get adsNoNumber => 'Is seller ne number share nahi kiya hai. Unse chat karein.';
+
+  @override
+  String adsCallNumber(String phone) {
+    return '$phone par call karein';
+  }
+
+  @override
+  String get adsRemoveFromSaved => 'Saved se hatayein';
+
+  @override
+  String get adsCall => 'Call';
+
+  @override
+  String get adsChat => 'Chat';
+
+  @override
+  String adsMyAdsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ads', one: '$count ad', zero: '$count ads');
+    return '$_temp0 · manage, renew aur sold mark karein';
+  }
+
+  @override
+  String get adsMyAdsIntro => 'Apne ads post, manage aur renew karein';
+
+  @override
+  String adsExpiresSoon(String title) {
+    return '\"$title\" jaldi expire hoga';
+  }
+
+  @override
+  String get adsRenewToKeep => 'Listed rakhne ke liye free mein renew karein.';
+
+  @override
+  String get adsPostAnAd => 'Ad post karein';
+
+  @override
+  String get adsNothingHere => 'Yahan kuch nahi hai';
+
+  @override
+  String get adsNoneYet => 'Aapne abhi tak koi ad post nahi kiya';
+
+  @override
+  String get adsSoldEmpty => 'Jo ads aap sold mark karenge, wo yahan dikhenge.';
+
+  @override
+  String get adsStatusEmpty => 'Is status ka koi ad nahi. Doosra tab chunein.';
+
+  @override
+  String get adsNoneYetBody => 'Ad post karein: ye free hai aur ek minute lagta hai.';
+
+  @override
+  String get adsShowAll => 'Sab ads dekhein';
+
+  @override
+  String get adsActPublish => 'Publish karein';
+
+  @override
+  String get adsActPublishDone => 'Bhej diya. Chhoti si jaanch ke baad live hoga.';
+
+  @override
+  String get adsActRenew => 'Free renew karein';
+
+  @override
+  String get adsActRenewDone => 'Renew ho gaya.';
+
+  @override
+  String get adsActSold => 'Sold mark karein';
+
+  @override
+  String get adsActSoldDone => 'Sold mark ho gaya.';
+
+  @override
+  String get adsActRented => 'Rented mark karein';
+
+  @override
+  String get adsActRentedDone => 'Rented mark ho gaya.';
+
+  @override
+  String get adsActPause => 'Abhi chhupayein';
+
+  @override
+  String get adsActPauseDone => 'Chhupa diya. Sirf aap dekh sakte hain.';
+
+  @override
+  String get adsActResume => 'Phir dikhayein';
+
+  @override
+  String get adsActResumeDone => 'Phir se dikh raha hai.';
+
+  @override
+  String get adsActDeleteDone => 'Delete ho gaya.';
+
+  @override
+  String get adsDeleteQ => 'Ye ad delete karein?';
+
+  @override
+  String get adsDeleteBody =>
+      'Ye buyers ke liye turant hat jaayega aur wapas nahi aayega. Delete kiya hua ad bhi aapke free ads mein gina jaata hai.';
+
+  @override
+  String get adsKeepIt => 'Rehne dein';
+
+  @override
+  String get adsDeleteAd => 'Ad delete karein';
+
+  @override
+  String get adsMarkSoldQ => 'Sold mark karein?';
+
+  @override
+  String get adsMarkRentedQ => 'Rented mark karein?';
+
+  @override
+  String get adsSoldWhere => 'Ye kahan gaya? Isse hum agli baar aapko behtar buyers dikha payenge.';
+
+  @override
+  String adsEditToFix(String problems) {
+    return '$problems Theek karne ke liye ad edit karein.';
+  }
+
+  @override
+  String get adsNoCity => 'Abhi city nahi';
+
+  @override
+  String adsPostedAgo(String ago) {
+    return '$ago post hua';
+  }
+
+  @override
+  String adsCreatedAgo(String ago) {
+    return '$ago bana';
+  }
+
+  @override
+  String adsViews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count views', one: '$count view', zero: '$count views');
+    return '$_temp0';
+  }
+
+  @override
+  String adsChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count chats', one: '$count chat', zero: '$count chats');
+    return '$_temp0';
+  }
+
+  @override
+  String adsSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saves', one: '$count save', zero: '$count saves');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsExpiresToday => 'Aaj expire hoga';
+
+  @override
+  String adsExpiresInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count din mein expire hoga', one: '$count din mein expire hoga');
+    return '$_temp0';
+  }
+
+  @override
+  String adsLiveForDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count din aur live rahega', one: '$count din aur live rahega');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsRemovedByTeam => 'Hamari team ne hata diya.';
+
+  @override
+  String get adsFixAndPublish => 'Theek karke phir publish karein.';
+
+  @override
+  String get adsPendingNote => 'Hamari team naye ads jaldi check karti hai. Live hone par hum aapko batayenge.';
+
+  @override
+  String get adsEdit => 'Edit';
+
+  @override
+  String get adsPickCategory => 'Category chunein.';
+
+  @override
+  String get adsLabelTitle => 'ad ka title';
+
+  @override
+  String get adsLabelDescription => 'description';
+
+  @override
+  String get adsPhotosUploading => 'Photos upload hone tak rukein.';
+
+  @override
+  String get adsPhotosFailed => 'Jo photos upload nahi hui unhe hatayein, ya phir se add karein.';
+
+  @override
+  String adsPhotosMax(int max) {
+    return 'Zyada se zyada $max photos add karein.';
+  }
+
+  @override
+  String adsPhotosMin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kam se kam $count photos add karein.',
+      one: 'Kam se kam $count photo add karein.',
+      zero: 'Kam se kam $count photos add karein.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adsEnterPrice => 'Price daalein.';
+
+  @override
+  String get adsPickCity => 'List se city chunein.';
+
+  @override
+  String get adsStepCategory => 'Category';
+
+  @override
+  String get adsStepCategoryHead => 'Aap kya post kar rahe hain?';
+
+  @override
+  String get adsStepDetails => 'Details';
+
+  @override
+  String get adsStepDetailsHead => 'Jo bech rahe hain uske baare mein batayein';
+
+  @override
+  String get adsStepPhotos => 'Photos';
+
+  @override
+  String get adsAddPhotos => 'Photos add karein';
+
+  @override
+  String get adsStepPrice => 'Price aur jagah';
+
+  @override
+  String get adsStepPriceHead => 'Price aur jagah set karein';
+
+  @override
+  String get adsStepReview => 'Review';
+
+  @override
+  String get adsStepReviewHead => 'Apna ad check karein';
+
+  @override
+  String get adsPostFree => 'Free ad post karein';
+
+  @override
+  String get adsEditYourAd => 'Apna ad edit karein';
+
+  @override
+  String get adsFieldsFailed => 'Is category ke fields load nahi ho sake. Connection check karke phir try karein.';
+
+  @override
+  String get adsFieldsLoading => 'Is category ke fields load ho rahe hain…';
+
+  @override
+  String get adsPhotosOpenFailed => 'Aapki photos khul nahi saki. Phir try karein.';
+
+  @override
+  String adsPhotosUpTo(int max) {
+    return 'Ek ad mein $max photos tak lag sakti hain.';
+  }
+
+  @override
+  String adsPhotoWrongType(String file, String types) {
+    return '$file: $types photo use karein.';
+  }
+
+  @override
+  String adsPhotoTooBig(String file, int mb) {
+    return '$file: photo zyada se zyada $mb MB ki ho sakti hai.';
+  }
+
+  @override
+  String get adsFileEmpty => 'File khaali hai.';
+
+  @override
+  String get adsSetCover => 'Cover photo bana di.';
+
+  @override
+  String adsMovedTo(int n) {
+    return 'Position $n par le gaye.';
+  }
+
+  @override
+  String adsStepOf(int n, int total, String name) {
+    return 'Step $n / $total: $name';
+  }
+
+  @override
+  String adsStepShort(int n, int total, String name) {
+    return 'Step $n / $total · $name';
+  }
+
+  @override
+  String get adsTakesMinute => 'Lagbhag ek minute lagta hai';
+
+  @override
+  String get adsLimitHit => 'Aapki free ad limit poori ho gayi hai';
+
+  @override
+  String get adsPleaseCheck => 'Apna ad check karein';
+
+  @override
+  String get adsGoToMyAds => 'Mere ads par jaayein';
+
+  @override
+  String get adsSaveChanges => 'Badlav save karein';
+
+  @override
+  String get adsSaveDraft => 'Draft save karein';
+
+  @override
+  String get adsPublishAd => 'Ad publish karein';
+
+  @override
+  String get adsContinue => 'Aage badhein';
+
+  @override
+  String get adsChange => 'Badlein';
+
+  @override
+  String get adsChangeCategory => 'Category badlein';
+
+  @override
+  String get adsTitleLabel => 'Ad title *';
+
+  @override
+  String get adsTitleHint => 'Brand, model aur wo cheez jo buyers dhoondhte hain';
+
+  @override
+  String get adsCheckConnection => 'Apna connection check karein, phir try karein.';
+
+  @override
+  String get adsFieldsFailedTitle => 'Is category ke fields load nahi ho sake';
+
+  @override
+  String get adsDetailsLoading => 'Is category ki details load ho rahi hain…';
+
+  @override
+  String get adsDescriptionLabel => 'Description *';
+
+  @override
+  String get adsDescriptionHint => 'Condition, kitna purana, saath mein kya hai, kyon bech rahe hain';
+
+  @override
+  String get adsDescriptionHelp => 'Phone number na daalein: buyers chat se aap tak safe tarike se pahunchte hain.';
+
+  @override
+  String adsDescriptionHelpMin(int min) {
+    return 'Kam se kam $min characters. Phone number na daalein: buyers chat se aap tak safe tarike se pahunchte hain.';
+  }
+
+  @override
+  String adsPhotosIntro(int max) {
+    return '$max photos tak add karein. Pehli photo cover hogi.';
+  }
+
+  @override
+  String adsPhotosIntroMin(int max, int min) {
+    return '$max photos tak add karein, kam se kam $min. Pehli photo cover hogi.';
+  }
+
+  @override
+  String adsAddPhotosSemantics(int count, int max) {
+    return 'Photos add karein, $max mein se $count add hui';
+  }
+
+  @override
+  String adsPhotosAdded(int count, int max) {
+    return '$count/$max add hui';
+  }
+
+  @override
+  String adsPhotosRules(String types, int mb) {
+    return '$types · har photo $mb MB tak. Kram badalne ke liye arrows use karein; pehli photo cover hogi.';
+  }
+
+  @override
+  String get adsPrice => 'Price';
+
+  @override
+  String get adsAmountLabel => 'Amount *';
+
+  @override
+  String get adsPriceIsFor => 'Price kiske liye hai';
+
+  @override
+  String get adsYouAre => 'Aap hain';
+
+  @override
+  String get adsYouAreHint => 'Zaroori nahi. Khaali chhodne par hum aapka account type use karenge.';
+
+  @override
+  String get adsCity => 'City';
+
+  @override
+  String get adsCityHint => 'Apni city type karein';
+
+  @override
+  String get adsLocality => 'Area ya mohalla';
+
+  @override
+  String get adsLocalityHint => 'Zaroori nahi, jaise aapka area';
+
+  @override
+  String get adsAreaNote => 'Buyers sirf area dekhte hain, aapka poora address kabhi nahi.';
+
+  @override
+  String get adsYes => 'Haan';
+
+  @override
+  String get adsNo => 'Nahi';
+
+  @override
+  String get adsTitle => 'Title';
+
+  @override
+  String get adsPlace => 'Jagah';
+
+  @override
+  String get adsNoneYetShort => 'Abhi koi nahi';
+
+  @override
+  String adsPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count photos', one: '$count photo', zero: '$count photos');
+    return '$_temp0';
+  }
+
+  @override
+  String get adsAutoPublishNote => 'Zyadatar ads turant live ho jaate hain; kuch pehle hamari team check karti hai.';
+
+  @override
+  String get adsReviewNote => 'Hamari team har ad pehle check karti hai, aam taur par 30 minute mein.';
+
+  @override
+  String adsCategoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count categories', one: '$count category', zero: '$count categories');
+    return '$_temp0';
+  }
+
+  @override
+  String adsPhotoN(int n) {
+    return 'Photo $n';
+  }
+
+  @override
+  String adsPhotoCover(int n) {
+    return 'Photo $n, cover';
+  }
+
+  @override
+  String adsPhotoUploading(String name) {
+    return '$name, upload ho rahi hai';
+  }
+
+  @override
+  String adsPhotoFailed(String name, String error) {
+    return '$name, fail hui: $error';
+  }
+
+  @override
+  String get adsUploadFailed => 'Upload fail hua';
+
+  @override
+  String get adsCover => 'Cover';
+
+  @override
+  String get adsUploading => 'Upload ho raha hai';
+
+  @override
+  String adsRemovePhoto(int n) {
+    return 'Photo $n hatayein';
+  }
+
+  @override
+  String adsMovePhotoEarlier(int n) {
+    return 'Photo $n ko pehle karein';
+  }
+
+  @override
+  String adsMakeCover(int n) {
+    return 'Photo $n ko cover banayein';
+  }
+
+  @override
+  String adsMovePhotoLater(int n) {
+    return 'Photo $n ko baad mein karein';
+  }
+
+  @override
+  String get adsDoneDraft => 'Draft save ho gaya';
+
+  @override
+  String get adsDoneChangesLive => 'Aapke badlav live hain';
+
+  @override
+  String get adsDoneLive => 'Aapka ad live hai';
+
+  @override
+  String get adsDoneChangesReview => 'Aapke badlav review mein hain';
+
+  @override
+  String get adsDoneReview => 'Aapka ad review mein hai';
+
+  @override
+  String adsDoneDraftBody(String title) {
+    return '\"$title\" save ho gaya. Taiyaar hone par Mere ads se publish karein.';
+  }
+
+  @override
+  String adsDoneLiveBody(String title) {
+    return '\"$title\" ab buyers ko dikh raha hai.';
+  }
+
+  @override
+  String adsDoneReviewBody(String title) {
+    return '\"$title\" chhoti si jaanch ke baad live hoga. Hum aapko batayenge.';
+  }
+
+  @override
+  String get adsDoneSaved => 'Save hua';
+
+  @override
+  String get adsDonePassed => 'Paas hua';
+
+  @override
+  String get adsDoneAfterPublish => 'Publish karne ke baad';
+
+  @override
+  String get adsDoneWithin30 => 'Aam taur par 30 minute mein';
+
+  @override
+  String get adsDoneLiveStep => 'Live';
+
+  @override
+  String get adsDoneBuyersSee => 'Buyers ise dekh sakte hain';
+
+  @override
+  String get adsDoneThenBuyersSee => 'Phir buyers ise dekh sakenge';
+
+  @override
+  String get adsSeeYourAd => 'Apna ad dekhein';
+
+  @override
+  String get adsPostAnother => 'Ek aur ad post karein';
+
+  @override
+  String get savedRemoved => 'Saved se hata diya';
+
+  @override
+  String get savedTabAds => 'Ads';
+
+  @override
+  String get savedTabJobs => 'Jobs';
+
+  @override
+  String savedAdsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saved ads', one: '$count saved ad', zero: '$count saved ads');
+    return '$_temp0';
+  }
+
+  @override
+  String savedJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saved jobs', one: '$count saved job', zero: '$count saved jobs');
+    return '$_temp0';
+  }
+
+  @override
+  String get savedTitle => 'Saved';
+
+  @override
+  String savedRemoveItem(String title) {
+    return '$title ko saved se hatayein';
+  }
+
+  @override
+  String get savedNoAds => 'Abhi koi saved ad nahi';
+
+  @override
+  String get savedNoAdsBody => 'Kisi bhi ad par dil dabayein, wo yahan rahega aur baad mein dekh sakenge.';
+
+  @override
+  String get savedBrowseAds => 'Ads dekhein';
+
+  @override
+  String get savedNoJobs => 'Abhi koi saved job nahi';
+
+  @override
+  String get savedNoJobsBody => 'Jobs save karein taaki unhe compare karke baad mein apply kar sakein.';
+
+  @override
+  String get savedFindJobs => 'Jobs dhoondhein';
+
+  @override
+  String get ljPayOnDiscussion => 'Baat karke tay hoga';
+
+  @override
+  String get ljVerifiedNumber => 'Verified number';
+
+  @override
+  String get ljUrgent => 'Urgent';
+
+  @override
+  String get ljEnterAmount => 'Amount daalein.';
+
+  @override
+  String get ljWholeAmounts => 'Poore amount daalein, point wale nahi.';
+
+  @override
+  String ljTooSmall(int n) {
+    return 'Bahut kam: number >=$n hona chahiye';
+  }
+
+  @override
+  String ljTooBig(int n) {
+    return 'Bahut zyada: number <=$n hona chahiye';
+  }
+
+  @override
+  String ljWriteAtLeast(int n) {
+    return 'Kam se kam $n characters likhein.';
+  }
+
+  @override
+  String get ljPickKind => 'Kaam ka type chunein.';
+
+  @override
+  String get ljLabelTitle => 'title';
+
+  @override
+  String get ljLabelDescription => 'description';
+
+  @override
+  String get ljLabelPosterName => 'employer ya dukaan ka naam';
+
+  @override
+  String get ljEnterOpenings => 'Kitni jagah khaali hain, number daalein.';
+
+  @override
+  String ljMaxOpenings(int n) {
+    return 'Zyada se zyada $n openings rakhein.';
+  }
+
+  @override
+  String get ljLowestPayToo => 'Sabse kam pay bhi daalein, ya dono khaali chhodein.';
+
+  @override
+  String get ljHighestBelowLowest => 'Sabse zyada pay sabse kam pay se kam nahi ho sakti.';
+
+  @override
+  String get ljPickCity => 'List se city chunein.';
+
+  @override
+  String get ljListIntro => 'Aapke paas daily aur monthly kaam. Ek tap mein Call, WhatsApp ya interest dikhayein.';
+
+  @override
+  String get ljSearchHint => 'Driver, cook, delivery, security';
+
+  @override
+  String get ljClearSearch => 'Search saaf karein';
+
+  @override
+  String ljCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count local jobs', one: '$count local job', zero: '$count local jobs');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljNoMatch => 'Koi local job match nahi hui';
+
+  @override
+  String ljNothingFor(String query) {
+    return '\"$query\" ke liye kuch nahi mila. Chhota word ya kam filters try karein.';
+  }
+
+  @override
+  String get ljTryFewerFilters => 'Kam filters ya koi aur city try karein.';
+
+  @override
+  String get ljReportJob => 'Is job ki report karein';
+
+  @override
+  String get ljReportThanks => 'Dhanyavaad. Hamari team report ki gayi jobs check karti hai aur rules todne wali jobs hata deti hai.';
+
+  @override
+  String get ljErrNotOpen => 'Ye job ab open nahi hai. Neeche milti julti jobs dekhein.';
+
+  @override
+  String get ljErrNoNumber => 'Is poster ne number share nahi kiya. \"Mujhe interest hai\" dabayein, wo aapko call kar sakte hain.';
+
+  @override
+  String get ljErrAlreadyInterested => 'Aap pehle hi interest dikha chuke hain. Poster ke paas aapka number hai.';
+
+  @override
+  String get ljErrForbidden => 'Aapka account abhi ye nahi kar sakta. Galat lage to support se baat karein.';
+
+  @override
+  String get ljFactPaid => 'Pay';
+
+  @override
+  String get ljFactShift => 'Shift';
+
+  @override
+  String get ljFactWorkers => 'Workers';
+
+  @override
+  String get ljFactOpenings => 'Openings';
+
+  @override
+  String get ljFactStarts => 'Shuru';
+
+  @override
+  String ljOwnerNote(String status) {
+    return 'Ye aapki post hai ($status). Workers ko ye aise dikhti hai.';
+  }
+
+  @override
+  String ljStaffPreview(String status) {
+    return 'Staff preview: $status. Ye post public nahi hai.';
+  }
+
+  @override
+  String get ljFilled => 'Bhar gayi. Poster ab iske liye call nahi le rahe.';
+
+  @override
+  String ljFilledOn(String date) {
+    return '$date ko bhar gayi. Poster ab iske liye call nahi le rahe.';
+  }
+
+  @override
+  String ljPostIsStatus(String status) {
+    return 'Ye post $status hai. Poster ab iske liye call nahi le rahe.';
+  }
+
+  @override
+  String ljPostedAgo(String ago) {
+    return '$ago post hui';
+  }
+
+  @override
+  String ljViews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count views', one: '$count view', zero: '$count views');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljAboutWorker => 'Worker ke baare mein';
+
+  @override
+  String get ljAboutWork => 'Kaam ke baare mein';
+
+  @override
+  String get ljLocation => 'Location';
+
+  @override
+  String ljPlaceAddressOnCall(String place) {
+    return '$place · poora address call par bataya jaata hai';
+  }
+
+  @override
+  String get ljPostedBy => 'Post karne wale';
+
+  @override
+  String get ljMobileVerified => 'Mobile verified';
+
+  @override
+  String get ljMobileNotVerified => 'Mobile verified nahi';
+
+  @override
+  String ljMemberSince(int year) {
+    return '$year se member';
+  }
+
+  @override
+  String ljLivePosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count live posts', one: '$count live post', zero: '$count live posts');
+    return '$_temp0';
+  }
+
+  @override
+  String ljOpenUntil(String date) {
+    return '$date tak open';
+  }
+
+  @override
+  String ljStaySafe(String site) {
+    return 'Safe rahein: kaam ki jagah par din mein milein. Job ke liye kabhi fees, deposit ya uniform charge na dein. $site kabhi OTP nahi maangta.';
+  }
+
+  @override
+  String get ljSimilarNear => 'Aapke paas milti julti jobs';
+
+  @override
+  String ljCouldNotOpenDialer(String phone) {
+    return 'Dialer khul nahi saka. Number hai $phone';
+  }
+
+  @override
+  String ljCouldNotOpenWhatsapp(String phone) {
+    return 'WhatsApp khul nahi saka. Number hai $phone';
+  }
+
+  @override
+  String ljInterestSent(String name) {
+    return '$name ke paas ab aapka number hai. Zyadatar poster ek din mein call karte hain.';
+  }
+
+  @override
+  String ljNumberHidden(String masked) {
+    return 'Number chhupa hai: $masked';
+  }
+
+  @override
+  String ljPosterNumber(String phone) {
+    return 'Poster ka number: $phone';
+  }
+
+  @override
+  String get ljChatPoster => 'Poster se chat karein';
+
+  @override
+  String get ljSent => 'Bhej diya';
+
+  @override
+  String get ljInterested => 'Interest hai';
+
+  @override
+  String get ljIAmInterested => 'Mujhe interest hai';
+
+  @override
+  String ljInterestBody(String name) {
+    return '$name ko aapka naam aur mobile number milega aur wo aapko call kar sakte hain.';
+  }
+
+  @override
+  String get ljInterestLineLabel => 'Poster ke liye ek line (zaroori nahi)';
+
+  @override
+  String get ljInterestLineHint => 'Jaise: Mujhe 2 saal ka experience hai aur paas mein rehta hoon. Kal se shuru kar sakta hoon.';
+
+  @override
+  String get ljNeverPay => 'Job ke liye kabhi fees ya deposit na dein.';
+
+  @override
+  String get ljSend => 'Bhejein';
+
+  @override
+  String get ljSending => 'Bhej rahe hain';
+
+  @override
+  String get ljPickReason => 'Ek wajah chunein.';
+
+  @override
+  String get ljTellWhatWrong => 'Batayein kya galat hai.';
+
+  @override
+  String get ljReportAnonymous => 'Poster ko nahi bataya jaata ki report kisne ki.';
+
+  @override
+  String get ljWhatWrong => 'Kya galat hai?';
+
+  @override
+  String get ljAnythingElse => 'Kuch aur (zaroori nahi)';
+
+  @override
+  String get ljSendReport => 'Report bhejein';
+
+  @override
+  String ljChooseLabel(String label) {
+    return '$label chunein';
+  }
+
+  @override
+  String get ljYes => 'Haan';
+
+  @override
+  String get ljNo => 'Nahi';
+
+  @override
+  String get ljFrom => 'Se';
+
+  @override
+  String get ljTo => 'Tak';
+
+  @override
+  String get ljPickDate => 'Date chunein';
+
+  @override
+  String ljEgYear(int year) {
+    return 'jaise $year';
+  }
+
+  @override
+  String ljPickLabel(String label) {
+    return '$label chunein';
+  }
+
+  @override
+  String ljPlaceChange(String label, String place) {
+    return '$label: $place. Badlein';
+  }
+
+  @override
+  String get ljPick => 'Chunein';
+
+  @override
+  String get ljChange => 'Badlein';
+
+  @override
+  String get ljNoPlaceMatch => 'Kuch nahi mila';
+
+  @override
+  String get ljKeepTyping => 'Type karte rahein, ya doosri spelling try karein.';
+
+  @override
+  String get ljCheckForm => 'Form check karein';
+
+  @override
+  String get ljStepKind => 'Kaam';
+
+  @override
+  String get ljStepKindHead => 'Kis tarah ka kaam?';
+
+  @override
+  String get ljStepDetails => 'Details';
+
+  @override
+  String get ljStepDetailsHead => 'Kaam ke baare mein batayein';
+
+  @override
+  String get ljStepPay => 'Pay aur jagah';
+
+  @override
+  String get ljStepPayHead => 'Pay aur jagah';
+
+  @override
+  String get ljStepReview => 'Check';
+
+  @override
+  String get ljStepReviewHead => 'Apni post check karein';
+
+  @override
+  String ljStepOf(int n, int total, String name) {
+    return 'Step $n / $total: $name';
+  }
+
+  @override
+  String ljStepLine(int n, int total, String name) {
+    return 'Step $n / $total · $name';
+  }
+
+  @override
+  String get ljFreeMinute => 'Free, lagbhag ek minute lagta hai';
+
+  @override
+  String get ljPostTitle => 'Local job post karein';
+
+  @override
+  String get ljEditTitle => 'Apni post edit karein';
+
+  @override
+  String get ljFieldsFailedLong => 'Is kaam ke sawaal load nahi ho sake. Connection check karke phir try karein.';
+
+  @override
+  String get ljFieldsLoading => 'Is kaam ke sawaal load ho rahe hain…';
+
+  @override
+  String get ljFieldsFailed => 'Is kaam ke sawaal load nahi ho sake';
+
+  @override
+  String get ljCheckConnection => 'Apna connection check karein, phir try karein.';
+
+  @override
+  String get ljLimitHit => 'Aapki free posts khatam ho gayi hain';
+
+  @override
+  String get ljCheckPost => 'Apni post check karein';
+
+  @override
+  String get ljGoMyPosts => 'Meri posts par jaayein';
+
+  @override
+  String get ljSaveChanges => 'Badlav save karein';
+
+  @override
+  String get ljSaveDraft => 'Draft save karein';
+
+  @override
+  String get ljPostJob => 'Job post karein';
+
+  @override
+  String get ljContinue => 'Aage badhein';
+
+  @override
+  String get ljPostingBecause => 'Main post kar raha hoon kyonki *';
+
+  @override
+  String get ljNeedWorker => 'Mujhe worker chahiye';
+
+  @override
+  String get ljNeedWork => 'Mujhe kaam chahiye';
+
+  @override
+  String get ljKindRequired => 'Kaam ka type *';
+
+  @override
+  String get ljJobTitleLabel => 'Job title *';
+
+  @override
+  String get ljTitleHintSeek => 'Jaise: Experienced driver full-time kaam dhoondh raha hai';
+
+  @override
+  String get ljTitleHintHire => 'Jaise: Apni bike wala delivery partner';
+
+  @override
+  String get ljNameLabelSeek => 'Aapka naam *';
+
+  @override
+  String get ljNameLabelHire => 'Aapka naam ya dukaan ka naam *';
+
+  @override
+  String get ljNameHintSeek => 'Jaise: Ramesh Kumar';
+
+  @override
+  String get ljNameHintHire => 'Jaise: Shree Retail Mart';
+
+  @override
+  String get ljTiming => 'Timing';
+
+  @override
+  String get ljHowManySeek => 'Kitne workers (aap aur aapki team)?';
+
+  @override
+  String get ljHowManyHire => 'Kitne log?';
+
+  @override
+  String ljUpTo(int n) {
+    return '$n tak';
+  }
+
+  @override
+  String get ljStartSeek => 'Kab se kaam shuru kar sakte hain (zaroori nahi)';
+
+  @override
+  String get ljStartHire => 'Kaam kab shuru hoga (zaroori nahi)';
+
+  @override
+  String get ljClearDate => 'Date hatayein';
+
+  @override
+  String get ljUrgentSeek => 'Urgent: Main turant shuru kar sakta hoon';
+
+  @override
+  String get ljUrgentHire => 'Urgent: Mujhe aaj ya kal tak koi chahiye';
+
+  @override
+  String get ljDescriptionLabel => 'Description *';
+
+  @override
+  String get ljDescHintSeek => 'Aapka experience, kin areas mein kaam kar sakte hain, kab free hain…';
+
+  @override
+  String get ljDescHintHire => 'Kaam kya hai, timing, pay kab milegi, aap kya denge (khana, rehna)…';
+
+  @override
+  String ljAtLeastChars(int n) {
+    return 'Kam se kam $n characters.';
+  }
+
+  @override
+  String get ljNoPhoneInDesc => 'Phone number na daalein: log Call aur WhatsApp buttons se aap tak safe tarike se pahunchte hain.';
+
+  @override
+  String get ljPayExpect => 'Aapko kitni pay chahiye';
+
+  @override
+  String get ljPay => 'Pay';
+
+  @override
+  String get ljUpToOptional => 'Kitne tak (zaroori nahi)';
+
+  @override
+  String ljPayHintSeek(String preview) {
+    return '$preview. \"Baat karke tay hoga\" ke liye dono khaali chhodein.';
+  }
+
+  @override
+  String ljPayHintHire(String preview) {
+    return '$preview. \"Baat karke tay hoga\" ke liye dono khaali chhodein, par saaf pay wali posts ko zyada calls aati hain.';
+  }
+
+  @override
+  String get ljCity => 'City';
+
+  @override
+  String get ljTypeCity => 'Apni city type karein';
+
+  @override
+  String get ljLocality => 'Area ya mohalla';
+
+  @override
+  String get ljLocalityHint => 'Zaroori nahi, jaise aapka area';
+
+  @override
+  String get ljPrivacyNote =>
+      'Log sirf area dekhte hain, aapka poora address kabhi nahi. Aapka number tab tak chhupa rehta hai jab tak koi signed-in vyakti Call na dabaye.';
+
+  @override
+  String get ljRowPosting => 'Post type';
+
+  @override
+  String get ljRowKind => 'Kaam ka type';
+
+  @override
+  String get ljRowTitle => 'Title';
+
+  @override
+  String get ljRowName => 'Naam';
+
+  @override
+  String get ljRowEmployer => 'Employer';
+
+  @override
+  String get ljRowPlace => 'Jagah';
+
+  @override
+  String get ljRowDescription => 'Description';
+
+  @override
+  String ljFreePosts(int count, int days) {
+    return 'Aap har $days din mein $count jobs free post kar sakte hain.';
+  }
+
+  @override
+  String get ljAutoPublish => 'Zyadatar posts turant live ho jaati hain; kuch pehle check hoti hain.';
+
+  @override
+  String get ljTeamChecks => 'Hamari team har post pehle check karti hai, aam taur par 30 minute mein.';
+
+  @override
+  String get ljAddMobileFirst => 'Pehle apne account mein mobile number jodein';
+
+  @override
+  String get ljAddMobileBody => 'Workers aapko is par call karte hain. Abhi form bharke draft save kar sakte hain, number judne ke baad bhej dein.';
+
+  @override
+  String get ljAddNumber => 'Apna number jodein';
+
+  @override
+  String get ljDoneDraft => 'Draft save ho gaya';
+
+  @override
+  String get ljDoneChangesLive => 'Aapke badlav live hain';
+
+  @override
+  String get ljDoneLive => 'Aapki job live hai';
+
+  @override
+  String get ljDoneChangesReview => 'Aapke badlav review mein hain';
+
+  @override
+  String get ljDoneReview => 'Job review ke liye bhej di';
+
+  @override
+  String ljDoneDraftBody(String title) {
+    return '\"$title\" save ho gayi. Taiyaar hone par Meri posts se bhejein.';
+  }
+
+  @override
+  String ljDoneLiveBody(String title) {
+    return '\"$title\" live hai. Paas ke log ab aapko call ya WhatsApp kar sakte hain.';
+  }
+
+  @override
+  String ljDoneReviewBody(String title) {
+    return '\"$title\" chhoti si jaanch ke baad live hogi, aam taur par 30 minute mein.';
+  }
+
+  @override
+  String get ljJustNow => 'Abhi abhi';
+
+  @override
+  String get ljQuickCheck => 'Hamari team ki chhoti si jaanch';
+
+  @override
+  String get ljPassed => 'Paas hua';
+
+  @override
+  String get ljAfterSend => 'Bhejne ke baad';
+
+  @override
+  String get ljAbout30 => 'Lagbhag 30 minute';
+
+  @override
+  String get ljLiveCanCall => 'Live: log aapko call kar sakte hain';
+
+  @override
+  String get ljNow => 'Abhi';
+
+  @override
+  String get ljWeWillTell => 'Hum aapko batayenge';
+
+  @override
+  String get ljMyPosts => 'Meri posts';
+
+  @override
+  String get ljSeeInReview => 'Review wali posts dekhein';
+
+  @override
+  String get ljSeeYourPost => 'Apni post dekhein';
+
+  @override
+  String get ljPreviewPost => 'Apni post ka preview dekhein';
+
+  @override
+  String get ljPostAnother => 'Ek aur job post karein';
+
+  @override
+  String get ljEmptyActive => 'Abhi koi live post nahi.';
+
+  @override
+  String get ljEmptyPending => 'Review ke liye kuch baaki nahi. Nayi posts yahan dikhti hain jab tak team check karti hai.';
+
+  @override
+  String get ljEmptyDraft => 'Koi draft nahi.';
+
+  @override
+  String get ljEmptyClosed => 'Jo posts aap bhar gayi mark karenge, wo yahan dikhengi.';
+
+  @override
+  String get ljEmptyExpired => 'Koi expired post nahi.';
+
+  @override
+  String get ljEmptyRejected => 'Kuch bhi reject nahi hua.';
+
+  @override
+  String get ljEmptyRemoved => 'Kuch bhi hataya nahi gaya.';
+
+  @override
+  String ljMyIntroCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts · paas mein jinhe aap kaam par rakh rahe hain',
+      one: '$count post · paas mein jinhe aap kaam par rakh rahe hain',
+      zero: '$count posts · paas mein jinhe aap kaam par rakh rahe hain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ljMyIntro => 'Paas mein daily kaam aur staff jinhe aap rakh rahe hain';
+
+  @override
+  String ljInReviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts review mein',
+      one: '$count post review mein',
+      zero: '$count posts review mein',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ljInReviewBody => 'Aam taur par 30 minute mein live. Hum pay aur details check karte hain taaki workers safe rahein.';
+
+  @override
+  String get ljMyLocalPosts => 'Meri local posts';
+
+  @override
+  String get ljNothingHere => 'Yahan kuch nahi hai';
+
+  @override
+  String get ljNotPostedYet => 'Aapne abhi tak koi job post nahi ki';
+
+  @override
+  String get ljPickAnotherTab => 'Doosra tab chunein.';
+
+  @override
+  String get ljPostFreePitch => 'Local job free mein post karein. Paas ke log aapko seedhe call ya WhatsApp karte hain.';
+
+  @override
+  String get ljShowAllPosts => 'Sab posts dekhein';
+
+  @override
+  String get ljActSubmit => 'Review ke liye bhejein';
+
+  @override
+  String get ljActSubmitDone => 'Bhej diya. Chhoti si jaanch ke baad live hogi.';
+
+  @override
+  String get ljActRenew => 'Free renew karein';
+
+  @override
+  String get ljActRenewDone => 'Renew ho gaya.';
+
+  @override
+  String get ljActClose => 'Bhar gayi mark karein';
+
+  @override
+  String get ljActCloseDone => 'Band ho gayi. Workers ko dikhega ki jagah bhar gayi.';
+
+  @override
+  String get ljActDeleteDone => 'Delete ho gaya.';
+
+  @override
+  String get ljCloseQ => 'Is job ko bhar gayi mark karein?';
+
+  @override
+  String get ljCloseBody =>
+      'Ye search mein dikhna band ho jaayegi aur workers ko dikhega ki jagah bhar gayi. Aapka number ab nahi dikhega. Phir se kisi ki zaroorat ho to baad mein renew kar sakte hain.';
+
+  @override
+  String get ljNotYet => 'Abhi nahi';
+
+  @override
+  String get ljDeleteQ => 'Ye post delete karein?';
+
+  @override
+  String get ljDeleteBody =>
+      'Ye workers ke liye turant hat jaayegi aur wapas nahi aayegi. Delete ki hui post bhi aapki free posts mein gini jaati hai.';
+
+  @override
+  String get ljKeepIt => 'Rehne dein';
+
+  @override
+  String get ljDeletePost => 'Post delete karein';
+
+  @override
+  String get ljEditToFix => 'Theek karne ke liye post edit karein.';
+
+  @override
+  String get ljNoCityYet => 'Abhi city nahi';
+
+  @override
+  String ljPlacePosted(String place, String ago) {
+    return '$place · $ago post hui';
+  }
+
+  @override
+  String ljContacts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calls aur WhatsApps',
+      one: '$count call ya WhatsApp',
+      zero: '$count calls aur WhatsApps',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ljInterestedCount(int count) {
+    return '$count ko interest hai';
+  }
+
+  @override
+  String ljSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count saves', one: '$count save', zero: '$count saves');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljExpiresToday => 'Aaj expire hogi';
+
+  @override
+  String ljExpiresIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count din mein expire hogi', one: '$count din mein expire hogi');
+    return '$_temp0';
+  }
+
+  @override
+  String ljLiveFor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count din aur live rahegi', one: '$count din aur live rahegi');
+    return '$_temp0';
+  }
+
+  @override
+  String get ljRemovedByTeam => 'Hamari team ne hata diya.';
+
+  @override
+  String get ljFixAndSend => 'Theek karke phir bhejein.';
+
+  @override
+  String get ljTeamChecksPay => 'Hamari team pay aur details check karti hai, aam taur par 30 minute mein.';
+
+  @override
+  String get ljEdit => 'Edit';
+
+  @override
+  String ljSeeInterested(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count interested log aur unke numbers dekhein',
+      one: '$count interested vyakti aur unka number dekhein',
+      zero: '$count interested log aur unke numbers dekhein',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ljCouldNotOpen(String link) {
+    return '$link khul nahi saka';
+  }
+
+  @override
+  String get ljInterestedPeople => 'Interested log';
+
+  @override
+  String ljInterestSummary(int count, String contacts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count log · ab tak $contacts',
+      one: '$count vyakti · ab tak $contacts',
+      zero: '$count log · ab tak $contacts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ljSharedNumberNote => 'Unhone \"Mujhe interest hai\" dabakar apna number share kiya. Unhe sirf is kaam ke baare mein call karein.';
+
+  @override
+  String get ljNoNumber => 'Number nahi';
+
+  @override
+  String get ljCall => 'Call';
+
+  @override
+  String get ljNobodyYet => 'Abhi koi nahi';
+
+  @override
+  String get ljNobodyActive =>
+      'Jab koi \"Mujhe interest hai\" dabayega, uska naam aur number yahan dikhega. Zyada logon tak pahunchne ke liye apni post WhatsApp par share karein.';
+
+  @override
+  String get ljNobodyNotLive => 'Post live hone ke baad log interest dikha sakte hain.';
+
+  @override
+  String get chatToday => 'Aaj';
+
+  @override
+  String get chatYesterday => 'Kal';
+
+  @override
+  String get chatUpdate => 'Update';
+
+  @override
+  String get chatNoMessages => 'Abhi koi message nahi';
+
+  @override
+  String get chatMessageDeleted => 'Ye message delete kar diya gaya';
+
+  @override
+  String get chatOffer => 'Offer';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get chatFile => 'File';
+
+  @override
+  String chatPreviewMine(String text) {
+    return 'Aap: $text';
+  }
+
+  @override
+  String get chatMute8h => '8 ghante ke liye mute karein';
+
+  @override
+  String get chatMuteWeek => 'Ek hafte ke liye mute karein';
+
+  @override
+  String get chatMuteForever => 'Jab tak main wapas on na karun, mute rakhein';
+
+  @override
+  String get chatFilesOpenFailed => 'Aapki files khul nahi saki. Phir try karein.';
+
+  @override
+  String chatFileTypes(String types) {
+    return 'Aap $types files bhej sakte hain.';
+  }
+
+  @override
+  String chatFileTooBig(int mb) {
+    return 'File zyada se zyada $mb MB ki ho sakti hai.';
+  }
+
+  @override
+  String get chatFileEmpty => 'File khaali hai.';
+
+  @override
+  String chatAcceptQ(String amount) {
+    return '$amount accept karein?';
+  }
+
+  @override
+  String chatAcceptBody(String name) {
+    return '$name ko turant bataya jaayega. Kisi safe jagah par milein aur paise dene ya saamaan dene se pehle sab check karein.';
+  }
+
+  @override
+  String get chatAcceptOffer => 'Offer accept karein';
+
+  @override
+  String get chatDeclineQ => 'Ye offer mana karein?';
+
+  @override
+  String chatDeclineBody(String name) {
+    return 'Jab tak offers baaki hain, $name naya offer bhej sakte hain.';
+  }
+
+  @override
+  String get chatDecline => 'Mana karein';
+
+  @override
+  String get chatWithdrawQ => 'Apna offer wapas lein?';
+
+  @override
+  String get chatWithdrawBody => 'Jab tak offers baaki hain, aap baad mein naya offer de sakte hain.';
+
+  @override
+  String get chatWithdraw => 'Wapas lein';
+
+  @override
+  String get chatUnmute => 'Unmute karein';
+
+  @override
+  String get chatArchive => 'Chat archive karein';
+
+  @override
+  String get chatUnarchive => 'Inbox mein wapas layein';
+
+  @override
+  String chatReportWho(String name) {
+    return '$name ki report karein';
+  }
+
+  @override
+  String chatUnblockWho(String name) {
+    return '$name ko unblock karein';
+  }
+
+  @override
+  String chatBlockWho(String name) {
+    return '$name ko block karein';
+  }
+
+  @override
+  String get chatReportThanks => 'Dhanyavaad. Hamari team report ki gayi chats padhti hai aur rules todne walon ko block karti hai.';
+
+  @override
+  String chatBlockQ(String name) {
+    return '$name ko block karein?';
+  }
+
+  @override
+  String chatBlockBody(String name) {
+    return '$name aapko kisi bhi chat mein message ya offer nahi bhej payenge. Unhe bataya nahi jaayega. Aap baad mein yahan se unblock kar sakte hain.';
+  }
+
+  @override
+  String get chatBlock => 'Block karein';
+
+  @override
+  String get chatLoadingChat => 'Chat load ho rahi hai';
+
+  @override
+  String get chatUnavailable => 'Ye chat uplabdh nahi hai';
+
+  @override
+  String get chatUnavailableBody => 'Ho sakta hai ye hata di gayi ho, ya ye aapki nahi hai.';
+
+  @override
+  String get chatPhoneVerified => 'Phone verified';
+
+  @override
+  String chatMemberSince(int year) {
+    return '$year se member';
+  }
+
+  @override
+  String get chatMuted => 'Mute hai';
+
+  @override
+  String get chatArchived => 'Archived';
+
+  @override
+  String get chatOptions => 'Chat options';
+
+  @override
+  String get chatDismiss => 'Hatayein';
+
+  @override
+  String get chatBackToChats => 'Chats par wapas';
+
+  @override
+  String get chatShowOlder => 'Purane messages dekhein';
+
+  @override
+  String get chatSafetyTip =>
+      'Safe rahein: public jagah par milein, pehle saamaan check karein, aur kabhi OTP share na karein ya pehle se token amount na dein.';
+
+  @override
+  String chatSayHi(String name) {
+    return '$name ko hi bolein. Price, condition ya milne ka sahi samay poochhein.';
+  }
+
+  @override
+  String chatSubjectClosed(String type, String status) {
+    return 'Ye $type $status hai. Aap chat kar sakte hain; offers band hain.';
+  }
+
+  @override
+  String get chatQuickReplies => 'Jhatpat jawab';
+
+  @override
+  String get chatCaptionHint => 'Neeche caption likhein, ya seedhe bhejein.';
+
+  @override
+  String get chatRemoveAttachment => 'Attachment hatayein';
+
+  @override
+  String get chatAttach => 'Photo ya file jodein';
+
+  @override
+  String get chatAddCaption => 'Caption likhein';
+
+  @override
+  String get chatTypeMessage => 'Message likhein';
+
+  @override
+  String get chatSend => 'Bhejein';
+
+  @override
+  String chatYouBlocked(String name) {
+    return 'Aapne $name ko block kiya hai. Phir se message aur offer bhejne ke liye unblock karein.';
+  }
+
+  @override
+  String chatLocked(String name) {
+    return 'Aap abhi is chat mein message nahi bhej sakte. Ho sakta hai $name ne aapko block kiya ho ya account band kar diya ho, ya aapki messaging ruki ho. Galat lage to support se baat karein.';
+  }
+
+  @override
+  String get chatUnblock => 'Unblock karein';
+
+  @override
+  String get chatMakeOfferShort => 'Offer dein';
+
+  @override
+  String get chatPriceAgreed => 'Price tay ho gaya';
+
+  @override
+  String get chatLoginTitle => 'Apni chats dekhne ke liye log in karein';
+
+  @override
+  String get chatLoginBody => 'Apna number share kiye bina sellers, buyers aur posters se chat karein.';
+
+  @override
+  String get chatLoginOrSignUp => 'Log in ya sign up karein';
+
+  @override
+  String get chatLoadingChats => 'Chats load ho rahi hain';
+
+  @override
+  String get chatNoMatches => 'Kuch nahi mila';
+
+  @override
+  String get chatNoChats => 'Yahan koi chat nahi';
+
+  @override
+  String get chatNoMatchesBody => 'Aapke search se koi chat match nahi hui. Naam ya ad ka title try karein.';
+
+  @override
+  String get chatNoChatsBody => 'Shuru karne ke liye kisi bhi ad ya local job par \"Chat\" dabayein. Aapka number private rehta hai.';
+
+  @override
+  String chatNothingUnder(String filter) {
+    return 'Abhi $filter mein kuch nahi.';
+  }
+
+  @override
+  String get chatBrowseAds => 'Ads dekhein';
+
+  @override
+  String get chatSearchHint => 'Naam ya ad se search karein';
+
+  @override
+  String get chatFilterShow => 'Dikhayein';
+
+  @override
+  String get chatFilterAbout => 'Kiske baare mein';
+
+  @override
+  String get chatEverything => 'Sab kuch';
+
+  @override
+  String chatUnreadCount(String count) {
+    return '$count unread';
+  }
+
+  @override
+  String get chatBlocked => 'Blocked';
+
+  @override
+  String get chatOfferWaiting => 'Ek offer intezaar mein hai';
+
+  @override
+  String get chatSignInEnded => 'Aapka sign-in khatam ho gaya. Chat jaari rakhne ke liye phir log in karein.';
+
+  @override
+  String get chatNoLongerAvailable => 'Ye ab uplabdh nahi hai. Latest dekhne ke liye neeche kheenchein.';
+
+  @override
+  String chatRiskWarning(String flags) {
+    return 'Dhyaan dein: is message mein $flags hai. Chat yahin rakhein, kabhi pehle paise na dein aur kabhi OTP share na karein.';
+  }
+
+  @override
+  String get chatAnd => ' aur';
+
+  @override
+  String get chatNotSent => 'Nahi gaya · Phir try ke liye tap karein';
+
+  @override
+  String get chatEdited => 'Edit kiya ·';
+
+  @override
+  String get chatSending => 'Bhej rahe hain';
+
+  @override
+  String get chatRead => 'Padh liya';
+
+  @override
+  String get chatSent => 'Bhej diya';
+
+  @override
+  String chatYourOfferSem(String amount, String status) {
+    return 'Aapka offer: $amount, $status';
+  }
+
+  @override
+  String chatOfferFromSem(String name, String amount, String status) {
+    return '$name ka offer: $amount, $status';
+  }
+
+  @override
+  String get chatCounterFromYou => 'Aapka counter offer';
+
+  @override
+  String chatCounterFrom(String name) {
+    return '$name ka counter offer';
+  }
+
+  @override
+  String get chatOfferFromYou => 'Aapka offer';
+
+  @override
+  String chatOfferFrom(String name) {
+    return '$name ka offer';
+  }
+
+  @override
+  String chatOpenUntil(String time, String day) {
+    return '$day, $time tak open';
+  }
+
+  @override
+  String chatPhotoSem(String name) {
+    return 'Photo $name';
+  }
+
+  @override
+  String get chatSavePhoto => 'Photo save karein';
+
+  @override
+  String get chatPhotoFailed => 'Photo load nahi ho saki';
+
+  @override
+  String chatSavedFile(String name) {
+    return '$name save ho gayi';
+  }
+
+  @override
+  String chatDownloadSem(String name, String size) {
+    return '$name download karein, $size';
+  }
+
+  @override
+  String chatOfferBounds(String min, String max) {
+    return '$min aur $max ke beech.';
+  }
+
+  @override
+  String get chatEnterAmount => 'Amount daalein.';
+
+  @override
+  String get chatCounterTitle => 'Counter offer bhejein';
+
+  @override
+  String get chatMakeOfferTitle => 'Offer dein';
+
+  @override
+  String chatTheyOffered(String amount) {
+    return 'Unhone $amount ka offer diya. Aap kitne mein maanenge?';
+  }
+
+  @override
+  String get chatOfferIntro => 'Seller ise accept, mana ya counter kar sakta hai.';
+
+  @override
+  String chatYourOfferLabel(String currency) {
+    return 'Aapka offer ($currency)';
+  }
+
+  @override
+  String chatOffersLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Is chat mein $count offers baaki hain.',
+      one: 'Is chat mein ye aapka aakhri offer hai.',
+      zero: 'Is chat mein koi offer baaki nahi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatSendCounter => 'Counter offer bhejein';
+
+  @override
+  String get chatSendOffer => 'Offer bhejein';
+
+  @override
+  String get chatPickReason => 'Ek wajah chunein.';
+
+  @override
+  String get chatTellWrong => 'Batayein kya galat hai.';
+
+  @override
+  String get chatReportTitle => 'Is chat ki report karein';
+
+  @override
+  String chatReportIntro(String name) {
+    return '$name ko nahi bataya jaata ki report kisne ki. Hamari team report ki gayi chats padhti hai.';
+  }
+
+  @override
+  String get chatWhatWrong => 'Kya galat hai?';
+
+  @override
+  String get chatAnythingElse => 'Kuch aur (zaroori nahi)';
+
+  @override
+  String get chatSendReport => 'Report bhejein';
+
+  @override
+  String get authShowPassword => 'Password dikhayein';
+
+  @override
+  String get authHidePassword => 'Password chhupayein';
+
+  @override
+  String get authCheckMessages => 'Apne messages check karein';
+
+  @override
+  String get authResetOnWay => 'Agar account match hua, to reset link aa raha hai.';
+
+  @override
+  String get authOpenResetLink => 'Naya password set karne ke liye link kholein, phir yahan log in karein.';
+
+  @override
+  String get authBackToLogin => 'Log in par wapas';
+
+  @override
+  String authSendAgainIn(int seconds) {
+    return '${seconds}s mein phir bhejein';
+  }
+
+  @override
+  String get authSendAgain => 'Phir bhejein';
+
+  @override
+  String get authForgotTitle => 'Password bhool gaye?';
+
+  @override
+  String get authForgotBody => 'Apna email ya mobile daalein, hum aapko reset link bhejenge.';
+
+  @override
+  String get authIdentifierLabel => 'Email ya mobile number';
+
+  @override
+  String authIdentifierHint(String phone) {
+    return 'you@example.com ya $phone';
+  }
+
+  @override
+  String get authSendResetLink => 'Reset link bhejein';
+
+  @override
+  String get authRestored => 'Wapas aane par swagat hai. Aapka account phir se active hai. Delete hona cancel ho gaya.';
+
+  @override
+  String get authWelcomeBack => 'Wapas aane par swagat hai';
+
+  @override
+  String get authLoginPitch => 'Jobs par apply karne, staff rakhne, buyers se chat karne aur free ads post karne ke liye log in karein.';
+
+  @override
+  String get authSignInToContinue => 'Aage badhne ke liye sign in karein';
+
+  @override
+  String get authForgotLink => 'Password bhool gaye?';
+
+  @override
+  String get authLoggingIn => 'Log in ho raha hai';
+
+  @override
+  String get authLoginWithOtp => 'OTP se log in karein';
+
+  @override
+  String get authNewHere => 'Naye hain?';
+
+  @override
+  String get authCreateFreeAccount => 'Free account banayein';
+
+  @override
+  String get authCodeTitle => 'Code se log in karein';
+
+  @override
+  String authCodeBody(int digits) {
+    return 'Hum aapke email ya mobile number par $digits digit ka code bhejenge. Password ki zaroorat nahi.';
+  }
+
+  @override
+  String get authSendCode => 'Code bhejein';
+
+  @override
+  String get authLoginWithPassword => 'Password se log in karein';
+
+  @override
+  String get authEnterCode => 'Code daalein';
+
+  @override
+  String authCodeSentTo(int digits, String to) {
+    return 'Humne $to par $digits digit ka code bheja hai.';
+  }
+
+  @override
+  String authCodeSentToYou(int digits) {
+    return 'Humne aapko $digits digit ka code bheja hai.';
+  }
+
+  @override
+  String get authCode => 'Code';
+
+  @override
+  String get authVerifyLogin => 'Verify karke log in karein';
+
+  @override
+  String get authChecking => 'Check ho raha hai';
+
+  @override
+  String authResendIn(int seconds) {
+    return '${seconds}s mein phir bhejein';
+  }
+
+  @override
+  String get authResendCode => 'Code phir bhejein';
+
+  @override
+  String get authUseDifferent => 'Doosra email ya number use karein';
+
+  @override
+  String get authPhoneVerified => 'Mobile number verified';
+
+  @override
+  String get authEmailVerified => 'Email verified';
+
+  @override
+  String get authVerifyContinue => 'Verify karke aage badhein';
+
+  @override
+  String get authSendNewCode => 'Naya code bhejein';
+
+  @override
+  String get authDoLater => 'Baad mein karein';
+
+  @override
+  String get authSignupPaused => 'Sign-up abhi ruka hai';
+
+  @override
+  String get authSignupPausedBody => 'Abhi naye account nahi ban sakte. Thodi der baad try karein.';
+
+  @override
+  String get authSignupTitle => 'Apna free account banayein';
+
+  @override
+  String get authSignupBody => 'Pehle kya karna chahte hain? Baaki sab usi account se kar sakte hain.';
+
+  @override
+  String get authHaveAccount => 'Pehle se account hai?';
+
+  @override
+  String get authFewDetails => 'Kuch details';
+
+  @override
+  String authSigningUpAs(String type) {
+    return '$type ke roop mein sign up kar rahe hain.';
+  }
+
+  @override
+  String get authYourName => 'Aapka naam';
+
+  @override
+  String get authMobileNumber => 'Mobile number';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authCreatingAccount => 'Account ban raha hai';
+
+  @override
+  String authStepOf(int step, int total) {
+    return 'Step $step / $total';
+  }
+
+  @override
+  String get onbSkip => 'Skip';
+
+  @override
+  String get onbGoHome => 'Mere home par jaayein';
+
+  @override
+  String get onbNext => 'Aage';
+
+  @override
+  String get onbGetStarted => 'Shuru karein';
+
+  @override
+  String get onbJobsTitle => 'Aapke paas jobs, aaj hi';
+
+  @override
+  String get onbJobsBody => 'Aapki city mein full-time aur part-time jobs. Ek tap mein apply karein aur employer se chat karein.';
+
+  @override
+  String get onbLocalTitle => 'Daily kaam, ghar ke paas';
+
+  @override
+  String get onbLocalBody => 'Cook, driver, electrician, helper: minuton mein local kaam ya worker dhoondhein.';
+
+  @override
+  String get onbSellTitle => 'Paas mein khareedein aur bechein';
+
+  @override
+  String get onbSellBody => 'Jo ab kaam ka nahi use bechein aur apne area ke logon se achhe deals paayein.';
+
+  @override
+  String get onbSafeTitle => 'Safe bhi, mazedaar bhi';
+
+  @override
+  String get onbSafeBody => 'Verified badge dekhein, app ke andar chat karein, aur games khelkar premium ke liye coins kamayein.';
+
+  @override
+  String get onbWhereTitle => 'Aap kahan hain?';
+
+  @override
+  String get onbWhereBody => 'Hum pehle aapke paas ke ads aur jobs dikhate hain. Aap ise kabhi bhi badal sakte hain.';
+
+  @override
+  String get onbSearchCity => 'Apni city search karein';
+
+  @override
+  String onbNoCity(String query) {
+    return '\"$query\" se koi city match nahi hui.';
+  }
+
+  @override
+  String get accMobileSaved => 'Mobile number save ho gaya';
+
+  @override
+  String get accEmailSaved => 'Email save ho gaya';
+
+  @override
+  String get accContactIntro =>
+      'Buyers, employers aur workers aapke number par aap tak pahunchte hain. Aap dono mein se kisi se bhi log in kar sakte hain.';
+
+  @override
+  String get accMobileSavedBody => 'Ye verified hai aur ab aapke account mein hai.';
+
+  @override
+  String get accEmailSavedBody => 'Ye verified hai aur ab aapke account mein hai. Agli baar isse log in karein.';
+
+  @override
+  String get accMobileNumber => 'Mobile number';
+
+  @override
+  String get accEmail => 'Email';
+
+  @override
+  String get accNotAddedYet => 'Abhi joda nahi';
+
+  @override
+  String accContactVerified(String value) {
+    return '$value · verified';
+  }
+
+  @override
+  String accContactNotVerified(String value) {
+    return '$value · verified nahi';
+  }
+
+  @override
+  String get accChange => 'Badlein';
+
+  @override
+  String get accAddNumber => 'Number jodein';
+
+  @override
+  String get accAddEmail => 'Email jodein';
+
+  @override
+  String get accNewMobileNumber => 'Naya mobile number';
+
+  @override
+  String get accNewEmail => 'Naya email';
+
+  @override
+  String accCodeNoteNumber(int n) {
+    return 'Hum is par $n digit ka code bhejenge. Code daalne tak aapka abhi ka number hi rahega.';
+  }
+
+  @override
+  String accCodeNoteEmail(int n) {
+    return 'Hum is par $n digit ka code bhejenge. Code daalne tak aapka abhi ka email hi rahega.';
+  }
+
+  @override
+  String get accSendCode => 'Code bhejein';
+
+  @override
+  String get accSending => 'Bhej rahe hain';
+
+  @override
+  String get accCheckNewNumber => 'Apna naya number check karein';
+
+  @override
+  String get accCheckNewEmail => 'Apna naya email check karein';
+
+  @override
+  String accCodeSentTo(int n, String target) {
+    return 'Humne $target par $n digit ka code bheja hai.';
+  }
+
+  @override
+  String get accCode => 'Code';
+
+  @override
+  String get accVerifyAndSave => 'Verify karke save karein';
+
+  @override
+  String get accChecking => 'Check ho raha hai';
+
+  @override
+  String get accUseDifferentNumber => 'Doosra number use karein';
+
+  @override
+  String get accUseDifferentEmail => 'Doosra email use karein';
+
+  @override
+  String accResendIn(int seconds) {
+    return '${seconds}s mein phir bhejein';
+  }
+
+  @override
+  String get accSendNewCode => 'Naya code bhejein';
+
+  @override
+  String accDeleteTypeToConfirmErr(String word) {
+    return 'Pakka karne ke liye $word type karein.';
+  }
+
+  @override
+  String accDeleteTypeToConfirm(String word) {
+    return 'Pakka karne ke liye $word type karein';
+  }
+
+  @override
+  String get accDeleteForGoodQ => 'Apna account hamesha ke liye delete karein?';
+
+  @override
+  String get accDeleteForGood => 'Apna account hamesha ke liye delete karein';
+
+  @override
+  String accDeleteConfirmText(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days din', one: '$days din');
+    return 'Aap har device se log out ho jaayenge. Cancel karne ke liye $_temp0 ke andar log in karein. Uske baad ye wapas nahi hoga.';
+  }
+
+  @override
+  String get accDeleteMyAccount => 'Mera account delete karein';
+
+  @override
+  String get accDeleteScheduled => 'Aapka account delete hone ke liye tay hai';
+
+  @override
+  String accDeleteScheduledBody(String when) {
+    return 'Aap har jagah se log out ho gaye hain aur aapki profile aur posts chhupa di gayi hain. Iraada badla? $when se pehle log in karein, delete cancel ho jaayega.';
+  }
+
+  @override
+  String get accDeleteUndoWindowEnd => 'wapas lene ka samay khatam hone';
+
+  @override
+  String get accGoToHomePage => 'Home page par jaayein';
+
+  @override
+  String get accDeleteReadWhat => 'Padhein kya delete hoga aur kya rahega';
+
+  @override
+  String get accDeleteBullet1 => 'Aapki profile, ads aur local job posts turant chhupa di jaati hain, aur aap har device se log out ho jaate hain.';
+
+  @override
+  String accDeleteBullet2(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days din', one: '$days din');
+    return 'Cancel karne ke liye $_temp0 ke andar log in karein. Uske baad ye wapas nahi hoga.';
+  }
+
+  @override
+  String get accDeleteBullet3 => 'Paid plans ka paisa wapas nahi milta.';
+
+  @override
+  String get accYourPassword => 'Aapka password';
+
+  @override
+  String get accPasswordAgainEmpty => 'Naya password phir se type karein.';
+
+  @override
+  String get accPasswordMismatch => 'Password match nahi ho rahe.';
+
+  @override
+  String get accCurrentPasswordEmpty => 'Apna abhi ka password daalein.';
+
+  @override
+  String get accCurrentPasswordWrong => 'Ye aapka abhi ka password nahi hai.';
+
+  @override
+  String get accSetPassword => 'Password set karein';
+
+  @override
+  String get accChangePassword => 'Password badlein';
+
+  @override
+  String accPasswordLastChanged(String ago) {
+    return 'Aakhri baar $ago badla.';
+  }
+
+  @override
+  String get accPasswordIntroChange => 'Aisa password rakhein jo aap kahin aur use nahi karte. Baaki devices log out ho jaayenge.';
+
+  @override
+  String get accPasswordIntroSet => 'Apne email ya number aur is password se log in karein.';
+
+  @override
+  String get accCurrentPassword => 'Abhi ka password';
+
+  @override
+  String get accNewPassword => 'Naya password';
+
+  @override
+  String get accPasswordMustDiffer => 'Naya password abhi wale se alag hona chahiye.';
+
+  @override
+  String get accTypeItAgain => 'Phir se type karein';
+
+  @override
+  String get accForgotCurrentPassword => 'Abhi ka password bhool gaye?';
+
+  @override
+  String get accUpdatePassword => 'Password update karein';
+
+  @override
+  String get accSetPasswordButton => 'Password set karein';
+
+  @override
+  String get accStrongPasswordHas => 'Mazboot password mein hota hai';
+
+  @override
+  String accRuleMinChars(int min) {
+    return 'Kam se kam $min characters';
+  }
+
+  @override
+  String get accRuleNumber => 'Ek number';
+
+  @override
+  String get accRuleSymbol => 'Ek symbol, jaise ! ya -';
+
+  @override
+  String get accPasswordTip => 'Number ke saath teen random words, jaise mango-river-42, mazboot hote hain aur yaad rakhne mein aasaan.';
+
+  @override
+  String get accPasswordChanged => 'Password badal gaya';
+
+  @override
+  String get accPasswordChangedBody => 'Agli baar log in karte samay naya password use karein.';
+
+  @override
+  String accLoggedOutOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doosre devices',
+      one: '$count doosre device',
+      zero: '$count doosre devices',
+    );
+    return 'Humne aapko $_temp0 se log out kar diya.';
+  }
+
+  @override
+  String get accSeeWhereLoggedIn => 'Dekhein aap kahan logged in hain';
+
+  @override
+  String accRuleDone(String label) {
+    return '$label: ho gaya';
+  }
+
+  @override
+  String accRuleNotYet(String label) {
+    return '$label: abhi nahi';
+  }
+
+  @override
+  String get accPrivacyHelpShowPhone => 'Off: buyers sirf chat se aap tak pahunchenge';
+
+  @override
+  String get accPrivacyHelpShowOnline => 'Doosron ko chat mein \"Online\" dikhega';
+
+  @override
+  String get accPrivacyHelpPersonalisedAds => 'Kaam ke ads dikhane ke liye meri activity use karein';
+
+  @override
+  String get accPrivacyHelpSearchable => 'Aapka resume employer search mein dikhega';
+
+  @override
+  String accSavedAnnounce(String what) {
+    return '$what. Save ho gaya.';
+  }
+
+  @override
+  String get accNotifIntro => 'Chunein ki kis baare mein aur kahan khabar mile. Badlav apne aap save hote hain.';
+
+  @override
+  String accTopicByChannel(String topic, String channel) {
+    return '$topic $channel se';
+  }
+
+  @override
+  String accTopicByChannelOn(String topic, String channel) {
+    return '$topic $channel se on';
+  }
+
+  @override
+  String accTopicByChannelOff(String topic, String channel) {
+    return '$topic $channel se off';
+  }
+
+  @override
+  String get accSafetyMessagesAlways => 'Account ki safety wale messages, jaise login codes, hamesha bheje jaate hain.';
+
+  @override
+  String get accPrivacyIntro => 'Tay karein ki doosre kya dekhein. Badlav apne aap save hote hain.';
+
+  @override
+  String accOptionOn(String option) {
+    return '$option on';
+  }
+
+  @override
+  String accOptionOff(String option) {
+    return '$option off';
+  }
+
+  @override
+  String get accLabelHeadline => 'headline';
+
+  @override
+  String get accLabelBio => 'aapke baare mein kuch lines';
+
+  @override
+  String get accPhotosOpenFailed => 'Aapki photos khul nahi saki. Phir try karein.';
+
+  @override
+  String accPhotoType(String types) {
+    return '$types photo use karein.';
+  }
+
+  @override
+  String accPhotoTooBig(int mb) {
+    return 'Photo zyada se zyada $mb MB ki ho sakti hai.';
+  }
+
+  @override
+  String get accFileEmpty => 'File khaali hai.';
+
+  @override
+  String get accPhotoSaved => 'Photo save ho gayi';
+
+  @override
+  String get accAddPhoto => 'Photo jodein';
+
+  @override
+  String get accChangePhoto => 'Photo badlein';
+
+  @override
+  String get accNoMobile => 'Mobile number nahi';
+
+  @override
+  String get accMobileVerified => 'Mobile verified';
+
+  @override
+  String get accMobileNotVerified => 'Mobile verified nahi';
+
+  @override
+  String get accEmailVerified => 'Email verified';
+
+  @override
+  String get accEmailNotVerified => 'Email verified nahi';
+
+  @override
+  String get accProfileUpdated => 'Profile update ho gayi';
+
+  @override
+  String get accPersonalDetails => 'Personal details';
+
+  @override
+  String get accFullName => 'Poora naam';
+
+  @override
+  String get accCity => 'City';
+
+  @override
+  String get accTypeYourCity => 'Apni city type karein';
+
+  @override
+  String get accHeadline => 'Headline';
+
+  @override
+  String get accHeadlineHint => 'Jaise: Driver, 5 saal · Purane phone bechta hoon';
+
+  @override
+  String get accHeadlineHelp => 'Aap kya karte hain, ek line mein. Jinse aap chat karte hain unhe dikhta hai.';
+
+  @override
+  String get accAbout => 'Mere baare mein';
+
+  @override
+  String get accAboutHint => 'Apne baare mein kuch lines';
+
+  @override
+  String get accUnsavedChanges => 'Badlav save nahi hue';
+
+  @override
+  String get accAllChangesSaved => 'Sab badlav save ho gaye';
+
+  @override
+  String get accSaveChanges => 'Badlav save karein';
+
+  @override
+  String get accSaving => 'Save ho raha hai';
+
+  @override
+  String get accAddMobileHint => 'Number jodein taaki buyers, employers aur workers aapko call kar sakein';
+
+  @override
+  String get accAddEmailHint => 'Email jodein taaki usse log in kar sakein aur updates paa sakein';
+
+  @override
+  String accDeviceOn(String browser, String system) {
+    return '$system par $browser';
+  }
+
+  @override
+  String get accLogOut => 'Log out';
+
+  @override
+  String get accLoggedOutHere => 'Is device se log out ho gaye';
+
+  @override
+  String get accLogOutThisDeviceQ => 'Is device se log out karein?';
+
+  @override
+  String accLogOutDeviceQ(String device) {
+    return '$device se log out karein?';
+  }
+
+  @override
+  String get accLogOutOneBody => 'Ise use karne wale ko phir se log in karna hoga.';
+
+  @override
+  String get accDeviceLoggedOut => 'Wo device log out ho gaya.';
+
+  @override
+  String accLogOutOthersQ(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doosre devices',
+      one: '$count doosre device',
+      zero: '$count doosre devices',
+    );
+    return '$_temp0 se log out karein?';
+  }
+
+  @override
+  String get accLogOutOthersBody => 'Unhe use karne walon ko phir se log in karna hoga. Aap yahan logged in rahenge.';
+
+  @override
+  String get accLoggedOutOthersDone => 'Baaki sab devices se log out ho gaye.';
+
+  @override
+  String get accLogOutEverywhereQ => 'Har jagah se log out karein?';
+
+  @override
+  String get accLogOutEverywhereBody => 'Har device, ye wala bhi, phir se log in karna hoga.';
+
+  @override
+  String get accLoggedOutEverywhere => 'Har jagah se log out ho gaye';
+
+  @override
+  String get accSessionsIntro => 'Koi device pehchaan mein nahi aaya? Use log out karein aur apna password badlein.';
+
+  @override
+  String get accLogOutAllOthers => 'Baaki sab devices se log out karein';
+
+  @override
+  String get accLogOutEverywhere => 'Har jagah se log out karein';
+
+  @override
+  String get accActiveNow => 'abhi active';
+
+  @override
+  String accLastUsed(String ago) {
+    return 'aakhri baar $ago use hua';
+  }
+
+  @override
+  String get accThisDevice => 'Ye device';
+
+  @override
+  String accLogOutDevice(String device) {
+    return '$device se log out karein';
+  }
+
+  @override
+  String accCheckinPaid(int coins) {
+    return '+$coins coins';
+  }
+
+  @override
+  String get accEarningPaused => 'Aapke account par kamaai abhi ruki hui hai.';
+
+  @override
+  String get accCheckinDuplicate => 'Aaj check in ho chuka hai.';
+
+  @override
+  String get accCheckinNothing => 'Abhi check-in par kuch nahi milta.';
+
+  @override
+  String get accEarnCheckin => 'Roz check in karein. Lagataar karne par bonus milega.';
+
+  @override
+  String get accEarnGamePlay => 'Log in rehkar koi bhi game poora karein.';
+
+  @override
+  String get accEarnGameWin => 'Kisi game mein naya level paar karein, ya daily game khelein.';
+
+  @override
+  String get accEarnGameBadge => 'Game badge kamayein. Har badge par ek hi baar milta hai.';
+
+  @override
+  String get accEarnInvite => 'Jab aapka dost aapke link se jude aur apna number verify kare, tab milta hai.';
+
+  @override
+  String get accPlay => 'Khelein';
+
+  @override
+  String get accSeeGames => 'Games dekhein';
+
+  @override
+  String get accInvite => 'Invite karein';
+
+  @override
+  String get accTabEarn => 'Kamayein';
+
+  @override
+  String get accTabHistory => 'History';
+
+  @override
+  String get accTabInvite => 'Dost invite karein';
+
+  @override
+  String get accRulesNote =>
+      'Coins paisa nahi hain. Inhe cash nahi kar sakte aur kisi aur ko nahi bhej sakte. Kamaane ka har tarika apni daily limit tak hi deta hai.';
+
+  @override
+  String accRulesNoteExpiry(int days) {
+    return 'Coins paisa nahi hain. Inhe cash nahi kar sakte aur kisi aur ko nahi bhej sakte, aur ye kamaane ke $days din baad expire ho jaate hain, sabse purane pehle. Kamaane ka har tarika apni daily limit tak hi deta hai.';
+  }
+
+  @override
+  String get accPausedBody => 'Aapke coins aapke paas rahenge. Agar ye galti lage to support se baat karein.';
+
+  @override
+  String get accWaysToEarn => 'Kamaane ke tarike';
+
+  @override
+  String get accNoWaysToEarn => 'Abhi kamaane ka koi tarika nahi';
+
+  @override
+  String get accNoWaysToEarnBody => 'Jaldi phir dekhein: coins kamaane ke naye tarike aa rahe hain.';
+
+  @override
+  String accYourCoinsLabel(String amount) {
+    return 'Aapke coins: $amount';
+  }
+
+  @override
+  String get accYourCoins => 'Aapke coins';
+
+  @override
+  String accEarnedTotal(String amount) {
+    return 'Kul $amount kamaye';
+  }
+
+  @override
+  String accStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: 'Lagataar $days din', one: 'Lagataar $days din');
+    return '$_temp0';
+  }
+
+  @override
+  String get accStartStreak => 'Streak shuru karein';
+
+  @override
+  String accStreakLabel(int days, int length) {
+    return 'Streak: $length mein se $days din';
+  }
+
+  @override
+  String get accCheckinOff => 'Daily check-in abhi band hai.';
+
+  @override
+  String get accCheckedInToday => 'Aaj check in ho gaya';
+
+  @override
+  String accCheckinButton(int coins) {
+    return 'Check in · +$coins';
+  }
+
+  @override
+  String accStreakBonus(int day, int coins) {
+    return 'Streak ke din $day par $coins coins milte hain.';
+  }
+
+  @override
+  String get accPerBadge => 'Har badge par';
+
+  @override
+  String accUsedToday(int used, int cap) {
+    return 'Aaj $cap mein se $used';
+  }
+
+  @override
+  String get accDoneToday => 'Aaj ho gaya';
+
+  @override
+  String get accNoCoinsYet => 'Abhi koi coins nahi';
+
+  @override
+  String get accNoCoinsYetBody => 'Apne pehle coins kamaane ke liye aaj check in karein, game khelein ya dost ko invite karein.';
+
+  @override
+  String get accCoins => 'Coins';
+
+  @override
+  String accByTeam(String ago, String site) {
+    return '$ago · $site team dwara';
+  }
+
+  @override
+  String accInviteOffer(int coins, int days) {
+    return 'Har us dost ke liye $coins coins jo aapke link se jude aur $days din ke andar apna mobile number verify kare.';
+  }
+
+  @override
+  String get accInvitePaused => 'Invite rewards abhi ruke hue hain. Dost phir bhi aapke link se jud sakte hain.';
+
+  @override
+  String get accYourInvites => 'Aapke invites';
+
+  @override
+  String get accNoInvites => 'Abhi koi nahi. Aapke link se jude dost yahan dikhenge.';
+
+  @override
+  String accInviteJoined(String ago) {
+    return '$ago jude';
+  }
+
+  @override
+  String get accInviteWaiting => 'unke number verify karne ka intezaar';
+
+  @override
+  String accInviteShareText(String site, String link) {
+    return 'Main $site par apne paas jobs, ghar aur achhe deals dhoondhta hoon. Ye free hai. Mere link se judein: $link';
+  }
+
+  @override
+  String get accLinkCopied => 'Link copy ho gaya';
+
+  @override
+  String get accCouldNotOpen => 'Ye khul nahi saka. Iski jagah link copy karein.';
+
+  @override
+  String accInviteCode(String code) {
+    return 'code $code';
+  }
+
+  @override
+  String get accCopied => 'Copy ho gaya';
+
+  @override
+  String get accCopy => 'Copy karein';
+
+  @override
+  String accJoinMeOn(String site) {
+    return '$site par mere saath judein';
+  }
+
+  @override
+  String get jobsApplyTitle => 'Apply karein';
+
+  @override
+  String jobsOnlyRoleCanApply(String role) {
+    return 'Sirf $role accounts apply kar sakte hain';
+  }
+
+  @override
+  String jobsSignedInAs(String role) {
+    return 'Aap $role ke roop mein sign in hain.';
+  }
+
+  @override
+  String jobsResumeType(String types) {
+    return '$types file use karein.';
+  }
+
+  @override
+  String jobsResumeTooBig(int mb) {
+    return 'File zyada se zyada $mb MB ki ho sakti hai.';
+  }
+
+  @override
+  String get jobsResumeEmpty => 'File khaali hai.';
+
+  @override
+  String get jobsApplicationSent => 'Application bhej di';
+
+  @override
+  String get jobsAnswerThis => 'Is sawaal ka jawab dein.';
+
+  @override
+  String get jobsResume => 'Resume';
+
+  @override
+  String jobsUploadingFile(String name) {
+    return '$name upload ho rahi hai';
+  }
+
+  @override
+  String get jobsUploadResume => 'Resume upload karein (zaroori nahi)';
+
+  @override
+  String get jobsCoverNoteName => 'cover note';
+
+  @override
+  String get jobsCoverNoteLabel => 'Cover note (zaroori nahi)';
+
+  @override
+  String get jobsCoverNoteHint => 'Aap is job ke liye sahi kyon hain?';
+
+  @override
+  String get jobsSendApplication => 'Application bhejein';
+
+  @override
+  String get jobsSending => 'Bhej rahe hain';
+
+  @override
+  String get jobsYourAnswerName => 'aapka jawab';
+
+  @override
+  String get jobsYes => 'Haan';
+
+  @override
+  String get jobsNo => 'Nahi';
+
+  @override
+  String get jobsVerifiedCompany => 'Verified company';
+
+  @override
+  String get jobsClosed => 'Band';
+
+  @override
+  String jobsAppliedCount(int count) {
+    return '$count ne apply kiya';
+  }
+
+  @override
+  String get jobsLocation => 'Location';
+
+  @override
+  String get jobsJobType => 'Job type';
+
+  @override
+  String get jobsWorkMode => 'Kaam ka tarika';
+
+  @override
+  String get jobsExperience => 'Experience';
+
+  @override
+  String get jobsEducation => 'Padhai';
+
+  @override
+  String get jobsOpenings => 'Openings';
+
+  @override
+  String get jobsHiring => 'Bharti';
+
+  @override
+  String get jobsNoLongerTaking => 'Ab applications nahi le rahe';
+
+  @override
+  String get jobsSkills => 'Skills';
+
+  @override
+  String get jobsAboutJob => 'Job ke baare mein';
+
+  @override
+  String get jobsRequirements => 'Zarooratein';
+
+  @override
+  String get jobsResponsibilities => 'Zimmedariyan';
+
+  @override
+  String get jobsBenefits => 'Fayde';
+
+  @override
+  String get jobsSimilarJobs => 'Milti julti jobs';
+
+  @override
+  String get jobsSaved => 'Job save ho gayi';
+
+  @override
+  String get jobsRemovedFromSaved => 'Saved se hata diya';
+
+  @override
+  String get jobsRemoveFromSaved => 'Saved se hatayein';
+
+  @override
+  String get jobsSaveJob => 'Job save karein';
+
+  @override
+  String get jobsApplyNow => 'Abhi apply karein';
+
+  @override
+  String get jobsApplicationsClosed => 'Applications band';
+
+  @override
+  String get jobsFindNext => 'Apni agli job dhoondhein';
+
+  @override
+  String get jobsSearchHint => 'Job title, skill ya company';
+
+  @override
+  String get jobsClearSearch => 'Search saaf karein';
+
+  @override
+  String jobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jobs', one: '$count job', zero: '$count jobs');
+    return '$_temp0';
+  }
+
+  @override
+  String get jobsNoMatch => 'Koi job match nahi hui';
+
+  @override
+  String get jobsNoMatchBody => 'Kam filters ya kuch aur search try karein.';
+
+  @override
+  String get jobsAppsForSeekers => 'Applications job dhoondhne walon ke liye hain';
+
+  @override
+  String get jobsAppsForSeekersBody => 'Aap business account se sign in hain. Apni applications dekhne ke liye job seeker account se log in karein.';
+
+  @override
+  String get jobsTrackEvery => 'Jin jobs par apply kiya, sab ko track karein';
+
+  @override
+  String get jobsAll => 'Sab';
+
+  @override
+  String get jobsNothingInList => 'Is list mein kuch nahi';
+
+  @override
+  String get jobsTryAnotherStage => 'Doosra stage try karein.';
+
+  @override
+  String get jobsNoApplications => 'Abhi koi application nahi';
+
+  @override
+  String get jobsNoApplicationsBody => 'Kisi job par apply karein aur har step yahan dekhein: dekha gaya, shortlist, interview, hired.';
+
+  @override
+  String get jobsFindJobs => 'Jobs dhoondhein';
+
+  @override
+  String get jobsMyApplications => 'Meri applications';
+
+  @override
+  String get jobsWithdrawQ => 'Apni application wapas lein?';
+
+  @override
+  String jobsWithdrawBody(String title) {
+    return '$title ke liye aap par vichaar nahi hoga. Ye wapas nahi hoga.';
+  }
+
+  @override
+  String get jobsKeepIt => 'Rehne dein';
+
+  @override
+  String get jobsWithdraw => 'Wapas lein';
+
+  @override
+  String get jobsWithdrawn => 'Application wapas le li';
+
+  @override
+  String get jobsRejectedNote => 'Is baar select nahi hue. Employer ne doosre candidates ko chuna.';
+
+  @override
+  String get jobsWithdrewNote => 'Aapne ye application wapas le li.';
+
+  @override
+  String jobsAppliedAgo(String ago) {
+    return '$ago apply kiya';
+  }
+
+  @override
+  String jobsUpdatedAgo(String ago) {
+    return '$ago update hua';
+  }
+
+  @override
+  String jobsStageLabel(String stage) {
+    return 'Stage: $stage';
+  }
+
+  @override
+  String get companyCity => 'City';
+
+  @override
+  String get companyTypeCity => 'City type karein';
+
+  @override
+  String companyClearFilter(String label) {
+    return '$label hatayein';
+  }
+
+  @override
+  String get companyIntro => 'Profiles aur open jobs. Seedhe apply karein, free.';
+
+  @override
+  String get companyNameHint => 'Company ka naam';
+
+  @override
+  String get companyIndustry => 'Industry';
+
+  @override
+  String companiesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count companies mili',
+      one: '$count company mili',
+      zero: '$count companies mili',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesTitle => 'Abhi bharti karne wali companies';
+
+  @override
+  String get companiesNoMatch => 'Koi company match nahi hui';
+
+  @override
+  String get companiesNoneYet => 'Abhi koi company nahi';
+
+  @override
+  String get companiesNoMatchBody => 'Chhota naam ya kam filters try karein.';
+
+  @override
+  String get companiesNoneYetBody => 'Companies judne par yahan dikhengi.';
+
+  @override
+  String get companiesClearAll => 'Sab filters hatayein';
+
+  @override
+  String companyOpenJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count open jobs', one: '$count open job', zero: '$count open jobs');
+    return '$_temp0';
+  }
+
+  @override
+  String get companyTitle => 'Company';
+
+  @override
+  String companyCouldNotOpen(String url) {
+    return '$url khul nahi saka';
+  }
+
+  @override
+  String get companySize => 'Company ka size';
+
+  @override
+  String get companyFounded => 'Shuru hui';
+
+  @override
+  String get companyHeadquarters => 'Headquarters';
+
+  @override
+  String get companyType => 'Type';
+
+  @override
+  String get companyWebsite => 'Website';
+
+  @override
+  String companyJobsSummary(String open, String posted) {
+    return '$open · $posted';
+  }
+
+  @override
+  String companyJobsPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jobs post hui',
+      one: '$count job post hui',
+      zero: '$count jobs post hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companyAbout(String name) {
+    return '$name ke baare mein';
+  }
+
+  @override
+  String companyNoDescription(String name) {
+    return '$name ne abhi tak description nahi daala.';
+  }
+
+  @override
+  String get companyMission => 'Mission';
+
+  @override
+  String get companyBenefits => 'Fayde';
+
+  @override
+  String companyJobsAt(String name) {
+    return '$name mein jobs';
+  }
+
+  @override
+  String get companyNoOpenJobs => 'Abhi koi open job nahi';
+
+  @override
+  String companyNoOpenJobsBody(String name) {
+    return '$name ki nayi jobs yahan aur jobs page par dikhengi.';
+  }
+
+  @override
+  String get companyBrowseAllJobs => 'Sab jobs dekhein';
+
+  @override
+  String blogMinRead(int n) {
+    return '$n min padhein';
+  }
+
+  @override
+  String get blogAll => 'Sab';
+
+  @override
+  String get blogIntro => 'Job search, paise aur roz ke kaam ke liye tips.';
+
+  @override
+  String get blogSearchHint => 'Blog mein search karein';
+
+  @override
+  String blogPostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count posts', one: '$count post', zero: '$count posts');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogTitle => 'Blog';
+
+  @override
+  String get blogEmptyTitle => 'Yahan abhi koi post nahi';
+
+  @override
+  String blogEmptySearch(String q) {
+    return '\"$q\" ke liye kuch nahi. Chhota word try karein, ya koi category dekhein.';
+  }
+
+  @override
+  String get blogEmptyBody => 'Koi category dekhein, ya sab posts dekhein.';
+
+  @override
+  String blogReads(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baar padha gaya', one: '$count baar padha gaya');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogFaq => 'Aksar poochhe jaane wale sawaal';
+
+  @override
+  String get blogWrittenBy => 'Lekhak';
+
+  @override
+  String get blogReadNext => 'Aage padhein';
+
+  @override
+  String get gamesIntro => 'Free brain, word, memory aur trivia games. Upar badhne par levels mushkil hote jaate hain.';
+
+  @override
+  String get gamesAll => 'Sab games';
+
+  @override
+  String get gamesTitle => 'Games';
+
+  @override
+  String get gamesEmptyTitle => 'Yahan abhi koi game nahi';
+
+  @override
+  String get gamesEmptyBody => 'Doosri category try karein.';
+
+  @override
+  String get gamesCoins => 'Coins';
+
+  @override
+  String get gamesDayStreak => 'Din ki streak';
+
+  @override
+  String get gamesPlayToday => 'Ise banaye rakhne ke liye aaj khelein';
+
+  @override
+  String get gamesBestStreak => 'Sabse lambi streak';
+
+  @override
+  String get gamesPlays => 'Kitni baar khela';
+
+  @override
+  String get gamesGuestPitch => 'Streak banaye rakhne, coins kamaane aur leaderboards mein aane ke liye log in karein.';
+
+  @override
+  String gamesDaily(String date) {
+    return 'Daily challenge · $date';
+  }
+
+  @override
+  String gamesPlayCount(String count) {
+    return '$count baar khela';
+  }
+
+  @override
+  String gamesBest(String score) {
+    return 'Best $score';
+  }
+
+  @override
+  String get gamesGame => 'Game';
+
+  @override
+  String get gamesSeeAll => 'Sab games dekhein';
+
+  @override
+  String gamesYourBest(String score) {
+    return 'Aapka best $score';
+  }
+
+  @override
+  String get gamesNotAvailable => 'Ye game uplabdh nahi hai';
+
+  @override
+  String get gamesTryAnother => 'Abhi koi aur game try karein.';
+
+  @override
+  String get gamesPlay => 'Khelein';
+
+  @override
+  String get gamesOpensInTab => 'App ke andar browser tab mein khulta hai.';
+
+  @override
+  String get toolsCouldNotOpenPage => 'Ye page khul nahi saka. Phir try karein.';
+
+  @override
+  String get toolsTool => 'Tool';
+
+  @override
+  String get toolsSeeAll => 'Sab tools dekhein';
+
+  @override
+  String get toolsNotAvailable => 'Ye tool uplabdh nahi hai';
+
+  @override
+  String get toolsNotAvailableBody => 'Ye update ho raha hai. Abhi koi aur tool try karein.';
+
+  @override
+  String get toolsOpen => 'Tool kholein';
+
+  @override
+  String get toolsAllChip => 'Sab';
+
+  @override
+  String get toolsIntro => 'Calculators, converters, text, image aur developer tools. Sign-up ki zaroorat nahi.';
+
+  @override
+  String get toolsSearchHint => 'Tools search karein, jaise EMI ya GST';
+
+  @override
+  String get toolsMostUsed => 'Sabse zyada use hone wale';
+
+  @override
+  String toolsResultsFor(String term) {
+    return '“$term” ke results';
+  }
+
+  @override
+  String toolsResultsForCount(String term, int count) {
+    return '“$term” ke results · $count';
+  }
+
+  @override
+  String get toolsAll => 'Sab tools';
+
+  @override
+  String toolsAllCount(int count) {
+    return 'Sab tools · $count';
+  }
+
+  @override
+  String get toolsTitle => 'Free tools';
+
+  @override
+  String get toolsEmptyTitle => 'Yahan koi tool nahi';
+
+  @override
+  String toolsEmptySearch(String term) {
+    return '\"$term\" ke liye abhi koi tool nahi. Koi aur word try karein, ya koi category dekhein.';
+  }
+
+  @override
+  String get toolsEmptyBody => 'Iski jagah koi category dekhein.';
+
+  @override
+  String toolsUseCount(String count) {
+    return '$count baar use hua';
+  }
+
+  @override
+  String infoCouldNotOpen(String url) {
+    return '$url khul nahi saka';
+  }
+
+  @override
+  String get infoOfficialSource => 'Official source';
+
+  @override
+  String infoGovNotice(String site) {
+    return '$site ek private platform hai aur kisi sarkari sanstha ka pratinidhi nahi hai. Ye jaankari sirf aam margdarshan ke liye hai; latest rules ke liye official source dekhein.';
+  }
+
+  @override
+  String infoOfficialSourceLink(String name, String host) {
+    return 'Official source: $name ($host)';
+  }
+
+  @override
+  String get infoDisclaimerAllSources => 'Disclaimer aur sab official sources';
+
+  @override
+  String infoWriteToEmail(String email) {
+    return '$email par likhein';
+  }
+
+  @override
+  String get infoHelpTitle => 'Madad aur support';
+
+  @override
+  String get infoStillNeedHelp => 'Abhi bhi madad chahiye?';
+
+  @override
+  String get infoWriteToUs => 'Humein likhein';
+
+  @override
+  String get infoNeverPay => 'Job ke liye kabhi paise na dein';
+
+  @override
+  String get infoNeverPayBody => 'Asli employers fees ya deposit nahi maangte.';
+
+  @override
+  String get infoReadSafety => 'Hamare safety tips padhein';
+
+  @override
+  String get infoTipsJobTitle => 'Job dhoondh rahe hain';
+
+  @override
+  String get infoTipsJob1 => 'Job ke liye kabhi fees, deposit ya uniform charge na dein. Asli employers paise nahi maangte.';
+
+  @override
+  String get infoTipsJob2 => 'Apply karne se pehle company ka page aur uska verified badge check karein.';
+
+  @override
+  String get infoTipsJob3 => 'Interview ke liye din mein kaam ki jagah par jaayein, aur kisi ko batakar jaayein ki kahan ja rahe hain.';
+
+  @override
+  String get infoTipsJob4 => 'Likhit offer milne se pehle bank details, OTP ya ID ki copy share na karein.';
+
+  @override
+  String get infoTipsBuyTitle => 'Khareedna, bechna aur kiraye par dena';
+
+  @override
+  String get infoTipsBuy1 => 'Public jagah par milein, ya property dekhne kisi ko saath le jaayein.';
+
+  @override
+  String get infoTipsBuy2 => 'Paise dene se pehle saamaan, property aur uske kaagaz check karein.';
+
+  @override
+  String get infoTipsBuy3 => 'Jisse mile nahi, use kabhi online token amount na bhejein.';
+
+  @override
+  String get infoTipsBuy4 => 'Jo buyer “zyada paise” bhejkar baaki wapas maange, wo dhokha kar raha hai.';
+
+  @override
+  String get infoTipsAccountTitle => 'Aapka account';
+
+  @override
+  String infoTipsAccount1(String site) {
+    return 'Apna password ya one-time code kabhi share na karein, us vyakti se bhi nahi jo kahe ki wo $site ke liye kaam karta hai.';
+  }
+
+  @override
+  String infoTipsAccount2(String site) {
+    return 'Jab tak saamne wale par bharosa na ho, baat $site par hi rakhein.';
+  }
+
+  @override
+  String get infoTipsAccount3 => 'Doosron ke saath share hone wale phone aur computer par log out karein.';
+
+  @override
+  String get infoSafetyTitle => 'Safety tips';
+
+  @override
+  String infoSafetyIntro(String site) {
+    return '$site par zyadatar log imaandaar hain. Ye aadatein aapko un kuch logon se bachati hain jo nahi hain.';
+  }
+
+  @override
+  String get infoSomethingWrong => 'Kuch theek nahi lag raha?';
+
+  @override
+  String get infoStopTellUs => 'Rukein, paise na dein, aur humein batayein.';
+
+  @override
+  String infoStopTellUsEmail(String email) {
+    return 'Rukein, paise na dein, aur humein batayein. Job ya ad ke link ke saath $email par likhein.';
+  }
+
+  @override
+  String get infoDisclaimerTitle => 'Disclaimer aur sources';
+
+  @override
+  String infoLastUpdated(String date) {
+    return 'Aakhri update $date';
+  }
+
+  @override
+  String get homeSearch => 'Search';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String homeNotificationsUnread(int count) {
+    return 'Notifications, $count unread';
+  }
+
+  @override
+  String get homeGuestTitle => 'Aapke paas jobs, ghar aur deals';
+
+  @override
+  String homeGoodMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGoodAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGoodEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeWhatsNew => 'Aaj kya naya hai, dekhein.';
+
+  @override
+  String homeWhatsNewIn(String city) {
+    return '$city mein aaj aapke liye kya naya hai, dekhein.';
+  }
+
+  @override
+  String get homeLatestJobs => 'Latest jobs';
+
+  @override
+  String homeJobsIn(String city) {
+    return '$city mein jobs';
+  }
+
+  @override
+  String get homeAllJobs => 'Sab jobs';
+
+  @override
+  String get homeFreshAds => 'Naye ads';
+
+  @override
+  String get homeFreshAdsNear => 'Aapke paas naye ads';
+
+  @override
+  String get homeSeeAll => 'Sab dekhein';
+
+  @override
+  String get homePickCity => 'City chunein';
+
+  @override
+  String get homeOneAccount => 'Ek free account';
+
+  @override
+  String get homeOneAccountBody => 'Jobs par apply karein, ads save karein aur sellers se chat karein.';
+
+  @override
+  String get homeNothingYet => 'Yahan abhi kuch nahi';
+
+  @override
+  String get homeHeroLine1 => 'Kaam bhi.';
+
+  @override
+  String get homeHeroLine2 => 'Saamaan bhi.';
+
+  @override
+  String get homeHeroLine3 => 'Sab paas mein.';
+
+  @override
+  String get homeHeroSub => 'Aapke paas jobs, daily kaam aur badhiya deals.';
+
+  @override
+  String get homeSearchHint => 'Ghar, jobs, cars, phones search karein…';
+
+  @override
+  String get homeExplore => 'Category se dekhein';
+
+  @override
+  String get homeLocalWork => 'Aaj ka kaam: daily work';
+
+  @override
+  String get homeAllLocalWork => 'Sab local kaam';
+
+  @override
+  String get homeTrustTitle => 'India ka bharosemand local marketplace';
+
+  @override
+  String get homeTrust1Title => 'Verified log';
+
+  @override
+  String get homeTrust1 => 'Har post par check kiye gaye phone numbers aur companies mark hoti hain.';
+
+  @override
+  String get homeTrust2Title => 'Number share kiye bina chat';
+
+  @override
+  String get homeTrust2 => 'Pehle QuikJob ke andar baat karein; number tabhi share karein jab aap chahein.';
+
+  @override
+  String get homeTrust3Title => 'Post karna hamesha free';
+
+  @override
+  String get homeTrust3 => 'Jobs, daily kaam aur ads, ek minute mein bina kharche post karein.';
+
+  @override
+  String get tfTitle => 'Two-step verification';
+
+  @override
+  String get tfAppBody => 'Apna authenticator app kholein aur is account ke liye dikh raha 6 digit code daalein.';
+
+  @override
+  String get tfBackupBody => 'Ise on karte samay save kiye backup codes mein se ek daalein. Har code ek hi baar chalta hai.';
+
+  @override
+  String get tfAppLabel => 'App se mila code';
+
+  @override
+  String get tfBackupLabel => 'Backup code';
+
+  @override
+  String get tfUseBackup => 'Phone kho gaya? Backup code use karein';
+
+  @override
+  String get tfUseApp => 'Authenticator app use karein';
+
+  @override
+  String get tfExpiredTitle => 'Phir se sign in karein';
+
+  @override
+  String get tfExpiredBody => 'Is sign-in mein bahut der lagi ya bahut galat codes daale gaye. Naya mauka paane ke liye apni details phir daalein.';
+
+  @override
+  String get tfBackToLogin => 'Log in par wapas';
+
+  @override
+  String get valSecondFactor => 'Authenticator app ka 6 digit code, ya backup code daalein.';
+
+  @override
+  String get valTotp => 'App ka 6 digit code daalein.';
+
+  @override
+  String get tfPitch => 'Har login par aapke phone se ek code, taaki sirf password se koi andar na aa sake.';
+
+  @override
+  String get tfOnTitle => 'Two-step verification on hai';
+
+  @override
+  String get tfOffTitle => 'Two-step verification off hai';
+
+  @override
+  String get tfOffBody =>
+      'Free authenticator app se ise on karein. Agar kisi ko aapka password pata chal bhi jaaye, to wo aapke phone ke bina log in nahi kar payega.';
+
+  @override
+  String get tfUnavailable => 'Two-step verification abhi uplabdh nahi hai. Thodi der baad phir check karein.';
+
+  @override
+  String get tfTurnOn => 'On karein';
+
+  @override
+  String get tfTurnOff => 'Off karein';
+
+  @override
+  String get tfTurnedOff => 'Two-step verification off hai.';
+
+  @override
+  String get tfAppRow => 'Authenticator app';
+
+  @override
+  String tfOnSince(String when) {
+    return '$when on kiya. Har login par iska code maanga jaata hai.';
+  }
+
+  @override
+  String get tfBackupRow => 'Backup codes';
+
+  @override
+  String tfCodesLeft(int n) {
+    return '$n codes bache hain.';
+  }
+
+  @override
+  String get tfNoneLeft => 'Koi nahi bacha. Abhi naye lein.';
+
+  @override
+  String get tfNewCodes => 'Naye backup codes';
+
+  @override
+  String get tfOffWarning => 'Aapka account sirf password ya login code se surakshit rahega.';
+
+  @override
+  String get tfSetupTitle => 'Apna authenticator app set up karein';
+
+  @override
+  String get tfStep1 => 'Authenticator app install karein';
+
+  @override
+  String get tfStep1Body => 'Google Authenticator, Microsoft Authenticator ya Authy, Play Store aur App Store par free.';
+
+  @override
+  String tfStep2(String site) {
+    return 'App mein $site jodein';
+  }
+
+  @override
+  String get tfStep2Body => 'App kholne ke liye button dabayein. Agar na khule, to key copy karke app mein khud jodein.';
+
+  @override
+  String get tfOpenApp => 'Authenticator app mein kholein';
+
+  @override
+  String get tfNoApp => 'Koi authenticator app nahi mila. Play Store se install karke phir try karein.';
+
+  @override
+  String get tfKeyLabel => 'Key';
+
+  @override
+  String get tfCopyKey => 'Key copy karein';
+
+  @override
+  String get tfKeyCopied => 'Key copy ho gayi';
+
+  @override
+  String get tfStep3 => 'App mein dikh raha 6 digit code daalein';
+
+  @override
+  String get tfSaveTitle => 'Apne backup codes save karein';
+
+  @override
+  String get tfSaveBody =>
+      'Agar phone kho jaaye, to har code se ek baar log in kar sakte hain. Inhe kisi safe jagah rakhein, jaise password manager ya print karke. Hum inhe dobara nahi dikhayenge.';
+
+  @override
+  String get tfCopyAll => 'Sab copy karein';
+
+  @override
+  String get tfCodesCopied => 'Backup codes copy ho gaye';
+
+  @override
+  String get tfSaved => 'Maine save kar liye';
+
+  @override
+  String get tfConfirmOffTitle => 'Two-step verification off karein';
+
+  @override
+  String get tfConfirmOffBody => 'Ye aap hi hain, ye pakka karne ke liye authenticator app ka code ya backup code daalein.';
+
+  @override
+  String get tfConfirmNewTitle => 'Naye backup codes lein';
+
+  @override
+  String get tfConfirmNewBody =>
+      'Aapke purane backup codes kaam karna band kar denge. Authenticator app ka code ya apne backup codes mein se ek daalein.';
+
+  @override
+  String get tfConfirmLabel => 'App code ya backup code';
+
+  @override
+  String pnTitle(int percent) {
+    return 'Aapki profile $percent% poori hai';
+  }
+
+  @override
+  String pnNext(String step) {
+    return 'Agla step: $step';
+  }
+
+  @override
+  String get pnNotNow => 'Abhi nahi';
+
+  @override
+  String get pnFinish => 'Apni profile poori karein';
+
+  @override
+  String get pnPhone => 'Apna mobile number verify karein';
+
+  @override
+  String get pnPhoneHint => 'Buyers aur employers verified number par bharosa karte hain.';
+
+  @override
+  String get pnPhoto => 'Profile photo lagayein';
+
+  @override
+  String get pnPhotoHint => 'Photo se chat zyada bharosemand lagti hai.';
+
+  @override
+  String get pnCity => 'Apna shehar chunein';
+
+  @override
+  String get pnCityHint => 'Hum pehle aapke paas ki jobs aur ads dikhate hain.';
+
+  @override
+  String get pnHeadline => 'Ek line mein apna parichay likhein';
+
+  @override
+  String get pnHeadlineHint => 'Ek line, jaise \"Driver, 5 saal\".';
+
+  @override
+  String get pnAbout => 'Apne baare mein kuch lines likhein';
+
+  @override
+  String get pnAboutHint => 'Aapka kaam, skills ya aap kya bechte hain.';
+
+  @override
+  String get pnEmail => 'Apna email verify karein';
+
+  @override
+  String get pnEmailHint => 'Updates ke liye aur account wapas paane ke liye.';
+
+  @override
+  String get pnPassword => 'Password set karein';
+
+  @override
+  String get pnPasswordHint => 'Code ka intezaar kiye bina log in karein.';
+
+  @override
+  String get accTabShop => 'Kharch karo';
+
+  @override
+  String get shopTitle => 'Apne coins kharch karo';
+
+  @override
+  String get shopIntro => 'Coins se app mein kuch dinon ke liye extras milte hain. Inki koi paise wali value nahi hai.';
+
+  @override
+  String shopBalance(String coins) {
+    return 'Aapke paas $coins coins hain';
+  }
+
+  @override
+  String shopDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days din', one: '$days din');
+    return '$_temp0';
+  }
+
+  @override
+  String shopPrice(String price) {
+    return '$price coins';
+  }
+
+  @override
+  String shopUse(String price) {
+    return '$price coins lagao';
+  }
+
+  @override
+  String shopShort(int coins) {
+    String _temp0 = intl.Intl.pluralLogic(
+      coins,
+      locale: localeName,
+      other: '$coins coins aur chahiye',
+      one: '$coins coin aur chahiye',
+      zero: '$coins coins aur chahiye',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopEmpty => 'Abhi shop mein kuch nahi hai';
+
+  @override
+  String get shopEmptyBody => 'Thodi der baad dekhein.';
+
+  @override
+  String get shopOnNow => 'Abhi chalu';
+
+  @override
+  String shopAdFreeUntil(String date) {
+    return '$date tak koi ads nahi dikhenge';
+  }
+
+  @override
+  String shopBoostedUntil(String title, String date) {
+    return 'Boosted: $title, $date tak';
+  }
+
+  @override
+  String shopConfirmTitle(String price) {
+    return '$price coins kharch karein?';
+  }
+
+  @override
+  String shopConfirmBody(String name, String days) {
+    return '$name, $days ke liye.';
+  }
+
+  @override
+  String shopConfirmAd(String title) {
+    return 'Ad: $title';
+  }
+
+  @override
+  String get shopConfirmNote => 'Kharch kiye coins wapas nahi milte.';
+
+  @override
+  String get shopSpend => 'Coins kharch karo';
+
+  @override
+  String shopDoneBoost(String date) {
+    return 'Aapka ad $date tak boosted hai.';
+  }
+
+  @override
+  String shopDoneAdFree(String date) {
+    return '$date tak koi ads nahi dikhenge.';
+  }
+
+  @override
+  String get shopPickAd => 'Boost ke liye ad chunein';
+
+  @override
+  String get shopNoLiveAds => 'Koi live ad nahi';
+
+  @override
+  String get shopNoLiveAdsBody => 'Sirf live ad hi boost ho sakta hai. Pehle ek ad post karein.';
+
+  @override
+  String shopBoosting(String title) {
+    return 'Boost hoga: $title';
+  }
+
+  @override
+  String get shopPickAnother => 'Doosra chunein';
+
+  @override
+  String get adsBoost => 'Boost karo';
+
+  @override
+  String adsBoostedUntil(String date) {
+    return '$date tak boosted';
+  }
+
+  @override
+  String get adsFeatured => 'Featured';
+
+  @override
+  String accSpentAgo(String ago) {
+    return 'Shop mein kharch · $ago';
+  }
+
+  @override
+  String get alertsJobTitle => 'Job alerts';
+
+  @override
+  String get alertsAdTitle => 'Saved searches';
+
+  @override
+  String get alertsCreate => 'Alert banayein';
+
+  @override
+  String get alertsSaveSearch => 'Search save karein';
+
+  @override
+  String get alertsCreateJobTitle => 'Job alert banayein';
+
+  @override
+  String get alertsSaveSearchTitle => 'Yeh search save karein';
+
+  @override
+  String get alertsJobHint => 'In filters se match hone wali nayi jobs aane par hum aapko batayenge.';
+
+  @override
+  String get alertsAdHint => 'Is search se match hone wale naye ads aane par hum aapko batayenge.';
+
+  @override
+  String get alertsNameLabel => 'Naam';
+
+  @override
+  String get alertsNameField => 'naam';
+
+  @override
+  String get alertsHowOftenLabel => 'Kitni baar';
+
+  @override
+  String get alertsJobCreated => 'Job alert ban gaya';
+
+  @override
+  String get alertsSearchSaved => 'Search save ho gayi';
+
+  @override
+  String get alertsAllJobs => 'Sabhi jobs';
+
+  @override
+  String get alertsAllAds => 'Sabhi ads';
+
+  @override
+  String get alertsForSeekers => 'Job alerts job dhoondhne walon ke liye hain';
+
+  @override
+  String get alertsForSeekersBody => 'Aap business account se logged in hain. Job alerts ke liye job seeker account se log in karein.';
+
+  @override
+  String get alertsJobEmpty => 'Abhi koi job alert nahi';
+
+  @override
+  String get alertsJobEmptyBody => 'Jobs search karein, phir “Alert banayein” dabayein. Nayi jobs match hone par hum batayenge.';
+
+  @override
+  String get alertsAdEmpty => 'Koi saved search nahi';
+
+  @override
+  String get alertsAdEmptyBody => 'Ads search karein, phir “Search save karein” dabayein. Kuch naya match hone par hum batayenge.';
+
+  @override
+  String get alertsSearchAds => 'Ads search karein';
+
+  @override
+  String alertsLastSent(String date) {
+    return 'Aakhri alert $date';
+  }
+
+  @override
+  String alertsSavedOn(String date) {
+    return '$date ko save kiya';
+  }
+
+  @override
+  String alertsOnFor(String name) {
+    return '$name ke alerts';
+  }
+
+  @override
+  String alertsDelete(String name) {
+    return '$name hatayein';
+  }
+
+  @override
+  String alertsDeleteQ(String name) {
+    return '“$name” hatayein?';
+  }
+
+  @override
+  String get alertsDeleteBody => 'Iske alerts aane band ho jayenge.';
+
+  @override
+  String get alertsDeleted => 'Hata diya';
+
+  @override
+  String get alertsJobMatches => 'Match hone wali jobs';
+
+  @override
+  String get alertsAdMatches => 'Match hone wale ads';
+
+  @override
+  String get alertsNoMatches => 'Abhi kuch match nahi hua';
+
+  @override
+  String get alertsNoMatchesBody => 'Kuch naya aane par hum aapko batayenge.';
+
+  @override
+  String get jobsNeverPay => 'Job ke liye kabhi paise na dein. Asli employer fees, deposit ya uniform charge nahi maangte.';
+
+  @override
+  String get gamesEarnTitle => 'Khelein aur coins kamaayein';
+
+  @override
+  String gamesEarnPlay(String coins, String cap) {
+    return 'Har poore kiye game par +$coins coins (din mein $cap games tak)';
+  }
+
+  @override
+  String gamesEarnWin(String coins) {
+    return 'Naya level ya daily challenge poora karne par +$coins coins';
+  }
+
+  @override
+  String get gamesEarnBadge => 'Badge jeetne par extra coins';
+
+  @override
+  String get gamesEarnSpend => 'Coins paise nahi hain. Inhe app mein ad-free time aur apne ads boost karne mein use karein.';
+
+  @override
+  String get gamesEarnShop => 'Coins se kya milta hai';
+
+  @override
+  String gamesCoinChip(String coins) {
+    return '+$coins coins';
+  }
+
+  @override
+  String get toolsBreakTitle => 'Thoda break lein: ek game khelein';
+
+  @override
+  String get toolsBreakTitleEarn => 'Thoda break lein: game khelein aur coins kamaayein';
+
+  @override
+  String get toolsBreakBody => 'Chhote word, memory aur dimaagi games.';
 }

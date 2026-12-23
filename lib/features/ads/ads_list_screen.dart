@@ -10,6 +10,8 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../onboarding/home_city.dart';
+import '../saved/alerts_repository.dart';
+import '../saved/alerts_screen.dart';
 import 'ad_card.dart';
 import 'ads_repository.dart';
 
@@ -83,6 +85,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     final city = ref.watch(homeCityProvider);
     final c = context.qj;
     final verticals = enums.options(Enums.vertical).where((o) => !_notAds.contains(o.value)).toList();
+    final filters = {'q': _query.q, 'vertical': _query.vertical, 'city': _query.city};
     final title = _query.vertical == null ? context.l10n.adsBuySellRent : enums.label(Enums.vertical, _query.vertical);
 
     Widget chip(String label, bool on, VoidCallback onTap, {String? icon}) => Padding(
@@ -145,6 +148,15 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           child: Row(
             children: [
               Expanded(child: Text(_total == null ? '' : context.l10n.adsCount(_total!), style: context.text.titleMedium)),
+              // icon only: with a label the count wrapped onto two lines on a phone
+              IconButton(
+                tooltip: context.l10n.alertsSaveSearch,
+                // the API needs at least one filter to save
+                onPressed: alertQuery(filters).isEmpty
+                    ? null
+                    : () => createAlert(context, ref, AlertKind.ads, filters, from: widget.vertical == null ? '/ads' : '/ads/${widget.vertical}'),
+                icon: const QjIcon(QjIcons.bookmark, size: 20),
+              ),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
