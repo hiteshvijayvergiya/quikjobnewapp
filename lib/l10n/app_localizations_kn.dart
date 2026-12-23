@@ -2766,7 +2766,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get accDeleteUndoWindowEnd => 'ರದ್ದುಗೊಳಿಸುವ ಅವಧಿಯ ಕೊನೆ';
+  String get accDeleteUndoWindowEnd => 'ರದ್ದುಗೊಳಿಸುವ ಅವಧಿ ಮುಗಿಯುವ';
 
   @override
   String get accGoToHomePage => 'ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ';
@@ -2924,7 +2924,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get accSafetyMessagesAlways => 'ಲಾಗಿನ್ ಕೋಡ್‌ಗಳಂತಹ ನಿಮ್ಮ ಖಾತೆಯ ಸುರಕ್ಷತೆಯ ಸಂದೇಶಗಳನ್ನು ಯಾವಾಗಲೂ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.';
+  String get accSafetyMessagesAlways => 'ಲಾಗ್ ಇನ್ ಕೋಡ್‌ಗಳಂತಹ ನಿಮ್ಮ ಖಾತೆಯ ಸುರಕ್ಷತೆಯ ಸಂದೇಶಗಳನ್ನು ಯಾವಾಗಲೂ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.';
 
   @override
   String get accPrivacyIntro => 'ಇತರರು ಏನು ನೋಡಬೇಕು ಎಂದು ನಿರ್ಧರಿಸಿ. ಬದಲಾವಣೆಗಳು ತಕ್ಷಣ ಸೇವ್ ಆಗುತ್ತವೆ.';
@@ -3369,7 +3369,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String jobsAppliedCount(int count) {
-    return '$count ಅರ್ಜಿ ಹಾಕಿದ್ದಾರೆ';
+    return '$count ಜನ ಅರ್ಜಿ ಹಾಕಿದ್ದಾರೆ';
   }
 
   @override
@@ -3926,7 +3926,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get infoTipsBuy3 => 'ನೀವು ಭೇಟಿಯಾಗದವರಿಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಟೋಕನ್ ಹಣ ಎಂದಿಗೂ ಕೊಡಬೇಡಿ.';
 
   @override
-  String get infoTipsBuy4 => '“ಹೆಚ್ಚು ಹಣ” ಕೊಟ್ಟು ವ್ಯತ್ಯಾಸವನ್ನು ಮರಳಿ ಕೇಳುವ ಖರೀದಿದಾರ ಮೋಸ ಮಾಡುತ್ತಿದ್ದಾನೆ.';
+  String get infoTipsBuy4 => '“ಹೆಚ್ಚು ಹಣ” ಕೊಟ್ಟು ವ್ಯತ್ಯಾಸವನ್ನು ಮರಳಿ ಕೇಳುವ ಖರೀದಿದಾರ ಮೋಸ ಮಾಡುತ್ತಿದ್ದಾರೆ.';
 
   @override
   String get infoTipsAccountTitle => 'ನಿಮ್ಮ ಖಾತೆ';
@@ -4122,7 +4122,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get valTotp => 'ಆ್ಯಪ್‌ನ 6 ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ.';
 
   @override
-  String get tfPitch => 'ಪ್ರತಿ ಲಾಗಿನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಒಂದು ಕೋಡ್, ಹೀಗಾಗಿ ಪಾಸ್‌ವರ್ಡ್ ಒಂದೇ ಒಳಗೆ ಬರಲು ಸಾಕಾಗುವುದಿಲ್ಲ.';
+  String get tfPitch => 'ಪ್ರತಿ ಲಾಗ್ ಇನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಒಂದು ಕೋಡ್, ಹೀಗಾಗಿ ಪಾಸ್‌ವರ್ಡ್ ಒಂದೇ ಒಳಗೆ ಬರಲು ಸಾಕಾಗುವುದಿಲ್ಲ.';
 
   @override
   String get tfOnTitle => 'ಎರಡು ಹಂತದ ಪರಿಶೀಲನೆ ಆನ್ ಆಗಿದೆ';
@@ -4151,7 +4151,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String tfOnSince(String when) {
-    return '$when ಆನ್ ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿ ಲಾಗಿನ್ ಅದರ ಕೋಡ್ ಕೇಳುತ್ತದೆ.';
+    return '$when ಆನ್ ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿ ಲಾಗ್ ಇನ್ ಅದರ ಕೋಡ್ ಕೇಳುತ್ತದೆ.';
   }
 
   @override
@@ -4169,7 +4169,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get tfNewCodes => 'ಹೊಸ ಬ್ಯಾಕಪ್ ಕೋಡ್‌ಗಳು';
 
   @override
-  String get tfOffWarning => 'ನಿಮ್ಮ ಖಾತೆ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಲಾಗಿನ್ ಕೋಡ್‌ನಿಂದ ಮಾತ್ರ ರಕ್ಷಿಸಲ್ಪಡುತ್ತದೆ.';
+  String get tfOffWarning => 'ನಿಮ್ಮ ಖಾತೆ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಲಾಗ್ ಇನ್ ಕೋಡ್‌ನಿಂದ ಮಾತ್ರ ರಕ್ಷಿಸಲ್ಪಡುತ್ತದೆ.';
 
   @override
   String get tfSetupTitle => 'ನಿಮ್ಮ ಆಥೆಂಟಿಕೇಟರ್ ಆ್ಯಪ್ ಸೆಟ್ ಅಪ್ ಮಾಡಿ';

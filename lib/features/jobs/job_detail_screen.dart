@@ -39,6 +39,8 @@ class JobDetailScreen extends ConsumerWidget {
   }
 }
 
+final _isDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
 class _Body extends ConsumerWidget {
   const _Body(this.d);
   final JobDetail d;
@@ -58,7 +60,16 @@ class _Body extends ConsumerWidget {
         (QjIcons.award, l10n.jobsExperience, Fmt.experience(j.experienceMin, j.experienceMax)),
       if (d.education != null) (QjIcons.grad, l10n.jobsEducation, enums.label(Enums.education, d.education)),
       if (d.openings != null) (QjIcons.users, l10n.jobsOpenings, '${d.openings}'),
-      if (j.hiringType != null && j.hiringType != 'regular') (QjIcons.cal, l10n.jobsHiring, enums.label(Enums.hiringType, j.hiringType)),
+      if (j.hiringType != null && j.hiringType != 'regular') ...[
+        (QjIcons.cal, l10n.jobsHiring, enums.label(Enums.hiringType, j.hiringType)),
+        for (final MapEntry(:key, :value) in d.hiringDetails.entries)
+          (
+            _isDate.hasMatch(value) ? QjIcons.cal : QjIcons.info,
+            // the "(e.g. …)" hint is only for the form
+            enums.label(Enums.hiringDetail, key).replaceFirst(RegExp(r' \(.*\)$'), ''),
+            _isDate.hasMatch(value) ? Fmt.date(DateTime.parse(value)) : value,
+          ),
+      ],
     ];
 
     return ListView(

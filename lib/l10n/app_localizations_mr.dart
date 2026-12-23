@@ -336,7 +336,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get accountSignedOut => 'साइन आउट झाले';
 
   @override
-  String get accountAppearance => 'दिसणे';
+  String get accountAppearance => 'थीम';
 
   @override
   String get accountThemeAuto => 'ऑटो';
@@ -2750,7 +2750,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get accDeleteUndoWindowEnd => 'रद्द करण्याची मुदत संपण्यापूर्वी';
+  String get accDeleteUndoWindowEnd => 'रद्द करण्याची मुदत संपण्याच्या';
 
   @override
   String get accGoToHomePage => 'मुख्यपृष्ठावर जा';

@@ -2798,7 +2798,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get accDeleteUndoWindowEnd => 'திரும்பப்பெறும் காலம் முடிவதற்கு';
+  String get accDeleteUndoWindowEnd => 'திரும்பப்பெறும் காலத்தின் முடிவு';
 
   @override
   String get accGoToHomePage => 'முகப்புப் பக்கத்துக்குச் செல்';

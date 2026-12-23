@@ -37,7 +37,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get commonClose => 'ਬੰਦ ਕਰੋ';
 
   @override
-  String get commonGoHome => 'ਹੋਮ \'ਤੇ ਜਾਓ';
+  String get commonGoHome => 'ਹੋਮ ’ਤੇ ਜਾਓ';
 
   @override
   String get commonShowAll => 'ਸਭ ਦਿਖਾਓ';
@@ -73,7 +73,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get commonMaintenance => 'ਅਸੀਂ ਕੁਝ ਹੀ ਮਿੰਟਾਂ ਵਿੱਚ ਵਾਪਸ ਆਵਾਂਗੇ।';
 
   @override
-  String get apiUploadFailed => 'ਅਪਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get apiUploadFailed => 'ਅੱਪਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
   String get apiFileLoadFailed => 'ਫ਼ਾਈਲ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
@@ -300,7 +300,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accountDisclaimer => 'ਬੇਦਾਅਵਾ ਅਤੇ ਸਰੋਤ';
 
   @override
-  String get accountProfile => 'ਪ੍ਰੋਫਾਈਲ';
+  String get accountProfile => 'ਪ੍ਰੋਫ਼ਾਈਲ';
 
   @override
   String get accountRewards => 'ਕੌਇਨ ਅਤੇ ਇਨਾਮ';
@@ -324,7 +324,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accountDelete => 'ਅਕਾਊਂਟ ਮਿਟਾਓ';
 
   @override
-  String get accountSignOut => 'ਸਾਈਨ ਆਉਟ';
+  String get accountSignOut => 'ਸਾਈਨ ਆਊਟ';
 
   @override
   String get accountSignOutQ => 'ਸਾਈਨ ਆਊਟ ਕਰਨਾ ਹੈ?';
@@ -333,7 +333,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accountSignOutBody => 'ਤੁਸੀਂ ਕਦੇ ਵੀ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰ ਸਕਦੇ ਹੋ।';
 
   @override
-  String get accountSignedOut => 'ਸਾਈਨ ਆਉਟ ਹੋ ਗਿਆ';
+  String get accountSignedOut => 'ਸਾਈਨ ਆਊਟ ਹੋ ਗਿਆ';
 
   @override
   String get accountAppearance => 'ਦਿੱਖ';
@@ -415,7 +415,7 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get adsBuySellRent => 'ਖ਼ਰੀਦੋ, ਵੇਚੋ ਅਤੇ ਕਿਰਾਏ \'ਤੇ ਦਿਓ';
+  String get adsBuySellRent => 'ਖ਼ਰੀਦੋ, ਵੇਚੋ ਅਤੇ ਕਿਰਾਏ ’ਤੇ ਦਿਓ';
 
   @override
   String get adsSearchHint => 'ਕਾਰ, ਫ਼ੋਨ, ਫ਼ਲੈਟ ਖੋਜੋ…';
@@ -454,7 +454,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get adsSafetyTip =>
-      'ਸੁਰੱਖਿਅਤ ਰਹੋ: ਕਿਸੇ ਜਨਤਕ ਥਾਂ \'ਤੇ ਮਿਲੋ ਅਤੇ ਪੈਸੇ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਸਾਮਾਨ ਚੰਗੀ ਤਰ੍ਹਾਂ ਚੈੱਕ ਕਰੋ। ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਮਿਲੇ ਨਹੀਂ, ਉਸ ਨੂੰ ਕਦੇ ਵੀ ਔਨਲਾਈਨ ਟੋਕਨ ਰਕਮ ਨਾ ਭੇਜੋ।';
+      'ਸੁਰੱਖਿਅਤ ਰਹੋ: ਕਿਸੇ ਜਨਤਕ ਥਾਂ ’ਤੇ ਮਿਲੋ ਅਤੇ ਪੈਸੇ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਸਾਮਾਨ ਚੰਗੀ ਤਰ੍ਹਾਂ ਚੈੱਕ ਕਰੋ। ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਮਿਲੇ ਨਹੀਂ, ਉਸ ਨੂੰ ਕਦੇ ਵੀ ਔਨਲਾਈਨ ਟੋਕਨ ਰਕਮ ਨਾ ਭੇਜੋ।';
 
   @override
   String get adsSimilar => 'ਮਿਲਦੇ-ਜੁਲਦੇ ਇਸ਼ਤਿਹਾਰ';
@@ -492,7 +492,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String adsCallNumber(String phone) {
-    return '$phone \'ਤੇ ਕਾਲ ਕਰੋ';
+    return '$phone ’ਤੇ ਕਾਲ ਕਰੋ';
   }
 
   @override
@@ -561,10 +561,10 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsActSoldDone => 'ਵਿਕਿਆ ਮਾਰਕ ਕਰ ਦਿੱਤਾ।';
 
   @override
-  String get adsActRented => 'ਕਿਰਾਏ \'ਤੇ ਦਿੱਤਾ ਮਾਰਕ ਕਰੋ';
+  String get adsActRented => 'ਕਿਰਾਏ ’ਤੇ ਦਿੱਤਾ ਮਾਰਕ ਕਰੋ';
 
   @override
-  String get adsActRentedDone => 'ਕਿਰਾਏ \'ਤੇ ਦਿੱਤਾ ਮਾਰਕ ਕਰ ਦਿੱਤਾ।';
+  String get adsActRentedDone => 'ਕਿਰਾਏ ’ਤੇ ਦਿੱਤਾ ਮਾਰਕ ਕਰ ਦਿੱਤਾ।';
 
   @override
   String get adsActPause => 'ਹਾਲੇ ਲਈ ਲੁਕਾਓ';
@@ -598,7 +598,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsMarkSoldQ => 'ਵਿਕਿਆ ਮਾਰਕ ਕਰਨਾ ਹੈ?';
 
   @override
-  String get adsMarkRentedQ => 'ਕਿਰਾਏ \'ਤੇ ਦਿੱਤਾ ਮਾਰਕ ਕਰਨਾ ਹੈ?';
+  String get adsMarkRentedQ => 'ਕਿਰਾਏ ’ਤੇ ਦਿੱਤਾ ਮਾਰਕ ਕਰਨਾ ਹੈ?';
 
   @override
   String get adsSoldWhere => 'ਇਹ ਕਿੱਥੇ ਵਿਕਿਆ? ਇਸ ਨਾਲ ਅਸੀਂ ਅਗਲੀ ਵਾਰ ਤੁਹਾਨੂੰ ਬਿਹਤਰ ਖ਼ਰੀਦਦਾਰ ਦਿਖਾ ਸਕਾਂਗੇ।';
@@ -688,10 +688,10 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsLabelDescription => 'ਵੇਰਵਾ';
 
   @override
-  String get adsPhotosUploading => 'ਫ਼ੋਟੋਆਂ ਅਪਲੋਡ ਹੋਣ ਤੱਕ ਰੁਕੋ।';
+  String get adsPhotosUploading => 'ਫ਼ੋਟੋਆਂ ਅੱਪਲੋਡ ਹੋਣ ਤੱਕ ਰੁਕੋ।';
 
   @override
-  String get adsPhotosFailed => 'ਜੋ ਫ਼ੋਟੋਆਂ ਅਪਲੋਡ ਨਹੀਂ ਹੋਈਆਂ, ਉਨ੍ਹਾਂ ਨੂੰ ਹਟਾਓ ਜਾਂ ਦੁਬਾਰਾ ਜੋੜੋ।';
+  String get adsPhotosFailed => 'ਜੋ ਫ਼ੋਟੋਆਂ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਈਆਂ, ਉਨ੍ਹਾਂ ਨੂੰ ਹਟਾਓ ਜਾਂ ਦੁਬਾਰਾ ਜੋੜੋ।';
 
   @override
   String adsPhotosMax(int max) {
@@ -784,7 +784,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String adsMovedTo(int n) {
-    return '$n ਨੰਬਰ \'ਤੇ ਭੇਜ ਦਿੱਤੀ।';
+    return '$n ਨੰਬਰ ’ਤੇ ਭੇਜ ਦਿੱਤੀ।';
   }
 
   @override
@@ -807,7 +807,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsPleaseCheck => 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਇਸ਼ਤਿਹਾਰ ਚੈੱਕ ਕਰੋ';
 
   @override
-  String get adsGoToMyAds => 'ਮੇਰੇ ਇਸ਼ਤਿਹਾਰਾਂ \'ਤੇ ਜਾਓ';
+  String get adsGoToMyAds => 'ਮੇਰੇ ਇਸ਼ਤਿਹਾਰਾਂ ’ਤੇ ਜਾਓ';
 
   @override
   String get adsSaveChanges => 'ਬਦਲਾਅ ਸੇਵ ਕਰੋ';
@@ -894,7 +894,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsYouAre => 'ਤੁਸੀਂ ਹੋ';
 
   @override
-  String get adsYouAreHint => 'ਲਾਜ਼ਮੀ ਨਹੀਂ। ਖ਼ਾਲੀ ਛੱਡਣ \'ਤੇ ਤੁਹਾਡੇ ਅਕਾਊਂਟ ਦੀ ਕਿਸਮ ਵਰਤੀ ਜਾਵੇਗੀ।';
+  String get adsYouAreHint => 'ਲਾਜ਼ਮੀ ਨਹੀਂ। ਖ਼ਾਲੀ ਛੱਡਣ ’ਤੇ ਤੁਹਾਡੇ ਅਕਾਊਂਟ ਦੀ ਕਿਸਮ ਵਰਤੀ ਜਾਵੇਗੀ।';
 
   @override
   String get adsCity => 'ਸ਼ਹਿਰ';
@@ -936,7 +936,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsAutoPublishNote => 'ਜ਼ਿਆਦਾਤਰ ਇਸ਼ਤਿਹਾਰ ਤੁਰੰਤ ਲਾਈਵ ਹੋ ਜਾਂਦੇ ਹਨ; ਕੁਝ ਨੂੰ ਪਹਿਲਾਂ ਸਾਡੀ ਟੀਮ ਚੈੱਕ ਕਰਦੀ ਹੈ।';
 
   @override
-  String get adsReviewNote => 'ਸਾਡੀ ਟੀਮ ਹਰ ਇਸ਼ਤਿਹਾਰ ਪਹਿਲਾਂ ਚੈੱਕ ਕਰਦੀ ਹੈ, ਆਮ ਤੌਰ \'ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
+  String get adsReviewNote => 'ਸਾਡੀ ਟੀਮ ਹਰ ਇਸ਼ਤਿਹਾਰ ਪਹਿਲਾਂ ਚੈੱਕ ਕਰਦੀ ਹੈ, ਆਮ ਤੌਰ ’ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
 
   @override
   String adsCategoryCount(int count) {
@@ -956,7 +956,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String adsPhotoUploading(String name) {
-    return '$name, ਅਪਲੋਡ ਹੋ ਰਹੀ ਹੈ';
+    return '$name, ਅੱਪਲੋਡ ਹੋ ਰਹੀ ਹੈ';
   }
 
   @override
@@ -971,7 +971,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsCover => 'ਕਵਰ';
 
   @override
-  String get adsUploading => 'ਅਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ';
+  String get adsUploading => 'ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ';
 
   @override
   String adsRemovePhoto(int n) {
@@ -1033,7 +1033,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adsDoneAfterPublish => 'ਪਬਲਿਸ਼ ਕਰਨ ਤੋਂ ਬਾਅਦ';
 
   @override
-  String get adsDoneWithin30 => 'ਆਮ ਤੌਰ \'ਤੇ 30 ਮਿੰਟਾਂ ਵਿੱਚ';
+  String get adsDoneWithin30 => 'ਆਮ ਤੌਰ ’ਤੇ 30 ਮਿੰਟਾਂ ਵਿੱਚ';
 
   @override
   String get adsDoneLiveStep => 'ਲਾਈਵ';
@@ -1095,7 +1095,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get savedNoAds => 'ਹਾਲੇ ਕੋਈ ਸੇਵ ਕੀਤਾ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ';
 
   @override
-  String get savedNoAdsBody => 'ਕਿਸੇ ਵੀ ਇਸ਼ਤਿਹਾਰ \'ਤੇ ਦਿਲ ਦਾ ਨਿਸ਼ਾਨ ਦਬਾਓ, ਉਹ ਇੱਥੇ ਸੇਵ ਰਹੇਗਾ ਅਤੇ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਦੇਖ ਸਕੋਗੇ।';
+  String get savedNoAdsBody => 'ਕਿਸੇ ਵੀ ਇਸ਼ਤਿਹਾਰ ’ਤੇ ਦਿਲ ਦਾ ਨਿਸ਼ਾਨ ਦਬਾਓ, ਉਹ ਇੱਥੇ ਸੇਵ ਰਹੇਗਾ ਅਤੇ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਦੇਖ ਸਕੋਗੇ।';
 
   @override
   String get savedBrowseAds => 'ਇਸ਼ਤਿਹਾਰ ਦੇਖੋ';
@@ -1284,7 +1284,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String ljPlaceAddressOnCall(String place) {
-    return '$place · ਪੂਰਾ ਪਤਾ ਕਾਲ \'ਤੇ ਦੱਸਿਆ ਜਾਵੇਗਾ';
+    return '$place · ਪੂਰਾ ਪਤਾ ਕਾਲ ’ਤੇ ਦੱਸਿਆ ਜਾਵੇਗਾ';
   }
 
   @override
@@ -1320,7 +1320,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String ljStaySafe(String site) {
-    return 'ਸੁਰੱਖਿਅਤ ਰਹੋ: ਦਿਨ ਦੇ ਚਾਨਣ ਵਿੱਚ ਕੰਮ ਵਾਲੀ ਥਾਂ \'ਤੇ ਹੀ ਮਿਲੋ। ਨੌਕਰੀ ਲਈ ਕਦੇ ਵੀ ਕੋਈ ਫ਼ੀਸ, ਡਿਪਾਜ਼ਿਟ ਜਾਂ ਵਰਦੀ ਦੇ ਪੈਸੇ ਨਾ ਦਿਓ। $site ਕਦੇ ਵੀ OTP ਨਹੀਂ ਮੰਗਦਾ।';
+    return 'ਸੁਰੱਖਿਅਤ ਰਹੋ: ਦਿਨ ਦੇ ਚਾਨਣ ਵਿੱਚ ਕੰਮ ਵਾਲੀ ਥਾਂ ’ਤੇ ਹੀ ਮਿਲੋ। ਨੌਕਰੀ ਲਈ ਕਦੇ ਵੀ ਕੋਈ ਫ਼ੀਸ, ਡਿਪਾਜ਼ਿਟ ਜਾਂ ਵਰਦੀ ਦੇ ਪੈਸੇ ਨਾ ਦਿਓ। $site ਕਦੇ ਵੀ OTP ਨਹੀਂ ਮੰਗਦਾ।';
   }
 
   @override
@@ -1513,7 +1513,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get ljCheckPost => 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਪੋਸਟ ਚੈੱਕ ਕਰੋ';
 
   @override
-  String get ljGoMyPosts => 'ਮੇਰੀਆਂ ਪੋਸਟਾਂ \'ਤੇ ਜਾਓ';
+  String get ljGoMyPosts => 'ਮੇਰੀਆਂ ਪੋਸਟਾਂ ’ਤੇ ਜਾਓ';
 
   @override
   String get ljSaveChanges => 'ਬਦਲਾਅ ਸੇਵ ਕਰੋ';
@@ -1671,13 +1671,13 @@ class AppLocalizationsPa extends AppLocalizations {
   String get ljAutoPublish => 'ਜ਼ਿਆਦਾਤਰ ਪੋਸਟਾਂ ਤੁਰੰਤ ਲਾਈਵ ਹੋ ਜਾਂਦੀਆਂ ਹਨ; ਕੁਝ ਦੀ ਪਹਿਲਾਂ ਜਾਂਚ ਹੁੰਦੀ ਹੈ।';
 
   @override
-  String get ljTeamChecks => 'ਸਾਡੀ ਟੀਮ ਹਰ ਪੋਸਟ ਪਹਿਲਾਂ ਚੈੱਕ ਕਰਦੀ ਹੈ, ਆਮ ਤੌਰ \'ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
+  String get ljTeamChecks => 'ਸਾਡੀ ਟੀਮ ਹਰ ਪੋਸਟ ਪਹਿਲਾਂ ਚੈੱਕ ਕਰਦੀ ਹੈ, ਆਮ ਤੌਰ ’ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
 
   @override
   String get ljAddMobileFirst => 'ਪਹਿਲਾਂ ਆਪਣੇ ਅਕਾਊਂਟ ਵਿੱਚ ਮੋਬਾਈਲ ਨੰਬਰ ਜੋੜੋ';
 
   @override
-  String get ljAddMobileBody => 'ਕਾਮੇ ਇਸੇ \'ਤੇ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਨਗੇ। ਤੁਸੀਂ ਹੁਣੇ ਫ਼ਾਰਮ ਭਰ ਕੇ ਡਰਾਫ਼ਟ ਸੇਵ ਕਰ ਸਕਦੇ ਹੋ, ਨੰਬਰ ਜੁੜਨ ਤੋਂ ਬਾਅਦ ਭੇਜ ਦਿਓ।';
+  String get ljAddMobileBody => 'ਕਾਮੇ ਇਸੇ ’ਤੇ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਨਗੇ। ਤੁਸੀਂ ਹੁਣੇ ਫ਼ਾਰਮ ਭਰ ਕੇ ਡਰਾਫ਼ਟ ਸੇਵ ਕਰ ਸਕਦੇ ਹੋ, ਨੰਬਰ ਜੁੜਨ ਤੋਂ ਬਾਅਦ ਭੇਜ ਦਿਓ।';
 
   @override
   String get ljAddNumber => 'ਆਪਣਾ ਨੰਬਰ ਜੋੜੋ';
@@ -1709,7 +1709,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String ljDoneReviewBody(String title) {
-    return '\"$title\" ਛੋਟੀ ਜਿਹੀ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਲਾਈਵ ਹੋਵੇਗੀ, ਆਮ ਤੌਰ \'ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
+    return '\"$title\" ਛੋਟੀ ਜਿਹੀ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਲਾਈਵ ਹੋਵੇਗੀ, ਆਮ ਤੌਰ ’ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
   }
 
   @override
@@ -1800,7 +1800,7 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get ljInReviewBody => 'ਆਮ ਤੌਰ \'ਤੇ 30 ਮਿੰਟਾਂ ਵਿੱਚ ਲਾਈਵ ਹੋ ਜਾਂਦੀ ਹੈ। ਕਾਮਿਆਂ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਅਸੀਂ ਤਨਖ਼ਾਹ ਅਤੇ ਜਾਣਕਾਰੀ ਚੈੱਕ ਕਰਦੇ ਹਾਂ।';
+  String get ljInReviewBody => 'ਆਮ ਤੌਰ ’ਤੇ 30 ਮਿੰਟਾਂ ਵਿੱਚ ਲਾਈਵ ਹੋ ਜਾਂਦੀ ਹੈ। ਕਾਮਿਆਂ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਅਸੀਂ ਤਨਖ਼ਾਹ ਅਤੇ ਜਾਣਕਾਰੀ ਚੈੱਕ ਕਰਦੇ ਹਾਂ।';
 
   @override
   String get ljMyLocalPosts => 'ਮੇਰੀਆਂ ਲੋਕਲ ਪੋਸਟਾਂ';
@@ -1931,7 +1931,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get ljFixAndSend => 'ਇਸ ਨੂੰ ਠੀਕ ਕਰਕੇ ਦੁਬਾਰਾ ਭੇਜੋ।';
 
   @override
-  String get ljTeamChecksPay => 'ਸਾਡੀ ਟੀਮ ਤਨਖ਼ਾਹ ਅਤੇ ਜਾਣਕਾਰੀ ਚੈੱਕ ਕਰਦੀ ਹੈ, ਆਮ ਤੌਰ \'ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
+  String get ljTeamChecksPay => 'ਸਾਡੀ ਟੀਮ ਤਨਖ਼ਾਹ ਅਤੇ ਜਾਣਕਾਰੀ ਚੈੱਕ ਕਰਦੀ ਹੈ, ਆਮ ਤੌਰ ’ਤੇ 30 ਮਿੰਟਾਂ ਦੇ ਅੰਦਰ।';
 
   @override
   String get ljEdit => 'ਸੋਧੋ';
@@ -1982,7 +1982,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get ljNobodyActive =>
-      'ਜਦੋਂ ਕੋਈ \"ਮੈਨੂੰ ਦਿਲਚਸਪੀ ਹੈ\" ਦਬਾਏਗਾ, ਉਸਦਾ ਨਾਮ ਅਤੇ ਨੰਬਰ ਇੱਥੇ ਦਿਖੇਗਾ। ਜ਼ਿਆਦਾ ਲੋਕਾਂ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਆਪਣੀ ਪੋਸਟ WhatsApp \'ਤੇ ਸਾਂਝੀ ਕਰੋ।';
+      'ਜਦੋਂ ਕੋਈ \"ਮੈਨੂੰ ਦਿਲਚਸਪੀ ਹੈ\" ਦਬਾਏਗਾ, ਉਸਦਾ ਨਾਮ ਅਤੇ ਨੰਬਰ ਇੱਥੇ ਦਿਖੇਗਾ। ਜ਼ਿਆਦਾ ਲੋਕਾਂ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਆਪਣੀ ਪੋਸਟ WhatsApp ’ਤੇ ਸਾਂਝੀ ਕਰੋ।';
 
   @override
   String get ljNobodyNotLive => 'ਪੋਸਟ ਲਾਈਵ ਹੋਣ ਤੋਂ ਬਾਅਦ ਲੋਕ ਦਿਲਚਸਪੀ ਦਿਖਾ ਸਕਦੇ ਹਨ।';
@@ -2048,7 +2048,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String chatAcceptBody(String name) {
-    return '$name ਨੂੰ ਤੁਰੰਤ ਦੱਸ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਕਿਸੇ ਸੁਰੱਖਿਅਤ ਥਾਂ \'ਤੇ ਮਿਲੋ ਅਤੇ ਪੈਸੇ ਦੇਣ ਜਾਂ ਸਾਮਾਨ ਸੌਂਪਣ ਤੋਂ ਪਹਿਲਾਂ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਚੈੱਕ ਕਰੋ।';
+    return '$name ਨੂੰ ਤੁਰੰਤ ਦੱਸ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਕਿਸੇ ਸੁਰੱਖਿਅਤ ਥਾਂ ’ਤੇ ਮਿਲੋ ਅਤੇ ਪੈਸੇ ਦੇਣ ਜਾਂ ਸਾਮਾਨ ਸੌਂਪਣ ਤੋਂ ਪਹਿਲਾਂ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਚੈੱਕ ਕਰੋ।';
   }
 
   @override
@@ -2144,13 +2144,13 @@ class AppLocalizationsPa extends AppLocalizations {
   String get chatDismiss => 'ਹਟਾਓ';
 
   @override
-  String get chatBackToChats => 'ਚੈਟਾਂ \'ਤੇ ਵਾਪਸ';
+  String get chatBackToChats => 'ਚੈਟਾਂ ’ਤੇ ਵਾਪਸ';
 
   @override
   String get chatShowOlder => 'ਪੁਰਾਣੇ ਮੈਸੇਜ ਦਿਖਾਓ';
 
   @override
-  String get chatSafetyTip => 'ਸੁਰੱਖਿਅਤ ਰਹੋ: ਭੀੜ ਵਾਲੀ ਥਾਂ \'ਤੇ ਮਿਲੋ, ਪਹਿਲਾਂ ਸਾਮਾਨ ਚੈੱਕ ਕਰੋ, ਅਤੇ ਕਦੇ ਵੀ OTP ਸਾਂਝਾ ਨਾ ਕਰੋ ਜਾਂ ਪਹਿਲਾਂ ਟੋਕਨ ਰਕਮ ਨਾ ਦਿਓ।';
+  String get chatSafetyTip => 'ਸੁਰੱਖਿਅਤ ਰਹੋ: ਭੀੜ ਵਾਲੀ ਥਾਂ ’ਤੇ ਮਿਲੋ, ਪਹਿਲਾਂ ਸਾਮਾਨ ਚੈੱਕ ਕਰੋ, ਅਤੇ ਕਦੇ ਵੀ OTP ਸਾਂਝਾ ਨਾ ਕਰੋ ਜਾਂ ਪਹਿਲਾਂ ਟੋਕਨ ਰਕਮ ਨਾ ਦਿਓ।';
 
   @override
   String chatSayHi(String name) {
@@ -2224,7 +2224,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get chatNoMatchesBody => 'ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਕੋਈ ਚੈਟ ਨਹੀਂ ਮਿਲੀ। ਕੋਈ ਨਾਮ ਜਾਂ ਇਸ਼ਤਿਹਾਰ ਦਾ ਸਿਰਲੇਖ ਲਿਖ ਕੇ ਦੇਖੋ।';
 
   @override
-  String get chatNoChatsBody => 'ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਿਸੇ ਵੀ ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਲੋਕਲ ਨੌਕਰੀ \'ਤੇ \"ਚੈਟ\" ਦਬਾਓ। ਤੁਹਾਡਾ ਨੰਬਰ ਲੁਕਿਆ ਰਹੇਗਾ।';
+  String get chatNoChatsBody => 'ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਿਸੇ ਵੀ ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਲੋਕਲ ਨੌਕਰੀ ’ਤੇ \"ਚੈਟ\" ਦਬਾਓ। ਤੁਹਾਡਾ ਨੰਬਰ ਲੁਕਿਆ ਰਹੇਗਾ।';
 
   @override
   String chatNothingUnder(String filter) {
@@ -2422,7 +2422,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get authOpenResetLink => 'ਲਿੰਕ ਖੋਲ੍ਹ ਕੇ ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ, ਫਿਰ ਇੱਥੇ ਲੌਗ ਇਨ ਕਰੋ।';
 
   @override
-  String get authBackToLogin => 'ਲੌਗ ਇਨ ਤੇ ਵਾਪਸ ਜਾਓ';
+  String get authBackToLogin => 'ਲੌਗ ਇਨ ’ਤੇ ਵਾਪਸ ਜਾਓ';
 
   @override
   String authSendAgainIn(int seconds) {
@@ -2436,10 +2436,10 @@ class AppLocalizationsPa extends AppLocalizations {
   String get authForgotTitle => 'ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?';
 
   @override
-  String get authForgotBody => 'ਆਪਣਾ ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿਆਂਗੇ।';
+  String get authForgotBody => 'ਆਪਣੀ ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿਆਂਗੇ।';
 
   @override
-  String get authForgotBodyEmail => 'ਆਪਣਾ ਈਮੇਲ ਪਾਓ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿਆਂਗੇ।';
+  String get authForgotBodyEmail => 'ਆਪਣੀ ਈਮੇਲ ਪਾਓ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿਆਂਗੇ।';
 
   @override
   String get authIdentifierLabel => 'ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ';
@@ -2484,12 +2484,12 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String authCodeBodyEmail(int digits) {
-    return 'ਅਸੀਂ ਤੁਹਾਡੇ ਈਮੇਲ ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
+    return 'ਅਸੀਂ ਤੁਹਾਡੀ ਈਮੇਲ ’ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
   }
 
   @override
   String authCodeBody(int digits) {
-    return 'ਅਸੀਂ ਤੁਹਾਡੇ ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
+    return 'ਅਸੀਂ ਤੁਹਾਡੀ ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ’ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
   }
 
   @override
@@ -2503,7 +2503,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String authCodeSentTo(int digits, String to) {
-    return 'ਅਸੀਂ $to ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ।';
+    return 'ਅਸੀਂ $to ’ਤੇ $digits ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ।';
   }
 
   @override
@@ -2590,7 +2590,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get onbSkip => 'ਛੱਡੋ';
 
   @override
-  String get onbGoHome => 'ਮੇਰੇ ਹੋਮ ਤੇ ਜਾਓ';
+  String get onbGoHome => 'ਮੇਰੇ ਹੋਮ ’ਤੇ ਜਾਓ';
 
   @override
   String get onbNext => 'ਅੱਗੇ';
@@ -2643,7 +2643,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accEmailSaved => 'ਈਮੇਲ ਸੇਵ ਹੋ ਗਈ';
 
   @override
-  String get accContactIntro => 'ਖ਼ਰੀਦਦਾਰ, ਮਾਲਕ ਅਤੇ ਕਾਮੇ ਤੁਹਾਡੇ ਨਾਲ ਤੁਹਾਡੇ ਨੰਬਰ ਤੇ ਸੰਪਰਕ ਕਰਦੇ ਹਨ। ਤੁਸੀਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਨਾਲ ਵੀ ਲੌਗ ਇਨ ਕਰ ਸਕਦੇ ਹੋ।';
+  String get accContactIntro => 'ਖ਼ਰੀਦਦਾਰ, ਮਾਲਕ ਅਤੇ ਕਾਮੇ ਤੁਹਾਡੇ ਨਾਲ ਤੁਹਾਡੇ ਨੰਬਰ ’ਤੇ ਸੰਪਰਕ ਕਰਦੇ ਹਨ। ਤੁਸੀਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਨਾਲ ਵੀ ਲੌਗ ਇਨ ਕਰ ਸਕਦੇ ਹੋ।';
 
   @override
   String get accMobileSavedBody => 'ਇਸਦੀ ਪੁਸ਼ਟੀ ਹੋ ਗਈ ਹੈ ਅਤੇ ਹੁਣ ਇਹ ਤੁਹਾਡੇ ਅਕਾਊਂਟ ਵਿੱਚ ਜੁੜ ਗਿਆ ਹੈ।';
@@ -2687,12 +2687,12 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String accCodeNoteNumber(int n) {
-    return 'ਅਸੀਂ ਇਸ ਤੇ $n ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਕੋਡ ਪਾਉਣ ਤੱਕ ਤੁਹਾਡਾ ਮੌਜੂਦਾ ਨੰਬਰ ਹੀ ਰਹੇਗਾ।';
+    return 'ਅਸੀਂ ਇਸ ’ਤੇ $n ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਕੋਡ ਪਾਉਣ ਤੱਕ ਤੁਹਾਡਾ ਮੌਜੂਦਾ ਨੰਬਰ ਹੀ ਰਹੇਗਾ।';
   }
 
   @override
   String accCodeNoteEmail(int n) {
-    return 'ਅਸੀਂ ਇਸ ਤੇ $n ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਕੋਡ ਪਾਉਣ ਤੱਕ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਈਮੇਲ ਹੀ ਰਹੇਗੀ।';
+    return 'ਅਸੀਂ ਇਸ ’ਤੇ $n ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ। ਕੋਡ ਪਾਉਣ ਤੱਕ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਈਮੇਲ ਹੀ ਰਹੇਗੀ।';
   }
 
   @override
@@ -2709,7 +2709,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String accCodeSentTo(int n, String target) {
-    return 'ਅਸੀਂ $target ਤੇ $n ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ।';
+    return 'ਅਸੀਂ $target ’ਤੇ $n ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ।';
   }
 
   @override
@@ -2772,7 +2772,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accDeleteUndoWindowEnd => 'ਵਾਪਸੀ ਦੀ ਸਮਾਂ-ਸੀਮਾ ਖ਼ਤਮ ਹੋਣ';
 
   @override
-  String get accGoToHomePage => 'ਹੋਮ ਪੇਜ ਤੇ ਜਾਓ';
+  String get accGoToHomePage => 'ਹੋਮ ਪੇਜ ’ਤੇ ਜਾਓ';
 
   @override
   String get accDeleteReadWhat => 'ਪੜ੍ਹੋ ਕਿ ਕੀ ਮਿਟਾਇਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਕੀ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ';
@@ -2892,7 +2892,7 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get accPrivacyHelpShowPhone => 'ਬੰਦ ਹੋਣ ਤੇ ਖ਼ਰੀਦਦਾਰ ਸਿਰਫ਼ ਚੈਟ ਰਾਹੀਂ ਸੰਪਰਕ ਕਰ ਸਕਣਗੇ';
+  String get accPrivacyHelpShowPhone => 'ਬੰਦ ਹੋਣ ’ਤੇ ਖ਼ਰੀਦਦਾਰ ਸਿਰਫ਼ ਚੈਟ ਰਾਹੀਂ ਸੰਪਰਕ ਕਰ ਸਕਣਗੇ';
 
   @override
   String get accPrivacyHelpShowOnline => 'ਦੂਜਿਆਂ ਨੂੰ ਚੈਟ ਵਿੱਚ \"ਔਨਲਾਈਨ\" ਦਿਸੇਗਾ';
@@ -2901,7 +2901,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accPrivacyHelpPersonalisedAds => 'ਮੇਰੀ ਗਤੀਵਿਧੀ ਮੁਤਾਬਕ ਕੰਮ ਦੇ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਓ';
 
   @override
-  String get accPrivacyHelpSearchable => 'ਮਾਲਕਾਂ ਦੀ ਖੋਜ ਵਿੱਚ ਤੁਹਾਡਾ ਰਿਜ਼ਿਊਮ ਦਿਸੇਗਾ';
+  String get accPrivacyHelpSearchable => 'ਮਾਲਕਾਂ ਦੀ ਖੋਜ ਵਿੱਚ ਤੁਹਾਡਾ ਰੈਜ਼ਿਊਮੇ ਦਿਸੇਗਾ';
 
   @override
   String accSavedAnnounce(String what) {
@@ -2971,7 +2971,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accAddPhoto => 'ਫ਼ੋਟੋ ਜੋੜੋ';
 
   @override
-  String get accChangePhoto => 'ਫੋਟੋ ਬਦਲੋ';
+  String get accChangePhoto => 'ਫ਼ੋਟੋ ਬਦਲੋ';
 
   @override
   String get accNoMobile => 'ਮੋਬਾਈਲ ਨੰਬਰ ਨਹੀਂ ਹੈ';
@@ -3038,7 +3038,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String accDeviceOn(String browser, String system) {
-    return '$system ਤੇ $browser';
+    return '$system ’ਤੇ $browser';
   }
 
   @override
@@ -3083,7 +3083,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accLogOutEverywhereQ => 'ਹਰ ਥਾਂ ਤੋਂ ਲੌਗ ਆਊਟ ਕਰਨਾ ਹੈ?';
 
   @override
-  String get accLogOutEverywhereBody => 'ਹਰ ਡਿਵਾਈਸ ਤੇ, ਇਸ ਤੇ ਵੀ, ਫਿਰ ਤੋਂ ਲੌਗ ਇਨ ਕਰਨਾ ਪਵੇਗਾ।';
+  String get accLogOutEverywhereBody => 'ਹਰ ਡਿਵਾਈਸ ’ਤੇ, ਇਸ ’ਤੇ ਵੀ, ਫਿਰ ਤੋਂ ਲੌਗ ਇਨ ਕਰਨਾ ਪਵੇਗਾ।';
 
   @override
   String get accLoggedOutEverywhere => 'ਹਰ ਥਾਂ ਤੋਂ ਲੌਗ ਆਊਟ ਹੋ ਗਿਆ';
@@ -3119,13 +3119,13 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get accEarningPaused => 'ਤੁਹਾਡੇ ਅਕਾਊਂਟ ਤੇ ਕੌਇਨ ਕਮਾਉਣਾ ਫ਼ਿਲਹਾਲ ਰੁਕਿਆ ਹੋਇਆ ਹੈ।';
+  String get accEarningPaused => 'ਤੁਹਾਡੇ ਅਕਾਊਂਟ ’ਤੇ ਕੌਇਨ ਕਮਾਉਣਾ ਫ਼ਿਲਹਾਲ ਰੁਕਿਆ ਹੋਇਆ ਹੈ।';
 
   @override
   String get accCheckinDuplicate => 'ਅੱਜ ਦਾ ਚੈੱਕ-ਇਨ ਹੋ ਚੁੱਕਾ ਹੈ।';
 
   @override
-  String get accCheckinNothing => 'ਹਾਲੇ ਚੈੱਕ-ਇਨ ਤੇ ਕੋਈ ਕੌਇਨ ਨਹੀਂ ਮਿਲ ਰਹੇ।';
+  String get accCheckinNothing => 'ਹਾਲੇ ਚੈੱਕ-ਇਨ ’ਤੇ ਕੋਈ ਕੌਇਨ ਨਹੀਂ ਮਿਲ ਰਹੇ।';
 
   @override
   String get accEarnCheckin => 'ਰੋਜ਼ ਚੈੱਕ-ਇਨ ਕਰੋ। ਲਗਾਤਾਰ ਕਰਦੇ ਰਹੋ ਅਤੇ ਬੋਨਸ ਪਾਓ।';
@@ -3137,7 +3137,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accEarnGameWin => 'ਕਿਸੇ ਗੇਮ ਵਿੱਚ ਨਵਾਂ ਲੈਵਲ ਪਾਰ ਕਰੋ, ਜਾਂ ਅੱਜ ਦੀ ਗੇਮ ਖੇਡੋ।';
 
   @override
-  String get accEarnGameBadge => 'ਗੇਮ ਦਾ ਬੈਜ ਜਿੱਤੋ। ਹਰ ਬੈਜ ਤੇ ਇੱਕ ਵਾਰ ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
+  String get accEarnGameBadge => 'ਗੇਮ ਦਾ ਬੈਜ ਜਿੱਤੋ। ਹਰ ਬੈਜ ’ਤੇ ਇੱਕ ਵਾਰ ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
 
   @override
   String get accEarnInvite => 'ਜਦੋਂ ਤੁਹਾਡਾ ਦੋਸਤ ਤੁਹਾਡੇ ਲਿੰਕ ਨਾਲ ਜੁੜ ਕੇ ਆਪਣੇ ਨੰਬਰ ਦੀ ਪੁਸ਼ਟੀ ਕਰੇ, ਤਾਂ ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
@@ -3221,11 +3221,11 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String accStreakBonus(int day, int coins) {
-    return 'ਸਟ੍ਰੀਕ ਦੇ ਦਿਨ $day ਤੇ $coins ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
+    return 'ਸਟ੍ਰੀਕ ਦੇ ਦਿਨ $day ’ਤੇ $coins ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
   }
 
   @override
-  String get accPerBadge => 'ਹਰ ਬੈਜ ਤੇ';
+  String get accPerBadge => 'ਹਰ ਬੈਜ ’ਤੇ';
 
   @override
   String accUsedToday(int used, int cap) {
@@ -3273,7 +3273,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String accInviteShareText(String site, String link) {
-    return 'ਮੈਂ $site ਤੇ ਆਪਣੇ ਨੇੜੇ ਨੌਕਰੀਆਂ, ਘਰ ਅਤੇ ਵਧੀਆ ਡੀਲਾਂ ਲੱਭਦਾ ਹਾਂ। ਇਹ ਮੁਫ਼ਤ ਹੈ। ਮੇਰੇ ਲਿੰਕ ਨਾਲ ਜੁੜੋ: $link';
+    return 'ਮੈਂ $site ’ਤੇ ਆਪਣੇ ਨੇੜੇ ਨੌਕਰੀਆਂ, ਘਰ ਅਤੇ ਵਧੀਆ ਡੀਲਾਂ ਲੱਭਦਾ ਹਾਂ। ਇਹ ਮੁਫ਼ਤ ਹੈ। ਮੇਰੇ ਲਿੰਕ ਨਾਲ ਜੁੜੋ: $link';
   }
 
   @override
@@ -3295,7 +3295,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String accJoinMeOn(String site) {
-    return '$site ਤੇ ਮੇਰੇ ਨਾਲ ਜੁੜੋ';
+    return '$site ’ਤੇ ਮੇਰੇ ਨਾਲ ਜੁੜੋ';
   }
 
   @override
@@ -3331,7 +3331,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get jobsAnswerThis => 'ਇਸ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿਓ।';
 
   @override
-  String get jobsResume => 'ਰਿਜ਼ਿਊਮ';
+  String get jobsResume => 'ਰੈਜ਼ਿਊਮੇ';
 
   @override
   String jobsUploadingFile(String name) {
@@ -3339,7 +3339,7 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get jobsUploadResume => 'ਰਿਜ਼ਿਊਮ ਅੱਪਲੋਡ ਕਰੋ (ਲੋੜ ਨਹੀਂ)';
+  String get jobsUploadResume => 'ਰੈਜ਼ਿਊਮੇ ਅੱਪਲੋਡ ਕਰੋ (ਲੋੜ ਨਹੀਂ)';
 
   @override
   String get jobsCoverNoteName => 'ਕਵਰ ਨੋਟ';
@@ -3665,7 +3665,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String companyNoOpenJobsBody(String name) {
-    return '$name ਦੀਆਂ ਨਵੀਆਂ ਨੌਕਰੀਆਂ ਇੱਥੇ ਅਤੇ ਨੌਕਰੀਆਂ ਵਾਲੇ ਪੇਜ ਤੇ ਦਿਸਣਗੀਆਂ।';
+    return '$name ਦੀਆਂ ਨਵੀਆਂ ਨੌਕਰੀਆਂ ਇੱਥੇ ਅਤੇ ਨੌਕਰੀਆਂ ਵਾਲੇ ਪੇਜ ’ਤੇ ਦਿਸਣਗੀਆਂ।';
   }
 
   @override
@@ -3887,7 +3887,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String infoWriteToEmail(String email) {
-    return '$email ਤੇ ਲਿਖੋ';
+    return '$email ’ਤੇ ਲਿਖੋ';
   }
 
   @override
@@ -3918,16 +3918,16 @@ class AppLocalizationsPa extends AppLocalizations {
   String get infoTipsJob2 => 'ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੰਪਨੀ ਦਾ ਪੇਜ ਅਤੇ ਉਸਦਾ ਵੈਰੀਫ਼ਾਈਡ ਬੈਜ ਜ਼ਰੂਰ ਦੇਖੋ।';
 
   @override
-  String get infoTipsJob3 => 'ਇੰਟਰਵਿਊ ਲਈ ਦਿਨ ਵੇਲੇ ਕੰਮ ਵਾਲੀ ਥਾਂ ਤੇ ਹੀ ਜਾਓ, ਅਤੇ ਕਿਸੇ ਨੂੰ ਦੱਸ ਕੇ ਜਾਓ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਜਾ ਰਹੇ ਹੋ।';
+  String get infoTipsJob3 => 'ਇੰਟਰਵਿਊ ਲਈ ਦਿਨ ਵੇਲੇ ਕੰਮ ਵਾਲੀ ਥਾਂ ’ਤੇ ਹੀ ਜਾਓ, ਅਤੇ ਕਿਸੇ ਨੂੰ ਦੱਸ ਕੇ ਜਾਓ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਜਾ ਰਹੇ ਹੋ।';
 
   @override
   String get infoTipsJob4 => 'ਲਿਖਤੀ ਆਫ਼ਰ ਮਿਲਣ ਤੋਂ ਪਹਿਲਾਂ ਬੈਂਕ ਦੀ ਜਾਣਕਾਰੀ, OTP ਜਾਂ ਆਪਣੀ ID ਦੀ ਕਾਪੀ ਕਿਸੇ ਨੂੰ ਨਾ ਦਿਓ।';
 
   @override
-  String get infoTipsBuyTitle => 'ਖ਼ਰੀਦਣਾ, ਵੇਚਣਾ ਅਤੇ ਕਿਰਾਏ ਤੇ ਲੈਣਾ';
+  String get infoTipsBuyTitle => 'ਖ਼ਰੀਦਣਾ, ਵੇਚਣਾ ਅਤੇ ਕਿਰਾਏ ’ਤੇ ਲੈਣਾ';
 
   @override
-  String get infoTipsBuy1 => 'ਕਿਸੇ ਜਨਤਕ ਥਾਂ ਤੇ ਮਿਲੋ, ਅਤੇ ਪ੍ਰਾਪਰਟੀ ਦੇਖਣ ਜਾਓ ਤਾਂ ਕਿਸੇ ਨੂੰ ਨਾਲ ਲੈ ਕੇ ਜਾਓ।';
+  String get infoTipsBuy1 => 'ਕਿਸੇ ਜਨਤਕ ਥਾਂ ’ਤੇ ਮਿਲੋ, ਅਤੇ ਪ੍ਰਾਪਰਟੀ ਦੇਖਣ ਜਾਓ ਤਾਂ ਕਿਸੇ ਨੂੰ ਨਾਲ ਲੈ ਕੇ ਜਾਓ।';
 
   @override
   String get infoTipsBuy2 => 'ਪੈਸੇ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਸਾਮਾਨ, ਪ੍ਰਾਪਰਟੀ ਅਤੇ ਉਸਦੇ ਕਾਗ਼ਜ਼ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਂਚ ਲਓ।';
@@ -3948,18 +3948,18 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String infoTipsAccount2(String site) {
-    return 'ਜਦੋਂ ਤੱਕ ਸਾਹਮਣੇ ਵਾਲੇ ਤੇ ਭਰੋਸਾ ਨਾ ਹੋਵੇ, ਗੱਲਬਾਤ $site ਤੇ ਹੀ ਰੱਖੋ।';
+    return 'ਜਦੋਂ ਤੱਕ ਸਾਹਮਣੇ ਵਾਲੇ ’ਤੇ ਭਰੋਸਾ ਨਾ ਹੋਵੇ, ਗੱਲਬਾਤ $site ’ਤੇ ਹੀ ਰੱਖੋ।';
   }
 
   @override
-  String get infoTipsAccount3 => 'ਦੂਜਿਆਂ ਨਾਲ ਸਾਂਝੇ ਵਰਤੇ ਜਾਂਦੇ ਫ਼ੋਨ ਅਤੇ ਕੰਪਿਊਟਰ ਤੇ ਲੌਗ ਆਊਟ ਜ਼ਰੂਰ ਕਰੋ।';
+  String get infoTipsAccount3 => 'ਦੂਜਿਆਂ ਨਾਲ ਸਾਂਝੇ ਵਰਤੇ ਜਾਂਦੇ ਫ਼ੋਨ ਅਤੇ ਕੰਪਿਊਟਰ ’ਤੇ ਲੌਗ ਆਊਟ ਜ਼ਰੂਰ ਕਰੋ।';
 
   @override
   String get infoSafetyTitle => 'ਸੁਰੱਖਿਆ ਸੁਝਾਅ';
 
   @override
   String infoSafetyIntro(String site) {
-    return '$site ਤੇ ਜ਼ਿਆਦਾਤਰ ਲੋਕ ਇਮਾਨਦਾਰ ਹਨ। ਇਹ ਆਦਤਾਂ ਤੁਹਾਨੂੰ ਉਹਨਾਂ ਕੁਝ ਲੋਕਾਂ ਤੋਂ ਬਚਾਉਂਦੀਆਂ ਹਨ ਜੋ ਇਮਾਨਦਾਰ ਨਹੀਂ ਹਨ।';
+    return '$site ’ਤੇ ਜ਼ਿਆਦਾਤਰ ਲੋਕ ਇਮਾਨਦਾਰ ਹਨ। ਇਹ ਆਦਤਾਂ ਤੁਹਾਨੂੰ ਉਹਨਾਂ ਕੁਝ ਲੋਕਾਂ ਤੋਂ ਬਚਾਉਂਦੀਆਂ ਹਨ ਜੋ ਇਮਾਨਦਾਰ ਨਹੀਂ ਹਨ।';
   }
 
   @override
@@ -3970,7 +3970,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String infoStopTellUsEmail(String email) {
-    return 'ਰੁਕੋ, ਪੈਸੇ ਨਾ ਦਿਓ, ਅਤੇ ਸਾਨੂੰ ਦੱਸੋ। ਨੌਕਰੀ ਜਾਂ ਇਸ਼ਤਿਹਾਰ ਦੇ ਲਿੰਕ ਨਾਲ $email ਤੇ ਲਿਖੋ।';
+    return 'ਰੁਕੋ, ਪੈਸੇ ਨਾ ਦਿਓ, ਅਤੇ ਸਾਨੂੰ ਦੱਸੋ। ਨੌਕਰੀ ਜਾਂ ਇਸ਼ਤਿਹਾਰ ਦੇ ਲਿੰਕ ਨਾਲ $email ’ਤੇ ਲਿਖੋ।';
   }
 
   @override
@@ -4081,7 +4081,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get homeTrust1Title => 'ਵੈਰੀਫ਼ਾਈਡ ਲੋਕ';
 
   @override
-  String get homeTrust1 => 'ਹਰ ਪੋਸਟ ਤੇ ਜਾਂਚੇ ਗਏ ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਕੰਪਨੀਆਂ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।';
+  String get homeTrust1 => 'ਹਰ ਪੋਸਟ ’ਤੇ ਜਾਂਚੇ ਗਏ ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਕੰਪਨੀਆਂ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।';
 
   @override
   String get homeTrust2Title => 'ਨੰਬਰ ਦਿੱਤੇ ਬਿਨਾਂ ਚੈਟ';
@@ -4123,7 +4123,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get tfExpiredBody => 'ਇਸ ਸਾਈਨ ਇਨ ਵਿੱਚ ਬਹੁਤ ਦੇਰ ਹੋਈ ਜਾਂ ਕਈ ਵਾਰ ਗ਼ਲਤ ਕੋਡ ਪਾਇਆ ਗਿਆ। ਨਵਾਂ ਮੌਕਾ ਲੈਣ ਲਈ ਆਪਣੀ ਜਾਣਕਾਰੀ ਫਿਰ ਪਾਓ।';
 
   @override
-  String get tfBackToLogin => 'ਲੌਗ ਇਨ ਤੇ ਵਾਪਸ ਜਾਓ';
+  String get tfBackToLogin => 'ਲੌਗ ਇਨ ’ਤੇ ਵਾਪਸ ਜਾਓ';
 
   @override
   String get valSecondFactor => 'ਔਥੈਂਟੀਕੇਟਰ ਐਪ ਦਾ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਜਾਂ ਬੈਕਅੱਪ ਕੋਡ ਪਾਓ।';
@@ -4132,7 +4132,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get valTotp => 'ਐਪ ਦਾ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਪਾਓ।';
 
   @override
-  String get tfPitch => 'ਹਰ ਲੌਗ ਇਨ ਤੇ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦਾ ਇੱਕ ਕੋਡ, ਤਾਂ ਜੋ ਸਿਰਫ਼ ਪਾਸਵਰਡ ਨਾਲ ਕੋਈ ਅੰਦਰ ਨਾ ਆ ਸਕੇ।';
+  String get tfPitch => 'ਹਰ ਲੌਗ ਇਨ ’ਤੇ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦਾ ਇੱਕ ਕੋਡ, ਤਾਂ ਜੋ ਸਿਰਫ਼ ਪਾਸਵਰਡ ਨਾਲ ਕੋਈ ਅੰਦਰ ਨਾ ਆ ਸਕੇ।';
 
   @override
   String get tfOnTitle => 'ਟੂ-ਸਟੈੱਪ ਵੈਰੀਫ਼ਿਕੇਸ਼ਨ ਚਾਲੂ ਹੈ';
@@ -4161,7 +4161,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String tfOnSince(String when) {
-    return '$when ਚਾਲੂ ਕੀਤੀ। ਹਰ ਲੌਗ ਇਨ ਤੇ ਇਸਦਾ ਕੋਡ ਮੰਗਿਆ ਜਾਂਦਾ ਹੈ।';
+    return '$when ਚਾਲੂ ਕੀਤੀ। ਹਰ ਲੌਗ ਇਨ ’ਤੇ ਇਸਦਾ ਕੋਡ ਮੰਗਿਆ ਜਾਂਦਾ ਹੈ।';
   }
 
   @override
@@ -4188,7 +4188,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get tfStep1 => 'ਇੱਕ ਔਥੈਂਟੀਕੇਟਰ ਐਪ ਇੰਸਟਾਲ ਕਰੋ';
 
   @override
-  String get tfStep1Body => 'Google Authenticator, Microsoft Authenticator ਜਾਂ Authy, Play Store ਅਤੇ App Store ਤੇ ਮੁਫ਼ਤ।';
+  String get tfStep1Body => 'Google Authenticator, Microsoft Authenticator ਜਾਂ Authy, Play Store ਅਤੇ App Store ’ਤੇ ਮੁਫ਼ਤ।';
 
   @override
   String tfStep2(String site) {
@@ -4267,7 +4267,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get pnPhone => 'ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਵੈਰੀਫ਼ਾਈ ਕਰੋ';
 
   @override
-  String get pnPhoneHint => 'ਖ਼ਰੀਦਦਾਰ ਅਤੇ ਮਾਲਕ ਵੈਰੀਫ਼ਾਈਡ ਨੰਬਰ ਤੇ ਭਰੋਸਾ ਕਰਦੇ ਹਨ।';
+  String get pnPhoneHint => 'ਖ਼ਰੀਦਦਾਰ ਅਤੇ ਮਾਲਕ ਵੈਰੀਫ਼ਾਈਡ ਨੰਬਰ ’ਤੇ ਭਰੋਸਾ ਕਰਦੇ ਹਨ।';
 
   @override
   String get pnPhoto => 'ਪ੍ਰੋਫ਼ਾਈਲ ਫ਼ੋਟੋ ਲਗਾਓ';
@@ -4449,10 +4449,10 @@ class AppLocalizationsPa extends AppLocalizations {
   String get alertsSaveSearchTitle => 'ਇਹ ਖੋਜ ਸੇਵ ਕਰੋ';
 
   @override
-  String get alertsJobHint => 'ਇਹਨਾਂ ਫ਼ਿਲਟਰਾਂ ਨਾਲ ਮਿਲਦੀਆਂ ਨਵੀਆਂ ਨੌਕਰੀਆਂ ਆਉਣ ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
+  String get alertsJobHint => 'ਇਹਨਾਂ ਫ਼ਿਲਟਰਾਂ ਨਾਲ ਮਿਲਦੀਆਂ ਨਵੀਆਂ ਨੌਕਰੀਆਂ ਆਉਣ ’ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
 
   @override
-  String get alertsAdHint => 'ਇਸ ਖੋਜ ਨਾਲ ਮਿਲਦੇ ਨਵੇਂ ਇਸ਼ਤਿਹਾਰ ਆਉਣ ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
+  String get alertsAdHint => 'ਇਸ ਖੋਜ ਨਾਲ ਮਿਲਦੇ ਨਵੇਂ ਇਸ਼ਤਿਹਾਰ ਆਉਣ ’ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
 
   @override
   String get alertsNameLabel => 'ਨਾਮ';
@@ -4485,13 +4485,13 @@ class AppLocalizationsPa extends AppLocalizations {
   String get alertsJobEmpty => 'ਹਾਲੇ ਕੋਈ ਜੌਬ ਅਲਰਟ ਨਹੀਂ';
 
   @override
-  String get alertsJobEmptyBody => 'ਨੌਕਰੀਆਂ ਖੋਜੋ, ਫਿਰ “ਅਲਰਟ ਬਣਾਓ” ਦਬਾਓ। ਨਵੀਆਂ ਨੌਕਰੀਆਂ ਮਿਲਣ ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
+  String get alertsJobEmptyBody => 'ਨੌਕਰੀਆਂ ਖੋਜੋ, ਫਿਰ “ਅਲਰਟ ਬਣਾਓ” ਦਬਾਓ। ਨਵੀਆਂ ਨੌਕਰੀਆਂ ਮਿਲਣ ’ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
 
   @override
   String get alertsAdEmpty => 'ਕੋਈ ਸੇਵ ਕੀਤੀ ਖੋਜ ਨਹੀਂ';
 
   @override
-  String get alertsAdEmptyBody => 'ਇਸ਼ਤਿਹਾਰ ਖੋਜੋ, ਫਿਰ “ਖੋਜ ਸੇਵ ਕਰੋ” ਦਬਾਓ। ਕੁਝ ਨਵਾਂ ਮਿਲਣ ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
+  String get alertsAdEmptyBody => 'ਇਸ਼ਤਿਹਾਰ ਖੋਜੋ, ਫਿਰ “ਖੋਜ ਸੇਵ ਕਰੋ” ਦਬਾਓ। ਕੁਝ ਨਵਾਂ ਮਿਲਣ ’ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
 
   @override
   String get alertsSearchAds => 'ਇਸ਼ਤਿਹਾਰ ਖੋਜੋ';
@@ -4537,7 +4537,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get alertsNoMatches => 'ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ';
 
   @override
-  String get alertsNoMatchesBody => 'ਕੁਝ ਨਵਾਂ ਆਉਣ ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
+  String get alertsNoMatchesBody => 'ਕੁਝ ਨਵਾਂ ਆਉਣ ’ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।';
 
   @override
   String get jobsNeverPay => 'ਨੌਕਰੀ ਲਈ ਕਦੇ ਪੈਸੇ ਨਾ ਦਿਓ। ਅਸਲੀ ਮਾਲਕ ਫ਼ੀਸ, ਡਿਪਾਜ਼ਿਟ ਜਾਂ ਵਰਦੀ ਦੇ ਪੈਸੇ ਨਹੀਂ ਮੰਗਦੇ।';
@@ -4547,16 +4547,16 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String gamesEarnPlay(String coins, String cap) {
-    return 'ਹਰ ਪੂਰੀ ਕੀਤੀ ਗੇਮ ਤੇ +$coins ਕੌਇਨ (ਦਿਨ ਵਿੱਚ $cap ਗੇਮਾਂ ਤੱਕ)';
+    return 'ਹਰ ਪੂਰੀ ਕੀਤੀ ਗੇਮ ’ਤੇ +$coins ਕੌਇਨ (ਦਿਨ ਵਿੱਚ $cap ਗੇਮਾਂ ਤੱਕ)';
   }
 
   @override
   String gamesEarnWin(String coins) {
-    return 'ਨਵਾਂ ਲੈਵਲ ਜਾਂ ਅੱਜ ਦਾ ਚੈਲੇਂਜ ਪੂਰਾ ਕਰਨ ਤੇ +$coins ਕੌਇਨ';
+    return 'ਨਵਾਂ ਲੈਵਲ ਜਾਂ ਅੱਜ ਦਾ ਚੈਲੇਂਜ ਪੂਰਾ ਕਰਨ ’ਤੇ +$coins ਕੌਇਨ';
   }
 
   @override
-  String get gamesEarnBadge => 'ਬੈਜ ਜਿੱਤਣ ਤੇ ਵਾਧੂ ਕੌਇਨ';
+  String get gamesEarnBadge => 'ਬੈਜ ਜਿੱਤਣ ’ਤੇ ਵਾਧੂ ਕੌਇਨ';
 
   @override
   String get gamesEarnSpend => 'ਕੌਇਨ ਪੈਸੇ ਨਹੀਂ ਹਨ। ਇਹਨਾਂ ਨੂੰ ਐਪ ਵਿੱਚ ਇਸ਼ਤਿਹਾਰ-ਮੁਕਤ ਸਮੇਂ ਅਤੇ ਆਪਣੇ ਇਸ਼ਤਿਹਾਰ ਬੂਸਟ ਕਰਨ ਲਈ ਵਰਤੋ।';

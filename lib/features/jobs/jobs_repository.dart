@@ -107,6 +107,7 @@ class JobDetail {
     this.perks = const [],
     this.documents = const [],
     this.interviewSteps = const [],
+    this.hiringDetails = const {},
     this.education,
     this.openings,
     this.region,
@@ -127,6 +128,10 @@ class JobDetail {
     perks: j.strs('perks'),
     documents: j.strs('documents'),
     interviewSteps: j.strs('interviewSteps'),
+    hiringDetails: {
+      for (final e in (j.obj('hiringDetails') ?? const {}).entries)
+        if (e.value case final String v when v.trim().isNotEmpty) e.key: v.trim(),
+    },
     education: j.strOr('education'),
     openings: j.intOr('openings'),
     region: j.strOr('region'),
@@ -145,6 +150,9 @@ class JobDetail {
 
   /// Enum values; the interview steps are in the order they happen.
   final List<String> perks, documents, interviewSteps;
+
+  /// Walk-in venue and dates, campus or job fair details, by HIRING_DETAIL_FIELDS key.
+  final Map<String, String> hiringDetails;
   final int? openings;
   final DateTime? expiresAt;
   final List<JobQuestion> questions;

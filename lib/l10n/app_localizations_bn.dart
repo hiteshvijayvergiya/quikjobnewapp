@@ -315,7 +315,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get accountSessions => 'আপনি কোথায় লগ ইন আছেন';
 
   @override
-  String get accountNotifications => 'বিজ্ঞপ্তি';
+  String get accountNotifications => 'নোটিফিকেশন';
 
   @override
   String get accountPrivacy => 'প্রাইভেসি';
@@ -336,7 +336,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get accountSignedOut => 'সাইন আউট হয়েছে';
 
   @override
-  String get accountAppearance => 'চেহারা';
+  String get accountAppearance => 'থিম';
 
   @override
   String get accountThemeAuto => 'অটো';
@@ -359,7 +359,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get notifTitle => 'বিজ্ঞপ্তি';
+  String get notifTitle => 'নোটিফিকেশন';
 
   @override
   String get notifLoginTitle => 'নোটিফিকেশন দেখতে লগ ইন করুন';
@@ -374,7 +374,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get notifReadEverything => 'আপনি সব পড়ে ফেলেছেন।';
 
   @override
-  String get notifEmptyTitle => 'এখনো কোনো বিজ্ঞপ্তি নেই';
+  String get notifEmptyTitle => 'এখনো কোনো নোটিফিকেশন নেই';
 
   @override
   String get notifMarkAllRead => 'সব পড়া হিসেবে চিহ্নিত করুন';
@@ -2463,7 +2463,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get authLoginWithOtp => 'এর বদলে OTP দিয়ে লগ ইন করুন';
 
   @override
-  String get authNewHere => 'নতুন?';
+  String get authNewHere => 'এখানে নতুন?';
 
   @override
   String get authCreateFreeAccount => 'বিনামূল্যে অ্যাকাউন্ট খুলুন';
@@ -3966,7 +3966,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeSearch => 'খুঁজুন';
 
   @override
-  String get homeNotifications => 'বিজ্ঞপ্তি';
+  String get homeNotifications => 'নোটিফিকেশন';
 
   @override
   String homeNotificationsUnread(int count) {

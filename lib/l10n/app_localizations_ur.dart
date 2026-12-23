@@ -73,7 +73,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get commonMaintenance => 'ہم چند منٹ میں واپس آئیں گے۔';
 
   @override
-  String get apiUploadFailed => 'اپلوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+  String get apiUploadFailed => 'اپ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
 
   @override
   String get apiFileLoadFailed => 'فائل لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
@@ -365,7 +365,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get notifLoginTitle => 'اپنی اطلاعات دیکھنے کے لیے لاگ اِن کریں';
 
   @override
-  String get notifEmptyBody => 'آپ کے اشتہارات، لوکل نوکریوں، درخواستوں، آفرز اور کوائنز کی اپڈیٹس یہاں نظر آئیں گی۔';
+  String get notifEmptyBody => 'آپ کے اشتہارات، لوکل نوکریوں، درخواستوں، آفرز اور کوائنز کی اپ ڈیٹس یہاں نظر آئیں گی۔';
 
   @override
   String get notifNothingUnread => 'کچھ بھی بغیر پڑھا نہیں';
@@ -411,7 +411,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String maintTitle(String siteName) {
-    return '$siteName اپڈیٹ ہو رہا ہے';
+    return '$siteName اپ ڈیٹ ہو رہا ہے';
   }
 
   @override
@@ -694,10 +694,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adsLabelDescription => 'تفصیل';
 
   @override
-  String get adsPhotosUploading => 'تصویریں اپلوڈ ہونے تک انتظار کریں۔';
+  String get adsPhotosUploading => 'تصویریں اپ لوڈ ہونے تک انتظار کریں۔';
 
   @override
-  String get adsPhotosFailed => 'جو تصویریں اپلوڈ نہیں ہوئیں، انہیں ہٹائیں یا دوبارہ شامل کریں۔';
+  String get adsPhotosFailed => 'جو تصویریں اپ لوڈ نہیں ہوئیں، انہیں ہٹائیں یا دوبارہ شامل کریں۔';
 
   @override
   String adsPhotosMax(int max) {
@@ -962,7 +962,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String adsPhotoUploading(String name) {
-    return '$name، اپلوڈ ہو رہی ہے';
+    return '$name، اپ لوڈ ہو رہی ہے';
   }
 
   @override
@@ -977,7 +977,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adsCover => 'کور';
 
   @override
-  String get adsUploading => 'اپلوڈ ہو رہا ہے';
+  String get adsUploading => 'اپ لوڈ ہو رہا ہے';
 
   @override
   String adsRemovePhoto(int n) {
@@ -2000,7 +2000,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatYesterday => 'کل';
 
   @override
-  String get chatUpdate => 'اپڈیٹ';
+  String get chatUpdate => 'اپ ڈیٹ';
 
   @override
   String get chatNoMessages => 'ابھی کوئی میسج نہیں';
@@ -2623,7 +2623,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onbSellBody => 'جو چیز اب کام کی نہیں اسے بیچیں اور اپنے علاقے کے لوگوں سے اچھی ڈیل پائیں۔';
 
   @override
-  String get onbSafeTitle => 'محفوظ بھی، مزے دار بھی';
+  String get onbSafeTitle => 'محفوظ بھی، دلچسپ بھی';
 
   @override
   String get onbSafeBody => 'تصدیق شدہ بیج دیکھیں، ایپ کے اندر ہی چیٹ کریں، اور گیم کھیل کر پریمیم کے لیے کوائنز کمائیں۔';
@@ -2843,7 +2843,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get accForgotCurrentPassword => 'موجودہ پاس ورڈ بھول گئے؟';
 
   @override
-  String get accUpdatePassword => 'پاس ورڈ اپڈیٹ کریں';
+  String get accUpdatePassword => 'پاس ورڈ اپ ڈیٹ کریں';
 
   @override
   String get accSetPasswordButton => 'پاس ورڈ سیٹ کریں';
@@ -2994,7 +2994,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get accEmailNotVerified => 'ای میل تصدیق شدہ نہیں';
 
   @override
-  String get accProfileUpdated => 'پروفائل اپڈیٹ ہو گئی';
+  String get accProfileUpdated => 'پروفائل اپ ڈیٹ ہو گئی';
 
   @override
   String get accPersonalDetails => 'ذاتی تفصیلات';
@@ -3039,7 +3039,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get accAddMobileHint => 'نمبر شامل کریں تاکہ خریدار، آجر اور کاریگر آپ کو کال کر سکیں';
 
   @override
-  String get accAddEmailHint => 'ای میل شامل کریں تاکہ آپ اس سے لاگ اِن کر سکیں اور اپڈیٹس پا سکیں';
+  String get accAddEmailHint => 'ای میل شامل کریں تاکہ آپ اس سے لاگ اِن کر سکیں اور اپ ڈیٹس پا سکیں';
 
   @override
   String accDeviceOn(String browser, String system) {
@@ -3340,11 +3340,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String jobsUploadingFile(String name) {
-    return '$name اپلوڈ ہو رہا ہے';
+    return '$name اپ لوڈ ہو رہا ہے';
   }
 
   @override
-  String get jobsUploadResume => 'ریزیومے اپلوڈ کریں (اختیاری)';
+  String get jobsUploadResume => 'ریزیومے اپ لوڈ کریں (اختیاری)';
 
   @override
   String get jobsCoverNoteName => 'کور نوٹ';
@@ -3535,7 +3535,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String jobsUpdatedAgo(String ago) {
-    return 'اپڈیٹ: $ago';
+    return 'اپ ڈیٹ: $ago';
   }
 
   @override
@@ -3816,7 +3816,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get toolsNotAvailable => 'یہ ٹول ابھی دستیاب نہیں ہے';
 
   @override
-  String get toolsNotAvailableBody => 'اسے اپڈیٹ کیا جا رہا ہے۔ ابھی کوئی دوسرا ٹول استعمال کریں۔';
+  String get toolsNotAvailableBody => 'اسے اپ ڈیٹ کیا جا رہا ہے۔ ابھی کوئی دوسرا ٹول استعمال کریں۔';
 
   @override
   String get toolsOpen => 'ٹول کھولیں';
@@ -3984,7 +3984,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String infoLastUpdated(String date) {
-    return 'آخری اپڈیٹ: $date';
+    return 'آخری اپ ڈیٹ: $date';
   }
 
   @override
@@ -4066,7 +4066,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get homeHeroLine3 => 'سب پاس میں۔';
 
   @override
-  String get homeHeroSub => 'آپ کے پاس کی نوکریاں، روز کا کام اور اچھی ڈیلز۔';
+  String get homeHeroSub => 'آپ کے آس پاس کی نوکریاں، روز کا کام اور اچھی ڈیلز۔';
 
   @override
   String get homeSearchHint => 'گھر، نوکری، کار، فون تلاش کریں…';
@@ -4285,7 +4285,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pnCity => 'اپنا شہر منتخب کریں';
 
   @override
-  String get pnCityHint => 'ہم پہلے آپ کے پاس کی نوکریاں اور اشتہار دکھاتے ہیں۔';
+  String get pnCityHint => 'ہم پہلے آپ کے آس پاس کی نوکریاں اور اشتہار دکھاتے ہیں۔';
 
   @override
   String get pnHeadline => 'ہیڈلائن شامل کریں';
@@ -4303,7 +4303,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pnEmail => 'اپنے ای میل کی تصدیق کریں';
 
   @override
-  String get pnEmailHint => 'اپڈیٹس کے لیے اور اکاؤنٹ واپس پانے کے لیے۔';
+  String get pnEmailHint => 'اپ ڈیٹس کے لیے اور اکاؤنٹ واپس پانے کے لیے۔';
 
   @override
   String get pnPassword => 'پاس ورڈ بنائیں';

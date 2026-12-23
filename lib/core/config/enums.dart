@@ -6,7 +6,7 @@ class EnumOption {
 }
 
 /// Every label the app shows for a stored value comes from here (served by the API from shared/src/enums.ts),
-/// so a label changed in shared shows in the app without a new build.
+/// so an English label changed in shared shows in the app without a new build. Other languages: enum_labels.g.dart.
 class EnumRegistry {
   EnumRegistry(this._enums);
 
@@ -20,6 +20,16 @@ class EnumRegistry {
   });
 
   final Map<String, List<EnumOption>> _enums;
+
+  /// The same choices with the labels of one language; a value it does not have keeps the API's English label.
+  EnumRegistry translated(Map<String, Map<String, String>>? labels) => labels == null
+      ? this
+      : EnumRegistry({
+          for (final MapEntry(key: name, value: byValue) in labels.entries)
+            if (!_enums.containsKey(name)) name: [for (final l in byValue.entries) EnumOption(l.key, l.value)],
+          for (final MapEntry(key: name, value: options) in _enums.entries)
+            name: [for (final o in options) EnumOption(o.value, labels[name]?[o.value] ?? o.label)],
+        });
 
   /// All choices of one enum in their order, empty for an unknown enum.
   List<EnumOption> options(String enumName) => _enums[enumName] ?? const [];
@@ -53,6 +63,9 @@ abstract final class Enums {
   static const jobDocument = 'JobDocument';
   static const interviewStep = 'InterviewStep';
   static const questionType = 'QuestionType';
+
+  /// Not an API enum: the walk-in, campus and job fair fields (HIRING_DETAIL_FIELDS keys).
+  static const hiringDetail = 'HiringDetail';
   static const jobSort = 'JobSort';
   static const listingSort = 'ListingSort';
   static const alertFrequency = 'AlertFrequency';

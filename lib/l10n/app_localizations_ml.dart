@@ -336,7 +336,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get accountSignedOut => 'സൈൻ ഔട്ട് ചെയ്തു';
 
   @override
-  String get accountAppearance => 'രൂപം';
+  String get accountAppearance => 'തീം';
 
   @override
   String get accountThemeAuto => 'ഓട്ടോ';
@@ -2773,7 +2773,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get accDeleteUndoWindowEnd => 'തിരിച്ചെടുക്കാനുള്ള സമയപരിധി തീരുന്നതിന്';
+  String get accDeleteUndoWindowEnd => 'തിരിച്ചെടുക്കാനുള്ള അവസാന ദിവസം';
 
   @override
   String get accGoToHomePage => 'ഹോം പേജിലേക്ക് പോകുക';
@@ -2848,7 +2848,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get accForgotCurrentPassword => 'നിലവിലെ പാസ്‌വേഡ് മറന്നോ?';
 
   @override
-  String get accUpdatePassword => 'പാസ്‌വേഡ് അപ്ഡേറ്റ് ചെയ്യുക';
+  String get accUpdatePassword => 'പാസ്‌വേഡ് അപ്‌ഡേറ്റ് ചെയ്യുക';
 
   @override
   String get accSetPasswordButton => 'പാസ്‌വേഡ് സെറ്റ് ചെയ്യുക';
@@ -2999,7 +2999,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get accEmailNotVerified => 'ഇമെയിൽ സ്ഥിരീകരിച്ചിട്ടില്ല';
 
   @override
-  String get accProfileUpdated => 'പ്രൊഫൈൽ അപ്ഡേറ്റ് ചെയ്തു';
+  String get accProfileUpdated => 'പ്രൊഫൈൽ അപ്‌ഡേറ്റ് ചെയ്തു';
 
   @override
   String get accPersonalDetails => 'വ്യക്തിഗത വിവരങ്ങൾ';
@@ -3044,7 +3044,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get accAddMobileHint => 'വാങ്ങുന്നവർക്കും തൊഴിലുടമകൾക്കും ജോലിക്കാർക്കും നിങ്ങളെ വിളിക്കാൻ നമ്പർ ചേർക്കുക';
 
   @override
-  String get accAddEmailHint => 'ഇതുപയോഗിച്ച് ലോഗിൻ ചെയ്യാനും അപ്ഡേറ്റുകൾ ലഭിക്കാനും ഇമെയിൽ ചേർക്കുക';
+  String get accAddEmailHint => 'ഇതുപയോഗിച്ച് ലോഗിൻ ചെയ്യാനും അപ്‌ഡേറ്റുകൾ ലഭിക്കാനും ഇമെയിൽ ചേർക്കുക';
 
   @override
   String accDeviceOn(String browser, String system) {
@@ -3364,7 +3364,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get jobsCoverNoteLabel => 'കവർ നോട്ട് (നിർബന്ധമില്ല)';
 
   @override
-  String get jobsCoverNoteHint => 'ഈ ജോലിക്ക് നിങ്ങൾ എന്തുകൊണ്ട് അനുയോജ്യനാണ്?';
+  String get jobsCoverNoteHint => 'ഈ ജോലിക്ക് നിങ്ങൾ എന്തുകൊണ്ട് യോജിക്കുന്നു?';
 
   @override
   String get jobsSendApplication => 'അപേക്ഷ അയയ്ക്കുക';
@@ -3435,10 +3435,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get jobsDocuments => 'കൊണ്ടുവരേണ്ട രേഖകൾ';
 
   @override
-  String get jobsDocumentsNote => 'അഭിമുഖത്തിലോ ജോലിയിൽ ചേരുമ്പോഴോ കാണിക്കുക. അതിനു മുമ്പ് പകർപ്പ് അയയ്ക്കരുത്, പണം നൽകരുത്.';
+  String get jobsDocumentsNote => 'ഇന്റർവ്യൂവിലോ ജോലിയിൽ ചേരുമ്പോഴോ കാണിക്കുക. അതിനു മുമ്പ് പകർപ്പ് അയയ്ക്കരുത്, പണം നൽകരുത്.';
 
   @override
-  String get jobsInterviewSteps => 'അഭിമുഖം എങ്ങനെ നടക്കും';
+  String get jobsInterviewSteps => 'ഇന്റർവ്യൂ എങ്ങനെ നടക്കും';
 
   @override
   String get jobsBenefits => 'ആനുകൂല്യങ്ങൾ';
@@ -3546,7 +3546,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String jobsUpdatedAgo(String ago) {
-    return 'അപ്ഡേറ്റ് ചെയ്തത് $ago';
+    return 'അപ്‌ഡേറ്റ് ചെയ്തത് $ago';
   }
 
   @override
@@ -3821,7 +3821,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get toolsNotAvailable => 'ഈ ടൂൾ ലഭ്യമല്ല';
 
   @override
-  String get toolsNotAvailableBody => 'ഇത് അപ്ഡേറ്റ് ചെയ്യുകയാണ്. തൽക്കാലം മറ്റൊരു ടൂൾ ഉപയോഗിക്കൂ.';
+  String get toolsNotAvailableBody => 'ഇത് അപ്‌ഡേറ്റ് ചെയ്യുകയാണ്. തൽക്കാലം മറ്റൊരു ടൂൾ ഉപയോഗിക്കൂ.';
 
   @override
   String get toolsOpen => 'ടൂൾ തുറക്കുക';
@@ -3989,7 +3989,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String infoLastUpdated(String date) {
-    return 'അവസാനം അപ്ഡേറ്റ് ചെയ്തത് $date';
+    return 'അവസാനം അപ്‌ഡേറ്റ് ചെയ്തത് $date';
   }
 
   @override
@@ -4309,7 +4309,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get pnEmail => 'നിങ്ങളുടെ ഇമെയിൽ സ്ഥിരീകരിക്കുക';
 
   @override
-  String get pnEmailHint => 'അപ്ഡേറ്റുകൾക്കും അക്കൗണ്ട് തിരികെ ലഭിക്കാനും.';
+  String get pnEmailHint => 'അപ്‌ഡേറ്റുകൾക്കും അക്കൗണ്ട് തിരികെ ലഭിക്കാനും.';
 
   @override
   String get pnPassword => 'പാസ്‌വേഡ് സെറ്റ് ചെയ്യുക';

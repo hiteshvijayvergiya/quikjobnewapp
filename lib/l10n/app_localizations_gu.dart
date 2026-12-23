@@ -25,7 +25,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get commonLogIn => 'લૉગ ઇન કરો';
 
   @override
-  String get commonCreateAccount => 'ખાતું બનાવો';
+  String get commonCreateAccount => 'એકાઉન્ટ બનાવો';
 
   @override
   String get commonSave => 'સાચવો';
@@ -262,7 +262,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get navChats => 'ચૅટ';
 
   @override
-  String get navAccount => 'ખાતું';
+  String get navAccount => 'એકાઉન્ટ';
 
   @override
   String navUnreadTooltip(String label, int count) {
@@ -2551,7 +2551,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get authSignupBody => 'તમે પહેલાં શું કરવા માગો છો? બાકીનું એ જ એકાઉન્ટથી કરી શકો છો.';
 
   @override
-  String get authHaveAccount => 'પહેલેથી ખાતું છે?';
+  String get authHaveAccount => 'પહેલેથી એકાઉન્ટ છે?';
 
   @override
   String get authFewDetails => 'થોડી વિગતો';
@@ -2568,7 +2568,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get authMobileNumber => 'મોબાઇલ નંબર';
 
   @override
-  String get authEmail => 'ઈમેલ';
+  String get authEmail => 'ઇમેઇલ';
 
   @override
   String get authCreatingAccount => 'એકાઉન્ટ બની રહ્યું છે';
@@ -2647,7 +2647,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get accMobileNumber => 'મોબાઇલ નંબર';
 
   @override
-  String get accEmail => 'ઈમેલ';
+  String get accEmail => 'ઇમેઇલ';
 
   @override
   String get accNotAddedYet => 'હજી ઉમેર્યો નથી';
@@ -2761,7 +2761,7 @@ class AppLocalizationsGu extends AppLocalizations {
   }
 
   @override
-  String get accDeleteUndoWindowEnd => 'પાછું લેવાનો સમય પૂરો થાય તે પહેલાં';
+  String get accDeleteUndoWindowEnd => 'પાછું લેવાનો સમય પૂરો થાય તે';
 
   @override
   String get accGoToHomePage => 'હોમ પેજ પર જાઓ';
@@ -3363,7 +3363,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String jobsAppliedCount(int count) {
-    return '$count એ અરજી કરી';
+    return '$count જણે અરજી કરી';
   }
 
   @override
@@ -3507,7 +3507,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get jobsWithdrawn => 'અરજી પાછી ખેંચી';
 
   @override
-  String get jobsRejectedNote => 'આ વખતે પસંદગી થઈ નહીં. માલિકે બીજા ઉમેદવારો સાથે આગળ વધ્યા.';
+  String get jobsRejectedNote => 'આ વખતે પસંદગી ન થઈ. માલિકે બીજા ઉમેદવારો પસંદ કર્યા છે.';
 
   @override
   String get jobsWithdrewNote => 'તમે આ અરજી પાછી ખેંચી છે.';

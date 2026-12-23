@@ -8,11 +8,13 @@ import '../core/analytics/tracker.dart';
 import '../core/api/api_client.dart';
 import '../core/api/token_store.dart';
 import '../core/config/cached_json.dart';
+import '../core/config/enum_labels.g.dart';
 import '../core/config/enums.dart';
 import '../core/config/public_settings.dart';
 import '../core/validation/validators.dart';
 import '../features/auth/session.dart';
 import 'config.dart';
+import 'locale.dart';
 
 /// Dependencies every feature reads. Tests override the first four.
 final configProvider = Provider<AppConfig>((ref) => AppConfig.fromEnvironment());
@@ -53,7 +55,10 @@ final appDataProvider = FutureProvider<AppData>((ref) async {
 });
 
 /// Read only after the splash screen: the router holds every other screen until appDataProvider is ready.
-final enumsProvider = Provider<EnumRegistry>((ref) => ref.watch(appDataProvider).requireValue.enums);
+final enumsProvider = Provider<EnumRegistry>((ref) {
+  final locale = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
+  return ref.watch(appDataProvider).requireValue.enums.translated(enumLabels[locale.toString()]);
+});
 final settingsProvider = Provider<PublicSettings>((ref) => ref.watch(appDataProvider).requireValue.settings);
 final validatorsProvider = Provider<Validators>((ref) => Validators(ref.watch(settingsProvider)));
 
