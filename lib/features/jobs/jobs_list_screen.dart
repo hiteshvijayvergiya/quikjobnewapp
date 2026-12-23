@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
+import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
-import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
@@ -76,7 +76,6 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
     final pageSize = ref.watch(settingsProvider).jobsPageSize;
     final repo = ref.watch(jobsRepositoryProvider);
     final city = ref.watch(homeCityProvider);
-    final c = context.qj;
     final me = ref.watch(sessionProvider).value;
     // job alerts are for job seekers; a guest is asked to log in first
     final canAlert = me == null || me.isSeeker;
@@ -85,12 +84,10 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(height: 12),
+        PageTitle(context.l10n.jobsFindNext, line: _total == null ? '' : Fmt.counted(_total!, context.l10n.jobsCount)),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-          child: Semantics(header: true, child: Text(context.l10n.jobsFindNext, style: context.text.headlineMedium)),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
           child: SegmentedButton<String>(
             segments: [
               ButtonSegment(value: 'jobs', label: Text(enums.label(Enums.vertical, 'jobs')), icon: const QjIcon(QjIcons.brief, size: 16)),
@@ -103,74 +100,53 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             },
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          child: TextField(
-            controller: _search,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (v) => _set(_query.copyWith(q: v)),
-            decoration: InputDecoration(
-              hintText: context.l10n.jobsSearchHint,
-              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: ClearIfText(
-                controller: _search,
-                child: IconButton(
-                  tooltip: context.l10n.jobsClearSearch,
-                  onPressed: () {
-                    _search.clear();
-                    _set(_query.copyWith(q: ''));
-                  },
-                  icon: const QjIcon(QjIcons.x, size: 16),
-                ),
+        SearchBox(
+          controller: _search,
+          hint: context.l10n.jobsSearchHint,
+          clearTooltip: context.l10n.jobsClearSearch,
+          onSubmitted: (v) => _set(_query.copyWith(q: v)),
+          onClear: () => _set(_query.copyWith(q: '')),
+        ),
+        ChipRow(
+          children: [
+            if (city != null)
+              PickChip(
+                city.name,
+                icon: QjIcons.pin,
+                on: _query.city != null,
+                onTap: () => _set(_query.city == null ? _query.copyWith(city: city.slug) : _query.copyWith(clearCity: true)),
               ),
-            ),
-          ),
-        ),
-        SizedBox(
-          height: 44,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              if (city != null) ...[
-                FilterChip(
-                  avatar: QjIcon(QjIcons.pin, size: 14, color: _query.city != null ? QjTokensLight.onSky : c.ink2),
-                  label: Text(city.name),
-                  selected: _query.city != null,
-                  onSelected: (on) => _set(on ? _query.copyWith(city: city.slug) : _query.copyWith(clearCity: true)),
-                  labelStyle: TextStyle(color: _query.city != null ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(width: 8),
-              ],
-              for (final o in enums.options(Enums.employmentType)) ...[
-                _chip(o, _query.type.contains(o.value), () => _set(_query.copyWith(type: _toggle(_query.type, o.value)))),
-                const SizedBox(width: 8),
-              ],
-              for (final o in enums.options(Enums.workMode)) ...[
-                _chip(o, _query.workMode.contains(o.value), () => _set(_query.copyWith(workMode: _toggle(_query.workMode, o.value)))),
-                const SizedBox(width: 8),
-              ],
-            ],
-          ),
+            for (final o in enums.options(Enums.employmentType))
+              PickChip(
+                o.label,
+                on: _query.type.contains(o.value),
+                onTap: () => _set(_query.copyWith(type: _toggle(_query.type, o.value))),
+              ),
+            for (final o in enums.options(Enums.workMode))
+              PickChip(
+                o.label,
+                on: _query.workMode.contains(o.value),
+                onTap: () => _set(_query.copyWith(workMode: _toggle(_query.workMode, o.value))),
+              ),
+          ],
         ),
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 8, 4),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: Text(_total == null ? '' : context.l10n.jobsCount(_total!), style: context.text.titleMedium)),
+              TextButton.icon(
+                onPressed: () => _pickSort(enums),
+                icon: const QjIcon(QjIcons.sort, size: 16),
+                label: Text(enums.label(Enums.jobSort, _query.sort ?? 'relevance')),
+              ),
               if (canAlert)
-                // icon only: with a label the count wrapped onto two lines on a phone
                 IconButton(
                   tooltip: context.l10n.alertsCreate,
                   // the API needs at least one filter to alert on
                   onPressed: alertQuery(filters).isEmpty ? null : () => createAlert(context, ref, AlertKind.jobs, filters, from: '/jobs'),
                   icon: const QjIcon(QjIcons.bell, size: 20),
                 ),
-              TextButton.icon(
-                onPressed: () => _pickSort(enums),
-                icon: const QjIcon(QjIcons.sort, size: 16),
-                label: Text(enums.label(Enums.jobSort, _query.sort ?? 'relevance')),
-              ),
             ],
           ),
         ),
@@ -196,11 +172,4 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
       ),
     );
   }
-
-  Widget _chip(EnumOption o, bool on, VoidCallback toggle) => FilterChip(
-    label: Text(o.label),
-    selected: on,
-    onSelected: (_) => toggle(),
-    labelStyle: TextStyle(color: on ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
-  );
 }

@@ -11,7 +11,6 @@ import 'package:quikjob/features/auth/session.dart';
 import 'package:quikjob/features/chats/chat_live.dart';
 import 'package:quikjob/features/companies/companies_screen.dart';
 import 'package:quikjob/features/companies/company_screen.dart';
-import 'package:quikjob/features/info/info_screens.dart';
 import 'package:quikjob/features/jobs/my_applications_screen.dart';
 import 'package:quikjob/l10n/l10n.dart';
 
@@ -75,18 +74,22 @@ Widget _host(ProviderContainer c, String start) => UncontrolledProviderScope(
           path: '/employee/applications',
           builder: (_, s) => MyApplicationsScreen(stage: s.uri.queryParameters['stage']),
         ),
-        GoRoute(path: '/companies', builder: (_, s) => CompaniesScreen(initialQuery: s.uri.queryParameters['q'])),
+        GoRoute(
+          path: '/companies',
+          builder: (_, s) => CompaniesScreen(initialQuery: s.uri.queryParameters['q']),
+        ),
         GoRoute(
           path: '/companies/:slug',
           builder: (_, s) => CompanyScreen(slug: s.pathParameters['slug']!),
         ),
-        GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
-        GoRoute(path: '/safety', builder: (_, _) => const SafetyScreen()),
         GoRoute(
           path: '/jobs/:slug',
           builder: (_, s) => Scaffold(body: Text('Job ${s.pathParameters['slug']}')),
         ),
-        GoRoute(path: '/jobs', builder: (_, _) => const Scaffold(body: Text('Jobs list'))),
+        GoRoute(
+          path: '/jobs',
+          builder: (_, _) => const Scaffold(body: Text('Jobs list')),
+        ),
       ],
     ),
   ),
@@ -181,9 +184,8 @@ void main() {
       var fail = true;
       final c = await _signedIn({
         ..._me(),
-        '/v1/me/applications': (_) => fail
-            ? apiError(500, 'internal', 'Something broke.')
-            : ok([_app(1, 'applied')], meta: {'page': 1, 'size': 20, 'total': 1}),
+        '/v1/me/applications': (_) =>
+            fail ? apiError(500, 'internal', 'Something broke.') : ok([_app(1, 'applied')], meta: {'page': 1, 'size': 20, 'total': 1}),
       });
       await tester.pumpWidget(_host(c, '/employee/applications'));
       await tester.pumpAndSettle();
@@ -327,34 +329,7 @@ void main() {
 
       await tester.pumpWidget(_host(c, '/companies/gone'));
       await tester.pumpAndSettle();
-      expect(find.text('Could not load this'), findsOneWidget);
-    });
-  });
-
-  group('help and safety', () {
-    testWidgets('support: the web help content with the brand filled in, and email contact', (tester) async {
-      _tall(tester);
-      final c = await testContainer(fakeApi({}));
-      await tester.pumpWidget(_host(c, '/support'));
-      await tester.pumpAndSettle();
-      expect(find.text('Help & Support'), findsOneWidget);
-      expect(find.text('How to Use QuikJob'), findsOneWidget, reason: '{site} filled from settings');
-      expect(find.text('Job Seeker Guide'), findsOneWidget);
-      expect(find.text('General FAQ'), findsOneWidget);
-      expect(find.text('support@quikjob.in'), findsOneWidget);
-      await _tap(tester, find.text('Sign Up as a Job Seeker'));
-      expect(find.textContaining('Verify your email with the OTP'), findsOneWidget);
-      await _tap(tester, find.text('Read our safety tips'));
-      expect(find.text('Looking for a job'), findsOneWidget);
-    });
-
-    testWidgets('safety: the tip groups with the site name', (tester) async {
-      _tall(tester);
-      final c = await testContainer(fakeApi({}));
-      await tester.pumpWidget(_host(c, '/safety'));
-      await tester.pumpAndSettle();
-      expect(find.text('Buying, selling and renting'), findsOneWidget);
-      expect(find.text('Keep conversations on QuikJob until you trust the other person.'), findsOneWidget);
+      expect(find.text('Page not found'), findsOneWidget);
     });
   });
 }

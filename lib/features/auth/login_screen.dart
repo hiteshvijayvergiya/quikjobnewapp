@@ -82,6 +82,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final top = _error == null || _error!.fieldErrors.keys.any((k) => k == 'identifier' || k == 'password') ? null : _error!.formMessage;
 
     return AuthScaffold(
+      share: 0.28, // so "New here?" shows on a small phone too
       children: [
         AuthHeading(context.l10n.authWelcomeBack, context.l10n.authLoginPitch),
         if (widget.from != null) ...[
@@ -142,8 +143,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           label: Text(context.l10n.authLoginWithOtp),
         ),
         const SizedBox(height: 20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(context.l10n.authNewHere, style: context.text.bodyMedium),
             TextButton(

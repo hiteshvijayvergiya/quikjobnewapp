@@ -45,6 +45,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
     final profile = ref.watch(profileProvider);
     return AccountPage(
       title: context.l10n.accountContact,
+      icon: 'contact',
       body: KeepData(
         value: profile,
         onRetry: () => ref.invalidate(profileProvider),

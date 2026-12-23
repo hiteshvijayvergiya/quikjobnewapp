@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +16,7 @@ import '../../core/validation/validators.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 import '../media/media_repository.dart';
+import '../notifications/reminders.dart';
 import 'job_detail_screen.dart' show NeverPayNote;
 import 'jobs_repository.dart';
 
@@ -28,7 +31,7 @@ class ApplyScreen extends ConsumerWidget {
     final enums = ref.watch(enumsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.jobsApplyTitle),
+        title: IconTitle(context.l10n.jobsApplyTitle, icon: 'account/applications'),
         leading: IconButton(
           tooltip: context.l10n.commonBack,
           onPressed: () => context.canPop() ? context.pop() : context.go('/jobs/$slug'),
@@ -70,6 +73,13 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
   var _busy = false;
   var _missingChoice = false;
   ApiException? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    // opening the form is starting it; the API forgets it once the application is in
+    unawaited(tellStarted(ref, Started.applyJob, jobId: widget.job.card.id));
+  }
 
   @override
   void dispose() {
@@ -241,15 +251,7 @@ class _QuestionField extends StatelessWidget {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: [
-            for (final (v, l) in choices)
-              ChoiceChip(
-                label: Text(l),
-                selected: value == v,
-                onSelected: (_) => onChanged(v),
-                labelStyle: TextStyle(color: value == v ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
-              ),
-          ],
+          children: [for (final (v, l) in choices) ChoiceChip(label: Text(l), selected: value == v, onSelected: (_) => onChanged(v))],
         ),
         if (errorText != null)
           Padding(

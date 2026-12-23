@@ -300,6 +300,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get accountDisclaimer => 'अस्वीकरण और स्रोत';
 
   @override
+  String get accountPrivacyPolicy => 'प्राइवेसी पॉलिसी';
+
+  @override
+  String get accountTerms => 'नियम और शर्तें';
+
+  @override
   String get accountProfile => 'प्रोफ़ाइल';
 
   @override
@@ -357,6 +363,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String accountUnreadTooltip(int count) {
     return 'अकाउंट, $count अनपढ़ी सूचनाएं';
   }
+
+  @override
+  String get pushTitle => 'इस डिवाइस पर सूचनाएं';
+
+  @override
+  String get pushOffBody => 'नए मैसेज, आवेदन और अलर्ट की सूचना यहीं पाएं, ऐप बंद हो तब भी।';
+
+  @override
+  String get pushOnBody => 'चालू है। नीचे ऐप में टिक किए हर विषय की सूचना इस डिवाइस पर दिखेगी।';
+
+  @override
+  String get pushTurnOn => 'चालू करें';
+
+  @override
+  String get pushTurnOff => 'बंद करें';
+
+  @override
+  String get pushBlocked => 'इस फ़ोन पर QuikJob की सूचनाएं बंद हैं। फ़ोन की सेटिंग में अनुमति दें।';
+
+  @override
+  String get pushOpenSettings => 'फ़ोन सेटिंग खोलें';
+
+  @override
+  String get pushFailed => 'यह बदल नहीं पाया। इंटरनेट देखें और फिर कोशिश करें।';
 
   @override
   String get notifTitle => 'सूचनाएं';
@@ -3807,102 +3837,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get infoDisclaimerAllSources => 'अस्वीकरण और सारे आधिकारिक स्रोत';
 
   @override
-  String infoWriteToEmail(String email) {
-    return '$email पर लिखें';
-  }
-
-  @override
-  String get infoHelpTitle => 'मदद और सहायता';
-
-  @override
-  String get infoStillNeedHelp => 'अब भी मदद चाहिए?';
-
-  @override
-  String get infoWriteToUs => 'हमें लिखें';
-
-  @override
-  String get infoNeverPay => 'नौकरी पाने के लिए कभी पैसे न दें';
-
-  @override
-  String get infoNeverPayBody => 'असली कंपनियां कोई फ़ीस या डिपॉज़िट नहीं मांगतीं।';
-
-  @override
-  String get infoReadSafety => 'हमारी सुरक्षा टिप्स पढ़ें';
-
-  @override
-  String get infoTipsJobTitle => 'नौकरी ढूंढ रहे हैं';
-
-  @override
-  String get infoTipsJob1 => 'नौकरी के लिए कभी कोई फ़ीस, डिपॉज़िट या यूनिफ़ॉर्म का पैसा न दें। असली कंपनियां पैसे नहीं मांगतीं।';
-
-  @override
-  String get infoTipsJob2 => 'आवेदन करने से पहले कंपनी का पेज और उसका सत्यापित बैज ज़रूर देखें।';
-
-  @override
-  String get infoTipsJob3 => 'इंटरव्यू के लिए दिन के समय काम की जगह पर ही जाएं, और किसी को बताकर जाएं कि आप कहां जा रहे हैं।';
-
-  @override
-  String get infoTipsJob4 => 'लिखित ऑफ़र मिलने से पहले बैंक की जानकारी, OTP या अपने ID की कॉपी किसी को न दें।';
-
-  @override
-  String get infoTipsBuyTitle => 'खरीदना, बेचना और किराए पर लेना';
-
-  @override
-  String get infoTipsBuy1 => 'किसी सार्वजनिक जगह पर मिलें, और प्रॉपर्टी देखने जाएं तो किसी को साथ ले जाएं।';
-
-  @override
-  String get infoTipsBuy2 => 'पैसे देने से पहले सामान, प्रॉपर्टी और उसके कागज़ अच्छी तरह जांच लें।';
-
-  @override
-  String get infoTipsBuy3 => 'जिससे कभी मिले नहीं, उसे ऑनलाइन टोकन अमाउंट कभी न भेजें।';
-
-  @override
-  String get infoTipsBuy4 => 'जो खरीदार “ज़्यादा पैसे” भेजकर बाकी रकम वापस मांगे, वह धोखा कर रहा है।';
-
-  @override
-  String get infoTipsAccountTitle => 'आपका अकाउंट';
-
-  @override
-  String infoTipsAccount1(String site) {
-    return 'अपना पासवर्ड या OTP कभी किसी को न बताएं, चाहे वह खुद को $site का कर्मचारी ही क्यों न बताए।';
-  }
-
-  @override
-  String infoTipsAccount2(String site) {
-    return 'जब तक सामने वाले पर भरोसा न हो, बातचीत $site पर ही रखें।';
-  }
-
-  @override
-  String get infoTipsAccount3 => 'दूसरों के साथ इस्तेमाल होने वाले फ़ोन और कंप्यूटर पर लॉग आउट ज़रूर करें।';
-
-  @override
-  String get infoSafetyTitle => 'सुरक्षा टिप्स';
-
-  @override
-  String infoSafetyIntro(String site) {
-    return '$site पर ज़्यादातर लोग ईमानदार हैं। ये आदतें आपको उन कुछ लोगों से बचाती हैं जो ईमानदार नहीं हैं।';
-  }
-
-  @override
-  String get infoSomethingWrong => 'कुछ गड़बड़ लग रहा है?';
-
-  @override
-  String get infoStopTellUs => 'रुकें, पैसे न दें, और हमें बताएं।';
-
-  @override
-  String infoStopTellUsEmail(String email) {
-    return 'रुकें, पैसे न दें, और हमें बताएं। नौकरी या विज्ञापन के लिंक के साथ $email पर लिखें।';
-  }
-
-  @override
-  String get infoDisclaimerTitle => 'अस्वीकरण और स्रोत';
-
-  @override
-  String infoLastUpdated(String date) {
-    return 'आखिरी अपडेट: $date';
-  }
-
-  @override
   String get homeSearch => 'खोजें';
 
   @override
@@ -4792,6 +4726,12 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
   String get accountDisclaimer => 'Disclaimer aur sources';
 
   @override
+  String get accountPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get accountTerms => 'Terms aur conditions';
+
+  @override
   String get accountProfile => 'Profile';
 
   @override
@@ -4849,6 +4789,30 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
   String accountUnreadTooltip(int count) {
     return 'Account, $count unread notifications';
   }
+
+  @override
+  String get pushTitle => 'Is device par notifications';
+
+  @override
+  String get pushOffBody => 'Naye messages, applications aur alerts ki khabar yahin paayein, app band ho tab bhi.';
+
+  @override
+  String get pushOnBody => 'Chalu hai. Neeche App mein tick kiye har topic ka pop-up is device par dikhega.';
+
+  @override
+  String get pushTurnOn => 'Chalu karein';
+
+  @override
+  String get pushTurnOff => 'Band karein';
+
+  @override
+  String get pushBlocked => 'Is phone par QuikJob ke notifications band hain. Phone ki settings mein allow karein.';
+
+  @override
+  String get pushOpenSettings => 'Phone settings kholein';
+
+  @override
+  String get pushFailed => 'Yeh badal nahi paaya. Internet dekhein aur phir koshish karein.';
 
   @override
   String get notifTitle => 'Notifications';
@@ -8306,102 +8270,6 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
 
   @override
   String get infoDisclaimerAllSources => 'Disclaimer aur sab official sources';
-
-  @override
-  String infoWriteToEmail(String email) {
-    return '$email par likhein';
-  }
-
-  @override
-  String get infoHelpTitle => 'Madad aur support';
-
-  @override
-  String get infoStillNeedHelp => 'Abhi bhi madad chahiye?';
-
-  @override
-  String get infoWriteToUs => 'Humein likhein';
-
-  @override
-  String get infoNeverPay => 'Job ke liye kabhi paise na dein';
-
-  @override
-  String get infoNeverPayBody => 'Asli employers fees ya deposit nahi maangte.';
-
-  @override
-  String get infoReadSafety => 'Hamare safety tips padhein';
-
-  @override
-  String get infoTipsJobTitle => 'Job dhoondh rahe hain';
-
-  @override
-  String get infoTipsJob1 => 'Job ke liye kabhi fees, deposit ya uniform charge na dein. Asli employers paise nahi maangte.';
-
-  @override
-  String get infoTipsJob2 => 'Apply karne se pehle company ka page aur uska verified badge check karein.';
-
-  @override
-  String get infoTipsJob3 => 'Interview ke liye din mein kaam ki jagah par jaayein, aur kisi ko batakar jaayein ki kahan ja rahe hain.';
-
-  @override
-  String get infoTipsJob4 => 'Likhit offer milne se pehle bank details, OTP ya ID ki copy share na karein.';
-
-  @override
-  String get infoTipsBuyTitle => 'Khareedna, bechna aur kiraye par dena';
-
-  @override
-  String get infoTipsBuy1 => 'Public jagah par milein, ya property dekhne kisi ko saath le jaayein.';
-
-  @override
-  String get infoTipsBuy2 => 'Paise dene se pehle saamaan, property aur uske kaagaz check karein.';
-
-  @override
-  String get infoTipsBuy3 => 'Jisse mile nahi, use kabhi online token amount na bhejein.';
-
-  @override
-  String get infoTipsBuy4 => 'Jo buyer “zyada paise” bhejkar baaki wapas maange, wo dhokha kar raha hai.';
-
-  @override
-  String get infoTipsAccountTitle => 'Aapka account';
-
-  @override
-  String infoTipsAccount1(String site) {
-    return 'Apna password ya one-time code kabhi share na karein, us vyakti se bhi nahi jo kahe ki wo $site ke liye kaam karta hai.';
-  }
-
-  @override
-  String infoTipsAccount2(String site) {
-    return 'Jab tak saamne wale par bharosa na ho, baat $site par hi rakhein.';
-  }
-
-  @override
-  String get infoTipsAccount3 => 'Doosron ke saath share hone wale phone aur computer par log out karein.';
-
-  @override
-  String get infoSafetyTitle => 'Safety tips';
-
-  @override
-  String infoSafetyIntro(String site) {
-    return '$site par zyadatar log imaandaar hain. Ye aadatein aapko un kuch logon se bachati hain jo nahi hain.';
-  }
-
-  @override
-  String get infoSomethingWrong => 'Kuch theek nahi lag raha?';
-
-  @override
-  String get infoStopTellUs => 'Rukein, paise na dein, aur humein batayein.';
-
-  @override
-  String infoStopTellUsEmail(String email) {
-    return 'Rukein, paise na dein, aur humein batayein. Job ya ad ke link ke saath $email par likhein.';
-  }
-
-  @override
-  String get infoDisclaimerTitle => 'Disclaimer aur sources';
-
-  @override
-  String infoLastUpdated(String date) {
-    return 'Aakhri update $date';
-  }
 
   @override
   String get homeSearch => 'Search';

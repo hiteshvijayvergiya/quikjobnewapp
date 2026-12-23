@@ -49,3 +49,6 @@ app.*.map.json
 
 # Each machine has its own LAN IP: copy config/lan.example.json to config/lan.json
 /config/lan.json
+
+# Firebase config of the live project, copied by hand (README)
+/android/app/google-services.json

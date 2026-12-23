@@ -85,52 +85,33 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
   Widget build(BuildContext context) {
     final s = ref.watch(settingsProvider);
     final repo = ref.watch(companiesRepositoryProvider);
-    final c = context.qj;
     final q = _query;
     final filtered = (q.q?.trim().isNotEmpty ?? false) || q.industry != null || q.city != null;
 
     Widget filter(String label, String? picked, String icon, VoidCallback pick, VoidCallback clear) => InputChip(
-      avatar: QjIcon(icon, size: 14, color: picked != null ? QjTokensLight.onSky : c.ink2),
-      label: Text(picked ?? label),
+      label: ChipLabel(picked ?? label, icon: icon),
       selected: picked != null,
       showCheckmark: false,
       onPressed: pick,
       onDeleted: picked != null ? clear : null,
       deleteButtonTooltipMessage: context.l10n.companyClearFilter(label),
-      labelStyle: TextStyle(color: picked != null ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
     );
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        PageTitle(context.l10n.companiesTitle, line: _total == null ? '' : context.l10n.companiesFound(_total!)),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
           child: Text(context.l10n.companyIntro, style: context.text.bodyMedium),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          child: TextField(
-            controller: _search,
-            maxLength: FieldMax.search,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (v) => _set(CompanyQuery(q: v, industry: q.industry, city: q.city)),
-            decoration: InputDecoration(
-              hintText: context.l10n.companyNameHint,
-              counterText: '',
-              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: ClearIfText(
-                controller: _search,
-                child: IconButton(
-                  tooltip: context.l10n.jobsClearSearch,
-                  onPressed: () {
-                    _search.clear();
-                    _set(CompanyQuery(industry: q.industry, city: q.city));
-                  },
-                  icon: const QjIcon(QjIcons.x, size: 16),
-                ),
-              ),
-            ),
-          ),
+        SearchBox(
+          controller: _search,
+          hint: context.l10n.companyNameHint,
+          maxLength: FieldMax.search,
+          clearTooltip: context.l10n.jobsClearSearch,
+          onSubmitted: (v) => _set(CompanyQuery(q: v, industry: q.industry, city: q.city)),
+          onClear: () => _set(CompanyQuery(industry: q.industry, city: q.city)),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -143,22 +124,13 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-          child: Text(_total == null ? '' : context.l10n.companiesFound(_total!), style: context.text.titleMedium),
-        ),
+        const SizedBox(height: 14),
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/jobs'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.companiesTitle),
-      ),
+    return ListPage(
+      title: context.l10n.companiesTitle,
+      back: '/jobs',
       body: PagedList<Company>(
         queryKey: _query,
         header: header,
@@ -202,43 +174,40 @@ class CompanyTile extends ConsumerWidget {
     final co = company;
     final c = context.qj;
     final meta = [?co.industry, ?co.city, if (co.size != null) enums.label(Enums.companySize, co.size)].join(' · ');
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('/companies/${co.slug}'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              CompanyBadge(co.name, logoUrl: co.logoUrl, size: 48),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(co.name, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        ),
-                        if (co.verified) ...[
-                          const SizedBox(width: 4),
-                          QjIcon(QjIcons.shield, size: 14, color: c.mint, semanticLabel: context.l10n.jobsVerifiedCompany),
-                        ],
+    return TapCard(
+      onTap: () => context.push('/companies/${co.slug}'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            CompanyBadge(co.name, logoUrl: co.logoUrl, size: 52),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(co.name, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
+                      if (co.verified) ...[
+                        const SizedBox(width: 4),
+                        QjIcon(QjIcons.shield, size: 14, color: c.mint, semanticLabel: context.l10n.jobsVerifiedCompany),
                       ],
-                    ),
-                    if (meta.isNotEmpty) Text(meta, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 4),
-                    Text(
-                      context.l10n.companyOpenJobs(co.openJobs),
-                      style: context.text.bodySmall?.copyWith(color: co.openJobs > 0 ? c.mint : c.ink3, fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+                  if (meta.isNotEmpty) Text(meta, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  const SizedBox(height: 4),
+                  Text(
+                    context.l10n.companyOpenJobs(co.openJobs),
+                    style: context.text.bodySmall?.copyWith(color: co.openJobs > 0 ? c.mintInk : c.ink3, fontWeight: FontWeight.w600),
+                  ),
+                ],
               ),
-              QjIcon(QjIcons.right, size: 16, color: c.ink3),
-            ],
-          ),
+            ),
+            QjIcon(QjIcons.right, size: 16, color: c.ink3),
+          ],
         ),
       ),
     );

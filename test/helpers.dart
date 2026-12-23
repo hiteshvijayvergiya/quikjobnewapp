@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show Locale;
 
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart' show WidgetTester, addTearDown;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:quikjob/app/config.dart';
@@ -59,4 +61,17 @@ Future<ProviderContainer> testContainer(
   );
   await container.read(appDataProvider.future);
   return container;
+}
+
+/// Records what MainActivity's browser channel is asked to open, as "open URL" or "tab URL".
+List<String> mockBrowser(WidgetTester tester) {
+  final opened = <String>[];
+  const channel = MethodChannel('quikjob/browser');
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(channel, (call) async {
+    opened.add('${call.method} ${call.arguments}');
+    return true;
+  });
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+  return opened;
 }

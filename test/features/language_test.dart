@@ -140,6 +140,8 @@ void main() {
 
     await tester.tap(find.text(ur.navAccount).last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byType(LanguagePicker), 300, scrollable: find.byType(Scrollable).last);
+    await tester.pumpAndSettle();
     expect(find.text(ur.accountLanguage), findsOneWidget);
     expect(tester.takeException(), isNull);
 

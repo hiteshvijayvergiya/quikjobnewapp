@@ -19,6 +19,18 @@ flutter run --dart-define-from-file=config/lan.json
 Debug builds allow plain http (dev API); release builds are https-only. There is no prod config yet.
 `SITE_URL` (default `https://quikjob.in`, like the web's) is the website that shared links point to, e.g. the invite link.
 
+## Files that are not in git
+
+This app replaces the live one (`quikjobapp`), so it uses that app's own files. On a new computer copy them from there:
+
+| File | For | Without it |
+|---|---|---|
+| `android/app/google-services.json` | push (Firebase project of the live app) | builds and runs, push off |
+| `android/key.properties`, `android/app/quikjob.jks` | signing a release; Play accepts updates only with this key | release is signed with debug keys, Play refuses it |
+
+Push needs the API too: `FCM_SERVICE_ACCOUNT_FILE` and `OUTBOX_PUSH_TRANSPORT=fcm` in `api/.env`. Code: `lib/features/notifications/push*.dart`.
+Android only for now; the Firebase project has no iOS app.
+
 ## Check
 
 ```sh

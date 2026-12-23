@@ -32,7 +32,6 @@ import '../features/companies/companies_screen.dart';
 import '../features/companies/company_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/home/shell.dart';
-import '../features/info/info_screens.dart';
 import '../features/jobs/apply_screen.dart';
 import '../features/jobs/job_detail_screen.dart';
 import '../features/jobs/jobs_list_screen.dart';
@@ -49,6 +48,7 @@ import '../features/games/games_screen.dart';
 import '../features/saved/alerts_repository.dart';
 import '../features/saved/alerts_screen.dart';
 import '../features/saved/saved_screen.dart';
+import '../features/tools/site_page.dart';
 import '../features/tools/tool_screen.dart';
 import '../features/tools/tools_screen.dart';
 import 'providers.dart';
@@ -71,17 +71,22 @@ bool needsAccount(String path) =>
 /// Where to send a navigation, or null to let it through. Pure, so it is tested on its own.
 String? redirectFor({required Uri uri, required bool ready, required bool signedIn, required bool onboarded}) {
   final path = uri.path;
-  if (!ready) return path == '/splash' ? null : Uri(path: '/splash', queryParameters: {'from': uri.toString()}).toString();
+  // a link that starts the app comes with the site's address (https://quikjob.in/jobs)
+  final here = Uri(path: path.isEmpty ? '/' : path, query: uri.hasQuery ? uri.query : null).toString();
+  if (!ready) return path == '/splash' ? null : Uri(path: '/splash', queryParameters: {'from': here}).toString();
   if (path == '/splash') {
     final from = uri.queryParameters['from'];
     final target = from != null && from.startsWith('/') && !from.startsWith('//') && !from.startsWith('/splash') ? from : '/';
     return target == '/' && !onboarded ? '/onboarding' : target;
   }
-  if (!signedIn && needsAccount(path)) return Uri(path: '/auth/login', queryParameters: {'from': uri.toString()}).toString();
+  if (!signedIn && needsAccount(path)) return Uri(path: '/auth/login', queryParameters: {'from': here}).toString();
   return null;
 }
 
 final _rootKey = GlobalKey<NavigatorState>();
+
+/// A context under the router, for opening a page from outside the screens (a tapped notification).
+BuildContext? get rootContext => _rootKey.currentContext;
 
 final routerProvider = Provider<GoRouter>((ref) {
   // re-run the redirect when start-up data or the session changes
@@ -107,6 +112,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       appBar: AppBar(),
       body: EmptyState(
         icon: QjIcons.search,
+        art: 'states/not-found',
         title: context.l10n.commonPageNotFound,
         message: context.l10n.commonPageNotFoundBody,
         action: FilledButton(onPressed: () => context.go('/'), child: Text(context.l10n.commonGoHome)),
@@ -322,9 +328,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => MyApplicationsScreen(stage: s.uri.queryParameters['stage']),
       ),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
-      GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
-      GoRoute(path: '/safety', builder: (_, _) => const SafetyScreen()),
-      GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerScreen()),
+      // a shared link to the web's search opens the ads search, as the search box on Home does
+      GoRoute(
+        path: '/search',
+        redirect: (_, s) => Uri(path: '/ads', queryParameters: s.uri.hasQuery ? s.uri.queryParameters : null).toString(),
+      ),
+      // website-only pages, reached here by an App Link
+      for (final page in webPages) GoRoute(path: '/$page', builder: (_, _) => WebPageScreen(page)),
       // Last, so every fixed path above wins: one-segment tool pages like /emi-calculator. It only matches a single
       // segment, and the screen asks the API for the slug, so any other root path shows "Page not found".
       GoRoute(

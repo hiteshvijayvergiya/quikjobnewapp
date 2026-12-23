@@ -150,12 +150,12 @@ void main() {
     });
   });
 
-  testWidgets('post: a missing slug shows the error state', (tester) async {
+  testWidgets('post: a missing slug says the page is gone', (tester) async {
     final c = await testContainer(fakeApi({'/v1/blog/posts/gone': (_) => apiError(404, 'not_found', 'No such blog post.')}));
     await tester.pumpWidget(_app(c, '/blog/gone'));
     await tester.pumpAndSettle();
-    expect(find.text('No such blog post.'), findsOneWidget);
-    expect(find.text('Try again'), findsOneWidget);
+    expect(find.text('Page not found'), findsOneWidget);
+    expect(find.text('Go home'), findsOneWidget);
   });
 
   testWidgets('post: an outside link opens with url_launcher', (tester) async {

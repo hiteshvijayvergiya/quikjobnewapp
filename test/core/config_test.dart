@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -98,6 +99,20 @@ void main() {
       await prefs.setString('k', '{"from":"cache"}');
       final (data, source) = await load(down);
       expect((data['from'], source), ('cache', JsonSource.cache));
+    });
+
+    testWidgets('slow: opens with the saved copy after 4 s and keeps the late answer for next time', (tester) async {
+      await prefs.setString('k', '{"from":"cache"}');
+      final answer = Completer<http.Response>();
+      (Map<String, dynamic>, JsonSource)? got;
+      unawaited(load(_api((_) => answer.future)).then((v) => got = v));
+      await tester.pump(const Duration(seconds: 3));
+      expect(got, isNull);
+      await tester.pump(const Duration(seconds: 1));
+      expect(got?.$2, JsonSource.cache);
+      answer.complete(http.Response('{"data":{"from":"api"}}', 200));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(prefs.getString('k'), '{"from":"api"}');
     });
   });
 }

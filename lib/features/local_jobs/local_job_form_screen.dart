@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../core/validation/attributes.dart';
 import '../auth/session.dart';
+import '../notifications/reminders.dart';
 import 'local_job_card.dart';
 import 'local_job_form_parts.dart';
 import 'local_job_form_rules.dart';
@@ -176,6 +179,8 @@ class _FormState extends ConsumerState<_Form> {
   }
 
   void _go(LjStep to) {
+    // past the first step the person has really started; a draft or a sent post clears it
+    if (_step.index == 0 && to.index > 0 && _job == null) unawaited(tellStarted(ref, Started.postLocalJob));
     setState(() {
       _errors = {};
       _formError = null;
@@ -305,7 +310,7 @@ class _FormState extends ConsumerState<_Form> {
             onPressed: () => context.canPop() ? context.pop() : context.go(_editing ? '/local-jobs/my' : '/local-jobs'),
             icon: const QjIcon(QjIcons.arrowL, size: 22),
           ),
-          title: Text(_editing ? context.l10n.ljEditTitle : context.l10n.ljPostTitle),
+          title: IconTitle(_editing ? context.l10n.ljEditTitle : context.l10n.ljPostTitle, icon: 'account/post-local'),
         ),
         body: Column(
           children: [
@@ -335,7 +340,13 @@ class _FormState extends ConsumerState<_Form> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  Semantics(header: true, child: Text(_stepText(context.l10n, _step).$2, style: context.text.headlineSmall)),
+                  if (i == 0)
+                    SceneBanner(
+                      'local-work',
+                      child: Semantics(header: true, child: Text(_stepText(context.l10n, _step).$2, style: context.text.headlineSmall)),
+                    )
+                  else
+                    Semantics(header: true, child: Text(_stepText(context.l10n, _step).$2, style: context.text.headlineSmall)),
                   const SizedBox(height: 12),
                   if (_formError != null)
                     FormAlert(
@@ -818,7 +829,13 @@ class _CategoryTile extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                QjIcon(categoryIcon(category.icon), size: 20, color: selected ? c.cobalt : c.ink2),
+                if (localWorkArt(category.slug) case final art?)
+                  Art('local-work/$art', size: 40)
+                else
+                  SizedBox.square(
+                    dimension: 40,
+                    child: Center(child: QjIcon(categoryIcon(category.icon), size: 24, color: selected ? c.cobalt : c.ink2)),
+                  ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -54,18 +53,6 @@ class _Events {
     events.addAll([for (final e in (jsonDecode(req.body) as Map)['events'] as List) e as Map<String, dynamic>]);
     return ok({'accepted': 1, 'rejected': 0});
   }
-}
-
-/// Records url_launcher calls on its method channel, as the other screen tests do.
-List<Map<Object?, Object?>> _mockLauncher(WidgetTester tester) {
-  final calls = <Map<Object?, Object?>>[];
-  const channel = MethodChannel('plugins.flutter.io/url_launcher');
-  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
-    calls.add(call.arguments as Map<Object?, Object?>);
-    return true;
-  });
-  addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
-  return calls;
 }
 
 Widget _app(ProviderContainer c, String start) => UncontrolledProviderScope(
@@ -167,7 +154,7 @@ void main() {
   });
 
   testWidgets('tool: native header, and "Open tool" opens <general.site_url>/<slug> in an in-app tab', (tester) async {
-    final launched = _mockLauncher(tester);
+    final launched = mockBrowser(tester);
     final events = _Events();
     final c = await testContainer(
       fakeApi({
@@ -185,9 +172,7 @@ void main() {
 
     await tester.tap(find.text('Open tool'));
     await tester.pumpAndSettle();
-    expect(launched.single['url'], 'https://site.test/emi-calculator');
-    // in-app (Custom Tabs / Safari view), not handed to the external browser
-    expect(launched.single['useWebView'], isTrue);
+    expect(launched.single, 'tab https://site.test/emi-calculator');
 
     // the web page in the tab counts the use, not the app
     await c.read(trackerProvider).flush();
@@ -197,12 +182,8 @@ void main() {
   group('signed in, a site page opens through the one-time sign-in hand-off', () {
     final me = {'id': 3, 'accountType': 'local', 'status': 'active', 'name': 'Ravi', 'emailVerified': true, 'phoneVerified': false};
 
-    Future<(List<Map<Object?, Object?>>, List<Object?>)> openTool(
-      WidgetTester tester, {
-      String? token,
-      http.Response Function(http.Request)? handoff,
-    }) async {
-      final launched = _mockLauncher(tester);
+    Future<(List<String>, List<Object?>)> openTool(WidgetTester tester, {String? token, http.Response Function(http.Request)? handoff}) async {
+      final launched = mockBrowser(tester);
       final asked = <Object?>[];
       final c = await testContainer(
         fakeApi({
@@ -229,22 +210,21 @@ void main() {
       final code = 'c' * 43;
       final (launched, asked) = await openTool(tester, token: 't1', handoff: (_) => ok({'code': code, 'expiresAt': '2026-12-19T10:00:00Z'}));
       expect(asked.single, {'next': '/emi-calculator'});
-      final url = Uri.parse(launched.single['url']! as String);
+      final url = Uri.parse(launched.single.replaceFirst('tab ', ''));
       expect(url.replace(query: '').toString(), 'https://site.test/auth/handoff?');
       expect(url.queryParameters, {'code': code, 'next': '/emi-calculator'});
-      expect(launched.single['useWebView'], isTrue);
     });
 
     testWidgets('the API refuses: opens the page itself', (tester) async {
       final (launched, asked) = await openTool(tester, token: 't1', handoff: (_) => apiError(429, 'rate_limited', 'Too many.'));
       expect(asked, hasLength(1));
-      expect(launched.single['url'], 'https://site.test/emi-calculator');
+      expect(launched.single, 'tab https://site.test/emi-calculator');
     });
 
     testWidgets('a guest opens the page itself, without asking for a code', (tester) async {
       final (launched, asked) = await openTool(tester);
       expect(asked, isEmpty);
-      expect(launched.single['url'], 'https://site.test/emi-calculator');
+      expect(launched.single, 'tab https://site.test/emi-calculator');
     });
   });
 
@@ -255,7 +235,7 @@ void main() {
   });
 
   testWidgets('games: daily game, list, and when signed in coins, streak and best scores', (tester) async {
-    final launched = _mockLauncher(tester);
+    final launched = mockBrowser(tester);
     final seen = <Map<String, String>>[];
     final c = await testContainer(
       fakeApi({
@@ -307,11 +287,11 @@ void main() {
 
     await tester.tap(find.text('Daily Quiz'));
     await tester.pumpAndSettle();
-    expect(launched.single['url'], 'https://quikjob.in/games/daily-quiz?daily=2026-12-19');
+    expect(launched.single, 'tab https://quikjob.in/games/daily-quiz?daily=2026-12-19');
   });
 
   testWidgets('games: signed out shows the log-in banner; a game opens /games/<slug> in an in-app tab', (tester) async {
-    final launched = _mockLauncher(tester);
+    final launched = mockBrowser(tester);
     final c = await testContainer(
       fakeApi({
         '/v1/games/categories': (_) => ok(<Object>[]),
@@ -330,8 +310,7 @@ void main() {
     expect(find.text('Play'), findsOneWidget);
     await tester.tap(find.text('Play'));
     await tester.pumpAndSettle();
-    expect(launched.single['url'], 'https://quikjob.in/games/word-quiz');
-    expect(launched.single['useWebView'], isTrue);
+    expect(launched.single, 'tab https://quikjob.in/games/word-quiz');
   });
 
   testWidgets('router: fixed paths win over /:toolSlug, and an unknown root path is not found', (tester) async {
@@ -395,8 +374,9 @@ void main() {
       expect(find.text('+2 coins for each game you finish (up to 10 games a day)'), findsOneWidget);
       expect(find.text('+10 coins for a new level or the daily challenge'), findsOneWidget);
       expect(find.text('Extra coins when you win a badge'), findsOneWidget);
-      expect(find.widgetWithText(Tag, '+2 coins'), findsOneWidget);
+      await tester.scrollUntilVisible(find.widgetWithText(Tag, '+2 coins'), 150, scrollable: find.byType(Scrollable).first);
 
+      await tester.scrollUntilVisible(find.text('What coins unlock'), -150, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('What coins unlock'));
       await tester.pumpAndSettle();
       expect(find.text('rewards tab=shop'), findsOneWidget);

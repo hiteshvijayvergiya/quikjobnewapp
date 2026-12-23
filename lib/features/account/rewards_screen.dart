@@ -9,6 +9,7 @@ import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -53,6 +54,7 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> with SingleTicker
   @override
   Widget build(BuildContext context) => AccountPage(
     title: context.l10n.accountRewards,
+    icon: 'rewards',
     bottom: TabBar(
       controller: _tab,
       // four tabs do not fit a small phone in Hindi
@@ -173,9 +175,9 @@ class _HeroState extends ConsumerState<_Hero> {
     final boxes = streakBoxes(w.streakDays, w.streakLength);
     final checkin = w.checkinRule;
     final onCobalt = context.text.bodySmall?.copyWith(color: QjTokensLight.white.withValues(alpha: .85));
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: QjTokensLight.skyDeep, borderRadius: BorderRadius.circular(QjRadius.lg)),
+    final purse = SceneBanner(
+      'rewards',
+      ink: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -188,11 +190,14 @@ class _HeroState extends ConsumerState<_Hero> {
                 Text(context.l10n.accYourCoins, style: onCobalt),
                 Row(
                   children: [
-                    const QjIcon(QjIcons.coin, size: 28, color: QjTokensLight.white),
+                    const Art('ui/rupee', size: 30),
                     const SizedBox(width: 8),
-                    Text(
-                      Fmt.grouped(w.balance),
-                      style: context.text.displaySmall?.copyWith(color: QjTokensLight.white, fontWeight: FontWeight.w800),
+                    Flexible(
+                      child: CountUp(
+                        w.balance,
+                        format: Fmt.grouped,
+                        style: context.text.displaySmall?.copyWith(color: QjTokensLight.white, fontWeight: FontWeight.w800),
+                      ),
                     ),
                   ],
                 ),
@@ -200,56 +205,70 @@ class _HeroState extends ConsumerState<_Hero> {
             ),
           ),
           Text(context.l10n.accEarnedTotal(Fmt.grouped(w.lifetimeEarned)), style: onCobalt),
-          const SizedBox(height: 16),
-          Text(
-            w.streakDays > 0 ? context.l10n.accStreakDays(w.streakDays) : context.l10n.accStartStreak,
-            style: context.text.titleSmall?.copyWith(color: QjTokensLight.white),
-          ),
-          const SizedBox(height: 8),
-          Semantics(
-            label: context.l10n.accStreakLabel(w.streakDays, w.streakLength),
-            excludeSemantics: true,
-            child: Row(
-              children: [
-                for (var i = 0; i < boxes.length; i++)
-                  Expanded(
-                    child: Container(
-                      height: 34,
-                      margin: EdgeInsetsDirectional.only(end: i == boxes.length - 1 ? 0 : 6),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: boxes[i] ? c.marigold : QjTokensLight.white.withValues(alpha: .15),
-                        borderRadius: BorderRadius.circular(QjRadius.sm),
-                      ),
-                      child: i == boxes.length - 1
-                          ? QjIcon(QjIcons.gift, size: 16, color: boxes[i] ? QjTokensLight.onSky : QjTokensLight.white)
-                          : boxes[i]
-                          ? const QjIcon(QjIcons.check, size: 16, color: QjTokensLight.onSky)
-                          : Text('${i + 1}', style: context.text.labelMedium?.copyWith(color: QjTokensLight.white)),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          if (checkin == null)
-            Text(context.l10n.accCheckinOff, style: onCobalt)
-          else
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: QjTokensLight.white, foregroundColor: QjTokensLight.skyDeep),
-                onPressed: w.checkedInToday || w.paused || _busy ? null : _checkin,
-                icon: _busy
-                    ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                    : QjIcon(w.checkedInToday ? QjIcons.check : QjIcons.coin, size: 16, color: QjTokensLight.skyDeep),
-                label: Text(w.checkedInToday ? context.l10n.accCheckedInToday : context.l10n.accCheckinButton(checkin.coins)),
-              ),
-            ),
-          if (_msg != null) ...[const SizedBox(height: 6), Semantics(liveRegion: true, child: Text(_msg!, style: onCobalt))],
-          if (w.streakBonus > 0) ...[const SizedBox(height: 6), Text(context.l10n.accStreakBonus(w.streakLength, w.streakBonus), style: onCobalt)],
         ],
       ),
+    );
+    return Column(
+      children: [
+        purse,
+        const SizedBox(height: 12),
+        InkCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                w.streakDays > 0 ? context.l10n.accStreakDays(w.streakDays) : context.l10n.accStartStreak,
+                style: context.text.titleSmall?.copyWith(color: QjTokensLight.white),
+              ),
+              const SizedBox(height: 8),
+              Semantics(
+                label: context.l10n.accStreakLabel(w.streakDays, w.streakLength),
+                excludeSemantics: true,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < boxes.length; i++)
+                      Expanded(
+                        child: Container(
+                          height: 34,
+                          margin: EdgeInsetsDirectional.only(end: i == boxes.length - 1 ? 0 : 6),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: boxes[i] ? c.marigold : QjTokensLight.white.withValues(alpha: .15),
+                            borderRadius: BorderRadius.circular(QjRadius.sm),
+                          ),
+                          child: i == boxes.length - 1
+                              ? QjIcon(QjIcons.gift, size: 16, color: boxes[i] ? QjTokensLight.onSky : QjTokensLight.white)
+                              : boxes[i]
+                              ? const QjIcon(QjIcons.check, size: 16, color: QjTokensLight.onSky)
+                              : Text('${i + 1}', style: context.text.labelMedium?.copyWith(color: QjTokensLight.white)),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              if (checkin == null)
+                Text(context.l10n.accCheckinOff, style: onCobalt)
+              else
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: w.checkedInToday || w.paused || _busy ? null : _checkin,
+                    icon: _busy
+                        ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                        : QjIcon(w.checkedInToday ? QjIcons.check : QjIcons.coin, size: 16, color: QjTokensLight.onSky),
+                    label: Text(w.checkedInToday ? context.l10n.accCheckedInToday : context.l10n.accCheckinButton(checkin.coins)),
+                  ),
+                ),
+              if (_msg != null) ...[const SizedBox(height: 6), Semantics(liveRegion: true, child: Text(_msg!, style: onCobalt))],
+              if (w.streakBonus > 0) ...[
+                const SizedBox(height: 6),
+                Text(context.l10n.accStreakBonus(w.streakLength, w.streakBonus), style: onCobalt),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

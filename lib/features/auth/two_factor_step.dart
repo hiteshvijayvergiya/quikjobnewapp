@@ -41,6 +41,7 @@ class _TwoFactorStepState extends ConsumerState<TwoFactorStep> {
   }
 
   Future<void> _verify() async {
+    if (_busy) return; // a full code sends itself: the button may be tapped at the same moment
     setState(() => _error = null);
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
@@ -76,6 +77,7 @@ class _TwoFactorStepState extends ConsumerState<TwoFactorStep> {
     final l = context.l10n;
     if (_expired) {
       return AuthScaffold(
+        scene: 'two-step',
         onBack: widget.onRestart,
         children: [
           AuthHeading(l.tfExpiredTitle, l.tfExpiredBody),
@@ -85,32 +87,43 @@ class _TwoFactorStepState extends ConsumerState<TwoFactorStep> {
     }
     final codeError = _error?.fieldError('code');
     return AuthScaffold(
+      scene: 'two-step',
       onBack: widget.onRestart,
       children: [
         AuthHeading(l.tfTitle, _backup ? l.tfBackupBody : l.tfAppBody),
         FormErrorBanner(_error == null || codeError != null ? null : _error!.formMessage),
         Form(
           key: _form,
-          child: TextFormField(
-            key: const Key('two-factor-code'),
-            controller: _code,
-            focusNode: _focus,
-            autofocus: true,
-            keyboardType: _backup ? TextInputType.visiblePassword : TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            autocorrect: false,
-            enableSuggestions: false,
-            inputFormatters: [LengthLimitingTextInputFormatter(_backup ? 12 : 7)],
-            textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => _verify(),
-            validator: ref.watch(validatorsProvider).secondFactor,
-            decoration: InputDecoration(
-              labelText: _backup ? l.tfBackupLabel : l.tfAppLabel,
-              hintText: _backup ? 'xxxxx-xxxxx' : '123 456',
-              errorText: codeError,
-              prefixIcon: Padding(padding: const EdgeInsets.all(12), child: QjIcon(_backup ? QjIcons.key : QjIcons.shield, size: 18)),
-            ),
-          ),
+          child: _backup
+              ? TextFormField(
+                  key: const Key('two-factor-code'),
+                  controller: _code,
+                  focusNode: _focus,
+                  autofocus: true,
+                  keyboardType: TextInputType.visiblePassword,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  inputFormatters: [LengthLimitingTextInputFormatter(12)],
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) => _verify(),
+                  validator: ref.watch(validatorsProvider).secondFactor,
+                  decoration: InputDecoration(
+                    labelText: l.tfBackupLabel,
+                    hintText: 'xxxxx-xxxxx',
+                    errorText: codeError,
+                    prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.key, size: 18)),
+                  ),
+                )
+              : CodeField(
+                  key: const Key('two-factor-code'),
+                  controller: _code,
+                  focusNode: _focus,
+                  length: 6,
+                  label: l.tfAppLabel,
+                  validator: ref.watch(validatorsProvider).secondFactor,
+                  errorText: codeError,
+                  onCompleted: _verify,
+                ),
         ),
         const SizedBox(height: 24),
         BusyButton(label: l.authVerifyLogin, busyLabel: l.authChecking, busy: _busy, onPressed: _verify),
@@ -119,7 +132,7 @@ class _TwoFactorStepState extends ConsumerState<TwoFactorStep> {
           child: TextButton.icon(
             onPressed: _busy ? null : _toggle,
             icon: QjIcon(_backup ? QjIcons.phone : QjIcons.key, size: 16),
-            label: Text(_backup ? l.tfUseApp : l.tfUseBackup),
+            label: Text(_backup ? l.tfUseApp : l.tfUseBackup, textAlign: TextAlign.center),
           ),
         ),
       ],

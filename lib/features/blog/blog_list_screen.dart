@@ -72,16 +72,8 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
     final repo = ref.watch(blogRepositoryProvider);
     final categories = ref.watch(blogCategoriesProvider).value ?? const [];
     final q = _query;
-    final c = context.qj;
 
-    Widget chip(String label, bool on, VoidCallback tap, {String? icon}) => FilterChip(
-      avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? QjTokensLight.onSky : c.ink2),
-      showCheckmark: icon == null,
-      label: Text(label),
-      selected: on,
-      onSelected: (_) => tap(),
-      labelStyle: TextStyle(color: on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
-    );
+    Widget chip(String label, bool on, VoidCallback tap, {String? icon}) => PickChip(label, on: on, onTap: tap, icon: icon);
 
     final chips = [
       if (q.tag != null) chip('#${q.tag}', true, () => _set(q.copyWith(clearTag: true)), icon: QjIcons.x),
@@ -92,50 +84,21 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Text(context.l10n.blogIntro, style: context.text.bodyMedium),
+        PageTitle(context.l10n.blogTitle, line: context.l10n.blogIntro),
+        SearchBox(
+          controller: _search,
+          hint: context.l10n.blogSearchHint,
+          maxLength: FieldMax.search,
+          clearTooltip: context.l10n.jobsClearSearch,
+          onSubmitted: (v) => _set(q.copyWith(q: v)),
+          onClear: () => _set(q.copyWith(q: '')),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: TextField(
-            controller: _search,
-            textInputAction: TextInputAction.search,
-            maxLength: FieldMax.search,
-            onSubmitted: (v) => _set(q.copyWith(q: v)),
-            decoration: InputDecoration(
-              counterText: '',
-              hintText: context.l10n.blogSearchHint,
-              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: ClearIfText(
-                controller: _search,
-                child: IconButton(
-                  tooltip: context.l10n.jobsClearSearch,
-                  onPressed: () {
-                    _search.clear();
-                    _set(q.copyWith(q: ''));
-                  },
-                  icon: const QjIcon(QjIcons.x, size: 16),
-                ),
-              ),
-            ),
-          ),
-        ),
-        SizedBox(
-          height: 44,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: chips.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (_, i) => chips[i],
-          ),
-        ),
+        ChipRow(children: chips),
         Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
           child: Row(
             children: [
-              Expanded(child: Text(_total == null ? '' : context.l10n.blogPostCount(_total!), style: context.text.titleMedium)),
+              Expanded(child: Text(_total == null ? '' : Fmt.counted(_total!, context.l10n.blogPostCount), style: context.text.titleMedium)),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
@@ -147,15 +110,9 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.blogTitle),
-      ),
+    return ListPage(
+      title: context.l10n.blogTitle,
+      back: '/',
       body: PagedList<BlogPostCard>(
         queryKey: q,
         header: header,

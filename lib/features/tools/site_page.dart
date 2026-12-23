@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +22,55 @@ Uri? sitePageUri(String siteUrl, List<String> segments, {Map<String, String>? qu
   return base.replace(pathSegments: [...base.pathSegments.where((s) => s.isNotEmpty), ...segments], queryParameters: query);
 }
 
+/// Pages that live on the website only (its app/(site)/(info) folder, and /help and /faq, which lead to /support).
+const webPages = {
+  'about', 'account-deletion', 'candidates', 'career-advice', 'contact', 'cookies', 'disclaimer', 'faq', 'help', //
+  'privacy', 'safety', 'salaries', 'support', 'terms',
+};
+
+const _browser = MethodChannel('quikjob/browser');
+
+/// Opens [uri] in the browser, or in a browser tab over the app. Android goes through MainActivity: the app owns the
+/// website's links (App Links), so a plain launch would come straight back here. iOS never does that.
+Future<bool> _launch(Uri uri, {bool tab = false}) async {
+  try {
+    return await _browser.invokeMethod<bool>(tab ? 'tab' : 'open', '$uri') ?? false;
+  } on MissingPluginException {
+    return launchUrl(uri, mode: tab ? LaunchMode.inAppBrowserView : LaunchMode.externalApplication).catchError((Object _) => false);
+  }
+}
+
+/// Opens one of [webPages] in the phone's browser.
+Future<void> openWebPage(BuildContext context, WidgetRef ref, String page) async {
+  final failed = context.l10n.toolsCouldNotOpenPage;
+  final uri = sitePageUri(ref.read(siteUrlProvider), [page]);
+  final opened = uri != null && await _launch(uri);
+  if (!opened && context.mounted) showMessage(context, failed);
+}
+
+/// Where a link to one of [webPages] lands when it opens the app: on to the browser, with home left behind.
+class WebPageScreen extends ConsumerStatefulWidget {
+  const WebPageScreen(this.page, {super.key});
+  final String page;
+
+  @override
+  ConsumerState<WebPageScreen> createState() => _WebPageScreenState();
+}
+
+class _WebPageScreenState extends ConsumerState<WebPageScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await openWebPage(context, ref, widget.page);
+      if (mounted) context.canPop() ? context.pop() : context.go('/');
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: Center(child: CircularProgressIndicator()));
+}
+
 /// Opens a page of the website in an in-app browser tab (Custom Tabs / SFSafariViewController).
 /// Tools and games are React widgets on the web, so the app shows the web page rather than drawing its own.
 /// The tab has the phone browser's cookies, not the app's sign-in, so a signed-in person goes through the website's
@@ -30,7 +80,7 @@ Future<void> openSitePage(BuildContext context, WidgetRef ref, List<String> segm
   final failed = context.l10n.toolsCouldNotOpenPage;
   final uri = sitePageUri(siteUrl, segments, query: query);
   final target = uri == null ? null : await _signedIn(ref, siteUrl, uri) ?? uri;
-  final opened = target != null && await launchUrl(target, mode: LaunchMode.inAppBrowserView).catchError((Object _) => false);
+  final opened = target != null && await _launch(target, tab: true);
   if (!opened && context.mounted) showMessage(context, failed);
 }
 
@@ -64,15 +114,17 @@ bool isSafePath(String v) {
   }
 }
 
-/// Opens a site path from the API (a notification link): the app's own screen when a route matches, else the web
-/// page through [openSitePage]. Anything that is not a safe path is ignored.
+/// Opens a site path from the API (a notification link): the browser for [webPages], the app's own screen
+/// when a route matches, else the web page through [openSitePage]. Anything that is not a safe path is ignored.
 Future<void> openInternalLink(BuildContext context, WidgetRef ref, String path) async {
   if (!isSafePath(path)) return;
   final uri = Uri.parse(path);
+  if (uri.pathSegments.length == 1 && webPages.contains(uri.pathSegments.first)) return openWebPage(context, ref, uri.pathSegments.first);
   final router = GoRouter.of(context);
   final match = router.configuration.findMatch(uri);
   if (!match.isError && match.isNotEmpty) {
-    unawaited(router.push(path));
+    // a tab (home, chats, account...) is switched to: pushing a second copy of the tab bar breaks the navigator
+    match.matches.last is ShellRouteMatch ? router.go(path) : unawaited(router.push(path));
     return;
   }
   await openSitePage(context, ref, uri.pathSegments, query: uri.hasQuery ? uri.queryParameters : null);

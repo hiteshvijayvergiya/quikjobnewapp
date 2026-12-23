@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
@@ -32,6 +31,7 @@ class DeleteAccountScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => AccountPage(
     title: context.l10n.accountDelete,
+    icon: 'delete-account',
     body: KeepData(
       value: ref.watch(profileProvider),
       onRetry: () => ref.invalidate(profileProvider),
@@ -105,7 +105,6 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
   @override
   Widget build(BuildContext context) {
     final grace = ref.watch(settingsProvider).deleteGraceDays;
-    final siteUrl = ref.watch(siteUrlProvider);
     final c = context.qj;
     final top = _error == null || _error!.fieldError('password') != null || _error!.fieldError('confirm') != null ? null : _error!.formMessage;
     Widget bullet(String text) => Padding(
@@ -125,8 +124,7 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            onPressed: () =>
-                launchUrl(Uri.parse('${siteUrl.replaceFirst(RegExp(r'/$'), '')}/account-deletion'), mode: LaunchMode.externalApplication),
+            onPressed: () => openWebPage(context, ref, 'account-deletion'),
             icon: const QjIcon(QjIcons.ext, size: 16),
             label: Text(context.l10n.accDeleteReadWhat),
           ),

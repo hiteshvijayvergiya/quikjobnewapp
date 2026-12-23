@@ -13,17 +13,17 @@ import '../../core/validation/validators.dart';
 import 'auth_widgets.dart';
 import 'session.dart';
 
-/// Icon per account type: drawing only, names come from the AccountType enum.
-const accountTypeIcons = {
-  'seeker': QjIcons.brief,
-  'employer': QjIcons.users,
-  'local': QjIcons.hand,
-  'seller': QjIcons.tag,
-  'buyer': QjIcons.home,
-  'dealer': QjIcons.key,
-  'builder': QjIcons.building,
-  'cardealer': QjIcons.car,
-  'services': QjIcons.wrench,
+/// Picture per account type: drawing only, names come from the AccountType enum.
+const _typePictures = {
+  'seeker': 'categories/jobs',
+  'employer': 'features/fast-hiring',
+  'local': 'categories/local-work',
+  'seller': 'features/free-post',
+  'buyer': 'categories/property',
+  'dealer': 'features/near-you',
+  'builder': 'categories/commercial',
+  'cardealer': 'categories/cars',
+  'services': 'categories/services',
 };
 
 /// Sign-up wizard (prototype #/signup): account type first, then the account details.
@@ -92,10 +92,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     final settings = ref.watch(settingsProvider);
     if (!settings.signupOpen) {
       return AuthScaffold(
+        scene: 'signup',
         children: [EmptyState(icon: QjIcons.lock, title: context.l10n.authSignupPaused, message: context.l10n.authSignupPausedBody)],
       );
     }
     return AuthScaffold(
+      // a long form: more room for it, less for the picture
+      share: 0.24,
+      scene: 'signup',
       onBack: _step == 1 ? () => setState(() => _step = 0) : null,
       children: [
         _Progress(step: _step),
@@ -110,18 +114,22 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     return [
       AuthHeading(context.l10n.authSignupTitle, context.l10n.authSignupBody),
       if (_error?.fieldError('accountType') case final msg?) FormErrorBanner(msg),
-      GridView.count(
-        crossAxisCount: 2,
+      GridView(
         shrinkWrap: true,
+        padding: EdgeInsets.zero,
         physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 1.35,
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 200,
+          // the picture and two lines of the name, at any font size
+          mainAxisExtent: 90 + MediaQuery.textScalerOf(context).scale(40),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+        ),
         children: [
           for (final o in options)
             _TypeCard(
               label: o.label,
-              icon: accountTypeIcons[o.value] ?? QjIcons.user,
+              picture: _typePictures[o.value] ?? 'ui/account',
               selected: _type == o.value,
               onTap: () => setState(() {
                 _type = o.value;
@@ -131,8 +139,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         ],
       ),
       const SizedBox(height: 20),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(context.l10n.authHaveAccount, style: context.text.bodyMedium),
           TextButton(onPressed: () => context.pushReplacement('/auth/login'), child: Text(context.l10n.commonLogIn)),
@@ -242,8 +251,8 @@ class _Progress extends StatelessWidget {
 }
 
 class _TypeCard extends StatelessWidget {
-  const _TypeCard({required this.label, required this.icon, required this.selected, required this.onTap});
-  final String label, icon;
+  const _TypeCard({required this.label, required this.picture, required this.selected, required this.onTap});
+  final String label, picture;
   final bool selected;
   final VoidCallback onTap;
 
@@ -254,26 +263,20 @@ class _TypeCard extends StatelessWidget {
       button: true,
       selected: selected,
       child: Material(
-        color: selected ? c.cobalt50 : c.surface,
+        color: selected ? c.cobalt100 : c.surface2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(QjRadius.lg),
-          side: BorderSide(color: selected ? c.cobalt : c.line, width: 1.5),
+          side: BorderSide(color: selected ? c.cobalt : c.surface2, width: 1.5),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(QjRadius.lg),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: selected ? c.cobalt : c.cobalt50, borderRadius: BorderRadius.circular(QjRadius.sm)),
-                  child: QjIcon(icon, size: 20, color: selected ? c.onCobalt : c.cobalt),
-                ),
+                Image.asset('assets/images/$picture.webp', width: 56, height: 56, excludeFromSemantics: true),
                 const Spacer(),
                 Text(label, style: context.text.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
               ],

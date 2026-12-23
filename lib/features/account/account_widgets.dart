@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ui/qj_icon.dart';
@@ -9,25 +8,30 @@ import '../../l10n/l10n.dart';
 
 /// The frame of an account page (web .acc-main on a phone): app bar with back to the Account tab, then the page.
 class AccountPage extends StatelessWidget {
-  const AccountPage({super.key, required this.title, required this.body, this.bottom});
-  final String title;
+  const AccountPage({super.key, required this.title, required this.icon, required this.body, this.bottom});
+
+  /// [icon] is its 3D picture in assets/images/account.
+  final String title, icon;
   final Widget body;
   final PreferredSizeWidget? bottom;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(title),
+      title: IconTitle(title, icon: 'account/$icon'),
       automaticallyImplyLeading: false,
       // a deep link has nothing to pop back to: go to the Account tab instead
-      leading: IconButton(
-        tooltip: context.l10n.commonBack,
-        onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
-        icon: const QjIcon(QjIcons.arrowL, size: 22),
-      ),
+      leading: const BackTo('/account'),
       bottom: bottom,
     ),
-    body: SafeArea(top: false, child: body),
+    // forms do not stretch over a whole tablet
+    body: SafeArea(
+      top: false,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: body),
+      ),
+    ),
   );
 }
 
@@ -96,7 +100,7 @@ class Callout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.qj;
-    final (bg, fg, icon) = tone == CalloutTone.ok ? (c.mint50, c.mint, QjIcons.checkCircle) : (c.marigold50, c.ink, QjIcons.alert);
+    final (bg, fg, icon) = tone == CalloutTone.ok ? (c.mint50, c.mintInk, QjIcons.checkCircle) : (c.marigold50, c.ink, QjIcons.alert);
     return Semantics(
       liveRegion: true,
       child: Container(

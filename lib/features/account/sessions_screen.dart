@@ -104,6 +104,7 @@ class _SessionsScreenState extends ConsumerState<SessionsScreen> {
     final enums = ref.watch(enumsProvider);
     return AccountPage(
       title: context.l10n.accountSessions,
+      icon: 'sessions',
       body: KeepData(
         value: sessions,
         onRetry: () => ref.invalidate(accountSessionsProvider),

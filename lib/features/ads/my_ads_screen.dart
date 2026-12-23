@@ -57,10 +57,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-          child: Text(all > 0 ? context.l10n.adsMyAdsSummary(all) : context.l10n.adsMyAdsIntro, style: context.text.bodyMedium),
-        ),
+        PageTitle(context.l10n.accountMyAds, line: all > 0 ? context.l10n.adsMyAdsSummary(all) : context.l10n.adsMyAdsIntro, scene: 'post'),
         if (expiring != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -88,7 +85,6 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
                       selected: _status == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _status = t),
-                      labelStyle: TextStyle(color: _status == t ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                     ),
                   ),
               ],
@@ -98,21 +94,15 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
+    return ListPage(
+      title: context.l10n.accountMyAds,
+      back: '/account',
+      actions: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.adsPostAnAd)),
         ),
-        title: Text(context.l10n.accountMyAds),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.adsPostAnAd)),
-          ),
-        ],
-      ),
+      ],
       body: PagedList<SellerAd>(
         queryKey: (_status, _round),
         header: header,

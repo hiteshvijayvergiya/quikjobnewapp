@@ -1,19 +1,19 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/locale.dart';
-import '../account/account_screen.dart';
 import '../../app/providers.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../bootstrap/scene_page.dart';
 import 'home_city.dart';
 
-/// First run: four photo slides (jobs, local work, buy/sell, safe + rewards), then "Where are you?" with
+/// First run: four picture slides (jobs, local work, buy/sell, safe + rewards), then "Where are you?" with
 /// popular cities and search. The prototype's role and skills steps need multi-role accounts, which the API does not have yet.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -93,198 +93,239 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l = context.l10n;
     final slides = _slides(l);
     final last = _page == slides.length - 1;
-    return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          PageView(controller: _pages, onPageChanged: (i) => setState(() => _page = i), children: [for (final s in slides) _SlideView(s)]),
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 0),
-                child: Row(
-                  children: [
-                    QjLogo(name: ref.watch(settingsProvider).siteName, size: 28),
-                    const Spacer(),
-                    const _LanguageButton(),
-                    TextButton(onPressed: () => setState(() => _atCity = true), child: Text(l.onbSkip)),
-                  ],
+    final size = MediaQuery.sizeOf(context);
+    final beside = sceneBeside(size);
+    final safe = MediaQuery.paddingOf(context);
+    // the sheet: the lower part of a phone, the end half of a wide screen
+    final sheetTop = beside ? 0.0 : (size.height - math.max(math.min(size.height * 0.42, 400), 330 + safe.bottom)).clamp(0.0, size.height);
+    final sheetStart = beside ? size.width / 2 : 0.0;
+    final side = math.max(28.0, (size.width - sheetStart - ScenePage.maxWidth) / 2);
+
+    return StatusBarIcons(
+      child: Scaffold(
+        backgroundColor: context.qj.surface,
+        body: Stack(
+          children: [
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              width: beside ? size.width / 2 : size.width,
+              height: beside ? size.height : sheetTop + ScenePage.corner,
+              child: _Pictures(images: _images, pages: _pages, first: _page),
+            ),
+            PositionedDirectional(
+              top: sheetTop,
+              start: sheetStart,
+              end: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: context.qj.surface,
+                  borderRadius: beside ? null : const BorderRadius.vertical(top: Radius.circular(ScenePage.corner)),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: DecoratedBox(
-              // darkens only the bottom of the photo so the dots and button read on any picture
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0x99000000)]),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 48, 20, 16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+            // covers the whole page, so a swipe over the picture turns it too; only the words are on it
+            PageView(
+              controller: _pages,
+              onPageChanged: (i) => setState(() => _page = i),
+              children: [
+                for (final s in slides)
+                  Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(sheetStart + side, sheetTop + 28, side, 112 + safe.bottom),
+                    child: _SlideWords(s, beside: beside),
+                  ),
+              ],
+            ),
+            PositionedDirectional(
+              start: sheetStart + side,
+              end: side,
+              bottom: 20 + safe.bottom,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _Dots(count: slides.length, current: _page),
+                  const SizedBox(height: 20),
+                  Row(
                     children: [
-                      _Dots(count: slides.length, current: _page, active: QjTokensLight.white, idle: QjTokensLight.white.withValues(alpha: 0.54)),
-                      const SizedBox(height: 20),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: () => _next(slides.length),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [Text(last ? l.onbGetStarted : l.onbNext), const SizedBox(width: 8), const QjIcon(QjIcons.arrowR, size: 16)],
-                          ),
-                        ),
+                      TextButton(
+                        style: TextButton.styleFrom(foregroundColor: context.qj.ink2, minimumSize: const Size(64, 52)),
+                        onPressed: () => setState(() => _atCity = true),
+                        child: Text(l.onbSkip),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton(onPressed: () => _next(slides.length), child: _WithArrow(last ? l.onbGetStarted : l.onbNext)),
                       ),
                     ],
                   ),
-                ),
+                ],
               ),
             ),
-          ),
-        ],
+            PositionedDirectional(
+              top: safe.top + 10,
+              start: 12,
+              width: (beside ? size.width / 2 : size.width) - 24,
+              child: Row(children: [LogoPill(ref.watch(settingsProvider).siteName), const LanguagePill()]),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _cityStep() => Scaffold(
-    body: SafeArea(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 8, 0),
-            child: Row(
-              children: [
-                QjLogo(name: ref.watch(settingsProvider).siteName, size: 28),
-                const Spacer(),
-                TextButton(onPressed: _finish, child: Text(context.l10n.onbSkip)),
-              ],
-            ),
-          ),
-          Expanded(child: _city()),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: Row(
-              children: [
-                TextButton.icon(onPressed: _backToSlides, icon: const QjIcon(QjIcons.arrowL, size: 16), label: Text(context.l10n.commonBack)),
-                const Spacer(),
-                FilledButton(
-                  onPressed: _finish,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [Text(context.l10n.onbGoHome), const SizedBox(width: 8), const QjIcon(QjIcons.arrowR, size: 16)],
+  Widget _cityStep() => ScenePage(
+    scene: ObjectScene('states/location'),
+    share: 0.3,
+    top: [
+      BackPill(onTap: _backToSlides),
+      LogoPill(ref.watch(settingsProvider).siteName),
+      const LanguagePill(),
+    ],
+    bottom: Row(
+      children: [
+        TextButton(
+          style: TextButton.styleFrom(foregroundColor: context.qj.ink2, minimumSize: const Size(64, 52)),
+          onPressed: _finish,
+          child: Text(context.l10n.onbSkip),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: FilledButton(onPressed: _finish, child: _WithArrow(context.l10n.onbGoHome)),
+        ),
+      ],
+    ),
+    children: _city(),
+  );
+
+  List<Widget> _city() {
+    final cities = ref.watch(citySearchProvider(_query));
+    return [
+      Semantics(header: true, child: Text(context.l10n.onbWhereTitle, style: context.text.headlineMedium)),
+      const SizedBox(height: 6),
+      Text(context.l10n.onbWhereBody, style: context.text.bodyMedium),
+      const SizedBox(height: 16),
+      TextField(
+        decoration: InputDecoration(
+          hintText: context.l10n.onbSearchCity,
+          prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
+        ),
+        textInputAction: TextInputAction.search,
+        onChanged: (v) {
+          _debounce?.cancel();
+          _debounce = Timer(const Duration(milliseconds: 300), () => setState(() => _query = v));
+        },
+      ),
+      const SizedBox(height: 16),
+      switch (cities) {
+        AsyncData(:final value) when value.isEmpty => Text(context.l10n.onbNoCity(_query), style: context.text.bodyMedium),
+        AsyncData(:final value) => Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final c in value) ChoiceChip(label: Text(c.name), selected: _picked?.id == c.id, onSelected: (_) => setState(() => _picked = c)),
+          ],
+        ),
+        AsyncError(:final error) => ErrorState(error: error, onRetry: () => ref.invalidate(citySearchProvider(_query))),
+        _ => const Padding(padding: EdgeInsets.all(24), child: LoadingState()),
+      },
+    ];
+  }
+}
+
+/// The slides' pictures behind the sheet: they follow the finger, each fading into the next while it drifts a little.
+class _Pictures extends StatelessWidget {
+  const _Pictures({required this.images, required this.pages, required this.first});
+  final List<String> images;
+  final PageController pages;
+
+  /// The page before the controller has a position.
+  final int first;
+
+  @override
+  Widget build(BuildContext context) {
+    final drift = Directionality.of(context) == TextDirection.rtl ? -36.0 : 36.0;
+    return ClipRect(
+      child: AnimatedBuilder(
+        animation: pages,
+        builder: (context, _) {
+          final at = pages.hasClients && pages.position.hasContentDimensions ? pages.page! : first.toDouble();
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              for (final (i, name) in images.indexed)
+                // the one below stays solid while the next fades in over it, so the page never shows through
+                if ((i - at).abs() < 1)
+                  Opacity(
+                    opacity: i <= at ? 1 : 1 - (i - at),
+                    child: Transform.translate(
+                      offset: Offset((i - at) * drift, 0),
+                      child: Transform.scale(
+                        scale: 1.06 + (i - at).abs() * 0.06,
+                        child: Image.asset(
+                          'assets/images/intro/$name.webp',
+                          fit: BoxFit.cover,
+                          color: sceneTint(context),
+                          colorBlendMode: BlendMode.multiply,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SlideWords extends StatelessWidget {
+  const _SlideWords(this.slide, {required this.beside});
+  final _Slide slide;
+  final bool beside;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: beside ? AlignmentDirectional.centerStart : AlignmentDirectional.topStart,
+    // only long words with a big font size need to scroll
+    child: SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              slide.title,
+              style: context.text.displaySmall?.copyWith(fontSize: beside && MediaQuery.sizeOf(context).height > 600 ? 44 : null),
             ),
           ),
+          const SizedBox(height: 10),
+          Text(slide.body, style: context.text.bodyLarge?.copyWith(color: context.qj.ink2)),
         ],
       ),
     ),
   );
-
-  Widget _city() {
-    final cities = ref.watch(citySearchProvider(_query));
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(QjRadius.xl),
-          child: Image.asset('assets/images/il-location.jpg', height: 160, fit: BoxFit.cover, excludeFromSemantics: true),
-        ),
-        const SizedBox(height: 20),
-        Semantics(header: true, child: Text(context.l10n.onbWhereTitle, style: context.text.headlineMedium)),
-        const SizedBox(height: 6),
-        Text(context.l10n.onbWhereBody, style: context.text.bodyMedium),
-        const SizedBox(height: 16),
-        TextField(
-          decoration: InputDecoration(
-            hintText: context.l10n.onbSearchCity,
-            prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-          ),
-          textInputAction: TextInputAction.search,
-          onChanged: (v) {
-            _debounce?.cancel();
-            _debounce = Timer(const Duration(milliseconds: 300), () => setState(() => _query = v));
-          },
-        ),
-        const SizedBox(height: 16),
-        switch (cities) {
-          AsyncData(:final value) when value.isEmpty => Text(context.l10n.onbNoCity(_query), style: context.text.bodyMedium),
-          AsyncData(:final value) => Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final c in value)
-                ChoiceChip(
-                  label: Text(c.name),
-                  selected: _picked?.id == c.id,
-                  onSelected: (_) => setState(() => _picked = c),
-                  labelStyle: TextStyle(color: _picked?.id == c.id ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
-                ),
-            ],
-          ),
-          AsyncError(:final error) => ErrorState(error: error, onRetry: () => ref.invalidate(citySearchProvider(_query))),
-          _ => const Padding(padding: EdgeInsets.all(24), child: LoadingState()),
-        },
-      ],
-    );
-  }
 }
 
-class _SlideView extends StatelessWidget {
-  const _SlideView(this.slide);
-  final _Slide slide;
+class _WithArrow extends StatelessWidget {
+  const _WithArrow(this.label);
+  final String label;
 
   @override
-  Widget build(BuildContext context) {
-    final bg = context.qj.bg;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // the people stand in the lower half of every photo; the calm top half carries the text
-        Image.asset('assets/images/intro/${slide.image}.webp', fit: BoxFit.cover, alignment: const Alignment(0, 0.3), excludeFromSemantics: true),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [bg, bg.withValues(alpha: 0.9), bg.withValues(alpha: 0)],
-              stops: const [0, 0.3, 0.55],
-            ),
-          ),
-        ),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 72, 24, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(header: true, child: Text(slide.title, style: context.text.displaySmall)),
-                const SizedBox(height: 10),
-                Text(slide.body, style: context.text.bodyLarge?.copyWith(color: context.qj.ink2)),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Flexible(child: Text(label, textAlign: TextAlign.center)),
+      const SizedBox(width: 8),
+      const QjIcon(QjIcons.arrowR, size: 18),
+    ],
+  );
 }
 
 class _Dots extends StatelessWidget {
-  const _Dots({required this.count, required this.current, required this.active, required this.idle});
+  const _Dots({required this.count, required this.current});
   final int count, current;
-  final Color active, idle;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -294,27 +335,15 @@ class _Dots extends StatelessWidget {
         for (var i = 0; i < count; i++)
           AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            margin: const EdgeInsets.symmetric(horizontal: 3),
-            width: i == current ? 20 : 8,
+            margin: const EdgeInsetsDirectional.only(end: 6),
+            width: i == current ? 26 : 8,
             height: 8,
-            decoration: BoxDecoration(color: i == current ? active : idle, borderRadius: BorderRadius.circular(QjRadius.pill)),
+            decoration: BoxDecoration(
+              color: i == current ? context.qj.ink : context.qj.lineStrong,
+              borderRadius: BorderRadius.circular(QjRadius.pill),
+            ),
           ),
       ],
     ),
   );
-}
-
-/// The first screen already speaks the country's language ([autoLocale]); this lets anyone switch before reading on.
-class _LanguageButton extends ConsumerWidget {
-  const _LanguageButton();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final Locale current = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
-    return TextButton.icon(
-      onPressed: () => showLanguageSheet(context, ref),
-      icon: const QjIcon(QjIcons.globe, size: 16),
-      label: Text(languageName(current)),
-    );
-  }
 }

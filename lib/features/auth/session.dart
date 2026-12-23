@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
+import '../../core/config/cached_json.dart';
 import '../../core/json.dart';
 import '../../core/validation/validators.dart';
 
@@ -91,13 +93,23 @@ class SessionController extends AsyncNotifier<Me?> {
   Future<Me?> build() async {
     final token = await ref.read(tokenStoreProvider).read();
     if (token == null) return null;
+    final me = ref.read(apiProvider).get('/v1/auth/me').then((res) => Me.fromJson(res.map));
     try {
-      return Me.fromJson((await ref.read(apiProvider).get('/v1/auth/me')).map);
+      return await me.timeout(startWait);
+    } on TimeoutException {
+      unawaited(me.then((m) => _late(m, token), onError: (_) {}));
+      return null;
     } on ApiException catch (e) {
-      // offline at start: keep the token and start signed out; the next call that works restores the session
+      // offline at start: keep the token and start signed out; [restore] signs in once the network is back
       if (e.code == ApiErrorCode.unauthenticated) await ref.read(tokenStoreProvider).clear();
       return null;
     }
+  }
+
+  /// The account answered after the app had opened signed out; skipped if someone signed in or out meanwhile.
+  Future<void> _late(Me me, String token) async {
+    final now = await ref.read(tokenStoreProvider).read();
+    if (ref.mounted && state.value == null && now == token) state = AsyncData(me);
   }
 
   Future<SignInStep> login({required String identifier, required String password}) =>
@@ -141,6 +153,12 @@ class SessionController extends AsyncNotifier<Me?> {
     } on ApiException {
       // the next start loads it again
     }
+  }
+
+  /// Back in the app after a start without network: a kept token signs in again.
+  Future<void> restore() async {
+    if (state.isLoading || state.value != null) return;
+    if (await ref.read(tokenStoreProvider).read() != null) await refresh();
   }
 
   /// Fetches /v1/auth/me again after an account screen changed it (name, number, email).

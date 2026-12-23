@@ -111,7 +111,7 @@ void main() {
       expect(find.text('Where are you?'), findsOneWidget);
 
       // Back returns to the last slide; Skip on a slide also jumps to the city step
-      await tester.tap(find.text('Back'));
+      await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.text('Safe, and fun too'), findsOneWidget);
       await tester.tap(find.text('Skip'));

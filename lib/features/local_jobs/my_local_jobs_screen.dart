@@ -68,10 +68,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-          child: Text(all > 0 ? context.l10n.ljMyIntroCount(all) : context.l10n.ljMyIntro, style: context.text.bodyMedium),
-        ),
+        PageTitle(context.l10n.ljMyLocalPosts, line: all > 0 ? context.l10n.ljMyIntroCount(all) : context.l10n.ljMyIntro, scene: 'local-work'),
         if (pending > 0 && _status != 'pending_review')
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -102,7 +99,6 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
                       selected: _status == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _status = t),
-                      labelStyle: TextStyle(color: _status == t ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                     ),
                   ),
               ],
@@ -112,21 +108,15 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
+    return ListPage(
+      title: context.l10n.ljMyLocalPosts,
+      back: '/account',
+      actions: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.navPost)),
         ),
-        title: Text(context.l10n.ljMyLocalPosts),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.navPost)),
-          ),
-        ],
-      ),
+      ],
       body: PagedList<MyLocalJob>(
         queryKey: (_status, _round),
         header: header,
@@ -407,12 +397,8 @@ class LocalJobInterestsScreen extends ConsumerWidget {
     final repo = ref.watch(myLocalJobsRepositoryProvider);
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/local-jobs/my'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.ljInterestedPeople),
+        leading: const BackTo('/local-jobs/my'),
+        title: IconTitle(context.l10n.ljInterestedPeople, icon: 'account/interested'),
       ),
       body: AsyncBody<MyLocalJob>(
         value: job,

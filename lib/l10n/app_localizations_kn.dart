@@ -300,6 +300,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get accountDisclaimer => 'ಹಕ್ಕು ನಿರಾಕರಣೆ ಮತ್ತು ಮೂಲಗಳು';
 
   @override
+  String get accountPrivacyPolicy => 'ಗೌಪ್ಯತಾ ನೀತಿ';
+
+  @override
+  String get accountTerms => 'ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು';
+
+  @override
   String get accountProfile => 'ಪ್ರೊಫೈಲ್';
 
   @override
@@ -357,6 +363,30 @@ class AppLocalizationsKn extends AppLocalizations {
   String accountUnreadTooltip(int count) {
     return 'ಖಾತೆ, $count ಓದದ ಅಧಿಸೂಚನೆಗಳು';
   }
+
+  @override
+  String get pushTitle => 'ಈ ಸಾಧನದಲ್ಲಿ ಅಧಿಸೂಚನೆಗಳು';
+
+  @override
+  String get pushOffBody => 'ಹೊಸ ಮೆಸೇಜ್, ಅರ್ಜಿ ಮತ್ತು ಅಲರ್ಟ್‌ಗಳನ್ನು ಇಲ್ಲೇ ತಿಳಿಯಿರಿ, ಆ್ಯಪ್ ಮುಚ್ಚಿದ್ದರೂ ಸಹ.';
+
+  @override
+  String get pushOnBody => 'ಆನ್ ಆಗಿದೆ. ಕೆಳಗೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ಟಿಕ್ ಮಾಡಿದ ಪ್ರತಿ ವಿಷಯ ಈ ಸಾಧನದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.';
+
+  @override
+  String get pushTurnOn => 'ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get pushTurnOff => 'ಆಫ್ ಮಾಡಿ';
+
+  @override
+  String get pushBlocked => 'ಈ ಫೋನ್‌ನಲ್ಲಿ QuikJob ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.';
+
+  @override
+  String get pushOpenSettings => 'ಫೋನ್ ಸೆಟ್ಟಿಂಗ್ ತೆರೆಯಿರಿ';
+
+  @override
+  String get pushFailed => 'ಇದನ್ನು ಬದಲಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
   String get notifTitle => 'ಅಧಿಸೂಚನೆಗಳು';
@@ -3874,102 +3904,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get infoDisclaimerAllSources => 'ಹಕ್ಕು ನಿರಾಕರಣೆ ಮತ್ತು ಎಲ್ಲಾ ಅಧಿಕೃತ ಮೂಲಗಳು';
-
-  @override
-  String infoWriteToEmail(String email) {
-    return '$email ಗೆ ಬರೆಯಿರಿ';
-  }
-
-  @override
-  String get infoHelpTitle => 'ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ';
-
-  @override
-  String get infoStillNeedHelp => 'ಇನ್ನೂ ಸಹಾಯ ಬೇಕೇ?';
-
-  @override
-  String get infoWriteToUs => 'ನಮಗೆ ಬರೆಯಿರಿ';
-
-  @override
-  String get infoNeverPay => 'ಉದ್ಯೋಗ ಪಡೆಯಲು ಎಂದಿಗೂ ಹಣ ಕೊಡಬೇಡಿ';
-
-  @override
-  String get infoNeverPayBody => 'ನಿಜವಾದ ಉದ್ಯೋಗದಾತರು ಶುಲ್ಕ ಅಥವಾ ಠೇವಣಿ ಕೇಳುವುದಿಲ್ಲ.';
-
-  @override
-  String get infoReadSafety => 'ನಮ್ಮ ಸುರಕ್ಷತಾ ಸಲಹೆಗಳನ್ನು ಓದಿ';
-
-  @override
-  String get infoTipsJobTitle => 'ಉದ್ಯೋಗ ಹುಡುಕುತ್ತಿದ್ದೀರಾ';
-
-  @override
-  String get infoTipsJob1 => 'ಉದ್ಯೋಗ ಪಡೆಯಲು ಎಂದಿಗೂ ಶುಲ್ಕ, ಠೇವಣಿ ಅಥವಾ ಸಮವಸ್ತ್ರದ ಹಣ ಕೊಡಬೇಡಿ. ನಿಜವಾದ ಉದ್ಯೋಗದಾತರು ಹಣ ಕೇಳುವುದಿಲ್ಲ.';
-
-  @override
-  String get infoTipsJob2 => 'ಅರ್ಜಿ ಹಾಕುವ ಮೊದಲು ಕಂಪನಿಯ ಪುಟ ಮತ್ತು ಅದರ ಪರಿಶೀಲಿತ ಬ್ಯಾಡ್ಜ್ ನೋಡಿ.';
-
-  @override
-  String get infoTipsJob3 => 'ಸಂದರ್ಶನಕ್ಕೆ ಹಗಲಿನಲ್ಲಿ ಕೆಲಸದ ಸ್ಥಳಕ್ಕೇ ಹೋಗಿ, ಮತ್ತು ನೀವು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ ಎಂದು ಯಾರಿಗಾದರೂ ತಿಳಿಸಿ.';
-
-  @override
-  String get infoTipsJob4 => 'ಲಿಖಿತ ಆಫರ್ ಸಿಗುವ ಮೊದಲು ಬ್ಯಾಂಕ್ ವಿವರ, OTP ಅಥವಾ ನಿಮ್ಮ ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.';
-
-  @override
-  String get infoTipsBuyTitle => 'ಖರೀದಿ, ಮಾರಾಟ ಮತ್ತು ಬಾಡಿಗೆ';
-
-  @override
-  String get infoTipsBuy1 => 'ಸಾರ್ವಜನಿಕ ಸ್ಥಳದಲ್ಲಿ ಭೇಟಿಯಾಗಿ, ಅಥವಾ ಆಸ್ತಿ ನೋಡಲು ಹೋಗುವಾಗ ಯಾರನ್ನಾದರೂ ಜೊತೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.';
-
-  @override
-  String get infoTipsBuy2 => 'ಹಣ ಕೊಡುವ ಮೊದಲು ವಸ್ತು, ಆಸ್ತಿ ಮತ್ತು ಅದರ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.';
-
-  @override
-  String get infoTipsBuy3 => 'ನೀವು ಭೇಟಿಯಾಗದವರಿಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಟೋಕನ್ ಹಣ ಎಂದಿಗೂ ಕೊಡಬೇಡಿ.';
-
-  @override
-  String get infoTipsBuy4 => '“ಹೆಚ್ಚು ಹಣ” ಕೊಟ್ಟು ವ್ಯತ್ಯಾಸವನ್ನು ಮರಳಿ ಕೇಳುವ ಖರೀದಿದಾರ ಮೋಸ ಮಾಡುತ್ತಿದ್ದಾರೆ.';
-
-  @override
-  String get infoTipsAccountTitle => 'ನಿಮ್ಮ ಖಾತೆ';
-
-  @override
-  String infoTipsAccount1(String site) {
-    return 'ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಒಂದು ಬಾರಿಯ ಕೋಡ್ ಅನ್ನು ಎಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ, $site ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೇವೆ ಎನ್ನುವವರೊಂದಿಗೂ ಸಹ.';
-  }
-
-  @override
-  String infoTipsAccount2(String site) {
-    return 'ಇನ್ನೊಬ್ಬರನ್ನು ನಂಬುವವರೆಗೆ ಮಾತುಕತೆಯನ್ನು $site ನಲ್ಲೇ ಇಟ್ಟುಕೊಳ್ಳಿ.';
-  }
-
-  @override
-  String get infoTipsAccount3 => 'ಹಂಚಿಕೊಂಡ ಫೋನ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್‌ಗಳಲ್ಲಿ ಲಾಗ್ ಔಟ್ ಮಾಡಿ.';
-
-  @override
-  String get infoSafetyTitle => 'ಸುರಕ್ಷತಾ ಸಲಹೆಗಳು';
-
-  @override
-  String infoSafetyIntro(String site) {
-    return '$site ನಲ್ಲಿ ಹೆಚ್ಚಿನವರು ಪ್ರಾಮಾಣಿಕರು. ಪ್ರಾಮಾಣಿಕರಲ್ಲದ ಕೆಲವರಿಂದ ಈ ಅಭ್ಯಾಸಗಳು ನಿಮ್ಮನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡುತ್ತವೆ.';
-  }
-
-  @override
-  String get infoSomethingWrong => 'ಏನೋ ಸರಿಯಿಲ್ಲ ಎನಿಸುತ್ತಿದೆಯೇ?';
-
-  @override
-  String get infoStopTellUs => 'ನಿಲ್ಲಿಸಿ, ಹಣ ಕೊಡಬೇಡಿ, ಮತ್ತು ನಮಗೆ ತಿಳಿಸಿ.';
-
-  @override
-  String infoStopTellUsEmail(String email) {
-    return 'ನಿಲ್ಲಿಸಿ, ಹಣ ಕೊಡಬೇಡಿ, ಮತ್ತು ನಮಗೆ ತಿಳಿಸಿ. ಉದ್ಯೋಗ ಅಥವಾ ಜಾಹೀರಾತಿನ ಲಿಂಕ್‌ನೊಂದಿಗೆ $email ಗೆ ಬರೆಯಿರಿ.';
-  }
-
-  @override
-  String get infoDisclaimerTitle => 'ಹಕ್ಕು ನಿರಾಕರಣೆ ಮತ್ತು ಮೂಲಗಳು';
-
-  @override
-  String infoLastUpdated(String date) {
-    return 'ಕೊನೆಯ ಅಪ್‌ಡೇಟ್ $date';
-  }
 
   @override
   String get homeSearch => 'ಹುಡುಕಿ';

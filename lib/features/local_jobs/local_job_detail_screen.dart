@@ -29,11 +29,7 @@ class LocalJobDetailScreen extends ConsumerWidget {
     final worker = d != null && !d.isOwner && !d.preview;
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/local-jobs'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
+        leading: const BackTo('/local-jobs'),
         actions: [
           if (worker && d.reportReasons.isNotEmpty)
             IconButton(tooltip: context.l10n.ljReportJob, onPressed: () => _report(context, d), icon: const QjIcon(QjIcons.flag, size: 20)),
@@ -99,13 +95,13 @@ class _Body extends ConsumerWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            LocalJobBadge(j, size: 52),
+            LocalJobBadge(j, size: 64),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Semantics(header: true, child: Text(j.title, style: context.text.headlineSmall)),
+                  Semantics(header: true, child: Text(j.title, style: context.text.headlineMedium)),
                   const SizedBox(height: 4),
                   Text(j.posterName, style: context.text.bodyMedium),
                 ],
@@ -124,7 +120,7 @@ class _Body extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text(payText(j.pay, enums), style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+        Text(payText(j.pay, enums), style: context.text.headlineMedium?.copyWith(color: c.cobaltDeep)),
         const SizedBox(height: 6),
         Text(
           [
@@ -135,62 +131,54 @@ class _Body extends ConsumerWidget {
           style: context.text.bodySmall,
         ),
         const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(
-              children: [
-                for (final (icon, label, value) in facts)
-                  ListTile(
-                    dense: true,
-                    leading: QjIcon(icon, size: 20, color: c.cobalt),
-                    title: Text(label, style: context.text.bodySmall),
-                    subtitle: Text(value, style: context.text.titleSmall),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        _Heading(j.seeking ? context.l10n.ljAboutWorker : context.l10n.ljAboutWork),
-        Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
-        if (j.place.isNotEmpty) ...[
-          _Heading(context.l10n.ljLocation),
-          Text(context.l10n.ljPlaceAddressOnCall(j.place), style: context.text.bodyMedium),
-        ],
-        _Heading(context.l10n.ljPostedBy),
-        Card(
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            leading: LocalJobBadge(j, size: 40),
-            title: Text(d.poster.name, style: context.text.titleSmall),
-            subtitle: Text(
-              [
-                d.poster.phoneVerified ? context.l10n.ljMobileVerified : context.l10n.ljMobileNotVerified,
-                if (d.poster.memberSince != null) context.l10n.ljMemberSince(d.poster.memberSince!.year),
-                context.l10n.ljLivePosts(d.poster.activePosts),
-              ].join(' · '),
-              style: context.text.bodySmall,
-            ),
-          ),
-        ),
-        if (d.expiresAt != null && j.live) ...[
-          const SizedBox(height: 8),
-          Text(context.l10n.ljOpenUntil(Fmt.date(d.expiresAt!)), style: context.text.bodySmall),
-        ],
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: c.mint50, borderRadius: BorderRadius.circular(QjRadius.md)),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              QjIcon(QjIcons.shield, size: 18, color: c.mint),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(context.l10n.ljStaySafe(ref.watch(settingsProvider).siteName), style: context.text.bodySmall?.copyWith(color: c.ink2)),
-              ),
+        TwoPane(
+          side: [FactGrid(facts)],
+          main: [
+            _Heading(j.seeking ? context.l10n.ljAboutWorker : context.l10n.ljAboutWork),
+            Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
+            if (j.place.isNotEmpty) ...[
+              _Heading(context.l10n.ljLocation),
+              Text(context.l10n.ljPlaceAddressOnCall(j.place), style: context.text.bodyMedium),
             ],
-          ),
+            _Heading(context.l10n.ljPostedBy),
+            Card(
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                leading: LocalJobBadge(j, size: 40),
+                title: Text(d.poster.name, style: context.text.titleSmall),
+                subtitle: Text(
+                  [
+                    d.poster.phoneVerified ? context.l10n.ljMobileVerified : context.l10n.ljMobileNotVerified,
+                    if (d.poster.memberSince != null) context.l10n.ljMemberSince(d.poster.memberSince!.year),
+                    context.l10n.ljLivePosts(d.poster.activePosts),
+                  ].join(' · '),
+                  style: context.text.bodySmall,
+                ),
+              ),
+            ),
+            if (d.expiresAt != null && j.live) ...[
+              const SizedBox(height: 8),
+              Text(context.l10n.ljOpenUntil(Fmt.date(d.expiresAt!)), style: context.text.bodySmall),
+            ],
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: c.mint50, borderRadius: BorderRadius.circular(QjRadius.md)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  QjIcon(QjIcons.shield, size: 18, color: c.mint),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      context.l10n.ljStaySafe(ref.watch(settingsProvider).siteName),
+                      style: context.text.bodySmall?.copyWith(color: c.ink2),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
         if (d.similar.isNotEmpty) ...[
           _Heading(context.l10n.ljSimilarNear),
@@ -303,65 +291,57 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.qj;
     final enums = ref.watch(enumsProvider);
     final hasNumber = widget.d.poster.phoneMasked != null;
     Widget reach(String via, String icon) => Expanded(
       child: OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
         onPressed: _busy != null ? null : () => _reach(via),
         icon: _busy == via ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : QjIcon(icon, size: 18),
         label: Text(enums.label(Enums.localJobContactVia, via)),
       ),
     );
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border(top: BorderSide(color: c.line)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (hasNumber)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    _contact == null ? context.l10n.ljNumberHidden(widget.d.poster.phoneMasked!) : context.l10n.ljPosterNumber(_contact!.phone),
-                    style: context.text.bodySmall,
-                  ),
-                ),
-              Row(
-                children: [
-                  ChatStartButton(
-                    subjectType: 'local_job',
-                    subjectId: _job.id,
-                    from: localJobPath(_job.slug),
-                    label: context.l10n.ljChatPoster,
-                    vertical: 'local_jobs',
-                    category: _job.categorySlug,
-                    city: _job.citySlug,
-                    compact: true,
-                  ),
-                  const SizedBox(width: 8),
-                  if (hasNumber) ...[reach('call', QjIcons.call), const SizedBox(width: 8), reach('whatsapp', QjIcons.wa), const SizedBox(width: 8)],
-                  Expanded(
-                    flex: hasNumber ? 1 : 2,
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                      onPressed: _interested ? null : _interest,
-                      icon: QjIcon(_interested ? QjIcons.checkCircle : QjIcons.zap, size: 18, color: QjTokensLight.onSky),
-                      label: Text(_interested ? context.l10n.ljSent : context.l10n.ljInterested, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    ),
-                  ),
-                ],
+    final interest = FilledButton.icon(
+      style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+      onPressed: _interested ? null : _interest,
+      icon: QjIcon(_interested ? QjIcons.checkCircle : QjIcons.zap, size: 18, color: QjTokensLight.onSky),
+      label: Text(_interested ? context.l10n.ljSent : context.l10n.ljInterested, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+    // four actions do not fit beside each other on a phone: the main one gets its own row
+    final ownRow = hasNumber && MediaQuery.sizeOf(context).width < 600;
+
+    return ActionBar(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (hasNumber)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                _contact == null ? context.l10n.ljNumberHidden(widget.d.poster.phoneMasked!) : context.l10n.ljPosterNumber(_contact!.phone),
+                style: context.text.bodySmall,
               ),
+            ),
+          Row(
+            children: [
+              ChatStartButton(
+                subjectType: 'local_job',
+                subjectId: _job.id,
+                from: localJobPath(_job.slug),
+                label: context.l10n.ljChatPoster,
+                vertical: 'local_jobs',
+                category: _job.categorySlug,
+                city: _job.citySlug,
+                compact: true,
+              ),
+              const SizedBox(width: 8),
+              if (hasNumber) ...[reach('call', QjIcons.call), const SizedBox(width: 8), reach('whatsapp', QjIcons.wa)],
+              if (!ownRow) ...[if (hasNumber) const SizedBox(width: 8), Expanded(child: interest)],
             ],
           ),
-        ),
+          if (ownRow) ...[const SizedBox(height: 8), SizedBox(width: double.infinity, child: interest)],
+        ],
       ),
     );
   }

@@ -123,7 +123,7 @@ class _TwoStepScreenState extends ConsumerState<TwoStepScreen> {
       onPopInvokedWithResult: (popped, _) {
         if (!popped) _back();
       },
-      child: AccountPage(title: l.tfTitle, body: body),
+      child: AccountPage(title: l.tfTitle, icon: 'two-step', body: body),
     );
   }
 }

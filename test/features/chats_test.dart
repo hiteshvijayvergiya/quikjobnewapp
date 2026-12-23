@@ -153,6 +153,8 @@ void main() {
       await tester.pumpWidget(_app(c, '/chats'));
       await tester.pumpAndSettle();
       expect(find.text('Server trouble'), findsOneWidget);
+      await tester.ensureVisible(find.text('Try again'));
+      await tester.pump();
       await tester.tap(find.text('Try again'));
       await tester.pumpAndSettle();
       expect(find.text('Asha Verma'), findsOneWidget);

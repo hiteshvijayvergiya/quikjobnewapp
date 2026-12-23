@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
+import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
 
@@ -25,20 +27,42 @@ const _hideKey = 'profileNudge.hiddenUntil';
 // "Not now" hides the home card for a while; it comes back until the profile is complete (owner rule)
 const _hideFor = Duration(days: 2);
 
-class _Meter extends StatelessWidget {
-  const _Meter(this.percent);
+/// How complete the profile is: a marigold ring that fills while its number counts up. Sits on an ink card.
+class ProfileRing extends StatelessWidget {
+  const ProfileRing(this.percent, {super.key});
   final int percent;
 
   @override
   Widget build(BuildContext context) => Semantics(
     label: context.l10n.pnTitle(percent),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(99),
-      child: LinearProgressIndicator(
-        value: percent / 100,
-        minHeight: 8,
-        backgroundColor: context.qj.cobalt.withValues(alpha: .14),
-        color: context.qj.cobalt,
+    excludeSemantics: true,
+    child: SizedBox.square(
+      dimension: 68,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: percent / 100),
+            duration: Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 900),
+            curve: Curves.easeOutCubic,
+            builder: (_, t, _) => CircularProgressIndicator(
+              value: t,
+              strokeWidth: 6,
+              strokeCap: StrokeCap.round,
+              backgroundColor: QjTokensLight.white.withValues(alpha: .16),
+              color: context.qj.marigold,
+            ),
+          ),
+          Center(
+            child: MediaQuery.withNoTextScaling(
+              child: CountUp(
+                percent,
+                format: (n) => '$n%',
+                style: context.text.titleLarge?.copyWith(color: QjTokensLight.white, fontSize: 17),
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -66,40 +90,48 @@ class _ProfileNudgeCardState extends ConsumerState<ProfileNudgeCard> {
     if (_hidden || c == null || c.missing.isEmpty) return const SizedBox.shrink();
     final l = context.l10n;
     final next = profileStepInfo(l, c.missing.first);
-    return Card(
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: InkCard(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                ProfileRing(c.percent),
+                const SizedBox(width: 16),
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(l.pnTitle(c.percent), style: context.text.titleMedium),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.pnTitle(c.percent), style: context.text.titleLarge?.copyWith(color: QjTokensLight.white)),
+                      const SizedBox(height: 2),
+                      Text(l.pnNext(next.label), style: context.text.bodyMedium?.copyWith(color: QjTokensDark.ink2)),
+                    ],
                   ),
                 ),
-                TextButton(onPressed: _notNow, child: Text(l.pnNotNow)),
               ],
             ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l.pnNext(next.label), style: context.text.bodyMedium?.copyWith(color: context.qj.ink2)),
-                  const SizedBox(height: 10),
-                  _Meter(c.percent),
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FilledButton.icon(onPressed: () => context.push(next.route), icon: QjIcon(next.icon, size: 16), label: Text(next.label)),
-                  ),
-                ],
-              ),
+            const SizedBox(height: 14),
+            // wraps when the labels are long instead of overflowing
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 46)),
+                  onPressed: () => context.push(next.route),
+                  icon: QjIcon(next.icon, size: 16),
+                  label: Text(next.label),
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(foregroundColor: QjTokensDark.ink2),
+                  onPressed: _notNow,
+                  child: Text(l.pnNotNow),
+                ),
+              ],
             ),
           ],
         ),
@@ -125,21 +157,20 @@ class ProfileStepsCard extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text('${l.pnFinish} · ${c.percent}%', style: context.text.titleMedium),
-                  const SizedBox(height: 10),
-                  _Meter(c.percent),
-                ],
-              ),
+              child: Text('${l.pnFinish} · ${c.percent}%', style: context.text.titleLarge),
             ),
             for (final step in c.missing)
               Builder(
                 builder: (context) {
                   final s = profileStepInfo(l, step);
                   return ListTile(
-                    leading: QjIcon(s.icon, size: 20),
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: context.qj.cobalt100, borderRadius: BorderRadius.circular(QjRadius.md)),
+                      child: QjIcon(s.icon, size: 20, color: context.qj.cobalt),
+                    ),
                     title: Text(s.label),
                     subtitle: s.hint.isEmpty ? null : Text(s.hint),
                     trailing: const QjIcon(QjIcons.right, size: 16),

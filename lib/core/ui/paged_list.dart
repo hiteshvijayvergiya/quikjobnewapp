@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../ads/banner_ads.dart';
+import 'motion.dart';
 import 'widgets.dart';
 import '../../l10n/l10n.dart';
 
@@ -8,6 +9,7 @@ typedef PageLoader<T> = Future<(List<T>, int total)> Function(int page);
 
 /// An endless list over a paged API (page + total in meta): loads the next page near the end,
 /// pull to refresh, and the shared loading / empty / error states. Change [queryKey] to start over.
+/// Cards sit two or three across on wide screens; grouped lists and lists without a gap keep one column.
 class PagedList<T> extends StatefulWidget {
   const PagedList({
     super.key,
@@ -106,11 +108,25 @@ class _PagedListState<T> extends State<PagedList<T>> {
     }
   }
 
-  Widget _item(BuildContext context, int i) {
+  Widget _row(BuildContext context, int row, int columns) {
+    final from = row * columns;
+    final cells = [for (var i = from; i < from + columns; i++) i < _items.length ? _section(context, i) : const SizedBox.shrink()];
+    Widget item = columns == 1
+        ? cells.single
+        : IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, cell) in cells.indexed) ...[if (i > 0) SizedBox(width: widget.separator), Expanded(child: cell)],
+              ],
+            ),
+          );
+    // the first screenful rises in; the rest is just there when scrolled to
+    if (row < 8) item = Rise(index: row, child: item);
     final every = widget.adEvery;
-    final item = _section(context, i);
     // same spots as feedAdPositions: every n-th item, never after the last one loaded
-    if (every == null || (i + 1) % every != 0 || i >= _items.length - 1) return item;
+    final adHere = every != null && [for (var i = from; i < from + columns; i++) i].any((i) => (i + 1) % every == 0 && i < _items.length - 1);
+    if (!adHere) return item;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -139,13 +155,21 @@ class _PagedListState<T> extends State<PagedList<T>> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) =>
+        _list(context, widget.sectionOf != null || widget.separator == 0 || box.maxWidth < 600 ? 1 : (box.maxWidth < 1000 ? 2 : 3)),
+  );
+
+  Widget _list(BuildContext context, int columns) {
     final firstLoad = _items.isEmpty;
     final Widget? state = firstLoad
         ? (_error != null
               ? ErrorState(error: _error!, onRetry: _next)
               : _loading || _page == 0
-              ? const LoadingState()
+              ? Padding(
+                  padding: widget.padding,
+                  child: SkeletonCards(label: context.l10n.commonLoading, count: 4 * columns, columns: columns),
+                )
               : widget.empty)
         : null;
 
@@ -169,8 +193,8 @@ class _PagedListState<T> extends State<PagedList<T>> {
               SliverPadding(
                 padding: widget.padding,
                 sliver: SliverList.separated(
-                  itemCount: _items.length,
-                  itemBuilder: (context, i) => _item(context, i),
+                  itemCount: (_items.length / columns).ceil(),
+                  itemBuilder: (context, row) => _row(context, row, columns),
                   separatorBuilder: (_, _) => SizedBox(height: widget.separator),
                 ),
               ),
@@ -182,7 +206,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
                           child: TextButton(onPressed: _next, child: Text(context.l10n.commonLoadMoreFailed)),
                         )
                       : _loading
-                      ? const SizedBox(height: 48, child: LoadingState())
+                      ? const SizedBox(height: 48, child: LoadingState(small: true))
                       : const SizedBox.shrink(),
                 ),
               ),

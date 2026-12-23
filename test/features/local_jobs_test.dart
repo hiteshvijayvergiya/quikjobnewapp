@@ -179,6 +179,8 @@ void main() {
       await tester.pumpWidget(_app(c, '/local-jobs'));
       await tester.pumpAndSettle();
       expect(find.text('Server trouble'), findsOneWidget);
+      await tester.ensureVisible(find.text('Try again'));
+      await tester.pump();
       await tester.tap(find.text('Try again'));
       await tester.pumpAndSettle();
       expect(find.text('Cook needed for a family'), findsOneWidget);

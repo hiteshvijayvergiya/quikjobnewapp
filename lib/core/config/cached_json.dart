@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
@@ -7,6 +8,9 @@ import '../api/api_client.dart';
 
 /// Where a loaded value came from, for logs and tests.
 enum JsonSource { network, cache, bundled }
+
+/// The longest the start screen waits for one answer. On a slow network the app opens with what it has.
+const startWait = Duration(seconds: 4);
 
 /// Loads one JSON document the app needs at start (enums, public settings):
 /// the API first, then the last good copy on the device, then the copy bundled in the app.
@@ -19,11 +23,14 @@ class CachedJsonLoader {
   final AssetBundle bundle;
 
   Future<(Map<String, dynamic>, JsonSource)> load({required String path, required String cacheKey, required String asset}) async {
+    final fresh = api.get(path).then((res) async {
+      await prefs.setString(cacheKey, jsonEncode(res.map));
+      return res.map;
+    });
     try {
-      final data = (await api.get(path)).map;
-      await prefs.setString(cacheKey, jsonEncode(data));
-      return (data, JsonSource.network);
+      return (await fresh.timeout(startWait), JsonSource.network);
     } on Exception {
+      fresh.ignore(); // a late answer is still saved for the next start
       final cached = prefs.getString(cacheKey);
       if (cached != null) {
         try {

@@ -5,9 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/config/public_settings.dart';
 import '../core/ui/theme.dart';
+import '../features/auth/session.dart';
 import '../features/bootstrap/splash_screen.dart';
 import '../features/chats/chat_live.dart';
 import '../features/notifications/notifications_repository.dart';
+import '../features/notifications/push.dart';
+import '../features/notifications/push_phone.dart';
+import '../features/notifications/reminders.dart';
+import '../features/tools/site_page.dart';
 import '../l10n/l10n.dart';
 import 'locale.dart';
 import 'providers.dart';
@@ -27,11 +32,13 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
 
   // queued usage events go up when the app leaves the screen; it may be killed after that
   late final AppLifecycleListener _lifecycle;
+  late final List<StreamSubscription<Object?>> _push;
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
+      onResume: () => unawaited(ref.read(sessionProvider.notifier).restore()),
       onHide: () {
         unawaited(ref.read(trackerProvider).flush());
         // no live chat connection in the background; it reopens (and catches up) when the app is back
@@ -41,19 +48,46 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
         unawaited(ref.read(chatLiveProvider)?.start());
         // notifications made while the app was away: the bell shows the new number
         unawaited(ref.read(notificationUnreadProvider.notifier).refresh());
+        unawaited(ref.read(pushProvider.notifier).recheck());
       },
     );
+    final phone = ref.read(pushPhoneProvider);
+    _push = [phone.received.listen(_showPush), phone.taps.listen(_openPush)];
+  }
+
+  /// A push while the app is open: a pop-up, unless the person is looking at that very chat.
+  void _showPush(PushMessage m) {
+    if (m.data['conversationId'] != null && ref.read(routerProvider).state.uri.path == m.data['url']) return;
+    unawaited(ref.read(pushPhoneProvider).show(m));
+  }
+
+  Future<void> _openPush(PushData data) async {
+    // the tap may have started the app: the splash screen goes first
+    await ref.read(appDataProvider.future);
+    await ref.read(sessionProvider.future);
+    while (mounted && ref.read(routerProvider).state.uri.path == '/splash') {
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    if (int.tryParse('${data['notificationId']}') case final id?) unawaited(ref.read(notificationUnreadProvider.notifier).markRead(id));
+    final context = rootContext;
+    if (context != null && context.mounted) await openInternalLink(context, ref, pushPath(data));
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    for (final s in _push) {
+      unawaited(s.cancel());
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final data = ref.watch(appDataProvider).value;
+    // keeps this phone's push token in step with who is signed in
+    ref.listen(pushProvider, (_, _) {});
+    ref.listen(languageSyncProvider, (_, _) {});
     return MaterialApp.router(
       title: (data?.settings ?? const PublicSettings({})).siteName,
       debugShowCheckedModeBanner: false,
@@ -71,7 +105,10 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
         if (data != null && data.settings.maintenance) {
           return MaintenanceScreen(siteName: data.settings.siteName, onRetry: () => ref.invalidate(appDataProvider));
         }
-        return child ?? const SizedBox.shrink();
+        return AnnotatedRegion(
+          value: systemBars(Theme.of(context).brightness),
+          child: ButtonsShade(child: child ?? const SizedBox.shrink()),
+        );
       },
     );
   }

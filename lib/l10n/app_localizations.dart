@@ -594,6 +594,18 @@ abstract class AppLocalizations {
   /// **'Disclaimer and sources'**
   String get accountDisclaimer;
 
+  /// No description provided for @accountPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get accountPrivacyPolicy;
+
+  /// No description provided for @accountTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get accountTerms;
+
   /// No description provided for @accountProfile.
   ///
   /// In en, this message translates to:
@@ -707,6 +719,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account, {count} unread notifications'**
   String accountUnreadTooltip(int count);
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications on this device'**
+  String get pushTitle;
+
+  /// No description provided for @pushOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a pop-up here for new messages, applications and alerts, even when the app is closed.'**
+  String get pushOffBody;
+
+  /// No description provided for @pushOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On. This device shows a pop-up for every topic ticked under App.'**
+  String get pushOnBody;
+
+  /// No description provided for @pushTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get pushTurnOn;
+
+  /// No description provided for @pushTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get pushTurnOff;
+
+  /// No description provided for @pushBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications from QuikJob are blocked on this phone. Allow them in the phone settings.'**
+  String get pushBlocked;
+
+  /// No description provided for @pushOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get pushOpenSettings;
+
+  /// No description provided for @pushFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change this. Check your connection and try again.'**
+  String get pushFailed;
 
   /// No description provided for @notifTitle.
   ///
@@ -6515,174 +6575,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disclaimer and all official sources'**
   String get infoDisclaimerAllSources;
-
-  /// No description provided for @infoWriteToEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Write to {email}'**
-  String infoWriteToEmail(String email);
-
-  /// No description provided for @infoHelpTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Help and support'**
-  String get infoHelpTitle;
-
-  /// No description provided for @infoStillNeedHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Still need help?'**
-  String get infoStillNeedHelp;
-
-  /// No description provided for @infoWriteToUs.
-  ///
-  /// In en, this message translates to:
-  /// **'Write to us'**
-  String get infoWriteToUs;
-
-  /// No description provided for @infoNeverPay.
-  ///
-  /// In en, this message translates to:
-  /// **'Never pay to get a job'**
-  String get infoNeverPay;
-
-  /// No description provided for @infoNeverPayBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Real employers don\'t ask for a fee or deposit.'**
-  String get infoNeverPayBody;
-
-  /// No description provided for @infoReadSafety.
-  ///
-  /// In en, this message translates to:
-  /// **'Read our safety tips'**
-  String get infoReadSafety;
-
-  /// No description provided for @infoTipsJobTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Looking for a job'**
-  String get infoTipsJobTitle;
-
-  /// No description provided for @infoTipsJob1.
-  ///
-  /// In en, this message translates to:
-  /// **'Never pay a fee, deposit or uniform charge to get a job. Real employers don’t ask for money.'**
-  String get infoTipsJob1;
-
-  /// No description provided for @infoTipsJob2.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the company page and its verified badge before you apply.'**
-  String get infoTipsJob2;
-
-  /// No description provided for @infoTipsJob3.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to interviews at the workplace in daylight, and tell someone where you are going.'**
-  String get infoTipsJob3;
-
-  /// No description provided for @infoTipsJob4.
-  ///
-  /// In en, this message translates to:
-  /// **'Don’t share bank details, OTPs or copies of your ID before you have a written offer.'**
-  String get infoTipsJob4;
-
-  /// No description provided for @infoTipsBuyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Buying, selling and renting'**
-  String get infoTipsBuyTitle;
-
-  /// No description provided for @infoTipsBuy1.
-  ///
-  /// In en, this message translates to:
-  /// **'Meet in a public place, or take someone along for property visits.'**
-  String get infoTipsBuy1;
-
-  /// No description provided for @infoTipsBuy2.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the item, the property and its papers before you pay.'**
-  String get infoTipsBuy2;
-
-  /// No description provided for @infoTipsBuy3.
-  ///
-  /// In en, this message translates to:
-  /// **'Never pay a token amount online to someone you haven’t met.'**
-  String get infoTipsBuy3;
-
-  /// No description provided for @infoTipsBuy4.
-  ///
-  /// In en, this message translates to:
-  /// **'A buyer who “overpays” and asks for the difference back is running a scam.'**
-  String get infoTipsBuy4;
-
-  /// No description provided for @infoTipsAccountTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your account'**
-  String get infoTipsAccountTitle;
-
-  /// No description provided for @infoTipsAccount1.
-  ///
-  /// In en, this message translates to:
-  /// **'Never share your password or a one-time code, even with someone who says they work for {site}.'**
-  String infoTipsAccount1(String site);
-
-  /// No description provided for @infoTipsAccount2.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep conversations on {site} until you trust the other person.'**
-  String infoTipsAccount2(String site);
-
-  /// No description provided for @infoTipsAccount3.
-  ///
-  /// In en, this message translates to:
-  /// **'Log out on shared phones and computers.'**
-  String get infoTipsAccount3;
-
-  /// No description provided for @infoSafetyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Safety tips'**
-  String get infoSafetyTitle;
-
-  /// No description provided for @infoSafetyIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Most people on {site} are honest. These habits keep you safe from the few who aren’t.'**
-  String infoSafetyIntro(String site);
-
-  /// No description provided for @infoSomethingWrong.
-  ///
-  /// In en, this message translates to:
-  /// **'Something doesn’t feel right?'**
-  String get infoSomethingWrong;
-
-  /// No description provided for @infoStopTellUs.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop, don’t pay, and tell us.'**
-  String get infoStopTellUs;
-
-  /// No description provided for @infoStopTellUsEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop, don’t pay, and tell us. Write to {email} with the job or ad link.'**
-  String infoStopTellUsEmail(String email);
-
-  /// No description provided for @infoDisclaimerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Disclaimer and sources'**
-  String get infoDisclaimerTitle;
-
-  /// No description provided for @infoLastUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Last updated {date}'**
-  String infoLastUpdated(String date);
 
   /// No description provided for @homeSearch.
   ///

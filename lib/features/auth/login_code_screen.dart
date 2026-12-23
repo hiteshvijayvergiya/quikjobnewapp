@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,6 +80,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
   }
 
   Future<void> _verify() async {
+    if (_busy) return; // a full code sends itself: the button may be tapped at the same moment
     setState(() => _error = null);
     if (!_codeForm.currentState!.validate()) return;
     setState(() => _busy = true);
@@ -90,7 +90,10 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
       if (step.challenge != null) return setState(() => _challenge = step.challenge);
       _signedIn(step.restored);
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e);
+      if (!mounted) return;
+      setState(() => _error = e);
+      // a wrong code: empty boxes to type it again
+      if (e.fieldError('code') != null) _code.clear();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -166,25 +169,20 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     final to = phone == null ? '${_sentTo!['email']}' : '+${settings.phoneCountryCode} $phone';
     final codeError = _error?.fieldError('code');
     return AuthScaffold(
+      scene: 'code',
       onBack: _change,
       children: [
         AuthHeading(context.l10n.authEnterCode, context.l10n.authCodeSentTo(settings.otpLength, to)),
         FormErrorBanner(_error == null || codeError != null ? null : _error!.formMessage),
         Form(
           key: _codeForm,
-          child: TextFormField(
+          child: CodeField(
             controller: _code,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(settings.otpLength)],
-            textAlign: TextAlign.center,
-            style: context.text.headlineSmall?.copyWith(letterSpacing: 10),
+            length: settings.otpLength,
+            label: context.l10n.authCode,
             validator: ref.watch(validatorsProvider).otp,
-            onChanged: (v) {
-              if (v.length == settings.otpLength && !_busy) _verify();
-            },
-            decoration: InputDecoration(labelText: context.l10n.authCode, errorText: codeError),
+            errorText: codeError,
+            onCompleted: _verify,
           ),
         ),
         const SizedBox(height: 24),

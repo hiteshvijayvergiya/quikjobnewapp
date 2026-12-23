@@ -247,6 +247,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'मेरी लोकल पोस्ट पर कॉल और WhatsApp',
       'price_drops': 'सेव किए विज्ञापनों की कीमत घटी',
       'tips_offers': 'टिप्स और ऑफ़र',
+      'reminders': 'अधूरे काम पूरे करने के रिमाइंडर',
     },
     'NotificationChannel': {'push': 'ऐप', 'email': 'ईमेल', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -531,6 +532,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'Meri local posts par calls aur WhatsApp',
       'price_drops': 'Saved ads ki price giri',
       'tips_offers': 'Tips aur offers',
+      'reminders': 'Adhoore kaam poore karne ke reminders',
     },
     'NotificationChannel': {'push': 'App', 'email': 'Email', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -821,6 +823,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'আমার লোকাল পোস্টে কল ও WhatsApp',
       'price_drops': 'সেভ করা বিজ্ঞাপনে দাম কমেছে',
       'tips_offers': 'টিপস ও অফার',
+      'reminders': 'অসম্পূর্ণ কাজ শেষ করার রিমাইন্ডার',
     },
     'NotificationChannel': {'push': 'অ্যাপ', 'email': 'ইমেল', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -1105,6 +1108,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'నా లోకల్ పోస్ట్‌లపై కాల్స్, WhatsApp',
       'price_drops': 'సేవ్ చేసిన యాడ్‌ల ధర తగ్గింది',
       'tips_offers': 'చిట్కాలు, ఆఫర్లు',
+      'reminders': 'మధ్యలో ఆపిన పనులు పూర్తి చేయమనే రిమైండర్లు',
     },
     'NotificationChannel': {'push': 'యాప్', 'email': 'ఇమెయిల్', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -1384,6 +1388,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'माझ्या स्थानिक पोस्टवर कॉल आणि WhatsApp',
       'price_drops': 'सेव्ह केलेल्या जाहिरातींची किंमत कमी झाली',
       'tips_offers': 'टिप्स आणि ऑफर',
+      'reminders': 'अपूर्ण कामे पूर्ण करण्याचे रिमाइंडर',
     },
     'NotificationChannel': {'push': 'ॲप', 'email': 'ईमेल', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -1673,6 +1678,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'என் உள்ளூர் போஸ்ட்களுக்கு அழைப்புகள் மற்றும் WhatsApp',
       'price_drops': 'சேமித்த விளம்பரங்களில் விலைக் குறைப்பு',
       'tips_offers': 'குறிப்புகள் மற்றும் ஆஃபர்கள்',
+      'reminders': 'பாதியில் விட்டவற்றை முடிக்க நினைவூட்டல்கள்',
     },
     'NotificationChannel': {'push': 'ஆப்', 'email': 'மின்னஞ்சல்', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -1952,6 +1958,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'મારી લોકલ પોસ્ટ પર કૉલ અને WhatsApp',
       'price_drops': 'સેવ કરેલી જાહેરાતોની કિંમત ઘટી',
       'tips_offers': 'ટિપ્સ અને ઑફર',
+      'reminders': 'અધૂરાં કામ પૂરાં કરવાનાં રિમાઇન્ડર',
     },
     'NotificationChannel': {'push': 'ઍપ', 'email': 'ઇમેઇલ', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -2247,6 +2254,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'ನನ್ನ ಸ್ಥಳೀಯ ಪೋಸ್ಟ್‌ಗಳಿಗೆ ಕರೆ ಮತ್ತು WhatsApp',
       'price_drops': 'ಸೇವ್ ಮಾಡಿದ ಜಾಹೀರಾತುಗಳ ಬೆಲೆ ಇಳಿಕೆ',
       'tips_offers': 'ಸಲಹೆಗಳು ಮತ್ತು ಆಫರ್‌ಗಳು',
+      'reminders': 'ಅರ್ಧಕ್ಕೆ ಬಿಟ್ಟ ಕೆಲಸ ಮುಗಿಸಲು ಜ್ಞಾಪನೆಗಳು',
     },
     'NotificationChannel': {'push': 'ಆ್ಯಪ್', 'email': 'ಇಮೇಲ್', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -2543,6 +2551,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'എന്റെ ലോക്കൽ പോസ്റ്റുകളിലെ കോളുകളും WhatsApp-ഉം',
       'price_drops': 'സേവ് ചെയ്ത പരസ്യങ്ങളുടെ വില കുറഞ്ഞു',
       'tips_offers': 'നിർദേശങ്ങളും ഓഫറുകളും',
+      'reminders': 'പാതിവഴിയിൽ നിർത്തിയവ പൂർത്തിയാക്കാനുള്ള ഓർമപ്പെടുത്തലുകൾ',
     },
     'NotificationChannel': {'push': 'ആപ്പ്', 'email': 'ഇമെയിൽ', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -2827,6 +2836,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'ਮੇਰੀਆਂ ਲੋਕਲ ਪੋਸਟਾਂ ’ਤੇ ਕਾਲ ਅਤੇ WhatsApp',
       'price_drops': 'ਸੇਵ ਕੀਤੇ ਇਸ਼ਤਿਹਾਰਾਂ ਦੀ ਕੀਮਤ ਘਟੀ',
       'tips_offers': 'ਸੁਝਾਅ ਅਤੇ ਆਫ਼ਰ',
+      'reminders': 'ਅਧੂਰੇ ਕੰਮ ਪੂਰੇ ਕਰਨ ਦੇ ਰਿਮਾਈਂਡਰ',
     },
     'NotificationChannel': {'push': 'ਐਪ', 'email': 'ਈਮੇਲ', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {
@@ -3111,6 +3121,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'local_post_contacts': 'میری لوکل پوسٹس پر کال اور WhatsApp',
       'price_drops': 'محفوظ اشتہارات کی قیمت کم ہوئی',
       'tips_offers': 'مشورے اور آفرز',
+      'reminders': 'ادھورے کام مکمل کرنے کی یاد دہانیاں',
     },
     'NotificationChannel': {'push': 'ایپ', 'email': 'ای میل', 'sms': 'SMS', 'whatsapp': 'WhatsApp'},
     'PrivacyOption': {

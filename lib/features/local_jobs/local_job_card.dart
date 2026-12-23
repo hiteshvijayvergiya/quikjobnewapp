@@ -22,7 +22,28 @@ String categoryIcon(String? icon) => icon != null && qjIconMarkup.containsKey(ic
 /// Path of a post, the same as the web: `/local-jobs/post/<slug>`.
 String localJobPath(String slug) => '/local-jobs/post/$slug';
 
-/// The category icon in a soft square; amber for "looking for work" posts.
+/// The kind of work a category's slug names, as a 3D picture (same words as the web's localWorkArt); null for none.
+String? localWorkArt(String? categorySlug) => _workArt.entries.where((e) => e.key.hasMatch(categorySlug ?? '')).firstOrNull?.value;
+final _workArt = {
+  RegExp('paint'): 'painter',
+  RegExp('cook|chef|kitchen|catering'): 'cook',
+  RegExp('plumb'): 'plumber',
+  RegExp('carpent|wood'): 'carpenter',
+  RegExp('secur|guard|watch'): 'security',
+  RegExp('maid|house-?help|domestic'): 'house-help',
+  RegExp('clean|sweep'): 'cleaner',
+  RegExp('load|labou?r|helper|shift|mover|packer'): 'helper',
+  RegExp('electric'): 'electrician',
+  RegExp('driv'): 'driver',
+  RegExp('deliver|courier|rider'): 'delivery',
+  RegExp('tailor|stitch'): 'tailor',
+  RegExp('mechanic|repair'): 'mechanic',
+  RegExp('beaut|salon|parlou?r'): 'beautician',
+  RegExp('garden|mali'): 'gardener',
+  RegExp('tutor|teach|coach'): 'tutor',
+};
+
+/// The kind of work in a soft square; amber for "looking for work" posts.
 class LocalJobBadge extends StatelessWidget {
   const LocalJobBadge(this.job, {super.key, this.size = 44});
   final LocalJobCard job;
@@ -31,12 +52,15 @@ class LocalJobBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.qj;
+    final art = localWorkArt(job.categorySlug);
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: job.seeking ? c.marigold50 : c.mint50, borderRadius: BorderRadius.circular(QjRadius.sm)),
-      child: QjIcon(categoryIcon(job.categoryIcon), size: size / 2, color: job.seeking ? c.ink : c.mint),
+      decoration: BoxDecoration(color: job.seeking ? c.marigold50 : c.cobalt100, borderRadius: BorderRadius.circular(QjRadius.md)),
+      child: art != null
+          ? Art('local-work/$art', size: size * 0.8)
+          : QjIcon(categoryIcon(job.categoryIcon), size: size / 2, color: job.seeking ? c.ink : c.cobalt),
     );
   }
 }
@@ -61,71 +85,68 @@ class LocalJobCardTile extends ConsumerWidget {
 
     return SizedBox(
       width: width,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => context.push(localJobPath(job.slug)),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    LocalJobBadge(job),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(job.title, style: context.text.titleMedium, maxLines: width == null ? 2 : 1, overflow: TextOverflow.ellipsis),
-                          const SizedBox(height: 2),
-                          Row(
-                            children: [
-                              Flexible(
-                                child: Text(job.posterName, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                              ),
-                              if (job.verifiedPoster) ...[
-                                const SizedBox(width: 4),
-                                QjIcon(QjIcons.checkCircle, size: 14, color: c.mint, semanticLabel: context.l10n.ljVerifiedNumber),
-                              ],
+      child: TapCard(
+        onTap: () => context.push(localJobPath(job.slug)),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  LocalJobBadge(job),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(job.title, style: context.text.titleMedium, maxLines: width == null ? 2 : 1, overflow: TextOverflow.ellipsis),
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(job.posterName, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ),
+                            if (job.verifiedPoster) ...[
+                              const SizedBox(width: 4),
+                              QjIcon(QjIcons.checkCircle, size: 14, color: c.mint, semanticLabel: context.l10n.ljVerifiedNumber),
                             ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  payText(job.pay, enums),
-                  style: context.text.titleSmall?.copyWith(color: c.ink, fontWeight: FontWeight.w700),
-                  maxLines: width == null ? null : 1,
-                  overflow: width == null ? null : TextOverflow.ellipsis,
-                ),
-                if (meta.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(meta, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                ],
-                if (highlights.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(highlights, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                ],
-                const SizedBox(height: 10),
-                if (width == null)
-                  Wrap(spacing: 6, runSpacing: 6, children: [...tags, for (final s in job.shifts.take(2)) Tag(enums.label(Enums.localJobShift, s))])
-                else
-                  // fixed-height slider card: one line only, clipped (not overflowing) at large text sizes
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    physics: const NeverScrollableScrollPhysics(),
-                    child: Row(
-                      children: [for (final t in tags) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: t)],
+                          ],
+                        ),
+                      ],
                     ),
                   ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                payText(job.pay, enums),
+                style: context.text.titleLarge,
+                maxLines: width == null ? null : 1,
+                overflow: width == null ? null : TextOverflow.ellipsis,
+              ),
+              if (meta.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(meta, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
               ],
-            ),
+              if (highlights.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(highlights, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ],
+              const SizedBox(height: 10),
+              if (width == null)
+                Wrap(spacing: 6, runSpacing: 6, children: [...tags, for (final s in job.shifts.take(2)) Tag(enums.label(Enums.localJobShift, s))])
+              else
+                // fixed-height slider card: one line only, clipped (not overflowing) at large text sizes
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  physics: const NeverScrollableScrollPhysics(),
+                  child: Row(
+                    children: [for (final t in tags) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: t)],
+                  ),
+                ),
+            ],
           ),
         ),
       ),

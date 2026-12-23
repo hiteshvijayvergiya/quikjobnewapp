@@ -26,13 +26,7 @@ class JobDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final job = ref.watch(jobDetailProvider(slug));
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/jobs'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-      ),
+      appBar: AppBar(leading: const BackTo('/jobs')),
       body: AsyncBody<JobDetail>(value: job, onRetry: () => ref.invalidate(jobDetailProvider(slug)), data: (d) => _Body(d)),
       bottomNavigationBar: job.value == null ? null : _ApplyBar(job.value!),
     );
@@ -78,13 +72,13 @@ class _Body extends ConsumerWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CompanyBadge(j.companyName, size: 52),
+            CompanyBadge(j.companyName, size: 60),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Semantics(header: true, child: Text(j.title, style: context.text.headlineSmall)),
+                  Semantics(header: true, child: Text(j.title, style: context.text.headlineMedium)),
                   const SizedBox(height: 4),
                   Row(
                     children: [
@@ -97,10 +91,7 @@ class _Body extends ConsumerWidget {
             ),
           ],
         ),
-        if (salary.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(salary, style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-        ],
+        if (salary.isNotEmpty) ...[const SizedBox(height: 16), Text(salary, style: context.text.headlineMedium?.copyWith(color: c.cobaltDeep))],
         const SizedBox(height: 6),
         Text(
           [Fmt.ago(j.publishedAt), if (j.appliesCount > 0) l10n.jobsAppliedCount(j.appliesCount)].where((s) => s.isNotEmpty).join(' · '),
@@ -108,67 +99,54 @@ class _Body extends ConsumerWidget {
         ),
         if (j.closed || !d.applyOpen) ...[const SizedBox(height: 12), Tag(l10n.jobsNoLongerTaking, icon: QjIcons.clock, tone: TagTone.warn)],
         const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(
-              children: [
-                for (final (icon, label, value) in facts)
-                  ListTile(
-                    dense: true,
-                    leading: QjIcon(icon, size: 20, color: c.cobalt),
-                    title: Text(label, style: context.text.bodySmall),
-                    subtitle: Text(value, style: context.text.titleSmall),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        const NeverPayNote(),
-        if (j.skills.isNotEmpty) ...[
-          _Heading(l10n.jobsSkills),
-          Wrap(spacing: 8, runSpacing: 8, children: [for (final s in j.skills) Tag(s, tone: TagTone.brand)]),
-        ],
-        _Heading(l10n.jobsAboutJob),
-        JobText(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
-        for (final (title, text) in [
-          (l10n.jobsRequirements, d.requirements),
-          (l10n.jobsResponsibilities, d.responsibilities),
-          (l10n.jobsBenefits, d.benefits),
-        ])
-          if (text != null && text.trim().isNotEmpty) ...[_Heading(title), JobText(text, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
-        if (d.perks.isNotEmpty) ...[
-          _Heading(l10n.jobsPerks),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [for (final p in d.perks) Tag(enums.label(Enums.jobPerk, p), icon: QjIcons.check, tone: TagTone.good)],
-          ),
-        ],
-        if (d.interviewSteps.isNotEmpty) ...[
-          _Heading(l10n.jobsInterviewSteps),
-          for (final (i, s) in d.interviewSteps.indexed) _Round(i + 1, enums.label(Enums.interviewStep, s)),
-        ],
-        if (d.documents.isNotEmpty) ...[
-          _Heading(l10n.jobsDocuments),
-          for (final p in d.documents)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 3),
-                    child: QjIcon(QjIcons.doc, size: 18, color: c.cobalt),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(enums.label(Enums.jobDocument, p), style: context.text.bodyLarge)),
-                ],
+        TwoPane(
+          side: [FactGrid(facts), const SizedBox(height: 12), const NeverPayNote()],
+          main: [
+            if (j.skills.isNotEmpty) ...[
+              _Heading(l10n.jobsSkills),
+              Wrap(spacing: 8, runSpacing: 8, children: [for (final s in j.skills) Tag(s, tone: TagTone.brand)]),
+            ],
+            _Heading(l10n.jobsAboutJob),
+            JobText(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
+            for (final (title, text) in [
+              (l10n.jobsRequirements, d.requirements),
+              (l10n.jobsResponsibilities, d.responsibilities),
+              (l10n.jobsBenefits, d.benefits),
+            ])
+              if (text != null && text.trim().isNotEmpty) ...[_Heading(title), JobText(text, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
+            if (d.perks.isNotEmpty) ...[
+              _Heading(l10n.jobsPerks),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [for (final p in d.perks) Tag(enums.label(Enums.jobPerk, p), icon: QjIcons.check, tone: TagTone.good)],
               ),
-            ),
-          Text(l10n.jobsDocumentsNote, style: context.text.bodySmall),
-        ],
+            ],
+            if (d.interviewSteps.isNotEmpty) ...[
+              _Heading(l10n.jobsInterviewSteps),
+              for (final (i, s) in d.interviewSteps.indexed) _Round(i + 1, enums.label(Enums.interviewStep, s)),
+            ],
+            if (d.documents.isNotEmpty) ...[
+              _Heading(l10n.jobsDocuments),
+              for (final p in d.documents)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: QjIcon(QjIcons.doc, size: 18, color: c.cobalt),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(child: Text(enums.label(Enums.jobDocument, p), style: context.text.bodyLarge)),
+                    ],
+                  ),
+                ),
+              Text(l10n.jobsDocumentsNote, style: context.text.bodySmall),
+            ],
+          ],
+        ),
         if (d.related.isNotEmpty) ...[
           _Heading(l10n.jobsSimilarJobs),
           for (final r in d.related) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(r)),
@@ -283,35 +261,25 @@ class _ApplyBarState extends ConsumerState<_ApplyBar> {
     final me = ref.watch(sessionProvider).value;
     final canSave = me == null || me.isSeeker;
     final saved = _saved ?? ref.watch(_savedJobProvider(d.card.id)).value ?? false;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border(top: BorderSide(color: c.line)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-          child: Row(
-            children: [
-              if (canSave) ...[
-                IconButton.outlined(
-                  tooltip: saved ? context.l10n.jobsRemoveFromSaved : context.l10n.jobsSaveJob,
-                  isSelected: saved,
-                  onPressed: () => _toggleSave(saved),
-                  icon: QjIcon(QjIcons.bookmark, size: 20, color: saved ? c.cobalt : c.ink2),
-                ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: FilledButton(
-                  onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
-                  child: Text(open ? context.l10n.jobsApplyNow : context.l10n.jobsApplicationsClosed),
-                ),
-              ),
-            ],
+    return ActionBar(
+      child: Row(
+        children: [
+          if (canSave) ...[
+            IconButton.outlined(
+              tooltip: saved ? context.l10n.jobsRemoveFromSaved : context.l10n.jobsSaveJob,
+              isSelected: saved,
+              onPressed: () => _toggleSave(saved),
+              icon: QjIcon(QjIcons.bookmark, size: 20, color: saved ? c.cobalt : c.ink2),
+            ),
+            const SizedBox(width: 8),
+          ],
+          Expanded(
+            child: FilledButton(
+              onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
+              child: Text(open ? context.l10n.jobsApplyNow : context.l10n.jobsApplicationsClosed),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 // The app id lives in android/gradle.properties (quikjob.applicationId): the live Play listing is
 // com.quikjob.quikjob, so a new build replaces the old app only if this stays the same.
 val appId = providers.gradleProperty("quikjob.applicationId").get()
@@ -8,12 +10,24 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase config of the live project, for push. The file is not in git (README); without it the app builds and
+// runs, with push off.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
+// The live keystore (key.properties and quikjob.jks, not in git). Play accepts updates only with this key.
+val keystore = Properties().apply {
+    rootProject.file("key.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+
 android {
     namespace = appId
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs 37; targetSdk stays Flutter's
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // java.time on Android below 8, needed by flutter_local_notifications
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -33,10 +47,21 @@ android {
         manifestPlaceholders["admobAppId"] = providers.gradleProperty("quikjob.admobAppId").get()
     }
 
+    signingConfigs {
+        if (!keystore.isEmpty) {
+            create("release") {
+                storeFile = file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // shortcut: release builds use debug keys; wire the live keystore (key.properties) before any store build.
-            signingConfig = signingConfigs.getByName("debug")
+            // debug keys only on a machine without the live keystore; Play refuses such a build
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 }
@@ -49,4 +74,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

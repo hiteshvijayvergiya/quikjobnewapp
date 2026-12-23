@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the sky-600 token in shared/styles/tokens.css: tints the pop-up's small icon -->
+    <color name="notification">#0284C7</color>
+    <!-- top of the splash picture, so the first Flutter frame does not flash -->
+    <color name="splash_bg">#E3F4FF</color>
+</resources>

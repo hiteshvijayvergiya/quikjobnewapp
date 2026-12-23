@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'tokens.g.dart';
@@ -33,6 +34,8 @@ class QjColors extends ThemeExtension<QjColors> {
     required this.ink,
     required this.ink2,
     required this.ink3,
+    required this.chosen,
+    required this.onChosen,
   });
 
   final Color cobalt, onCobalt, cobaltDeep, cobalt50, cobalt100, sky, marigold, marigold50, mint, mint50, rose, rose50;
@@ -40,6 +43,9 @@ class QjColors extends ThemeExtension<QjColors> {
   /// The status tones as small text (AA on the page, cards and the 50 tints); the plain ones are for icons and fills.
   final Color mintInk, roseInk, marigoldInk;
   final Color bg, surface, surface2, surface3, line, lineStrong, ink, ink2, ink3;
+
+  /// The picked chip, tab or segment: ink with white text by day, sky with ink text by night.
+  final Color chosen, onChosen;
 
   static const light = QjColors(
     cobalt: QjTokensLight.cobalt,
@@ -66,6 +72,8 @@ class QjColors extends ThemeExtension<QjColors> {
     ink: QjTokensLight.ink,
     ink2: QjTokensLight.ink2,
     ink3: QjTokensLight.ink3,
+    chosen: QjTokensLight.ink,
+    onChosen: QjTokensLight.white,
   );
 
   static const dark = QjColors(
@@ -93,6 +101,8 @@ class QjColors extends ThemeExtension<QjColors> {
     ink: QjTokensDark.ink,
     ink2: QjTokensDark.ink2,
     ink3: QjTokensDark.ink3,
+    chosen: QjTokensDark.sky,
+    onChosen: QjTokensDark.onSky,
   );
 
   @override
@@ -112,6 +122,23 @@ extension QjTheme on BuildContext {
   TextTheme get text => Theme.of(this).textTheme;
 }
 
+/// Android's own page change (with the back-gesture preview), shorter, and none at all with reduced motion.
+class _QuickPages extends PredictiveBackPageTransitionsBuilder {
+  const _QuickPages();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 280);
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => MediaQuery.disableAnimationsOf(context) ? child : super.buildTransitions(route, context, animation, secondaryAnimation, child);
+}
+
 ThemeData buildTheme(Brightness brightness) {
   final c = brightness == Brightness.dark ? QjColors.dark : QjColors.light;
   final scheme = ColorScheme(
@@ -122,6 +149,9 @@ ThemeData buildTheme(Brightness brightness) {
     onPrimaryContainer: c.cobalt,
     secondary: c.marigold,
     onSecondary: QjTokensLight.onSky,
+    // the soft buttons (filledTonal); marigold is for small accents only
+    secondaryContainer: c.surface2,
+    onSecondaryContainer: c.ink,
     tertiary: c.mint,
     onTertiary: QjTokensLight.onSky,
     error: c.rose,
@@ -140,12 +170,15 @@ ThemeData buildTheme(Brightness brightness) {
 
   // Sizes follow the --fs-* tokens (rem x 16).
   TextStyle s(double size, FontWeight w, Color color, {double? height, double? spacing}) =>
-      TextStyle(fontFamily: 'Onest', fontSize: size, fontWeight: w, color: color, height: height, letterSpacing: spacing);
+      TextStyle(fontFamily: 'Onest', fontSize: size, fontWeight: w, color: color, height: height, letterSpacing: spacing ?? 0);
+  // titles and numbers; it has Latin only, so other scripts fall back to the phone's own face
+  TextStyle h(double size, FontWeight w, {double? height, double? spacing}) =>
+      s(size, w, c.ink, height: height, spacing: spacing).copyWith(fontFamily: 'Bricolage');
   final text = TextTheme(
-    displaySmall: s(30, FontWeight.w800, c.ink, height: 1.15, spacing: -0.6),
-    headlineMedium: s(24, FontWeight.w800, c.ink, height: 1.2, spacing: -0.4),
-    headlineSmall: s(20, FontWeight.w700, c.ink, height: 1.25, spacing: -0.2),
-    titleLarge: s(18, FontWeight.w700, c.ink, height: 1.3),
+    displaySmall: h(32, FontWeight.w800, height: 1.1, spacing: -0.8),
+    headlineMedium: h(26, FontWeight.w800, height: 1.15, spacing: -0.6),
+    headlineSmall: h(21, FontWeight.w700, height: 1.2, spacing: -0.3),
+    titleLarge: h(19, FontWeight.w700, height: 1.25, spacing: -0.2),
     titleMedium: s(16, FontWeight.w700, c.ink, height: 1.3),
     titleSmall: s(15, FontWeight.w600, c.ink, height: 1.3),
     bodyLarge: s(16, FontWeight.w400, c.ink, height: 1.5),
@@ -173,6 +206,8 @@ ThemeData buildTheme(Brightness brightness) {
     textTheme: text,
     extensions: [c],
     splashFactory: InkSparkle.splashFactory,
+    // the other platforms keep their own default
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {TargetPlatform.android: _QuickPages()}),
     appBarTheme: AppBarTheme(
       backgroundColor: c.bg,
       foregroundColor: c.ink,
@@ -221,39 +256,36 @@ ThemeData buildTheme(Brightness brightness) {
       border: border(c.line),
       enabledBorder: border(c.line),
       focusedBorder: border(c.cobalt),
-      errorBorder: border(c.rose),
-      focusedErrorBorder: border(c.rose),
-      errorStyle: s(13, FontWeight.w500, c.rose),
+      // the ink shade: plain rose is too dim on a dark sheet
+      errorBorder: border(c.roseInk),
+      focusedErrorBorder: border(c.roseInk),
+      errorStyle: s(13, FontWeight.w500, c.roseInk),
       errorMaxLines: 3,
     ),
     chipTheme: ChipThemeData(
       backgroundColor: c.surface,
-      selectedColor: c.sky,
-      side: BorderSide(color: c.line, width: 1.5),
+      selectedColor: c.chosen,
+      deleteIconColor: c.onChosen,
+      side: WidgetStateBorderSide.resolveWith((st) => BorderSide(color: st.contains(WidgetState.selected) ? c.chosen : c.line)),
       shape: pill,
-      labelStyle: s(14, FontWeight.w600, c.ink2),
-      secondaryLabelStyle: s(14, FontWeight.w600, onSky),
+      labelStyle: s(14, FontWeight.w600, WidgetStateColor.resolveWith((st) => st.contains(WidgetState.selected) ? c.onChosen : c.ink2)),
+      secondaryLabelStyle: s(14, FontWeight.w600, c.onChosen),
       showCheckmark: false,
       padding: const EdgeInsets.symmetric(horizontal: 6),
     ),
     cardTheme: CardThemeData(
       color: c.surface,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
+      // a soft shadow by day; it does not show on the night page, so there a hairline
+      elevation: brightness == Brightness.dark ? 0 : 5,
+      shadowColor: c.ink.withValues(alpha: 0.3),
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(QjRadius.lg),
-        side: BorderSide(color: c.line),
+        side: brightness == Brightness.dark ? BorderSide(color: c.line) : BorderSide.none,
       ),
     ),
     dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: c.surface,
-      surfaceTintColor: Colors.transparent,
-      indicatorColor: c.cobalt100,
-      height: 64,
-      labelTextStyle: WidgetStateProperty.resolveWith((states) => s(12, FontWeight.w600, states.contains(WidgetState.selected) ? c.cobalt : c.ink3)),
-    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: c.ink,
@@ -265,15 +297,49 @@ ThemeData buildTheme(Brightness brightness) {
       surfaceTintColor: Colors.transparent,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(QjRadius.xl))),
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: c.cobalt),
-    // the chosen segment is sky with ink text, like the web's selected tabs
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: c.cobalt, linearTrackColor: c.surface3),
+    // the chosen segment looks like a chosen chip
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
-        backgroundColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? c.sky : c.surface),
-        foregroundColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? onSky : c.ink),
-        iconColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? onSky : c.ink2),
-        side: WidgetStatePropertyAll(BorderSide(color: c.lineStrong)),
+        backgroundColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? c.chosen : c.surface),
+        foregroundColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? c.onChosen : c.ink),
+        iconColor: WidgetStateProperty.resolveWith((st) => st.contains(WidgetState.selected) ? c.onChosen : c.ink2),
+        side: WidgetStatePropertyAll(BorderSide(color: c.line)),
       ),
     ),
   );
+}
+
+/// The phone's own bars over our pages: icons that read on the theme. [ButtonsShade] draws the shade behind the bottom
+/// buttons; Android's own keeps the old theme's colour when the theme changes while the app is open.
+SystemUiOverlayStyle systemBars(Brightness theme) => (theme == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+  statusBarColor: Colors.transparent,
+  systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarContrastEnforced: false,
+  systemNavigationBarIconBrightness: theme == Brightness.dark ? Brightness.light : Brightness.dark,
+);
+
+/// The page colour behind Android's three buttons, so scrolled content stays readable under them.
+/// The thin gesture line needs none.
+class ButtonsShade extends StatelessWidget {
+  const ButtonsShade({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.viewPaddingOf(context).bottom;
+    return Stack(
+      children: [
+        Positioned.fill(child: child),
+        if (height >= 40)
+          PositionedDirectional(
+            start: 0,
+            end: 0,
+            bottom: 0,
+            height: height,
+            child: IgnorePointer(child: ColoredBox(color: context.qj.bg.withValues(alpha: .88))),
+          ),
+      ],
+    );
+  }
 }

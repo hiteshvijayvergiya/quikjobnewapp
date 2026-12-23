@@ -58,10 +58,7 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
       final header = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(context.l10n.jobsTrackEvery, style: context.text.bodyMedium),
-          ),
+          PageTitle(context.l10n.jobsMyApplications, line: context.l10n.jobsTrackEvery, scene: 'applications'),
           if ((_all ?? 0) > 0 || stage != null)
             SizedBox(
               height: 48,
@@ -77,7 +74,6 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
                         selected: stage == o?.value,
                         showCheckmark: false,
                         onSelected: (_) => setState(() => _stage = o?.value),
-                        labelStyle: TextStyle(color: stage == o?.value ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                       ),
                     ),
                 ],
@@ -111,22 +107,16 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.jobsMyApplications),
-        actions: [
-          if (seeker)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: TextButton.icon(onPressed: _findJobs, icon: const QjIcon(QjIcons.search, size: 16), label: Text(context.l10n.jobsFindJobs)),
-            ),
-        ],
-      ),
+    return ListPage(
+      title: context.l10n.jobsMyApplications,
+      back: '/account',
+      actions: [
+        if (seeker)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: TextButton.icon(onPressed: _findJobs, icon: const QjIcon(QjIcons.search, size: 16), label: Text(context.l10n.jobsFindJobs)),
+          ),
+      ],
       body: body,
     );
   }

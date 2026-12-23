@@ -1,4 +1,5 @@
 import '../../core/config/shared_consts.g.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -170,12 +171,8 @@ class AlertsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          tooltip: l.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(jobs ? l.alertsJobTitle : l.alertsAdTitle),
+        leading: const BackTo('/account'),
+        title: IconTitle(jobs ? l.alertsJobTitle : l.alertsAdTitle, icon: jobs ? 'account/alerts' : 'ui/search'),
       ),
       body: body,
     );

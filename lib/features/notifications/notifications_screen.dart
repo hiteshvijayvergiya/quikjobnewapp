@@ -19,14 +19,13 @@ import 'notifications_repository.dart';
 (String icon, Color fg, Color bg) notificationLook(String type, QjColors c) => switch (type) {
   'ad_approved' || 'local_job_approved' => (QjIcons.checkCircle, c.mint, c.mint50),
   'ad_rejected' || 'local_job_rejected' => (QjIcons.alert, c.rose, c.rose50),
-  'ad_expired' || 'local_job_expired' => (QjIcons.clock, c.marigold, c.marigold50),
+  'ad_expired' || 'local_job_expired' || 'reminder' => (QjIcons.clock, c.marigold, c.marigold50),
   'new_applicant' => (QjIcons.users, c.cobalt, c.cobalt50),
   'application_update' || 'job_alert' => (QjIcons.brief, c.cobalt, c.cobalt50),
   'search_alert' => (QjIcons.search, c.cobalt, c.cobalt50),
   'chat_offer' => (QjIcons.rupee, c.cobalt, c.cobalt50),
   'coins_invite' => (QjIcons.coin, c.marigold, c.marigold50),
   'campaign' => (QjIcons.megaphone, c.cobalt, c.cobalt50),
-  'profile_reminder' => (QjIcons.user, c.marigold, c.marigold50),
   _ => (QjIcons.bell, c.cobalt, c.cobalt50),
 };
 
@@ -141,7 +140,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(tooltip: l.commonBack, onPressed: _back, icon: const QjIcon(QjIcons.arrowL, size: 22)),
-        title: Text(l.notifTitle),
+        title: IconTitle(l.notifTitle, icon: 'account/notifications'),
         actions: [
           if (signedIn && unread > 0)
             // icon only: with a label the title was cut to "Notif…" on a phone in Hinglish
@@ -170,17 +169,10 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.qj;
     final l = context.l10n;
     Widget chip(String label, bool on) => Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: unreadOnly == on,
-        showCheckmark: false,
-        onSelected: (_) => onFilter(on),
-        labelStyle: TextStyle(color: unreadOnly == on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
-      ),
+      child: ChoiceChip(label: Text(label), selected: unreadOnly == on, showCheckmark: false, onSelected: (_) => onFilter(on)),
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),

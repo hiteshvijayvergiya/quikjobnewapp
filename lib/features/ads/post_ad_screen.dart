@@ -18,6 +18,7 @@ import '../../l10n/l10n.dart';
 import '../local_jobs/local_job_form_parts.dart';
 import '../local_jobs/my_local_jobs_repository.dart';
 import '../media/media_repository.dart';
+import '../notifications/reminders.dart';
 import 'ad_card.dart';
 import 'my_ads_repository.dart';
 import 'post_ad_rules.dart';
@@ -184,6 +185,8 @@ class _FormState extends ConsumerState<_Form> {
   }
 
   void _go(AdStep to) {
+    // past the first step the person has really started; a draft or a sent post clears it
+    if (_step.index == 0 && to.index > 0 && _ad == null) unawaited(tellStarted(ref, Started.postAd));
     setState(() {
       _errors = {};
       _formError = null;
@@ -397,7 +400,7 @@ class _FormState extends ConsumerState<_Form> {
                 )
               : null,
           automaticallyImplyLeading: false,
-          title: Text(_editing ? context.l10n.adsEditYourAd : context.l10n.adsPostFree),
+          title: IconTitle(_editing ? context.l10n.adsEditYourAd : context.l10n.adsPostFree, icon: 'account/post-ad'),
         ),
         body: Column(
           children: [
@@ -427,7 +430,13 @@ class _FormState extends ConsumerState<_Form> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  Semantics(header: true, child: Text(_stepText(_step, context.l10n).$2, style: context.text.headlineSmall)),
+                  if (i == 0)
+                    SceneBanner(
+                      'post',
+                      child: Semantics(header: true, child: Text(_stepText(_step, context.l10n).$2, style: context.text.headlineSmall)),
+                    )
+                  else
+                    Semantics(header: true, child: Text(_stepText(_step, context.l10n).$2, style: context.text.headlineSmall)),
                   const SizedBox(height: 12),
                   if (_formError != null)
                     FormAlert(
@@ -528,7 +537,7 @@ class _FormState extends ConsumerState<_Form> {
                     width: w,
                     child: _VerticalTile(
                       label: enums.label(Enums.vertical, e.key),
-                      icon: verticalIcons[e.key] ?? QjIcons.grid,
+                      art: verticalArt(e.key),
                       count: e.value.length,
                       selected: vertical == e.key,
                       onTap: () => setState(() {
@@ -893,8 +902,8 @@ class _FormState extends ConsumerState<_Form> {
 }
 
 class _VerticalTile extends StatelessWidget {
-  const _VerticalTile({required this.label, required this.icon, required this.count, required this.selected, required this.onTap});
-  final String label, icon;
+  const _VerticalTile({required this.label, required this.art, required this.count, required this.selected, required this.onTap});
+  final String label, art;
   final int count;
   final bool selected;
   final VoidCallback onTap;
@@ -919,7 +928,7 @@ class _VerticalTile extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                QjIcon(icon, size: 20, color: selected ? c.cobalt : c.ink2),
+                Art(art, size: 44),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

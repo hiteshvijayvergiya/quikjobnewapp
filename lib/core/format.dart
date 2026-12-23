@@ -27,6 +27,9 @@ abstract final class Fmt {
     return '$sign${parts.join(',')},$last3';
   }
 
+  /// A translated count with grouping: "1284 ads" -> "1,284 ads".
+  static String counted(int count, String Function(int) words) => words(count).replaceFirst('$count', grouped(count));
+
   /// Full amount with symbol: ₹1,10,000.
   static String money(num amount, String currency) => '${currencySymbol(currency)}${grouped(amount, currency: currency)}';
 
@@ -41,7 +44,9 @@ abstract final class Fmt {
   /// A min-max range in the short form: ₹60,000–1.1 L.
   static String range(num? min, num? max, String currency) {
     if (min != null && max != null && min != max) {
-      return '${moneyShort(min, currency)}–${moneyShort(max, currency).replaceFirst(currencySymbol(currency), '')}';
+      final text = '${moneyShort(min, currency)}–${moneyShort(max, currency).replaceFirst(currencySymbol(currency), '')}';
+      // marked as left-to-right, or an Urdu line shows the higher pay first
+      return appL10n.localeName == 'ur' ? '\u2066$text\u2069' : text;
     }
     final one = min ?? max;
     return one == null ? '' : moneyShort(one, currency);

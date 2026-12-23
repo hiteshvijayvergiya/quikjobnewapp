@@ -64,6 +64,11 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        PageTitle(
+          context.l10n.savedTitle,
+          scene: 'saved',
+          line: total == null ? '' : (tab == SavedTab.ads ? context.l10n.savedAdsCount(total) : context.l10n.savedJobsCount(total)),
+        ),
         if (seeker)
           SizedBox(
             height: 48,
@@ -79,29 +84,18 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                       selected: tab == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _tab = t),
-                      labelStyle: TextStyle(color: tab == t ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                     ),
                   ),
               ],
             ),
           ),
-        if (total != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-            child: Text(tab == SavedTab.ads ? context.l10n.savedAdsCount(total) : context.l10n.savedJobsCount(total), style: context.text.bodyMedium),
-          ),
+        const SizedBox(height: 8),
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/account'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.savedTitle),
-      ),
+    return ListPage(
+      title: context.l10n.savedTitle,
+      back: '/account',
       body: tab == SavedTab.ads
           ? PagedList(
               key: const ValueKey('saved-ads'),
@@ -160,6 +154,7 @@ class _WithHeart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Stack(
+    fit: StackFit.passthrough,
     children: [
       child,
       PositionedDirectional(

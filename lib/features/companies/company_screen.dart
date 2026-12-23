@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../core/config/enums.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -36,14 +37,7 @@ class CompanyScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final company = ref.watch(companyProvider(slug));
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/companies'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(company.value?.name ?? context.l10n.companyTitle),
-      ),
+      appBar: AppBar(leading: const BackTo('/companies'), title: Text(company.value?.name ?? context.l10n.companyTitle)),
       body: AsyncBody(value: company, onRetry: () => ref.invalidate(companyProvider(slug)), data: (co) => _Body(co)),
     );
   }
@@ -65,13 +59,13 @@ class _Body extends ConsumerWidget {
     final jobs = ref.watch(_companyJobsProvider(co.slug));
     final c = context.qj;
     final l10n = context.l10n;
-    final facts = <(String, String, String?)>[
-      (QjIcons.building, l10n.companyIndustry, co.industry),
-      (QjIcons.users, l10n.companySize, co.size == null ? null : enums.label(Enums.companySize, co.size)),
-      (QjIcons.cal, l10n.companyFounded, co.foundedYear?.toString()),
-      (QjIcons.pin, l10n.companyHeadquarters, co.headquarters ?? co.city),
+    final facts = <(String, String, String)>[
+      (QjIcons.building, l10n.companyIndustry, co.industry ?? ''),
+      (QjIcons.users, l10n.companySize, co.size == null ? '' : enums.label(Enums.companySize, co.size)),
+      (QjIcons.cal, l10n.companyFounded, co.foundedYear?.toString() ?? ''),
+      (QjIcons.pin, l10n.companyHeadquarters, co.headquarters ?? co.city ?? ''),
       (QjIcons.brief, l10n.companyType, enums.label(Enums.companyKind, co.kind)),
-    ].where((f) => f.$3 != null && f.$3!.isNotEmpty).toList();
+    ].where((f) => f.$3.isNotEmpty).toList();
     final links = [
       if (co.website != null) (l10n.companyWebsite, co.website!),
       for (final e in _socialLabels.entries)
@@ -93,7 +87,7 @@ class _Body extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Semantics(header: true, child: Text(co.name, style: context.text.headlineSmall)),
+                      Semantics(header: true, child: Text(co.name, style: context.text.headlineMedium)),
                       if (co.verified) ...[const SizedBox(height: 6), Tag(l10n.jobsVerifiedCompany, icon: QjIcons.shield, tone: TagTone.good)],
                       const SizedBox(height: 6),
                       Text(
@@ -133,17 +127,7 @@ class _Body extends ConsumerWidget {
           co.about?.isNotEmpty ?? false ? co.about! : l10n.companyNoDescription(co.name),
           style: context.text.bodyMedium?.copyWith(color: co.about?.isNotEmpty ?? false ? null : c.ink3),
         ),
-        if (facts.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          for (final (icon, label, value) in facts)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              leading: QjIcon(icon, size: 18, color: c.ink3),
-              title: Text(label, style: context.text.bodySmall),
-              subtitle: Text(value!, style: context.text.titleSmall),
-            ),
-        ],
+        if (facts.isNotEmpty) ...[const SizedBox(height: 12), FactGrid(facts)],
         if (co.mission?.isNotEmpty ?? false) ...[
           const SizedBox(height: 12),
           Text(l10n.companyMission, style: context.text.titleMedium),
@@ -170,7 +154,7 @@ class _Body extends ConsumerWidget {
             children: [for (final j in list) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(j))],
           ),
           AsyncError(:final error) => ErrorState(error: error, onRetry: () => ref.invalidate(_companyJobsProvider(co.slug))),
-          _ => const LoadingState(),
+          _ => SkeletonCards(label: l10n.commonLoading, count: 3),
         },
       ],
     );

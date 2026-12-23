@@ -35,6 +35,7 @@ class PasswordScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider);
     return AccountPage(
       title: profile.value?.hasPassword == false ? context.l10n.accSetPassword : context.l10n.accChangePassword,
+      icon: 'password',
       body: KeepData(
         value: profile,
         onRetry: () => ref.invalidate(profileProvider),

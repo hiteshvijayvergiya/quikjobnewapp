@@ -36,12 +36,10 @@ class FieldErrorText extends StatelessWidget {
 
 /// A selectable chip in the app's style.
 Widget choiceChip(BuildContext context, String label, bool on, VoidCallback onTap, {String? icon}) => ChoiceChip(
-  avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? QjTokensLight.onSky : context.qj.ink2),
   showCheckmark: icon == null,
-  label: Text(label),
+  label: ChipLabel(label, icon: icon),
   selected: on,
   onSelected: (_) => onTap(),
-  labelStyle: TextStyle(color: on ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
 );
 
 /// A titled group of chips with its error underneath.

@@ -8,5 +8,12 @@ import 'app/providers.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  runApp(ProviderScope(overrides: [prefsProvider.overrideWithValue(prefs)], child: const QuikJobApp()));
+  runApp(
+    ProviderScope(
+      // ApiClient already tries again. Riverpod's own ten tries would hide "not found" and "offline" behind the loader.
+      retry: (_, _) => null,
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+      child: const QuikJobApp(),
+    ),
+  );
 }

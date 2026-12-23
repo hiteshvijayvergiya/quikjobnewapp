@@ -300,6 +300,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDisclaimer => 'Disclaimer and sources';
 
   @override
+  String get accountPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get accountTerms => 'Terms and conditions';
+
+  @override
   String get accountProfile => 'Profile';
 
   @override
@@ -357,6 +363,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String accountUnreadTooltip(int count) {
     return 'Account, $count unread notifications';
   }
+
+  @override
+  String get pushTitle => 'Notifications on this device';
+
+  @override
+  String get pushOffBody => 'Get a pop-up here for new messages, applications and alerts, even when the app is closed.';
+
+  @override
+  String get pushOnBody => 'On. This device shows a pop-up for every topic ticked under App.';
+
+  @override
+  String get pushTurnOn => 'Turn on';
+
+  @override
+  String get pushTurnOff => 'Turn off';
+
+  @override
+  String get pushBlocked => 'Notifications from QuikJob are blocked on this phone. Allow them in the phone settings.';
+
+  @override
+  String get pushOpenSettings => 'Open phone settings';
+
+  @override
+  String get pushFailed => 'Couldn\'t change this. Check your connection and try again.';
 
   @override
   String get notifTitle => 'Notifications';
@@ -3757,102 +3787,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoDisclaimerAllSources => 'Disclaimer and all official sources';
-
-  @override
-  String infoWriteToEmail(String email) {
-    return 'Write to $email';
-  }
-
-  @override
-  String get infoHelpTitle => 'Help and support';
-
-  @override
-  String get infoStillNeedHelp => 'Still need help?';
-
-  @override
-  String get infoWriteToUs => 'Write to us';
-
-  @override
-  String get infoNeverPay => 'Never pay to get a job';
-
-  @override
-  String get infoNeverPayBody => 'Real employers don\'t ask for a fee or deposit.';
-
-  @override
-  String get infoReadSafety => 'Read our safety tips';
-
-  @override
-  String get infoTipsJobTitle => 'Looking for a job';
-
-  @override
-  String get infoTipsJob1 => 'Never pay a fee, deposit or uniform charge to get a job. Real employers don’t ask for money.';
-
-  @override
-  String get infoTipsJob2 => 'Check the company page and its verified badge before you apply.';
-
-  @override
-  String get infoTipsJob3 => 'Go to interviews at the workplace in daylight, and tell someone where you are going.';
-
-  @override
-  String get infoTipsJob4 => 'Don’t share bank details, OTPs or copies of your ID before you have a written offer.';
-
-  @override
-  String get infoTipsBuyTitle => 'Buying, selling and renting';
-
-  @override
-  String get infoTipsBuy1 => 'Meet in a public place, or take someone along for property visits.';
-
-  @override
-  String get infoTipsBuy2 => 'Check the item, the property and its papers before you pay.';
-
-  @override
-  String get infoTipsBuy3 => 'Never pay a token amount online to someone you haven’t met.';
-
-  @override
-  String get infoTipsBuy4 => 'A buyer who “overpays” and asks for the difference back is running a scam.';
-
-  @override
-  String get infoTipsAccountTitle => 'Your account';
-
-  @override
-  String infoTipsAccount1(String site) {
-    return 'Never share your password or a one-time code, even with someone who says they work for $site.';
-  }
-
-  @override
-  String infoTipsAccount2(String site) {
-    return 'Keep conversations on $site until you trust the other person.';
-  }
-
-  @override
-  String get infoTipsAccount3 => 'Log out on shared phones and computers.';
-
-  @override
-  String get infoSafetyTitle => 'Safety tips';
-
-  @override
-  String infoSafetyIntro(String site) {
-    return 'Most people on $site are honest. These habits keep you safe from the few who aren’t.';
-  }
-
-  @override
-  String get infoSomethingWrong => 'Something doesn’t feel right?';
-
-  @override
-  String get infoStopTellUs => 'Stop, don’t pay, and tell us.';
-
-  @override
-  String infoStopTellUsEmail(String email) {
-    return 'Stop, don’t pay, and tell us. Write to $email with the job or ad link.';
-  }
-
-  @override
-  String get infoDisclaimerTitle => 'Disclaimer and sources';
-
-  @override
-  String infoLastUpdated(String date) {
-    return 'Last updated $date';
-  }
 
   @override
   String get homeSearch => 'Search';

@@ -11,6 +11,8 @@ import '../../core/json.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../auth/session.dart';
+import '../notifications/push.dart';
+import '../notifications/push_phone.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
 import '../../l10n/l10n.dart';
@@ -87,6 +89,7 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
     final channels = enums.options(Enums.notificationChannel).where((c) => c.value != 'sms' || sms).toList();
     return AccountPage(
       title: context.l10n.accountNotifications,
+      icon: 'notifications',
       body: withPrefs((p) {
         final topics = enums.options(Enums.notificationTopic).where((t) => p.notifications.containsKey(t.value));
         return ListView(
@@ -94,6 +97,7 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
           children: [
             PageIntro(context.l10n.accNotifIntro),
             FormErrorBanner(error),
+            const PushDeviceCard(),
             for (final t in topics)
               Card(
                 margin: const EdgeInsets.only(bottom: 12),
@@ -136,6 +140,65 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
   }
 }
 
+/// "Notifications on this device": pop-ups on this phone (PushDevice on the web). Nothing where push cannot work.
+class PushDeviceCard extends ConsumerStatefulWidget {
+  const PushDeviceCard({super.key});
+
+  @override
+  ConsumerState<PushDeviceCard> createState() => _PushDeviceCardState();
+}
+
+class _PushDeviceCardState extends ConsumerState<PushDeviceCard> {
+  var _busy = false;
+
+  Future<void> _run(Future<void> Function() change) async {
+    setState(() => _busy = true);
+    try {
+      await change();
+    } catch (_) {
+      // Firebase, the API or the network: the person can only try again
+      if (mounted) showMessage(context, context.l10n.pushFailed);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final push = ref.read(pushProvider.notifier);
+    final (String text, String button, Future<void> Function() change) = switch (ref.watch(pushProvider).value) {
+      PushState.on => (l.pushOnBody, l.pushTurnOff, push.turnOff),
+      PushState.off => (l.pushOffBody, l.pushTurnOn, push.turnOn),
+      PushState.blocked => (l.pushBlocked, l.pushOpenSettings, ref.read(pushPhoneProvider).openSettings),
+      PushState.unavailable || null => ('', '', () async {}),
+    };
+    if (text.isEmpty) return const SizedBox.shrink();
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.pushTitle, style: context.text.titleSmall),
+            const SizedBox(height: 4),
+            Semantics(
+              liveRegion: true,
+              child: Text(text, style: context.text.bodyMedium?.copyWith(color: context.qj.ink2)),
+            ),
+            const SizedBox(height: 12),
+            if (button == l.pushTurnOff)
+              OutlinedButton(onPressed: _busy ? null : () => _run(change), child: Text(button))
+            else
+              FilledButton(onPressed: _busy ? null : () => _run(change), child: Text(button)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// /account/privacy: who sees your number, online status and profile.
 class PrivacySettingsScreen extends ConsumerStatefulWidget {
   const PrivacySettingsScreen({super.key});
@@ -150,6 +213,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> w
     final enums = ref.watch(enumsProvider);
     return AccountPage(
       title: context.l10n.accountPrivacy,
+      icon: 'privacy',
       body: withPrefs((p) {
         final options = enums.options(Enums.privacyOption).where((o) => p.privacy.containsKey(o.value));
         return ListView(

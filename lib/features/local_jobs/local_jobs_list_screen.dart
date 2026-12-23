@@ -6,6 +6,7 @@ import '../../app/providers.dart';
 import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/config/shared_consts.g.dart';
+import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
@@ -88,6 +89,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
     final repo = ref.watch(localJobsRepositoryProvider);
     final home = ref.watch(homeCityProvider);
     final q = _query;
+    final title = enums.label(Enums.vertical, 'local_jobs');
 
     // the home city is always offered; a city from a link shows by its facet name
     final cityChoices = <(String, String)>[
@@ -98,36 +100,20 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        PageTitle(title, scene: 'local-work', line: _total == null ? '' : Fmt.counted(_total!, context.l10n.ljCount)),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
           child: Text(context.l10n.ljListIntro, style: context.text.bodyMedium),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: TextField(
-            controller: _search,
-            textInputAction: TextInputAction.search,
-            maxLength: FieldMax.search,
-            onSubmitted: (v) => _set(q.copyWith(q: v)),
-            decoration: InputDecoration(
-              counterText: '',
-              hintText: context.l10n.ljSearchHint,
-              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: ClearIfText(
-                controller: _search,
-                child: IconButton(
-                  tooltip: context.l10n.ljClearSearch,
-                  onPressed: () {
-                    _search.clear();
-                    _set(q.copyWith(q: ''));
-                  },
-                  icon: const QjIcon(QjIcons.x, size: 16),
-                ),
-              ),
-            ),
-          ),
+        SearchBox(
+          controller: _search,
+          hint: context.l10n.ljSearchHint,
+          maxLength: FieldMax.search,
+          clearTooltip: context.l10n.ljClearSearch,
+          onSubmitted: (v) => _set(q.copyWith(q: v)),
+          onClear: () => _set(q.copyWith(q: '')),
         ),
-        _ChipRow(
+        ChipRow(
           children: [
             _chip(context.l10n.notifAll, q.postType == null, () => _set(q.copyWith(clearPostType: true))),
             for (final o in enums.options(Enums.localJobPostType)) _chip(o.label, q.postType == o.value, () => _set(q.copyWith(postType: o.value))),
@@ -140,7 +126,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
           ],
         ),
         if (_categories.isNotEmpty || q.category != null)
-          _ChipRow(
+          ChipRow(
             children: [
               // a category from a link stays on screen even when no post has it right now
               if (q.category != null && !_categories.any((f) => f.value == q.category))
@@ -154,40 +140,29 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
             ],
           ),
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
-          child: Row(
-            children: [
-              Expanded(child: Text(_total == null ? '' : context.l10n.ljCount(_total!), style: context.text.titleMedium)),
-              TextButton.icon(
-                onPressed: () => _pickSort(enums),
-                icon: const QjIcon(QjIcons.sort, size: 16),
-                label: Text(enums.label(Enums.localJobSort, q.sort ?? 'relevance')),
-              ),
-            ],
+          padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 8, 4),
+          child: TextButton.icon(
+            onPressed: () => _pickSort(enums),
+            icon: const QjIcon(QjIcons.sort, size: 16),
+            label: Text(enums.label(Enums.localJobSort, q.sort ?? 'relevance')),
           ),
         ),
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(enums.label(Enums.vertical, 'local_jobs')),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: FilledButton.icon(
-              onPressed: () => context.push('/local-jobs/post'),
-              icon: const QjIcon(QjIcons.plus, size: 16, color: QjTokensLight.onSky),
-              label: Text(context.l10n.navPost),
-            ),
+    return ListPage(
+      title: title,
+      back: '/',
+      actions: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: TextButton.icon(
+            onPressed: () => context.push('/local-jobs/post'),
+            icon: const QjIcon(QjIcons.plus, size: 16),
+            label: Text(context.l10n.navPost),
           ),
-        ],
-      ),
+        ),
+      ],
       body: PagedList<LocalJobCard>(
         queryKey: q,
         header: header,
@@ -214,35 +189,11 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
     );
   }
 
-  Widget _chip(String label, bool on, VoidCallback toggle, {String? icon}) => FilterChip(
-    avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? QjTokensLight.onSky : context.qj.ink2),
-    showCheckmark: icon == null,
-    label: Text(label),
-    selected: on,
-    onSelected: (_) => toggle(),
-    labelStyle: TextStyle(color: on ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
-  );
+  Widget _chip(String label, bool on, VoidCallback toggle, {String? icon}) => PickChip(label, on: on, onTap: toggle, icon: icon);
 }
 
 /// A slug from a link, shown readably until the facets name it: house-help -> House help.
 String _named(String slug) {
   final s = slug.replaceAll('-', ' ');
   return s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
-}
-
-class _ChipRow extends StatelessWidget {
-  const _ChipRow({required this.children});
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 44,
-    child: ListView.separated(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: children.length,
-      separatorBuilder: (_, _) => const SizedBox(width: 8),
-      itemBuilder: (_, i) => children[i],
-    ),
-  );
 }

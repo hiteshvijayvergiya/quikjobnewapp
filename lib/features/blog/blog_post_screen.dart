@@ -135,6 +135,7 @@ class _Body extends StatelessWidget {
           SizedBox(
             height: MediaQuery.textScalerOf(context).scale(300),
             child: ListView.separated(
+              clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: d.related.length,

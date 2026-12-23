@@ -44,10 +44,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-          child: Text(context.l10n.gamesIntro, style: context.text.bodyMedium),
-        ),
+        PageTitle(context.l10n.gamesTitle, line: context.l10n.gamesIntro),
         Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: signedIn ? const _MyStats() : const _GuestBanner()),
         if (rules.keys.any((t) => t.startsWith('game_'))) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: EarnCoinsCard(rules)),
         if (daily != null) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: _DailyCard(daily)),
@@ -63,15 +60,9 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.gamesTitle),
-      ),
+    return ListPage(
+      title: context.l10n.gamesTitle,
+      back: '/',
       body: PagedList<GameCard>(
         queryKey: _query,
         header: header,
@@ -107,8 +98,8 @@ class _MyStats extends ConsumerWidget {
               children: [
                 QjIcon(icon, size: 20, color: c.cobalt),
                 const SizedBox(height: 4),
-                Text(value, style: context.text.titleMedium),
-                Text(label, style: context.text.bodySmall),
+                Text(value, style: context.text.headlineSmall),
+                Text(label, textAlign: TextAlign.center, style: context.text.bodySmall),
               ],
             ),
           ),
@@ -119,16 +110,22 @@ class _MyStats extends ConsumerWidget {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(6),
-        child: Row(
+        child: Column(
           children: [
-            stat(QjIcons.coin, coins == null ? '–' : Fmt.grouped(coins), context.l10n.gamesCoins, onTap: () => context.push('/account/rewards')),
-            stat(
-              QjIcons.flame,
-              mine == null ? '–' : '${mine.streak}',
-              mine?.playedToday ?? true ? context.l10n.gamesDayStreak : context.l10n.gamesPlayToday,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                stat(QjIcons.coin, coins == null ? '–' : Fmt.grouped(coins), context.l10n.gamesCoins, onTap: () => context.push('/account/rewards')),
+                stat(QjIcons.flame, mine == null ? '–' : '${mine.streak}', context.l10n.gamesDayStreak),
+                stat(QjIcons.trophy, mine == null ? '–' : '${mine.bestStreak}', context.l10n.gamesBestStreak),
+                stat(QjIcons.game, mine == null ? '–' : Fmt.grouped(mine.plays), context.l10n.gamesPlays),
+              ],
             ),
-            stat(QjIcons.trophy, mine == null ? '–' : '${mine.bestStreak}', context.l10n.gamesBestStreak),
-            stat(QjIcons.game, mine == null ? '–' : Fmt.grouped(mine.plays), context.l10n.gamesPlays),
+            if (mine != null && mine.streak > 0 && !mine.playedToday)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(context.l10n.gamesPlayToday, textAlign: TextAlign.center, style: context.text.bodySmall),
+              ),
           ],
         ),
       ),
@@ -226,32 +223,29 @@ class _DailyCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.qj;
     final g = daily.game;
-    return Card(
-      color: c.cobalt50,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => openSitePage(context, ref, ['games', g.slug], query: {'daily': daily.date}),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Text(g.emoji, style: const TextStyle(fontSize: 36)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(context.l10n.gamesDaily(daily.date), style: context.text.labelMedium?.copyWith(color: c.cobalt)),
-                    const SizedBox(height: 2),
-                    Text(g.name, style: context.text.titleMedium),
-                    Text(g.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                  ],
-                ),
+    return TapCard(
+      color: c.cobalt100,
+      onTap: () => openSitePage(context, ref, ['games', g.slug], query: {'daily': daily.date}),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Text(g.emoji, style: const TextStyle(fontSize: 36)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(context.l10n.gamesDaily(daily.date), style: context.text.labelMedium?.copyWith(color: c.cobalt)),
+                  const SizedBox(height: 2),
+                  Text(g.name, style: context.text.titleMedium),
+                  Text(g.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ],
               ),
-              const SizedBox(width: 8),
-              QjIcon(QjIcons.play, size: 22, color: c.cobalt),
-            ],
-          ),
+            ),
+            const SizedBox(width: 8),
+            QjIcon(QjIcons.play, size: 22, color: c.cobalt),
+          ],
         ),
       ),
     );
@@ -271,56 +265,53 @@ class GameTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.qj;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('/games/${Uri.encodeComponent(game.slug)}'),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
-                child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 26))),
+    return TapCard(
+      onTap: () => context.push('/games/${Uri.encodeComponent(game.slug)}'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
+              child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 26))),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(game.name, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  const SizedBox(height: 2),
+                  Text(game.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  const SizedBox(height: 6),
+                  Text(
+                    [
+                      game.category.name,
+                      ref.watch(enumsProvider).label(Enums.gameDifficulty, game.difficulty),
+                      if (game.playCount > 0) context.l10n.gamesPlayCount(Fmt.grouped(game.playCount)),
+                    ].join(' · '),
+                    style: context.text.labelSmall?.copyWith(color: c.ink3),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(game.name, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 2),
-                    Text(game.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 6),
-                    Text(
-                      [
-                        game.category.name,
-                        ref.watch(enumsProvider).label(Enums.gameDifficulty, game.difficulty),
-                        if (game.playCount > 0) context.l10n.gamesPlayCount(Fmt.grouped(game.playCount)),
-                      ].join(' · '),
-                      style: context.text.labelSmall?.copyWith(color: c.ink3),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
+            ),
+            if (best != null || coins != null) ...[
+              const SizedBox(width: 8),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (coins != null) Tag(context.l10n.gamesCoinChip(Fmt.grouped(coins!)), icon: QjIcons.coin, tone: TagTone.brand),
+                  if (best != null && coins != null) const SizedBox(height: 6),
+                  if (best != null) Tag(context.l10n.gamesBest(Fmt.grouped(best!)), icon: QjIcons.trophy, tone: TagTone.good),
+                ],
               ),
-              if (best != null || coins != null) ...[
-                const SizedBox(width: 8),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    if (coins != null) Tag(context.l10n.gamesCoinChip(Fmt.grouped(coins!)), icon: QjIcons.coin, tone: TagTone.brand),
-                    if (best != null && coins != null) const SizedBox(height: 6),
-                    if (best != null) Tag(context.l10n.gamesBest(Fmt.grouped(best!)), icon: QjIcons.trophy, tone: TagTone.good),
-                  ],
-                ),
-              ],
             ],
-          ),
+          ],
         ),
       ),
     );

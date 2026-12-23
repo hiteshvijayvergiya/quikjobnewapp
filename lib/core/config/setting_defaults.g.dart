@@ -218,7 +218,7 @@ const Map<String, Object> settingDefaults = {
   'ads.slot_tool_bottom': '7018693317',
   'ads.slot_about': '5402241778',
   'ads.feed_every': 8,
-  'ads.admob_banner_android': '',
+  'ads.admob_banner_android': 'ca-app-pub-1040459832947366/7341160317',
   'analytics.respect_dnt': true,
   'analytics.batch_max': 50,
   'analytics.time_zone': 'Asia/Kolkata',

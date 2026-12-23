@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +8,6 @@ import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
 import '../../core/json.dart';
-import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -79,6 +77,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
   }
 
   Future<void> _confirm() async {
+    if (_busy) return; // a full code sends itself: the button may be tapped at the same moment
     setState(() => _error = null);
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
@@ -89,7 +88,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       showMessage(context, _phone ? context.l10n.authPhoneVerified : context.l10n.authEmailVerified);
       _leave();
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e);
+      if (!mounted) return;
+      setState(() => _error = e);
+      // a wrong code: empty boxes to type it again
+      if (e.fieldError('code') != null) _code.clear();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -108,16 +110,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     final top = _error == null || _error!.fieldError('code') != null ? null : _error!.formMessage;
 
     return AuthScaffold(
+      scene: 'code',
       onBack: _leave,
       children: [
-        Container(
-          width: 56,
-          height: 56,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: context.qj.cobalt50, borderRadius: BorderRadius.circular(QjRadius.md)),
-          child: QjIcon(_phone ? QjIcons.phone : QjIcons.mail, size: 26, color: context.qj.cobalt),
-        ),
-        const SizedBox(height: 16),
         AuthHeading(
           ref.watch(enumsProvider).label(Enums.otpPurpose, widget.purpose),
           to == null ? context.l10n.authCodeSentToYou(settings.otpLength) : context.l10n.authCodeSentTo(settings.otpLength, to),
@@ -125,19 +120,13 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
         FormErrorBanner(top),
         Form(
           key: _form,
-          child: TextFormField(
+          child: CodeField(
             controller: _code,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(settings.otpLength)],
-            textAlign: TextAlign.center,
-            style: context.text.headlineSmall?.copyWith(letterSpacing: 10),
+            length: settings.otpLength,
+            label: context.l10n.authCode,
             validator: ref.watch(validatorsProvider).otp,
-            onChanged: (v) {
-              if (v.length == settings.otpLength && !_busy) _confirm();
-            },
-            decoration: InputDecoration(labelText: context.l10n.authCode, errorText: _error?.fieldError('code')),
+            errorText: _error?.fieldError('code'),
+            onCompleted: _confirm,
           ),
         ),
         const SizedBox(height: 24),

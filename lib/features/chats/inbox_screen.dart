@@ -1,4 +1,5 @@
 import '../../core/config/shared_consts.g.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../core/config/enums.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -26,18 +28,29 @@ class ChatsInboxScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(sessionProvider).value;
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.navChats)),
-      body: me == null
-          ? EmptyState(
-              icon: QjIcons.chat,
-              title: context.l10n.chatLoginTitle,
-              message: context.l10n.chatLoginBody,
-              action: FilledButton(
-                onPressed: () => context.push(Uri(path: '/auth/login', queryParameters: {'from': '/chats'}).toString()),
-                child: Text(context.l10n.chatLoginOrSignUp),
-              ),
-            )
-          : _Inbox(key: ValueKey(me.id)),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 12),
+            PageTitle(context.l10n.navChats, scene: 'chats'),
+            Expanded(
+              child: me == null
+                  ? EmptyState(
+                      icon: QjIcons.chat,
+                      title: context.l10n.chatLoginTitle,
+                      message: context.l10n.chatLoginBody,
+                      action: FilledButton(
+                        onPressed: () => context.push(Uri(path: '/auth/login', queryParameters: {'from': '/chats'}).toString()),
+                        child: Text(context.l10n.chatLoginOrSignUp),
+                      ),
+                    )
+                  : _Inbox(key: ValueKey(me.id)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -168,7 +181,12 @@ class _InboxState extends ConsumerState<_Inbox> {
 
     Widget list;
     if (rows == null) {
-      list = _error != null ? ErrorState(error: _error!, onRetry: _reload) : LoadingState(label: context.l10n.chatLoadingChats);
+      list = _error != null
+          ? ErrorState(error: _error!, onRetry: _reload)
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SkeletonCards(label: context.l10n.chatLoadingChats),
+            );
       list = ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         children: [SizedBox(height: 420, child: list)],
@@ -206,7 +224,7 @@ class _InboxState extends ConsumerState<_Inbox> {
                 child: TextButton(onPressed: _more, child: Text(context.l10n.commonLoadMoreFailed)),
               );
             }
-            return SizedBox(height: 56, child: _loading && rows.length < _total ? const LoadingState() : null);
+            return SizedBox(height: 56, child: _loading && rows.length < _total ? const LoadingState(small: true) : null);
           },
         ),
       );
@@ -214,19 +232,11 @@ class _InboxState extends ConsumerState<_Inbox> {
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          child: TextField(
-            controller: _search,
-            maxLength: FieldMax.search,
-            textInputAction: TextInputAction.search,
-            onChanged: (_) => _soon(() async => _restart(), const Duration(milliseconds: 300)),
-            decoration: InputDecoration(
-              hintText: context.l10n.chatSearchHint,
-              counterText: '',
-              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-            ),
-          ),
+        SearchBox(
+          controller: _search,
+          hint: context.l10n.chatSearchHint,
+          maxLength: FieldMax.search,
+          onChanged: (_) => _soon(() async => _restart(), const Duration(milliseconds: 300)),
         ),
         _ChipRow(
           label: context.l10n.chatFilterShow,
@@ -367,7 +377,7 @@ class _InboxRow extends ConsumerWidget {
               Column(
                 children: [
                   SubjectThumb(c.subject.imageUrl, size: 44),
-                  if (unread) ...[const SizedBox(height: 6), Badge(label: Text(count), backgroundColor: q.cobalt)],
+                  if (unread) ...[const SizedBox(height: 6), Badge(label: Text(count), backgroundColor: q.rose, textColor: QjTokensLight.white)],
                 ],
               ),
             ],
@@ -387,10 +397,10 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CircleAvatar(
     radius: radius,
-    backgroundColor: context.qj.cobalt50,
+    backgroundColor: context.qj.cobalt100,
     child: Text(
       name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-      style: TextStyle(color: context.qj.cobalt, fontWeight: FontWeight.w700, fontSize: radius * 0.8),
+      style: context.text.titleLarge?.copyWith(color: context.qj.cobaltDeep, fontSize: radius * 0.8),
     ),
   );
 }

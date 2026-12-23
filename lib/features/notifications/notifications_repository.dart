@@ -11,15 +11,7 @@ import '../tools/site_page.dart' show isSafePath;
 
 /// One row of the in-app inbox (Notification in shared/src/schemas/notifications.ts). The API writes the words.
 class AppNotification {
-  const AppNotification({
-    required this.id,
-    required this.type,
-    required this.title,
-    required this.body,
-    this.link,
-    this.readAt,
-    this.createdAt,
-  });
+  const AppNotification({required this.id, required this.type, required this.title, required this.body, this.link, this.readAt, this.createdAt});
 
   /// Null when the row has no usable id; the list skips it rather than failing the whole page.
   static AppNotification? tryParse(Object? raw) {

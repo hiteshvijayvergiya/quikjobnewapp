@@ -49,8 +49,7 @@ class ToolCard {
 class ToolDetail {
   const ToolDetail({required this.card, required this.lede, required this.hidden});
 
-  factory ToolDetail.fromJson(Json j) =>
-      ToolDetail(card: ToolCard.fromJson(j), lede: j.strOr('lede') ?? '', hidden: j.strOr('status') == 'hidden');
+  factory ToolDetail.fromJson(Json j) => ToolDetail(card: ToolCard.fromJson(j), lede: j.strOr('lede') ?? '', hidden: j.strOr('status') == 'hidden');
 
   final ToolCard card;
   final String lede;

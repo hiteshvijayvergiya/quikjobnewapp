@@ -110,8 +110,7 @@ void main() {
       expect(find.text('Two-step verification'), findsOneWidget);
       expect(await c.read(tokenStoreProvider).read(), isNull);
 
-      await tester.enterText(find.byKey(const Key('two-factor-code')), '000 000');
-      await tester.tap(find.text('Verify and log in'));
+      await tester.enterText(find.byKey(const Key('two-factor-code')), '000 000'); // a full code sends itself
       await _settle(tester);
       expect(find.textContaining('That code is not right'), findsOneWidget);
 
@@ -122,7 +121,9 @@ void main() {
       await tester.tap(find.text('Verify and log in'));
       await _settle(tester);
 
-      expect(verifies.first, {'challenge': 'c-123', 'code': '000 000', 'client': 'android'});
+      // the boxes hold digits only
+      expect(verifies, hasLength(2));
+      expect(verifies.first, {'challenge': 'c-123', 'code': '000000', 'client': 'android'});
       expect(verifies.last, {'challenge': 'c-123', 'code': 'TLVYC NZ6LL', 'client': 'android'});
       expect(find.text('Signed in'), findsOneWidget);
       expect(await c.read(tokenStoreProvider).read(), 'new-token');
@@ -152,8 +153,7 @@ void main() {
       expect(find.text('Enter the 6-digit code from your authenticator app, or a backup code.'), findsOneWidget);
       expect(verifies, 0);
 
-      await tester.enterText(find.byKey(const Key('two-factor-code')), '123456');
-      await tester.tap(find.text('Verify and log in'));
+      await tester.enterText(find.byKey(const Key('two-factor-code')), '123456'); // a full code sends itself
       await _settle(tester);
       expect(find.text('Sign in again'), findsOneWidget);
 
@@ -183,8 +183,7 @@ void main() {
       await _settle(tester);
       expect(find.text('Two-step verification'), findsOneWidget);
 
-      await tester.enterText(find.byKey(const Key('two-factor-code')), '654321');
-      await tester.tap(find.text('Verify and log in'));
+      await tester.enterText(find.byKey(const Key('two-factor-code')), '654321'); // a full code sends itself
       await _settle(tester);
       expect(verify, {'challenge': 'c-123', 'code': '654321', 'client': 'android'});
       expect(find.text('Signed in'), findsOneWidget);
@@ -202,7 +201,13 @@ void main() {
     final c = await testContainer(
       fakeApi({
         '/v1/auth/me': (_) => ok(_signedIn['user']!),
-        '/v1/me/2fa': (_) => ok({'enabled': on, 'enabledAt': on ? '2026-12-23T00:00:00Z' : null, 'backupCodesLeft': on ? 10 : 0, 'available': true, 'needsPassword': true}),
+        '/v1/me/2fa': (_) => ok({
+          'enabled': on,
+          'enabledAt': on ? '2026-12-23T00:00:00Z' : null,
+          'backupCodesLeft': on ? 10 : 0,
+          'available': true,
+          'needsPassword': true,
+        }),
         '/v1/me/2fa/setup': (_) {
           calls.add('setup');
           return ok({'secret': 'QQMKWHGO6MTEAVQP7JR5YLFW47Y24NTC', 'otpauthUrl': 'otpauth://totp/QuikJob:asha?secret=QQMK'});

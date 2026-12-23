@@ -26,13 +26,7 @@ class AdDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(adDetailProvider(slug));
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/ads'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-      ),
+      appBar: AppBar(leading: const BackTo('/ads')),
       body: AsyncBody<ListingDetail>(value: ad, onRetry: () => ref.invalidate(adDetailProvider(slug)), data: (d) => _Body(d)),
       bottomNavigationBar: ad.value == null || ad.value!.isOwner ? null : _ContactBar(ad.value!),
     );
@@ -49,91 +43,106 @@ class _Body extends ConsumerWidget {
     final c = context.qj;
     final a = d.card;
     final price = priceText(a.price, enums);
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 24),
+    final gallery = ClipRRect(
+      borderRadius: BorderRadius.circular(QjRadius.xl),
+      child: _Gallery(photos: d.photos, vertical: a.vertical),
+    );
+    final wide = MediaQuery.sizeOf(context).width >= 712;
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Gallery(photos: d.photos, vertical: a.vertical),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: Column(
+        if (price.isNotEmpty) Text(price, style: context.text.displaySmall),
+        if (a.price?.type == 'negotiable') Text(enums.label(Enums.listingPriceType, 'negotiable'), style: context.text.bodySmall),
+        const SizedBox(height: 6),
+        Semantics(header: true, child: Text(a.title, style: context.text.titleLarge)),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (a.verifiedSeller) Tag(context.l10n.commonVerified, icon: QjIcons.shield, tone: TagTone.good),
+            if (a.sellerKind != null) Tag(enums.label(Enums.listingSellerKind, a.sellerKind), tone: TagTone.brand),
+            if (d.soldAt != null) Tag(context.l10n.adsSold, tone: TagTone.warn),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            QjIcon(QjIcons.pin, size: 14, color: c.ink3),
+            const SizedBox(width: 4),
+            Expanded(child: Text(a.place, style: context.text.bodySmall)),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            QjIcon(QjIcons.clock, size: 14, color: c.ink3),
+            const SizedBox(width: 4),
+            Expanded(child: Text(context.l10n.adsPostedViews(Fmt.ago(a.publishedAt), d.viewsCount), style: context.text.bodySmall)),
+          ],
+        ),
+        if (d.details.isNotEmpty) ...[
+          _Heading(context.l10n.adsKeyDetails),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                children: [
+                  for (final x in d.details)
+                    ListTile(
+                      dense: true,
+                      title: Text(x.label, style: context.text.bodySmall),
+                      trailing: Text(x.display, style: context.text.titleSmall),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+        if (d.description.isNotEmpty) ...[
+          _Heading(context.l10n.adsDescription),
+          Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
+        ],
+        if (d.seller != null) ...[_Heading(context.l10n.adsSeller), _SellerCard(d.seller!)],
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: c.mint50, borderRadius: BorderRadius.circular(QjRadius.md)),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (price.isNotEmpty) Text(price, style: context.text.headlineMedium),
-              if (a.price?.type == 'negotiable') Text(enums.label(Enums.listingPriceType, 'negotiable'), style: context.text.bodySmall),
-              const SizedBox(height: 6),
-              Semantics(header: true, child: Text(a.title, style: context.text.titleLarge)),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  if (a.verifiedSeller) Tag(context.l10n.commonVerified, icon: QjIcons.shield, tone: TagTone.good),
-                  if (a.sellerKind != null) Tag(enums.label(Enums.listingSellerKind, a.sellerKind), tone: TagTone.brand),
-                  if (d.soldAt != null) Tag(context.l10n.adsSold, tone: TagTone.warn),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  QjIcon(QjIcons.pin, size: 14, color: c.ink3),
-                  const SizedBox(width: 4),
-                  Expanded(child: Text(a.place, style: context.text.bodySmall)),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  QjIcon(QjIcons.clock, size: 14, color: c.ink3),
-                  const SizedBox(width: 4),
-                  Text(context.l10n.adsPostedViews(Fmt.ago(a.publishedAt), d.viewsCount), style: context.text.bodySmall),
-                ],
-              ),
-              if (d.details.isNotEmpty) ...[
-                _Heading(context.l10n.adsKeyDetails),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Column(
-                      children: [
-                        for (final x in d.details)
-                          ListTile(
-                            dense: true,
-                            title: Text(x.label, style: context.text.bodySmall),
-                            trailing: Text(x.display, style: context.text.titleSmall),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-              if (d.description.isNotEmpty) ...[
-                _Heading(context.l10n.adsDescription),
-                Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
-              ],
-              if (d.seller != null) ...[_Heading(context.l10n.adsSeller), _SellerCard(d.seller!)],
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: c.mint50, borderRadius: BorderRadius.circular(QjRadius.md)),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    QjIcon(QjIcons.shield, size: 18, color: c.mint),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(context.l10n.adsSafetyTip, style: context.text.bodySmall?.copyWith(color: c.ink2)),
-                    ),
-                  ],
-                ),
+              QjIcon(QjIcons.shield, size: 18, color: c.mint),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(context.l10n.adsSafetyTip, style: context.text.bodySmall?.copyWith(color: c.ink2)),
               ),
             ],
           ),
         ),
+      ],
+    );
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: wide
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: gallery),
+                    const SizedBox(width: 24),
+                    Expanded(child: words),
+                  ],
+                )
+              : Column(children: [gallery, const SizedBox(height: 18), words]),
+        ),
         if (d.similar.isNotEmpty) ...[
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _Heading(context.l10n.adsSimilar)),
           SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(292),
+            height: MediaQuery.textScalerOf(context).scale(276),
             child: ListView.separated(
+              clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: d.similar.length,
@@ -327,48 +336,38 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
   Widget build(BuildContext context) {
     final c = context.qj;
     final saved = _saved ?? ref.watch(_savedProvider(widget.d.card.id)).value ?? false;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border(top: BorderSide(color: c.line)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-          child: Row(
-            children: [
-              IconButton.outlined(
-                tooltip: saved ? context.l10n.adsRemoveFromSaved : context.l10n.commonSave,
-                isSelected: saved,
-                onPressed: () => _toggleSave(saved),
-                icon: QjIcon(QjIcons.heart, size: 20, color: saved ? c.rose : c.ink2),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _revealing ? null : _call,
-                  icon: _revealing
-                      ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const QjIcon(QjIcons.call, size: 18),
-                  label: Text(_phone ?? context.l10n.adsCall),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: ChatStartButton(
-                  subjectType: 'listing',
-                  subjectId: widget.d.card.id,
-                  from: '/ad/${widget.d.card.slug}',
-                  label: context.l10n.adsChat,
-                  vertical: widget.d.card.vertical,
-                  category: widget.d.card.categorySlug,
-                  city: widget.d.card.citySlug,
-                ),
-              ),
-            ],
+    return ActionBar(
+      child: Row(
+        children: [
+          IconButton.outlined(
+            tooltip: saved ? context.l10n.adsRemoveFromSaved : context.l10n.commonSave,
+            isSelected: saved,
+            onPressed: () => _toggleSave(saved),
+            icon: QjIcon(QjIcons.heart, size: 20, color: saved ? c.rose : c.ink2),
           ),
-        ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: _revealing ? null : _call,
+              icon: _revealing
+                  ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const QjIcon(QjIcons.call, size: 18),
+              label: Text(_phone ?? context.l10n.adsCall),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: ChatStartButton(
+              subjectType: 'listing',
+              subjectId: widget.d.card.id,
+              from: '/ad/${widget.d.card.slug}',
+              label: context.l10n.adsChat,
+              vertical: widget.d.card.vertical,
+              category: widget.d.card.categorySlug,
+              city: widget.d.card.citySlug,
+            ),
+          ),
+        ],
       ),
     );
   }

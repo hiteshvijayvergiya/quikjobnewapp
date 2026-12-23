@@ -30,28 +30,8 @@ class CategoryChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.qj;
-    Widget chip(String label, String? slug) {
-      final on = selected == slug;
-      return FilterChip(
-        label: Text(label),
-        selected: on,
-        onSelected: (_) => onSelect(slug),
-        labelStyle: TextStyle(color: on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
-      );
-    }
-
-    final chips = [chip(context.l10n.toolsAllChip, null), for (final cat in categories) chip(cat.name, cat.slug)];
-    return SizedBox(
-      height: 44,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: chips.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (_, i) => chips[i],
-      ),
-    );
+    Widget chip(String label, String? slug) => PickChip(label, on: selected == slug, onTap: () => onSelect(slug));
+    return ChipRow(children: [chip(context.l10n.toolsAllChip, null), for (final cat in categories) chip(cat.name, cat.slug)]);
   }
 }
 
@@ -94,34 +74,14 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Text(context.l10n.toolsIntro, style: context.text.bodyMedium),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: TextField(
-            controller: _search,
-            textInputAction: TextInputAction.search,
-            maxLength: FieldMax.search,
-            onSubmitted: (v) => _set(ToolQuery(q: v, category: q.category)),
-            decoration: InputDecoration(
-              counterText: '',
-              hintText: context.l10n.toolsSearchHint,
-              prefixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.search, size: 18)),
-              suffixIcon: ClearIfText(
-                controller: _search,
-                child: IconButton(
-                  tooltip: context.l10n.jobsClearSearch,
-                  onPressed: () {
-                    _search.clear();
-                    _set(ToolQuery(category: q.category));
-                  },
-                  icon: const QjIcon(QjIcons.x, size: 16),
-                ),
-              ),
-            ),
-          ),
+        PageTitle(context.l10n.toolsTitle, line: context.l10n.toolsIntro),
+        SearchBox(
+          controller: _search,
+          hint: context.l10n.toolsSearchHint,
+          maxLength: FieldMax.search,
+          clearTooltip: context.l10n.jobsClearSearch,
+          onSubmitted: (v) => _set(ToolQuery(q: v, category: q.category)),
+          onClear: () => _set(ToolQuery(category: q.category)),
         ),
         CategoryChips(
           categories: categories,
@@ -132,8 +92,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
           const SizedBox(height: 8),
           SectionHeader(context.l10n.toolsMostUsed),
           SizedBox(
-            height: 132,
+            height: MediaQuery.textScalerOf(context).scale(132),
             child: ListView.separated(
+              clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: popular.length,
@@ -159,15 +120,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.commonBack,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-          icon: const QjIcon(QjIcons.arrowL, size: 22),
-        ),
-        title: Text(context.l10n.toolsTitle),
-      ),
+    return ListPage(
+      title: context.l10n.toolsTitle,
+      back: '/',
       body: PagedList<ToolCard>(
         queryKey: q,
         header: header,
@@ -197,40 +152,58 @@ class _GamesBreakCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.qj;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('/games'),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(color: c.cobalt50, borderRadius: BorderRadius.circular(12)),
-                child: Center(child: QjIcon(QjIcons.game, size: 20, color: c.cobalt)),
+    return TapCard(
+      onTap: () => context.push('/games'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(color: c.cobalt50, borderRadius: BorderRadius.circular(12)),
+              child: Center(child: QjIcon(QjIcons.game, size: 20, color: c.cobalt)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(earn ? context.l10n.toolsBreakTitleEarn : context.l10n.toolsBreakTitle, style: context.text.titleSmall),
+                  const SizedBox(height: 2),
+                  Text(context.l10n.toolsBreakBody, style: context.text.bodySmall),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(earn ? context.l10n.toolsBreakTitleEarn : context.l10n.toolsBreakTitle, style: context.text.titleSmall),
-                    const SizedBox(height: 2),
-                    Text(context.l10n.toolsBreakBody, style: context.text.bodySmall),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              QjIcon(QjIcons.arrowR, size: 18, color: c.cobalt),
-            ],
-          ),
+            ),
+            const SizedBox(width: 8),
+            QjIcon(QjIcons.arrowR, size: 18, color: c.cobalt),
+          ],
         ),
       ),
     );
   }
 }
+
+/// The 3D pictures in assets/images/tools; a tool's slug starts with (or holds) one of these names.
+const _toolArt = [
+  'percentage',
+  'age',
+  'bmi',
+  'date',
+  'emi',
+  'gst',
+  'in-hand',
+  'interest',
+  'loan',
+  'qr',
+  'resume',
+  'salary',
+  'sip',
+  'typing',
+  'unit-converter',
+  'word-counter',
+];
+String? toolArt(String slug) => _toolArt.where((n) => '-$slug-'.contains('-$n-')).firstOrNull;
 
 class ToolTile extends ConsumerWidget {
   const ToolTile(this.tool, {super.key, this.width});
@@ -245,45 +218,45 @@ class ToolTile extends ConsumerWidget {
     final color = hexColor(tool.color) ?? c.cobalt;
     return SizedBox(
       width: width,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => context.push('/${Uri.encodeComponent(tool.slug)}'),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+      child: TapCard(
+        onTap: () => context.push('/${Uri.encodeComponent(tool.slug)}'),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (toolArt(tool.slug) case final art?)
+                Art('tools/$art', size: 52)
+              else
                 Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
-                  child: Center(child: QjIcon(QjIcons.tools, size: 20, color: color)),
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(QjRadius.md)),
+                  child: Center(child: QjIcon(QjIcons.tools, size: 22, color: color)),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(tool.name, style: context.text.titleSmall, maxLines: width == null ? 2 : 1, overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 2),
-                      Text(tool.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 6),
-                      Text(
-                        [
-                          tool.category.name,
-                          if (tool.badge != null) ref.watch(enumsProvider).label(Enums.toolBadge, tool.badge),
-                          if (tool.useCount > 0) context.l10n.toolsUseCount(Fmt.grouped(tool.useCount)),
-                        ].join(' · '),
-                        style: context.text.labelSmall?.copyWith(color: c.ink3),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(tool.name, style: context.text.titleSmall, maxLines: width == null ? 2 : 1, overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 2),
+                    Text(tool.description, style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 6),
+                    Text(
+                      [
+                        tool.category.name,
+                        if (tool.badge != null) ref.watch(enumsProvider).label(Enums.toolBadge, tool.badge),
+                        if (tool.useCount > 0) context.l10n.toolsUseCount(Fmt.grouped(tool.useCount)),
+                      ].join(' · '),
+                      style: context.text.labelSmall?.copyWith(color: c.ink3),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

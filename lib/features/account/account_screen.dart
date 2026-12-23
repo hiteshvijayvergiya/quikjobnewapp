@@ -11,6 +11,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import '../tools/site_page.dart';
 import 'profile_nudge.dart';
 
 /// The Account tab (prototype #/account): who is signed in, the menu, appearance and sign out.
@@ -25,142 +26,129 @@ class AccountScreen extends ConsumerWidget {
     final c = context.qj;
     final l = context.l10n;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.navAccount)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-        children: [
-          if (me == null)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.accountNotSignedIn, style: context.text.titleMedium),
-                    const SizedBox(height: 4),
-                    Text(l.accountSignInPitch, style: context.text.bodyMedium),
-                    const SizedBox(height: 14),
-                    // wraps when the two labels are long (Urdu, Malayalam) instead of overflowing
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        FilledButton(onPressed: () => context.push('/auth/login'), child: Text(l.commonLogIn)),
-                        OutlinedButton(onPressed: () => context.push('/auth/register'), child: Text(l.commonCreateAccount)),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            )
-          else ...[
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => context.push('/account/profile'),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 28,
-                        backgroundColor: c.cobalt50,
-                        child: Text(me.name.characters.first.toUpperCase(), style: context.text.titleLarge?.copyWith(color: c.cobalt)),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(me.name, style: context.text.titleMedium),
-                            if (me.accountType != null) Text(enums.label(Enums.accountType, me.accountType), style: context.text.bodySmall),
-                          ],
-                        ),
-                      ),
-                      QjIcon(QjIcons.right, size: 18, color: c.ink3),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            const ProfileStepsCard(),
-            const SizedBox(height: 12),
-            Card(
-              child: Column(
+    final who = [
+      if (me == null)
+        SceneBanner(
+          'account',
+          minHeight: 176,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.accountNotSignedIn, style: context.text.headlineSmall),
+              const SizedBox(height: 4),
+              Text(l.accountSignInPitch, style: context.text.bodyMedium),
+              const SizedBox(height: 14),
+              // wraps when the two labels are long (Urdu, Malayalam) instead of overflowing
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
                 children: [
-                  if (me.phone != null)
-                    _ContactTile(
-                      icon: QjIcons.phone,
-                      value: '+${settings.phoneCountryCode} ${me.phone}',
-                      verified: me.phoneVerified,
-                      onVerify: settings.smsCodes ? () => context.push('/auth/verify-otp?purpose=verify_phone&next=/account') : null,
-                    ),
-                  if (me.email != null)
-                    _ContactTile(
-                      icon: QjIcons.mail,
-                      value: me.email!,
-                      verified: me.emailVerified,
-                      onVerify: () => context.push('/auth/verify-otp?purpose=verify_email&next=/account'),
-                    ),
+                  FilledButton(onPressed: () => context.push('/auth/login'), child: Text(l.commonLogIn)),
+                  OutlinedButton(onPressed: () => context.push('/auth/register'), child: Text(l.commonCreateAccount)),
                 ],
               ),
-            ),
-          ],
-          const SizedBox(height: 12),
-          Card(
-            child: Column(
-              children: [
-                if (me?.isSeeker ?? false) _MenuTile(QjIcons.file, l.accountMyApplications, '/employee/applications'),
-                if (me?.isSeeker ?? false) _MenuTile(QjIcons.bookmark, l.accountSavedJobs, '/employee/saved-jobs'),
-                if (me?.isSeeker ?? false) _MenuTile(QjIcons.bell, l.alertsJobTitle, '/employee/alerts'),
-                if (me != null) ...[
-                  _MenuTile(QjIcons.heart, l.accountSavedAds, '/saved/ads'),
-                  _MenuTile(QjIcons.search, l.alertsAdTitle, '/saved/searches'),
-                  _MenuTile(QjIcons.tag, l.accountMyAds, '/my-ads'),
-                  _MenuTile(QjIcons.hand, l.accountMyLocalJobs, '/local-jobs/my'),
-                ],
-                _MenuTile(QjIcons.help, l.accountHelp, '/support'),
-                _MenuTile(QjIcons.shield, l.accountSafety, '/safety'),
-                _MenuTile(QjIcons.scale, l.accountDisclaimer, '/disclaimer'),
-              ],
-            ),
+            ],
           ),
-          if (me != null) ...[
-            const SizedBox(height: 12),
-            // the web's account pages (ACCOUNT_NAV), in the same order
-            Card(
-              child: Column(
-                children: [
-                  _MenuTile(QjIcons.user, l.accountProfile, '/account/profile'),
-                  _MenuTile(QjIcons.coin, l.accountRewards, '/account/rewards'),
-                  _MenuTile(QjIcons.phone, l.accountContact, '/account/contact'),
-                  _MenuTile(QjIcons.lock, l.accountPassword, '/account/password'),
-                  _MenuTile(QjIcons.shield, l.tfTitle, '/account/two-step'),
-                  _MenuTile(QjIcons.monitor, l.accountSessions, '/account/sessions'),
-                  _MenuTile(QjIcons.bell, l.accountNotifications, '/account/notifications'),
-                  _MenuTile(QjIcons.eye, l.accountPrivacy, '/account/privacy'),
-                  _MenuTile(QjIcons.trash, l.accountDelete, '/account/delete', danger: true),
-                ],
-              ),
+        )
+      else ...[
+        SceneBanner(
+          'account',
+          ink: true,
+          minHeight: 148,
+          onTap: () => context.push('/account/profile'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProfileRing(me.completeness.percent),
+              const SizedBox(height: 12),
+              Text(me.name, style: context.text.headlineSmall?.copyWith(color: QjTokensLight.white)),
+              if (me.accountType != null)
+                Text(enums.label(Enums.accountType, me.accountType), style: context.text.bodySmall?.copyWith(color: QjTokensDark.ink2)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        const ProfileStepsCard(),
+        const SizedBox(height: 14),
+        _Rows([
+          if (me.phone != null)
+            _ContactTile(
+              icon: 'ui/call',
+              value: '+${settings.phoneCountryCode} ${me.phone}',
+              verified: me.phoneVerified,
+              onVerify: settings.smsCodes ? () => context.push('/auth/verify-otp?purpose=verify_phone&next=/account') : null,
             ),
-          ],
-          const SizedBox(height: 12),
-          const _ThemePicker(),
-          const SizedBox(height: 12),
-          const LanguagePicker(),
-          if (me != null) ...[
-            const SizedBox(height: 12),
-            Card(
-              child: ListTile(
-                leading: QjIcon(QjIcons.logout, size: 20, color: c.rose),
-                title: Text(l.accountSignOut, style: context.text.titleSmall?.copyWith(color: c.roseInk)),
-                onTap: () => _signOut(context, ref),
-              ),
+          if (me.email != null)
+            _ContactTile(
+              icon: 'account/contact',
+              value: me.email!,
+              verified: me.emailVerified,
+              onVerify: () => context.push('/auth/verify-otp?purpose=verify_email&next=/account'),
             ),
-          ],
+        ]),
+      ],
+    ];
+    final menu = [
+      _Rows([
+        if (me?.isSeeker ?? false) _MenuTile('account/applications', l.accountMyApplications, '/employee/applications'),
+        if (me?.isSeeker ?? false) _MenuTile('account/saved', l.accountSavedJobs, '/employee/saved-jobs'),
+        if (me?.isSeeker ?? false) _MenuTile('account/alerts', l.alertsJobTitle, '/employee/alerts'),
+        if (me != null) ...[
+          _MenuTile('ui/heart', l.accountSavedAds, '/saved/ads'),
+          _MenuTile('ui/search', l.alertsAdTitle, '/saved/searches'),
+          _MenuTile('account/my-ads', l.accountMyAds, '/my-ads'),
+          _MenuTile('account/my-local-jobs', l.accountMyLocalJobs, '/local-jobs/my'),
         ],
+        _WebTile('account/help', l.accountHelp, 'support'),
+        _WebTile('ui/shield', l.accountSafety, 'safety'),
+        _WebTile('tools/word-counter', l.accountDisclaimer, 'disclaimer'),
+        _WebTile('account/privacy', l.accountPrivacyPolicy, 'privacy'),
+        _WebTile('ui/edit', l.accountTerms, 'terms'),
+      ]),
+      if (me != null) ...[
+        const SizedBox(height: 14),
+        // the web's account pages (ACCOUNT_NAV), in the same order
+        _Rows([
+          _MenuTile('account/profile', l.accountProfile, '/account/profile'),
+          _MenuTile('account/rewards', l.accountRewards, '/account/rewards'),
+          _MenuTile('account/contact', l.accountContact, '/account/contact'),
+          _MenuTile('account/password', l.accountPassword, '/account/password'),
+          _MenuTile('account/two-step', l.tfTitle, '/account/two-step'),
+          _MenuTile('account/sessions', l.accountSessions, '/account/sessions'),
+          _MenuTile('account/notifications', l.accountNotifications, '/account/notifications'),
+          _MenuTile('account/privacy', l.accountPrivacy, '/account/privacy'),
+          _MenuTile('account/delete-account', l.accountDelete, '/account/delete', danger: true),
+        ]),
+      ],
+      const SizedBox(height: 14),
+      const _ThemePicker(),
+      const SizedBox(height: 14),
+      const LanguagePicker(),
+      if (me != null) ...[
+        const SizedBox(height: 14),
+        _Rows([
+          ListTile(
+            leading: const Art('account/logout', size: 40),
+            title: Text(l.accountSignOut, style: context.text.titleSmall?.copyWith(color: c.roseInk)),
+            onTap: () => _signOut(context, ref),
+          ),
+        ]),
+      ],
+    ];
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 14),
+              child: Semantics(header: true, child: Text(l.navAccount, style: context.text.displaySmall?.copyWith(fontSize: 28))),
+            ),
+            TwoPane(sideFirst: true, gap: 14, side: who, main: menu),
+          ],
+        ),
       ),
     );
   }
@@ -183,6 +171,21 @@ class AccountScreen extends ConsumerWidget {
   }
 }
 
+/// Rows in one card.
+class _Rows extends StatelessWidget {
+  const _Rows(this.rows);
+  final List<Widget> rows;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(children: rows),
+    ),
+  );
+}
+
 class _ContactTile extends StatelessWidget {
   const _ContactTile({required this.icon, required this.value, required this.verified, required this.onVerify});
   final String icon, value;
@@ -193,13 +196,19 @@ class _ContactTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-    leading: QjIcon(icon, size: 20, color: context.qj.ink2),
+    leading: Art(icon, size: 40),
     title: Text(value, style: context.text.titleSmall),
-    trailing: verified
-        ? Tag(context.l10n.commonVerified, icon: QjIcons.check, tone: TagTone.good)
-        : onVerify == null
-        ? null
-        : TextButton(onPressed: onVerify, child: Text(context.l10n.commonVerify)),
+    // under the address, so a long one keeps the full width
+    subtitle: verified
+        ? Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Tag(context.l10n.commonVerified, icon: QjIcons.check, tone: TagTone.good),
+            ),
+          )
+        : null,
+    trailing: verified || onVerify == null ? null : TextButton(onPressed: onVerify, child: Text(context.l10n.commonVerify)),
   );
 }
 
@@ -210,10 +219,24 @@ class _MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-    leading: QjIcon(icon, size: 20, color: danger ? context.qj.rose : context.qj.cobalt),
-    title: Text(label, style: context.text.titleSmall?.copyWith(color: danger ? context.qj.rose : null)),
+    leading: Art(icon, size: 40),
+    title: Text(label, style: context.text.titleSmall?.copyWith(color: danger ? context.qj.roseInk : null)),
     trailing: QjIcon(QjIcons.right, size: 18, color: context.qj.ink3),
     onTap: () => context.push(path),
+  );
+}
+
+/// A page of the website, opened in the browser.
+class _WebTile extends ConsumerWidget {
+  const _WebTile(this.icon, this.label, this.page);
+  final String icon, label, page;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ListTile(
+    leading: Art(icon, size: 40),
+    title: Text(label, style: context.text.titleSmall),
+    trailing: QjIcon(QjIcons.ext, size: 16, color: context.qj.ink3),
+    onTap: () => openWebPage(context, ref, page),
   );
 }
 
@@ -229,8 +252,14 @@ class _ThemePicker extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.l10n.accountAppearance, style: context.text.titleSmall),
-            const SizedBox(height: 10),
+            Row(
+              children: [
+                const Art('account/theme', size: 40),
+                const SizedBox(width: 16),
+                Expanded(child: Text(context.l10n.accountAppearance, style: context.text.titleSmall)),
+              ],
+            ),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<ThemeMode>(
@@ -261,7 +290,8 @@ class LanguagePicker extends ConsumerWidget {
     // twelve languages do not fit a chip row at 360 dp: one row with the current pick, the list in a sheet
     return Card(
       child: ListTile(
-        leading: QjIcon(QjIcons.globe, size: 20, color: context.qj.cobalt),
+        leading: const Art('account/language', size: 40),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         title: Text(context.l10n.accountLanguage, style: context.text.titleSmall),
         subtitle: Text(picked == null ? context.l10n.accountLanguageSystem : languageName(picked)),
         trailing: QjIcon(QjIcons.right, size: 18, color: context.qj.ink3),

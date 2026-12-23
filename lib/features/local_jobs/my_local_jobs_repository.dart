@@ -8,10 +8,10 @@ import 'local_jobs_repository.dart';
 
 /// A kind of work a post can be filed under: a leaf of the local_jobs catalog tree.
 class LocalJobCategory {
-  const LocalJobCategory({required this.id, required this.name, this.hindiName, this.icon});
+  const LocalJobCategory({required this.id, required this.name, this.slug, this.hindiName, this.icon});
   final int id;
   final String name;
-  final String? hindiName, icon;
+  final String? slug, hindiName, icon;
 }
 
 /// A city or locality from the geo search. [sub] is the city's state; localities have none.
@@ -131,7 +131,15 @@ class MyLocalJobsRepository {
     void walk(Json n) {
       final children = n.objs('children');
       if (children.isEmpty) {
-        out.add(LocalJobCategory(id: n.integer('id'), name: n.str('name'), hindiName: n.obj('names')?['hi'] as String?, icon: n.strOr('icon')));
+        out.add(
+          LocalJobCategory(
+            id: n.integer('id'),
+            name: n.str('name'),
+            slug: n.strOr('slug'),
+            hindiName: n.obj('names')?['hi'] as String?,
+            icon: n.strOr('icon'),
+          ),
+        );
       }
       children.forEach(walk);
     }

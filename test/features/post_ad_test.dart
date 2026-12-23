@@ -400,10 +400,15 @@ void main() {
       _tall(tester);
       Map<String, dynamic>? sent;
       final events = _Events();
+      final started = <Object?>[];
       final c = await _signedIn({
         ..._formApi(),
         ..._Media().routes,
         '/v1/events': events.handle,
+        '/v1/me/started': (req) {
+          started.add(jsonDecode(req.body));
+          return ok({'ok': true});
+        },
         '/v1/me/listings': (req) {
           sent = jsonDecode(req.body) as Map<String, dynamic>;
           return _created(_ad());
@@ -412,6 +417,9 @@ void main() {
       await tester.pumpWidget(_app(c, '/post'));
       await tester.pumpAndSettle();
       await _fillToReview(tester);
+      expect(started, [
+        {'kind': 'post_ad'},
+      ], reason: 'told once, past the first step, with nothing from the form');
       await _tap(tester, find.text('Publish ad'));
 
       expect(sent, {

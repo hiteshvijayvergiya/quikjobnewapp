@@ -355,11 +355,16 @@ void main() {
 
     testWidgets('sent for review: posts the cleaned body, says so, and reports post_created', (tester) async {
       _tall(tester);
+      final started = <Object?>[];
       Map<String, dynamic>? sent;
       final events = _Events();
       final c = await _signedIn({
         ..._formApi(),
         '/v1/events': events.handle,
+        '/v1/me/started': (req) {
+          started.add(jsonDecode(req.body));
+          return ok({'ok': true});
+        },
         '/v1/me/local-jobs': (req) {
           sent = jsonDecode(req.body) as Map<String, dynamic>;
           return _created(_job());
@@ -368,6 +373,9 @@ void main() {
       await tester.pumpWidget(_app(c, '/local-jobs/post'));
       await tester.pumpAndSettle();
       await _fillToReview(tester);
+      expect(started, [
+        {'kind': 'post_local_job'},
+      ]);
       // the free-post rule from settings, before sending
       expect(
         find.textContaining(

@@ -1,9 +1,14 @@
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../core/config/enums.dart';
+import '../../core/format.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -18,17 +23,23 @@ import '../local_jobs/local_job_card.dart';
 import '../local_jobs/local_jobs_repository.dart';
 import '../notifications/notifications_repository.dart';
 import '../onboarding/home_city.dart';
+import '../tools/site_page.dart';
 
-/// A few of each for the home sliders, in the home city when one is picked.
-final homeJobsProvider = FutureProvider.autoDispose.family<List<JobCard>, String?>(
-  (ref, city) async => (await ref.watch(jobsRepositoryProvider).list(JobQuery(city: city, sort: 'newest'), page: 1, size: 8)).$1,
-);
-final homeLocalProvider = FutureProvider.autoDispose.family<List<LocalJobCard>, String?>(
-  (ref, city) async => (await ref.watch(localJobsRepositoryProvider).list(LocalJobQuery(city: city, sort: 'newest'), page: 1, size: 8)).rows,
-);
-final homeAdsProvider = FutureProvider.autoDispose.family<List<ListingCard>, String?>(
-  (ref, city) async => (await ref.watch(adsRepositoryProvider).list(ListingQuery(city: city, sort: 'newest'), page: 1, size: 8)).$1,
-);
+/// A few of each for the home sliders with the real total, in the home city when one is picked.
+typedef HomeRows<T> = ({List<T> rows, int total});
+
+final homeJobsProvider = FutureProvider.autoDispose.family<HomeRows<JobCard>, String?>((ref, city) async {
+  final (rows, total) = await ref.watch(jobsRepositoryProvider).list(JobQuery(city: city, sort: 'newest'), page: 1, size: 8);
+  return (rows: rows, total: total);
+});
+final homeLocalProvider = FutureProvider.autoDispose.family<HomeRows<LocalJobCard>, String?>((ref, city) async {
+  final res = await ref.watch(localJobsRepositoryProvider).list(LocalJobQuery(city: city, sort: 'newest'), page: 1, size: 8);
+  return (rows: res.rows, total: res.total);
+});
+final homeAdsProvider = FutureProvider.autoDispose.family<HomeRows<ListingCard>, String?>((ref, city) async {
+  final (rows, total) = await ref.watch(adsRepositoryProvider).list(ListingQuery(city: city, sort: 'newest'), page: 1, size: 8);
+  return (rows: rows, total: total);
+});
 
 /// Where each vertical opens: its own list (same paths as the web).
 String verticalPath(String vertical) => switch (vertical) {
@@ -37,8 +48,8 @@ String verticalPath(String vertical) => switch (vertical) {
   _ => '/ads/$vertical',
 };
 
-/// Home, like the web home (mockup W01): a sky band with the headline, photos and search, then every
-/// category with its 3D art, fresh jobs, daily work and ads, and the trust promises.
+/// Home: a sky band (night blue in dark) with the headline, the 3D town and search, then every category with its 3D
+/// picture, what the app is for, fresh jobs, daily work and ads, and the trust promises.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -48,59 +59,91 @@ class HomeScreen extends ConsumerWidget {
     final city = ref.watch(homeCityProvider);
     final enums = ref.watch(enumsProvider);
     final l = context.l10n;
+    final jobs = ref.watch(homeJobsProvider(city?.slug));
+    final local = ref.watch(homeLocalProvider(city?.slug));
+    final ads = ref.watch(homeAdsProvider(city?.slug));
+    Widget? count<T>(AsyncValue<HomeRows<T>> rows, String Function(int n) words) => switch (rows.value?.total) {
+      final n? when n > 0 => CountUp(
+        n,
+        format: (n) => Fmt.counted(n, words),
+        style: context.text.bodyMedium?.copyWith(color: context.qj.ink3),
+      ),
+      _ => null,
+    };
 
     return Scaffold(
-      // the status bar strip stays sky, so scrolled content never runs under the clock and icons
-      body: Column(
-        children: [
-          Container(height: MediaQuery.paddingOf(context).top, color: context.qj.sky),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async {
-                ref.invalidate(homeJobsProvider(city?.slug));
-                ref.invalidate(homeAdsProvider(city?.slug));
-                ref.invalidate(homeLocalProvider(city?.slug));
-                await ref.read(homeJobsProvider(city?.slug).future);
-              },
-              child: ListView(
-                padding: const EdgeInsets.only(bottom: 24),
-                children: [
-                  _Hero(greeting: me == null ? null : _greeting(l, me.name.split(' ').first), city: city?.name),
-                  if (me == null) const _GuestCard() else const ProfileNudgeCard(),
-                  SectionHeader(l.homeExplore),
-                  _Categories(options: enums.options(Enums.vertical)),
-                  SectionHeader(
-                    city == null ? l.homeLatestJobs : l.homeJobsIn(city.name),
-                    actionLabel: l.homeAllJobs,
-                    onAction: () => context.go('/jobs'),
-                  ),
-                  _Slider(
-                    height: 196,
-                    value: ref.watch(homeJobsProvider(city?.slug)),
-                    onRetry: () => ref.invalidate(homeJobsProvider(city?.slug)),
-                    builder: (job) => JobCardTile(job, width: 290),
-                  ),
-                  SectionHeader(l.homeLocalWork, actionLabel: l.homeAllLocalWork, onAction: () => context.push('/local-jobs')),
-                  _Slider(
-                    height: 184,
-                    value: ref.watch(homeLocalProvider(city?.slug)),
-                    onRetry: () => ref.invalidate(homeLocalProvider(city?.slug)),
-                    builder: (job) => LocalJobCardTile(job, width: 290),
-                  ),
-                  SectionHeader(city == null ? l.homeFreshAds : l.homeFreshAdsNear, actionLabel: l.homeSeeAll, onAction: () => context.push('/ads')),
-                  _Slider(
-                    height: 292,
-                    value: ref.watch(homeAdsProvider(city?.slug)),
-                    onRetry: () => ref.invalidate(homeAdsProvider(city?.slug)),
-                    builder: (ad) => AdCardTile(ad, width: 190),
-                  ),
-                  const _Trust(),
-                  const _Footer(),
-                ],
+      // the status bar strip keeps the band's colour, so scrolled content never runs under the clock and icons
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: systemBars(Theme.of(context).brightness),
+        child: Column(
+          children: [
+            Container(height: MediaQuery.paddingOf(context).top, color: _band(context)),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  ref.invalidate(homeJobsProvider(city?.slug));
+                  ref.invalidate(homeAdsProvider(city?.slug));
+                  ref.invalidate(homeLocalProvider(city?.slug));
+                  await ref.read(homeJobsProvider(city?.slug).future);
+                },
+                child: ListView(
+                  padding: const EdgeInsets.only(bottom: 24),
+                  children: [
+                    _Hero(greeting: me == null ? null : _greeting(l, me.name.split(' ').first), city: city?.name),
+                    if (me == null) const _GuestCard() else const ProfileNudgeCard(),
+                    SectionHeader(l.homeExplore),
+                    _Categories(options: enums.options(Enums.vertical)),
+                    const Rise(child: _Banners()),
+                    SectionHeader(
+                      city == null ? l.homeLatestJobs : l.homeJobsIn(city.name),
+                      note: count(jobs, l.jobsCount),
+                      actionLabel: l.homeAllJobs,
+                      onAction: () => context.go('/jobs'),
+                    ),
+                    Rise(
+                      child: _Slider(
+                        height: 172,
+                        value: jobs,
+                        onRetry: () => ref.invalidate(homeJobsProvider(city?.slug)),
+                        builder: (job) => JobCardTile(job, width: 290),
+                      ),
+                    ),
+                    SectionHeader(
+                      l.homeLocalWork,
+                      note: count(local, l.ljCount),
+                      actionLabel: l.homeAllLocalWork,
+                      onAction: () => context.push('/local-jobs'),
+                    ),
+                    Rise(
+                      child: _Slider(
+                        height: 184,
+                        value: local,
+                        onRetry: () => ref.invalidate(homeLocalProvider(city?.slug)),
+                        builder: (job) => LocalJobCardTile(job, width: 290),
+                      ),
+                    ),
+                    SectionHeader(
+                      city == null ? l.homeFreshAds : l.homeFreshAdsNear,
+                      note: count(ads, l.adsCount),
+                      actionLabel: l.homeSeeAll,
+                      onAction: () => context.push('/ads'),
+                    ),
+                    Rise(
+                      child: _Slider(
+                        height: 276,
+                        value: ads,
+                        onRetry: () => ref.invalidate(homeAdsProvider(city?.slug)),
+                        builder: (ad) => AdCardTile(ad, width: 190),
+                      ),
+                    ),
+                    const Rise(child: _Trust()),
+                    const _Footer(),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -111,31 +154,13 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Text and icons on sky surfaces are always ink, in both themes (never white on sky).
-const _onSky = QjTokensLight.onSky;
+bool _night(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
-/// Rises and fades in once, a little after the one before it. Shown at once when the phone asks for less motion.
-class _Rise extends StatelessWidget {
-  const _Rise({required this.index, required this.child});
-  final int index;
-  final Widget child;
+/// The band behind the hero and the status bar: sky by day, night blue in dark.
+Color _band(BuildContext context) => _night(context) ? QjTokensDark.sky50 : QjTokensLight.sky;
 
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
-    final start = (index * 0.12).clamp(0.0, 0.6);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 1100),
-      curve: Interval(start, (start + 0.55).clamp(0.0, 1.0), curve: Curves.easeOutCubic),
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(offset: Offset(0, 18 * (1 - t)), child: child),
-      ),
-      child: child,
-    );
-  }
-}
+/// Text and icons on it: ink on sky (never white on sky), light on the night blue.
+Color _onBand(BuildContext context) => _night(context) ? QjTokensDark.ink : QjTokensLight.onSky;
 
 class _Hero extends ConsumerWidget {
   const _Hero({this.greeting, this.city});
@@ -146,23 +171,69 @@ class _Hero extends ConsumerWidget {
     final c = context.qj;
     final l = context.l10n;
     final unread = ref.watch(notificationUnreadProvider);
-    final head = context.text.displaySmall?.copyWith(color: _onSky, fontSize: 38, height: 1.0, letterSpacing: -1.4);
+    final on = _onBand(context);
+    final head = context.text.displaySmall?.copyWith(color: on, fontSize: 38, height: 1.02, letterSpacing: -1.2);
+    // each stays on its own line: long words or a big text size make it smaller, not two lines
+    Widget line(String words) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(words, style: head),
+    );
+
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (greeting != null)
+          Rise(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(greeting!, style: context.text.titleMedium?.copyWith(color: on)),
+            ),
+          ),
+        Semantics(
+          header: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Rise(index: 1, child: line(l.homeHeroLine1)),
+              Rise(index: 2, child: line(l.homeHeroLine2)),
+              Rise(
+                index: 3,
+                // a line under the words, not through the low letters as a text underline is (g, p and most of Urdu)
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border(bottom: BorderSide(color: _night(context) ? QjTokensDark.sky : QjTokensLight.white, width: 5)),
+                  ),
+                  child: line(l.homeHeroLine3),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Rise(
+          index: 4,
+          child: Text(l.homeHeroSub, style: context.text.bodyLarge?.copyWith(color: on.withValues(alpha: 0.85))),
+        ),
+      ],
+    );
+
     return Stack(
       children: [
         Container(
           margin: const EdgeInsets.only(bottom: 28),
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 52),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 44),
           decoration: BoxDecoration(
-            color: c.sky,
-            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(QjRadius.xl)),
+            color: _band(context),
+            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const QjLogoMark(size: 34, onSky: true),
-                  const SizedBox(width: 10),
+                  // on a tablet the rail beside it has the logo
+                  if (MediaQuery.sizeOf(context).width < 600) ...[QjLogoMark(size: 36, onSky: !_night(context)), const SizedBox(width: 10)],
                   // a long city or language must not push the bell off screen
                   // Expanded + start alignment keeps the bell at the far edge on wide screens too
                   Expanded(
@@ -179,41 +250,24 @@ class _Hero extends ConsumerWidget {
                       isLabelVisible: unread > 0,
                       label: Text(unread > 99 ? '99+' : '$unread'),
                       backgroundColor: c.rose,
-                      child: const QjIcon(QjIcons.bell, size: 22, color: _onSky),
+                      textColor: QjTokensLight.white,
+                      child: QjIcon(QjIcons.bell, size: 24, color: on),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
-              if (greeting != null)
-                _Rise(
-                  index: 0,
-                  child: Text(greeting!, style: context.text.titleMedium?.copyWith(color: _onSky)),
-                ),
-              Semantics(
-                header: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _Rise(index: 0, child: Text(l.homeHeroLine1, style: head)),
-                    _Rise(index: 1, child: Text(l.homeHeroLine2, style: head)),
-                    _Rise(
-                      index: 2,
-                      child: Text(
-                        l.homeHeroLine3,
-                        style: head?.copyWith(decoration: TextDecoration.underline, decorationColor: QjTokensLight.white, decorationThickness: 3),
+              const SizedBox(height: 14),
+              LayoutBuilder(
+                builder: (context, box) => box.maxWidth < 560
+                    ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [words, const _Town()])
+                    : Row(
+                        children: [
+                          Expanded(flex: 5, child: words),
+                          const SizedBox(width: 16),
+                          const Expanded(flex: 6, child: _Town()),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
               ),
-              const SizedBox(height: 10),
-              _Rise(
-                index: 3,
-                child: Text(l.homeHeroSub, style: context.text.bodyLarge?.copyWith(color: _onSky.withValues(alpha: 0.82))),
-              ),
-              const SizedBox(height: 18),
-              const _Rise(index: 4, child: _Collage()),
             ],
           ),
         ),
@@ -221,57 +275,116 @@ class _Hero extends ConsumerWidget {
           left: 16,
           right: 16,
           bottom: 0,
-          child: _Rise(index: 5, child: _SearchCapsule(hint: l.homeSearchHint)),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Rise(index: 5, child: _SearchCapsule(hint: l.homeSearchHint)),
+            ),
+          ),
         ),
       ],
     );
   }
 }
 
-/// Real photos of the people the app is for, overlapped like the web's collage. Decorative.
-class _Collage extends StatelessWidget {
-  const _Collage();
-
-  static const _photos = [('login-scooter', -4.0), ('interview', 3.0), ('home-family', -2.0)];
+/// The 3D town with a pin per area. The pins drop onto it one after the other, float for a while, then rest (an endless
+/// animation would keep the phone drawing). A tap on a pin opens that area.
+class _Town extends ConsumerStatefulWidget {
+  const _Town();
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: LayoutBuilder(
+  ConsumerState<_Town> createState() => _TownState();
+}
+
+class _TownState extends ConsumerState<_Town> with TickerProviderStateMixin {
+  /// Picture, the area it opens (null: every ad), and where its tip stands on the town (parts of its width and height).
+  static const _pins = [
+    ('job', 'jobs', 0.215, 0.18),
+    ('home', 'property', 0.55, 0.05),
+    ('shop', null, 0.745, 0.37),
+    ('service', 'services', 0.90, 0.53),
+    ('bike', 'bikes', 0.30, 0.75),
+    ('phone', 'mobiles', 0.50, 0.83),
+  ];
+  static const _step = 0.11, _fall = 0.4;
+
+  late final _drop = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
+  late final _float = AnimationController(vsync: this, duration: const Duration(seconds: 3));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _drop.value = 1;
+      _float.stop();
+    } else if (_drop.isDismissed) {
+      _drop.forward();
+      _float.repeat(count: 6);
+    }
+  }
+
+  @override
+  void dispose() {
+    _drop.dispose();
+    _float.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enums = ref.watch(enumsProvider);
+    return LayoutBuilder(
       builder: (context, box) {
-        final w = box.maxWidth * 0.44;
-        final h = w * 10 / 16;
-        return SizedBox(
-          height: h + 34,
-          child: Stack(
-            children: [
-              for (final (i, (name, deg)) in _photos.indexed)
-                Positioned(
-                  left: i * (box.maxWidth - w) / 2,
-                  top: i.isOdd ? 0 : 30,
-                  child: Transform.rotate(
-                    angle: deg * 3.14159 / 180,
-                    child: Container(
-                      width: w,
-                      height: h,
-                      decoration: BoxDecoration(
-                        color: QjTokensLight.white,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: QjTokensLight.white, width: 4),
-                        boxShadow: [BoxShadow(color: QjTokensLight.skyShade.withValues(alpha: 0.25), blurRadius: 24, offset: Offset(0, 12))],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(14),
-                        child: Image.asset('assets/images/photos/$name.webp', fit: BoxFit.cover),
+        final w = math.min(box.maxWidth, 520.0);
+        final h = w * 575 / 974;
+        // at least a fingertip wide
+        final pin = math.max(w * 0.155, 46.0);
+        // room above the roofs for the highest pin
+        final top = pin * 0.9;
+        return Center(
+          child: SizedBox(
+            width: w,
+            height: h + top,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(top: top, width: w, height: h, child: Image.asset('assets/images/scenes/town.webp', excludeFromSemantics: true)),
+                for (final (i, (name, vertical, x, y)) in _pins.indexed)
+                  Positioned(
+                    left: w * x - pin / 2,
+                    top: top + h * y - pin,
+                    width: pin,
+                    height: pin,
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge([_drop, _float]),
+                      builder: (_, child) {
+                        final t = ((_drop.value - i * _step) / _fall).clamp(0.0, 1.0);
+                        final bob = math.sin((_float.value + i / _pins.length) * 2 * math.pi) * 3;
+                        return Opacity(
+                          opacity: math.min(1, t * 3),
+                          child: Transform.translate(offset: Offset(0, -70 * (1 - Curves.bounceOut.transform(t)) + bob), child: child),
+                        );
+                      },
+                      child: Semantics(
+                        button: true,
+                        label: vertical == null ? context.l10n.adsBuySellRent : enums.label(Enums.vertical, vertical),
+                        child: PressScale(
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => context.push(vertical == null ? '/ads' : verticalPath(vertical)),
+                            child: Art('pins/$name', size: pin),
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },
-    ),
-  );
+    );
+  }
 }
 
 class _SearchCapsule extends StatelessWidget {
@@ -283,7 +396,7 @@ class _SearchCapsule extends StatelessWidget {
     final c = context.qj;
     return Material(
       color: c.surface,
-      shape: StadiumBorder(side: BorderSide(color: c.line)),
+      shape: _night(context) ? StadiumBorder(side: BorderSide(color: c.lineStrong)) : const StadiumBorder(),
       elevation: 8,
       shadowColor: QjTokensLight.skyShade.withValues(alpha: 0.33),
       child: InkWell(
@@ -294,7 +407,7 @@ class _SearchCapsule extends StatelessWidget {
           label: hint,
           excludeSemantics: true,
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 8, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 7, 7, 7),
             child: Row(
               children: [
                 QjIcon(QjIcons.search, size: 20, color: c.ink3),
@@ -308,11 +421,11 @@ class _SearchCapsule extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: 42,
+                  height: 42,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: _onSky, shape: BoxShape.circle),
-                  child: const QjIcon(QjIcons.arrowR, size: 18, color: QjTokensLight.white),
+                  decoration: BoxDecoration(color: c.chosen, shape: BoxShape.circle),
+                  child: QjIcon(QjIcons.arrowR, size: 18, color: c.onChosen),
                 ),
               ],
             ),
@@ -323,10 +436,8 @@ class _SearchCapsule extends StatelessWidget {
   }
 }
 
-/// The 3D art per vertical (same files as the web's assets/v2/categories).
-String _verticalArt(String vertical) => 'assets/images/categories/${vertical == 'local_jobs' ? 'local-work' : vertical}.webp';
-
-/// Every category as a tile with its 3D art, three to a row (nine areas fill three full rows).
+/// Every category as a tile with its 3D picture, all the same size: three to a row (nine areas fill three full rows),
+/// picture above the name on a phone and beside it where there is room.
 class _Categories extends StatelessWidget {
   const _Categories({required this.options});
   final List<EnumOption> options;
@@ -340,56 +451,44 @@ class _Categories extends StatelessWidget {
         builder: (context, box) {
           const gap = 10.0;
           final w = (box.maxWidth - gap * 2) / 3;
+          final wide = w >= 170;
           return Wrap(
             spacing: gap,
             runSpacing: gap,
             children: [
               for (final (i, o) in options.indexed)
-                _Rise(
+                Rise(
                   index: i ~/ 3,
                   child: SizedBox(
                     width: w,
-                    child: Material(
-                      color: c.surface,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(QjRadius.lg),
-                        side: BorderSide(color: c.line),
-                      ),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(QjRadius.lg),
-                        onTap: () => context.push(verticalPath(o.value)),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(4, 12, 4, 10),
-                          child: Column(
-                            children: [
-                              Container(
-                                width: 52,
-                                height: 52,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(color: c.cobalt50, shape: BoxShape.circle),
-                                child: Image.asset(
-                                  _verticalArt(o.value),
-                                  width: 40,
-                                  height: 40,
-                                  errorBuilder: (_, _, _) => QjIcon(verticalIcons[o.value] ?? QjIcons.grid, size: 24, color: c.cobalt),
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              // room for two lines on every tile, so a row of tiles keeps one height
-                              SizedBox(
+                    child: TapCard(
+                      onTap: () => context.push(verticalPath(o.value)),
+                      child: Padding(
+                        padding: wide ? const EdgeInsets.all(12) : const EdgeInsets.fromLTRB(4, 12, 4, 8),
+                        child: Flex(
+                          direction: wide ? Axis.horizontal : Axis.vertical,
+                          mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
+                          children: [
+                            Art(verticalArt(o.value), size: 60),
+                            SizedBox(width: wide ? 12 : 0, height: 6),
+                            // room for two lines on every tile, so a row of tiles keeps one height
+                            Flexible(
+                              flex: wide ? 1 : 0,
+                              child: SizedBox(
                                 height: MediaQuery.textScalerOf(context).scale(36),
-                                child: Center(
+                                child: Align(
+                                  alignment: wide ? AlignmentDirectional.centerStart : Alignment.center,
                                   child: Text(
                                     o.label,
-                                    style: context.text.labelMedium?.copyWith(color: c.ink),
+                                    style: context.text.labelMedium?.copyWith(color: c.ink, height: 1.25),
                                     maxLines: 2,
-                                    textAlign: TextAlign.center,
+                                    textAlign: wide ? TextAlign.start : TextAlign.center,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -403,7 +502,83 @@ class _Categories extends StatelessWidget {
   }
 }
 
-/// The three promises, on sky like the web's trust band.
+/// What the app is for, one slim banner each: jobs, local work, buying and selling, staying safe.
+class _Banners extends ConsumerWidget {
+  const _Banners();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final items = [
+      ('jobs', l.onbJobsTitle, () => context.go('/jobs')),
+      ('local-work', l.onbLocalTitle, () => context.push('/local-jobs')),
+      ('buy-sell', l.onbSellTitle, () => context.push('/ads')),
+      ('safe-rewards', l.homeTrust1Title, () => openWebPage(context, ref, 'safety')),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: SizedBox(
+        height: MediaQuery.textScalerOf(context).scale(140),
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: items.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (_, i) {
+            final (picture, title, open) = items[i];
+            return SizedBox(
+              width: 290,
+              child: InkCard(
+                padding: EdgeInsets.zero,
+                onTap: open,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 12, 18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                title,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.text.titleLarge?.copyWith(color: QjTokensLight.white),
+                              ),
+                            ),
+                            const QjIcon(QjIcons.arrowR, size: 22, color: QjTokensLight.sky),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 132,
+                      child: ClipRRect(
+                        borderRadius: const BorderRadiusDirectional.horizontal(start: Radius.circular(QjRadius.xl)),
+                        child: Image.asset(
+                          'assets/images/intro/$picture.webp',
+                          fit: BoxFit.cover,
+                          // the people and things stand in the lower half of these pictures
+                          alignment: const Alignment(0, 0.7),
+                          cacheWidth: (132 * MediaQuery.devicePixelRatioOf(context)).round(),
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// The three promises with their 3D pictures: stacked on a phone, side by side on a tablet.
 class _Trust extends StatelessWidget {
   const _Trust();
 
@@ -411,70 +586,89 @@ class _Trust extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final items = [
-      (QjIcons.shield, l.homeTrust1Title, l.homeTrust1),
-      (QjIcons.chat, l.homeTrust2Title, l.homeTrust2),
-      (QjIcons.tag, l.homeTrust3Title, l.homeTrust3),
+      ('verified-employer', l.homeTrust1Title, l.homeTrust1),
+      ('private-chat', l.homeTrust2Title, l.homeTrust2),
+      ('free-post', l.homeTrust3Title, l.homeTrust3),
     ];
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 28, 16, 0),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: context.qj.sky, borderRadius: BorderRadius.circular(QjRadius.xl)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(l.homeTrustTitle, style: context.text.headlineSmall?.copyWith(color: _onSky)),
-          ),
-          const SizedBox(height: 14),
-          for (final (icon, title, text) in items)
-            Container(
-              margin: const EdgeInsets.only(top: 8),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: QjTokensLight.white.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(QjRadius.md)),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: _onSky, borderRadius: BorderRadius.circular(QjRadius.sm)),
-                    child: QjIcon(icon, size: 18, color: QjTokensLight.white),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: context.text.titleSmall?.copyWith(color: _onSky)),
-                        const SizedBox(height: 2),
-                        Text(text, style: context.text.bodySmall?.copyWith(color: _onSky.withValues(alpha: 0.8))),
-                      ],
-                    ),
-                  ),
-                ],
+    Widget words(String title, String text) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: context.text.titleMedium),
+        const SizedBox(height: 2),
+        Text(text, style: context.text.bodyMedium),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(l.homeTrustTitle),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+              child: LayoutBuilder(
+                builder: (context, box) => box.maxWidth < 560
+                    ? Column(
+                        children: [
+                          for (final (art, title, text) in items)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: Row(
+                                children: [
+                                  Art('features/$art', size: 72),
+                                  const SizedBox(width: 14),
+                                  Expanded(child: words(title, text)),
+                                ],
+                              ),
+                            ),
+                        ],
+                      )
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final (i, (art, title, text)) in items.indexed) ...[
+                            if (i > 0) const SizedBox(width: 20),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [Art('features/$art', size: 96), const SizedBox(height: 10), words(title, text)],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
               ),
             ),
-        ],
-      ),
+          ),
+        ),
+      ],
     );
   }
 }
 
-/// Links at the end of home, as the old app's footer had (Disclaimer & sources among them).
-class _Footer extends StatelessWidget {
+/// Links at the end of home, as the old app's footer had (Disclaimer & sources among them). They open the website.
+class _Footer extends ConsumerWidget {
   const _Footer();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    Widget link(String label, String path) => TextButton(onPressed: () => context.push(path), child: Text(label));
+    Widget link(String label, String page) => TextButton(onPressed: () => openWebPage(context, ref, page), child: Text(label));
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
       child: Wrap(
         alignment: WrapAlignment.center,
-        children: [link(l.accountHelp, '/support'), link(l.accountSafety, '/safety'), link(l.accountDisclaimer, '/disclaimer')],
+        children: [
+          link(l.accountHelp, 'support'),
+          link(l.accountSafety, 'safety'),
+          link(l.accountDisclaimer, 'disclaimer'),
+          link(l.accountPrivacyPolicy, 'privacy'),
+          link(l.accountTerms, 'terms'),
+        ],
       ),
     );
   }
@@ -486,29 +680,30 @@ class _CityPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final on = _onBand(context);
     return Material(
-      color: QjTokensLight.white.withValues(alpha: 0.7),
+      color: QjTokensLight.white.withValues(alpha: _night(context) ? 0.12 : 0.7),
       shape: const StadiumBorder(),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: () => context.push('/onboarding'),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const QjIcon(QjIcons.pin, size: 16, color: _onSky),
+              QjIcon(QjIcons.pin, size: 16, color: on),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
                   name ?? context.l10n.homePickCity,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: context.text.labelLarge?.copyWith(color: _onSky),
+                  style: context.text.labelLarge?.copyWith(color: on),
                 ),
               ),
               const SizedBox(width: 4),
-              const QjIcon(QjIcons.down, size: 16, color: _onSky),
+              QjIcon(QjIcons.down, size: 16, color: on),
             ],
           ),
         ),
@@ -521,47 +716,53 @@ class _GuestCard extends StatelessWidget {
   const _GuestCard();
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.qj;
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: c.cobalt50,
-        border: Border.all(color: c.cobalt100),
-        borderRadius: BorderRadius.circular(QjRadius.xl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+    child: InkCard(
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 12, 14),
+      child: Row(
         children: [
-          Text(context.l10n.homeOneAccount, style: context.text.titleLarge),
-          const SizedBox(height: 4),
-          Text(context.l10n.homeOneAccountBody, style: context.text.bodyMedium),
-          const SizedBox(height: 14),
-          // wraps when the two labels are long (Urdu, Malayalam) instead of overflowing
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              FilledButton(
-                style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                onPressed: () => context.push('/auth/register'),
-                child: Text(context.l10n.commonCreateAccount),
-              ),
-              TextButton(onPressed: () => context.push('/auth/login'), child: Text(context.l10n.commonLogIn)),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(context.l10n.homeOneAccount, style: context.text.headlineSmall?.copyWith(color: QjTokensLight.white)),
+                const SizedBox(height: 4),
+                Text(context.l10n.homeOneAccountBody, style: context.text.bodyMedium?.copyWith(color: QjTokensDark.ink2)),
+                const SizedBox(height: 14),
+                // wraps when the two labels are long (Urdu, Malayalam) instead of overflowing
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size(0, 46), padding: const EdgeInsets.symmetric(horizontal: 18)),
+                      onPressed: () => context.push('/auth/register'),
+                      child: Text(context.l10n.commonCreateAccount),
+                    ),
+                    TextButton(
+                      style: TextButton.styleFrom(foregroundColor: QjTokensLight.sky300),
+                      onPressed: () => context.push('/auth/login'),
+                      child: Text(context.l10n.commonLogIn),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
+          const SizedBox(width: 8),
+          const Art('states/welcome', size: 104),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 class _Slider<T> extends StatelessWidget {
   const _Slider({required this.height, required this.value, required this.onRetry, required this.builder});
   final double height;
-  final AsyncValue<List<T>> value;
+  final AsyncValue<HomeRows<T>> value;
   final VoidCallback onRetry;
   final Widget Function(T item) builder;
 
@@ -569,20 +770,33 @@ class _Slider<T> extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     // grows with the phone's text size so the cards are never cut off
     height: MediaQuery.textScalerOf(context).scale(height),
-    // compact states: the full-page ones do not fit in a slider row
-    child: switch (value) {
-      AsyncData(value: final items) when items.isEmpty => Center(child: Text(context.l10n.homeNothingYet, style: context.text.bodyMedium)),
-      AsyncData(value: final items) => ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: items.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 12),
-        itemBuilder: (_, i) => builder(items[i]),
-      ),
-      AsyncError(:final error) => Center(
-        child: TextButton.icon(onPressed: onRetry, icon: const QjIcon(QjIcons.refresh, size: 16), label: Text(errorText(error))),
-      ),
-      _ => const LoadingState(),
-    },
+    // compact states: the full-page ones do not fit in a slider row; one cross-fades into the next
+    child: AnimatedSwitcher(
+      duration: Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 260),
+      child: switch (value) {
+        AsyncData(value: (:final rows, total: _)) when rows.isEmpty => Center(
+          child: Text(context.l10n.homeNothingYet, style: context.text.bodyMedium),
+        ),
+        AsyncData(value: (:final rows, total: _)) => ListView.separated(
+          key: const ValueKey('rows'),
+          // the cards' shadows reach past the row
+          clipBehavior: Clip.none,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: rows.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (_, i) => builder(rows[i]),
+        ),
+        AsyncError(:final error) => Center(
+          key: const ValueKey('error'),
+          child: TextButton.icon(onPressed: onRetry, icon: const QjIcon(QjIcons.refresh, size: 16), label: Text(errorText(error))),
+        ),
+        _ => Padding(
+          key: const ValueKey('wait'),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SkeletonCards(label: context.l10n.commonLoading, count: 1),
+        ),
+      },
+    ),
   );
 }

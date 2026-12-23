@@ -76,15 +76,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
     if (_sent != null) {
       return AuthScaffold(
+        scene: 'forgot',
         children: [
-          Container(
-            width: 56,
-            height: 56,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: context.qj.cobalt50, borderRadius: BorderRadius.circular(QjRadius.md)),
-            child: QjIcon(QjIcons.mail, size: 26, color: context.qj.cobalt),
-          ),
-          const SizedBox(height: 16),
           AuthHeading(context.l10n.authCheckMessages, _sent!.isEmpty ? context.l10n.authResetOnWay : _sent!),
           Text(context.l10n.authOpenResetLink, style: context.text.bodyMedium),
           const SizedBox(height: 24),
@@ -101,6 +94,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     }
 
     return AuthScaffold(
+      scene: 'forgot',
       children: [
         AuthHeading(context.l10n.authForgotTitle, sms ? context.l10n.authForgotBody : context.l10n.authForgotBodyEmail),
         FormErrorBanner(top),

@@ -300,6 +300,12 @@ class AppLocalizationsGu extends AppLocalizations {
   String get accountDisclaimer => 'અસ્વીકરણ અને સ્રોત';
 
   @override
+  String get accountPrivacyPolicy => 'પ્રાઇવસી પૉલિસી';
+
+  @override
+  String get accountTerms => 'નિયમો અને શરતો';
+
+  @override
   String get accountProfile => 'પ્રોફાઇલ';
 
   @override
@@ -357,6 +363,30 @@ class AppLocalizationsGu extends AppLocalizations {
   String accountUnreadTooltip(int count) {
     return 'એકાઉન્ટ, $count વાંચ્યા વગરની સૂચનાઓ';
   }
+
+  @override
+  String get pushTitle => 'આ ડિવાઇસ પર સૂચનાઓ';
+
+  @override
+  String get pushOffBody => 'નવા મેસેજ, અરજી અને અલર્ટની સૂચના અહીં જ મેળવો, ઍપ બંધ હોય તો પણ.';
+
+  @override
+  String get pushOnBody => 'ચાલુ છે. નીચે ઍપમાં ટિક કરેલા દરેક વિષયની સૂચના આ ડિવાઇસ પર દેખાશે.';
+
+  @override
+  String get pushTurnOn => 'ચાલુ કરો';
+
+  @override
+  String get pushTurnOff => 'બંધ કરો';
+
+  @override
+  String get pushBlocked => 'આ ફોન પર QuikJobની સૂચનાઓ બંધ છે. ફોનના સેટિંગમાં મંજૂરી આપો.';
+
+  @override
+  String get pushOpenSettings => 'ફોન સેટિંગ ખોલો';
+
+  @override
+  String get pushFailed => 'આ બદલી શકાયું નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયત્ન કરો.';
 
   @override
   String get notifTitle => 'સૂચનાઓ';
@@ -3868,102 +3898,6 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get infoDisclaimerAllSources => 'અસ્વીકરણ અને બધા સત્તાવાર સ્રોત';
-
-  @override
-  String infoWriteToEmail(String email) {
-    return '$email પર લખો';
-  }
-
-  @override
-  String get infoHelpTitle => 'મદદ અને સપોર્ટ';
-
-  @override
-  String get infoStillNeedHelp => 'હજી મદદ જોઈએ છે?';
-
-  @override
-  String get infoWriteToUs => 'અમને લખો';
-
-  @override
-  String get infoNeverPay => 'નોકરી મેળવવા ક્યારેય પૈસા ન આપો';
-
-  @override
-  String get infoNeverPayBody => 'સાચા માલિકો ફી કે ડિપોઝિટ માગતા નથી.';
-
-  @override
-  String get infoReadSafety => 'અમારી સલામતી ટિપ્સ વાંચો';
-
-  @override
-  String get infoTipsJobTitle => 'નોકરી શોધો છો';
-
-  @override
-  String get infoTipsJob1 => 'નોકરી મેળવવા ક્યારેય ફી, ડિપોઝિટ કે યુનિફોર્મ ચાર્જ ન આપો. સાચા માલિકો પૈસા માગતા નથી.';
-
-  @override
-  String get infoTipsJob2 => 'અરજી કરતા પહેલાં કંપનીનું પેજ અને તેનો ચકાસાયેલ બૅજ તપાસો.';
-
-  @override
-  String get infoTipsJob3 => 'ઇન્ટરવ્યૂ માટે દિવસના અજવાળામાં કામની જગ્યાએ જાઓ, અને તમે ક્યાં જાઓ છો તે કોઈને જણાવો.';
-
-  @override
-  String get infoTipsJob4 => 'લેખિત ઑફર મળે તે પહેલાં બેંકની વિગતો, OTP કે ઓળખપત્રની નકલ શેર ન કરો.';
-
-  @override
-  String get infoTipsBuyTitle => 'ખરીદી, વેચાણ અને ભાડું';
-
-  @override
-  String get infoTipsBuy1 => 'જાહેર જગ્યાએ મળો, અથવા પ્રોપર્ટી જોવા કોઈને સાથે લઈ જાઓ.';
-
-  @override
-  String get infoTipsBuy2 => 'પૈસા આપતા પહેલાં વસ્તુ, પ્રોપર્ટી અને તેના કાગળો તપાસો.';
-
-  @override
-  String get infoTipsBuy3 => 'જેને મળ્યા નથી તેને ક્યારેય ઑનલાઇન ટોકન રકમ ન આપો.';
-
-  @override
-  String get infoTipsBuy4 => 'જે ખરીદનાર “વધુ પૈસા” આપીને બાકીના પાછા માગે, તે છેતરપિંડી કરે છે.';
-
-  @override
-  String get infoTipsAccountTitle => 'તમારું એકાઉન્ટ';
-
-  @override
-  String infoTipsAccount1(String site) {
-    return 'તમારો પાસવર્ડ કે વન-ટાઇમ કોડ ક્યારેય શેર ન કરો, ભલે કોઈ કહે કે તે $site માટે કામ કરે છે.';
-  }
-
-  @override
-  String infoTipsAccount2(String site) {
-    return 'સામેની વ્યક્તિ પર ભરોસો ન બેસે ત્યાં સુધી વાતચીત $site પર જ રાખો.';
-  }
-
-  @override
-  String get infoTipsAccount3 => 'શેર કરેલા ફોન અને કમ્પ્યુટર પર લૉગ આઉટ કરો.';
-
-  @override
-  String get infoSafetyTitle => 'સલામતી ટિપ્સ';
-
-  @override
-  String infoSafetyIntro(String site) {
-    return '$site પર મોટા ભાગના લોકો પ્રમાણિક છે. આ આદતો તમને થોડા અપ્રમાણિક લોકોથી બચાવે છે.';
-  }
-
-  @override
-  String get infoSomethingWrong => 'કંઈક બરાબર નથી લાગતું?';
-
-  @override
-  String get infoStopTellUs => 'અટકો, પૈસા ન આપો, અને અમને જણાવો.';
-
-  @override
-  String infoStopTellUsEmail(String email) {
-    return 'અટકો, પૈસા ન આપો, અને અમને જણાવો. નોકરી કે જાહેરાતની લિંક સાથે $email પર લખો.';
-  }
-
-  @override
-  String get infoDisclaimerTitle => 'અસ્વીકરણ અને સ્રોત';
-
-  @override
-  String infoLastUpdated(String date) {
-    return 'છેલ્લે અપડેટ $date';
-  }
 
   @override
   String get homeSearch => 'શોધો';

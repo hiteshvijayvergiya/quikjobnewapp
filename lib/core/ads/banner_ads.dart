@@ -19,7 +19,8 @@ import '../ui/theme.dart';
 
 final _admobUnit = RegExp(r'^ca-app-pub-\d{10,20}/\d{6,20}$');
 
-/// Google's own test banner unit: debug builds show only test ads, so nobody clicks a real one by mistake.
+/// Google's own test banner unit: every build but the live one shows only test ads, so nobody clicks a real one by
+/// mistake (AdMob closes accounts for that).
 const testBannerUnit = 'ca-app-pub-3940256099942544/9214589741';
 
 /// What a banner needs: the unit to load, whether to ask for non-personalised ads, and the list spacing.
@@ -41,7 +42,7 @@ List<int> feedAdPositions(int count, int every) => [
 /// The viewer's banner, or null. The unit setting is for Android only, so other platforms show none.
 final appBannerProvider = Provider<AppBanner?>((ref) {
   if (!Platform.isAndroid) return null;
-  return appBanner(ref.watch(settingsProvider), ref.watch(sessionProvider).value);
+  return appBanner(ref.watch(settingsProvider), ref.watch(sessionProvider).value, debug: kDebugMode || ref.watch(configProvider).isDev);
 });
 
 /// Asks for consent where the law needs it (EEA, UK: Google's UMP form), then starts the ads SDK once.

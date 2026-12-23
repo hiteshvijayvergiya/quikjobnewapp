@@ -38,6 +38,7 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => AccountPage(
     title: context.l10n.accountProfile,
+    icon: 'profile',
     body: KeepData(
       value: ref.watch(profileProvider),
       onRetry: () => ref.invalidate(profileProvider),
@@ -126,14 +127,14 @@ class _HeaderState extends ConsumerState<_Header> {
           clipBehavior: Clip.none,
           children: [
             CircleAvatar(
-              radius: 44,
-              backgroundColor: c.cobalt50,
+              radius: 52,
+              backgroundColor: c.cobalt100,
               foregroundImage: url == null ? null : NetworkImage(url),
               child: Text(_initials(p.name), style: context.text.headlineSmall?.copyWith(color: c.cobalt)),
             ),
             PositionedDirectional(
-              end: -4,
-              bottom: -4,
+              end: -14,
+              bottom: -6,
               child: IconButton.filled(
                 tooltip: p.avatarUrl == null ? context.l10n.accAddPhoto : context.l10n.accChangePhoto,
                 onPressed: _busy ? null : _pick,

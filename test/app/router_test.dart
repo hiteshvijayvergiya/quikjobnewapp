@@ -8,6 +8,9 @@ void main() {
   test('everything waits on the splash until start-up data is in, keeping the target', () {
     expect(go('/jobs/react-dev-1', ready: false), '/splash?from=%2Fjobs%2Freact-dev-1');
     expect(go('/splash', ready: false), isNull);
+    // a link that starts the app carries the site's address
+    expect(go('https://quikjob.in/jobs?q=cook', ready: false), '/splash?from=%2Fjobs%3Fq%3Dcook');
+    expect(go('https://quikjob.in', ready: false), '/splash?from=%2F');
   });
 
   test('after the splash: the kept target, or onboarding on the very first run', () {

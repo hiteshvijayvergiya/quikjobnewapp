@@ -32,6 +32,14 @@ const verticalIcons = {
   'services': QjIcons.wrench,
 };
 
+/// The 3D picture of a vertical, as a path for [Art] (same files as the web's assets/v2/categories).
+String verticalArt(String? vertical) => switch (vertical) {
+  'local_jobs' => 'categories/local-work',
+  'blog' => 'account/resume',
+  final v? when verticalIcons.containsKey(v) => 'categories/$v',
+  _ => 'categories/services',
+};
+
 /// A network photo with the shared placeholder while loading or when missing.
 class AdPhoto extends ConsumerWidget {
   const AdPhoto(this.url, {super.key, this.vertical, this.fit = BoxFit.cover});
@@ -43,8 +51,19 @@ class AdPhoto extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.qj;
     final placeholder = ColoredBox(
-      color: c.surface2,
-      child: Center(child: QjIcon(verticalIcons[vertical] ?? QjIcons.image, size: 32, color: c.ink3)),
+      color: c.cobalt100,
+      child: Center(
+        // grows with the photo's place, a card or the whole gallery; a decoration, so it never sets a row's height
+        child: FractionallySizedBox(
+          widthFactor: 0.62,
+          heightFactor: 0.62,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              image: DecorationImage(image: AssetImage('assets/images/${verticalArt(vertical)}.webp'), fit: BoxFit.contain),
+            ),
+          ),
+        ),
+      ),
     );
     if (url == null) return placeholder;
     return Image.network(
@@ -91,60 +110,57 @@ class AdCardTile extends ConsumerWidget {
     final price = priceText(ad.price, enums);
     return SizedBox(
       width: width,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => context.push('/ad/${ad.slug}'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AspectRatio(
-                aspectRatio: 4 / 3,
-                child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (price.isNotEmpty) Text(price, style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 2),
+      child: TapCard(
+        onTap: () => context.push('/ad/${ad.slug}'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (price.isNotEmpty) Text(price, style: context.text.titleLarge),
+                  const SizedBox(height: 2),
+                  Text(
+                    ad.title,
+                    style: context.text.bodyMedium?.copyWith(color: c.ink),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (ad.highlights.isNotEmpty) ...[
+                    const SizedBox(height: 4),
                     Text(
-                      ad.title,
-                      style: context.text.bodyMedium?.copyWith(color: c.ink),
-                      maxLines: 2,
+                      ad.highlights.map((h) => h.display).join(' · '),
+                      style: context.text.bodySmall,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (ad.highlights.isNotEmpty) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        ad.highlights.map((h) => h.display).join(' · '),
-                        style: context.text.bodySmall,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                  ],
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      QjIcon(QjIcons.pin, size: 13, color: c.ink3),
+                      const SizedBox(width: 3),
+                      Expanded(
+                        child: Text(
+                          [ad.place, Fmt.ago(ad.publishedAt)].where((s) => s.isNotEmpty).join(' · '),
+                          style: context.text.bodySmall,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        QjIcon(QjIcons.pin, size: 13, color: c.ink3),
-                        const SizedBox(width: 3),
-                        Expanded(
-                          child: Text(
-                            [ad.place, Fmt.ago(ad.publishedAt)].where((s) => s.isNotEmpty).join(' · '),
-                            style: context.text.bodySmall,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -161,54 +177,51 @@ class AdRowTile extends ConsumerWidget {
     final enums = ref.watch(enumsProvider);
     final c = context.qj;
     final price = priceText(ad.price, enums);
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('/ad/${ad.slug}'),
-        // grows with large text instead of clipping it
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 128),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  width: 128,
-                  child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (price.isNotEmpty) Text(price, style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+    return TapCard(
+      onTap: () => context.push('/ad/${ad.slug}'),
+      // grows with large text instead of clipping it
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 128),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 124,
+                child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (price.isNotEmpty) Text(price, style: context.text.titleLarge),
+                      Text(
+                        ad.title,
+                        style: context.text.bodyMedium?.copyWith(color: c.ink),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 6),
+                      if (ad.highlights.isNotEmpty)
                         Text(
-                          ad.title,
-                          style: context.text.bodyMedium?.copyWith(color: c.ink),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 6),
-                        if (ad.highlights.isNotEmpty)
-                          Text(
-                            ad.highlights.map((h) => h.display).join(' · '),
-                            style: context.text.bodySmall,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        Text(
-                          [ad.place, Fmt.ago(ad.publishedAt)].where((s) => s.isNotEmpty).join(' · '),
+                          ad.highlights.map((h) => h.display).join(' · '),
                           style: context.text.bodySmall,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      ],
-                    ),
+                      Text(
+                        [ad.place, Fmt.ago(ad.publishedAt)].where((s) => s.isNotEmpty).join(' · '),
+                        style: context.text.bodySmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

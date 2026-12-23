@@ -11,7 +11,8 @@ void main() {
   for (final (name, c) in [('light', QjColors.light), ('dark', QjColors.dark)]) {
     test('$name: text is readable (4.5:1) on what it is drawn on', () {
       final pairs = {
-        'button and chosen chip': (QjTokensLight.onSky, c.sky),
+        'button': (QjTokensLight.onSky, c.sky),
+        'chosen chip': (c.onChosen, c.chosen),
         'on cobalt': (c.onCobalt, c.cobalt),
         'white on a delete button': (QjTokensLight.white, c.rose),
         'coins card': (QjTokensLight.white, QjTokensLight.skyDeep),
