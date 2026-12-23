@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colours from the web's shared/styles/tokens.css (same names), light and dark. v2 is one colour, sky:
+import 'tokens.g.dart';
+
+/// Colours from shared/styles/tokens.css (tokens.g.dart, made by tool/gen_shared.mjs), light and dark. v2 is one colour, sky:
 /// the cobalt* names are kept so existing widgets keep working and now hold deep sky shades (AA on white).
 @immutable
 class QjColors extends ThemeExtension<QjColors> {
@@ -31,49 +33,51 @@ class QjColors extends ThemeExtension<QjColors> {
   final Color bg, surface, surface2, surface3, line, lineStrong, ink, ink2, ink3;
 
   static const light = QjColors(
-    cobalt: Color(0xFF0369A1),
-    cobaltDeep: Color(0xFF075985),
-    cobalt50: Color(0xFFF0F9FF),
-    cobalt100: Color(0xFFE0F2FE),
-    sky: Color(0xFF38BDF8),
-    marigold: Color(0xFFFFB020),
-    marigold50: Color(0xFFFFF6E2),
-    mint: Color(0xFF0FA977),
-    mint50: Color(0xFFE5F7F0),
-    rose: Color(0xFFE5484D),
-    rose50: Color(0xFFFDECEC),
-    bg: Color(0xFFF6F8FB),
-    surface: Color(0xFFFFFFFF),
-    surface2: Color(0xFFF1F5F9),
-    surface3: Color(0xFFE2E8F0),
-    line: Color(0xFFE2E8F0),
-    lineStrong: Color(0xFFCBD5E1),
-    ink: Color(0xFF0B1530),
-    ink2: Color(0xFF475569),
-    ink3: Color(0xFF64748B),
+    cobalt: QjTokensLight.cobalt,
+    cobaltDeep: QjTokensLight.cobaltDeep,
+    cobalt50: QjTokensLight.cobalt50,
+    cobalt100: QjTokensLight.cobalt100,
+    sky: QjTokensLight.sky,
+    marigold: QjTokensLight.marigold,
+    marigold50: QjTokensLight.marigold50,
+    mint: QjTokensLight.mint,
+    mint50: QjTokensLight.mint50,
+    rose: QjTokensLight.rose,
+    rose50: QjTokensLight.rose50,
+    bg: QjTokensLight.bg,
+    surface: QjTokensLight.surface,
+    surface2: QjTokensLight.surface2,
+    surface3: QjTokensLight.surface3,
+    line: QjTokensLight.line,
+    lineStrong: QjTokensLight.lineStrong,
+    ink: QjTokensLight.ink,
+    ink2: QjTokensLight.ink2,
+    ink3: QjTokensLight.ink3,
   );
 
+  // The app keeps white text on primary buttons, so its dark primary stays the deep sky
+  // (the web swaps to --sky with ink text instead).
   static const dark = QjColors(
-    cobalt: Color(0xFF0284C7),
-    cobaltDeep: Color(0xFF7DD3FC),
-    cobalt50: Color(0xFF0C2238),
-    cobalt100: Color(0xFF0F2E4A),
-    sky: Color(0xFF38BDF8),
-    marigold: Color(0xFFFFB020),
-    marigold50: Color(0xFF3A2C10),
-    mint: Color(0xFF0FA977),
-    mint50: Color(0xFF0F3329),
-    rose: Color(0xFFE5484D),
-    rose50: Color(0xFF3A1A22),
-    bg: Color(0xFF070B18),
-    surface: Color(0xFF0F172A),
-    surface2: Color(0xFF16213A),
-    surface3: Color(0xFF1E293B),
-    line: Color(0xFF1E293B),
-    lineStrong: Color(0xFF334155),
-    ink: Color(0xFFF1F5F9),
-    ink2: Color(0xFFCBD5E1),
-    ink3: Color(0xFF94A3B8),
+    cobalt: QjTokensLight.sky600,
+    cobaltDeep: QjTokensDark.cobaltDeep,
+    cobalt50: QjTokensDark.cobalt50,
+    cobalt100: QjTokensDark.cobalt100,
+    sky: QjTokensDark.sky,
+    marigold: QjTokensDark.marigold,
+    marigold50: QjTokensDark.marigold50,
+    mint: QjTokensDark.mint,
+    mint50: QjTokensDark.mint50,
+    rose: QjTokensDark.rose,
+    rose50: QjTokensDark.rose50,
+    bg: QjTokensDark.bg,
+    surface: QjTokensDark.surface,
+    surface2: QjTokensDark.surface2,
+    surface3: QjTokensDark.surface3,
+    line: QjTokensDark.line,
+    lineStrong: QjTokensDark.lineStrong,
+    ink: QjTokensDark.ink,
+    ink2: QjTokensDark.ink2,
+    ink3: QjTokensDark.ink3,
   );
 
   @override
@@ -102,7 +106,7 @@ ThemeData buildTheme(Brightness brightness) {
     primaryContainer: c.cobalt50,
     onPrimaryContainer: c.cobalt,
     secondary: c.marigold,
-    onSecondary: const Color(0xFF0B1530),
+    onSecondary: QjTokensLight.onSky,
     tertiary: c.mint,
     onTertiary: Colors.white,
     error: c.rose,
@@ -138,7 +142,7 @@ ThemeData buildTheme(Brightness brightness) {
   );
 
   // text and icons drawn on sky surfaces: always ink, in both themes
-  const onSky = Color(0xFF0B1530);
+  const onSky = QjTokensLight.onSky;
   final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(QjRadius.pill));
   OutlineInputBorder border(Color color, [double width = 1.5]) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(QjRadius.sm),
@@ -233,7 +237,9 @@ ThemeData buildTheme(Brightness brightness) {
       surfaceTintColor: Colors.transparent,
       indicatorColor: c.cobalt100,
       height: 64,
-      labelTextStyle: WidgetStateProperty.resolveWith((states) => s(12, FontWeight.w600, states.contains(WidgetState.selected) ? c.cobalt : c.ink3)),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => s(12, FontWeight.w600, states.contains(WidgetState.selected) ? c.cobalt : c.ink3),
+      ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
