@@ -155,7 +155,7 @@ class AccountScreen extends ConsumerWidget {
             Card(
               child: ListTile(
                 leading: QjIcon(QjIcons.logout, size: 20, color: c.rose),
-                title: Text(l.accountSignOut, style: context.text.titleSmall?.copyWith(color: c.rose)),
+                title: Text(l.accountSignOut, style: context.text.titleSmall?.copyWith(color: c.roseInk)),
                 onTap: () => _signOut(context, ref),
               ),
             ),

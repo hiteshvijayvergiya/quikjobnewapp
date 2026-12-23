@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/ui/qj_icon.dart';
+import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../auth/session.dart';
 import 'chats_repository.dart';
@@ -67,7 +68,10 @@ class _ChatStartButtonState extends ConsumerState<ChatStartButton> {
 
   @override
   Widget build(BuildContext context) {
-    final spinner = SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: widget.compact ? null : Colors.white));
+    final spinner = SizedBox.square(
+      dimension: 16,
+      child: CircularProgressIndicator(strokeWidth: 2, color: widget.compact ? null : QjTokensLight.onSky),
+    );
     if (widget.compact) {
       return IconButton.outlined(
         tooltip: widget.label,
@@ -78,7 +82,7 @@ class _ChatStartButtonState extends ConsumerState<ChatStartButton> {
     return FilledButton.icon(
       style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
       onPressed: _busy ? null : _start,
-      icon: _busy ? spinner : const QjIcon(QjIcons.chat, size: 18, color: Colors.white),
+      icon: _busy ? spinner : const QjIcon(QjIcons.chat, size: 18, color: QjTokensLight.onSky),
       label: Text(widget.label, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
   }

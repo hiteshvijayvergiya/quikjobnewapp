@@ -37,7 +37,7 @@ class CategoryChips extends StatelessWidget {
         label: Text(label),
         selected: on,
         onSelected: (_) => onSelect(slug),
-        labelStyle: TextStyle(color: on ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(color: on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
       );
     }
 

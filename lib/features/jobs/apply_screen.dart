@@ -186,7 +186,7 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
           if ((_resumeError ?? _error?.fieldError('resumeMediaId')) case final msg?)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(msg, style: context.text.bodySmall?.copyWith(color: c.rose)),
+              child: Text(msg, style: context.text.bodySmall?.copyWith(color: c.roseInk)),
             ),
           const SizedBox(height: 20),
           TextFormField(
@@ -226,7 +226,8 @@ class _QuestionField extends StatelessWidget {
       return TextFormField(
         controller: controller,
         maxLength: FieldMax.applyAnswer,
-        validator: (v) => !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsYourAnswerName, max: FieldMax.applyAnswer),
+        validator: (v) =>
+            !q.required && (v ?? '').trim().isEmpty ? null : Validators.text(v, context.l10n.jobsYourAnswerName, max: FieldMax.applyAnswer),
         decoration: InputDecoration(labelText: label, errorText: errorText),
       );
     }
@@ -246,14 +247,14 @@ class _QuestionField extends StatelessWidget {
                 label: Text(l),
                 selected: value == v,
                 onSelected: (_) => onChanged(v),
-                labelStyle: TextStyle(color: value == v ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+                labelStyle: TextStyle(color: value == v ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
               ),
           ],
         ),
         if (errorText != null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: Text(errorText!, style: context.text.bodySmall?.copyWith(color: context.qj.rose)),
+            child: Text(errorText!, style: context.text.bodySmall?.copyWith(color: context.qj.roseInk)),
           ),
       ],
     );

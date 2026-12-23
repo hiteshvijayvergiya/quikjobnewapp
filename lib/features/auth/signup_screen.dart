@@ -272,7 +272,7 @@ class _TypeCard extends StatelessWidget {
                   height: 40,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: selected ? c.cobalt : c.cobalt50, borderRadius: BorderRadius.circular(QjRadius.sm)),
-                  child: QjIcon(icon, size: 20, color: selected ? Colors.white : c.cobalt),
+                  child: QjIcon(icon, size: 20, color: selected ? c.onCobalt : c.cobalt),
                 ),
                 const Spacer(),
                 Text(label, style: context.text.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),

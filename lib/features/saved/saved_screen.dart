@@ -79,7 +79,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                       selected: tab == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _tab = t),
-                      labelStyle: TextStyle(color: tab == t ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+                      labelStyle: TextStyle(color: tab == t ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                     ),
                   ),
               ],

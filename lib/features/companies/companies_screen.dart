@@ -90,14 +90,14 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
     final filtered = (q.q?.trim().isNotEmpty ?? false) || q.industry != null || q.city != null;
 
     Widget filter(String label, String? picked, String icon, VoidCallback pick, VoidCallback clear) => InputChip(
-      avatar: QjIcon(icon, size: 14, color: picked != null ? Colors.white : c.ink2),
+      avatar: QjIcon(icon, size: 14, color: picked != null ? QjTokensLight.onSky : c.ink2),
       label: Text(picked ?? label),
       selected: picked != null,
       showCheckmark: false,
       onPressed: pick,
       onDeleted: picked != null ? clear : null,
       deleteButtonTooltipMessage: context.l10n.companyClearFilter(label),
-      labelStyle: TextStyle(color: picked != null ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+      labelStyle: TextStyle(color: picked != null ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
     );
 
     final header = Column(

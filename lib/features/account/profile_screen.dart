@@ -139,7 +139,7 @@ class _HeaderState extends ConsumerState<_Header> {
                 onPressed: _busy ? null : _pick,
                 icon: _busy
                     ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const QjIcon(QjIcons.camera, size: 18, color: Colors.white),
+                    : QjIcon(QjIcons.camera, size: 18, color: context.qj.onCobalt),
               ),
             ),
           ],
@@ -150,7 +150,7 @@ class _HeaderState extends ConsumerState<_Header> {
             liveRegion: true,
             child: Text(
               _problem!,
-              style: context.text.bodySmall?.copyWith(color: c.rose),
+              style: context.text.bodySmall?.copyWith(color: c.roseInk),
               textAlign: TextAlign.center,
             ),
           ),

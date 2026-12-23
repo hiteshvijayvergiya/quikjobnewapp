@@ -201,7 +201,7 @@ class _Hero extends ConsumerWidget {
                       index: 2,
                       child: Text(
                         l.homeHeroLine3,
-                        style: head?.copyWith(decoration: TextDecoration.underline, decorationColor: Colors.white, decorationThickness: 3),
+                        style: head?.copyWith(decoration: TextDecoration.underline, decorationColor: QjTokensLight.white, decorationThickness: 3),
                       ),
                     ),
                   ],
@@ -254,10 +254,10 @@ class _Collage extends StatelessWidget {
                       width: w,
                       height: h,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: QjTokensLight.white,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: Colors.white, width: 4),
-                        boxShadow: const [BoxShadow(color: Color(0x40075985), blurRadius: 24, offset: Offset(0, 12))],
+                        border: Border.all(color: QjTokensLight.white, width: 4),
+                        boxShadow: [BoxShadow(color: QjTokensLight.skyShade.withValues(alpha: 0.25), blurRadius: 24, offset: Offset(0, 12))],
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(14),
@@ -285,7 +285,7 @@ class _SearchCapsule extends StatelessWidget {
       color: c.surface,
       shape: StadiumBorder(side: BorderSide(color: c.line)),
       elevation: 8,
-      shadowColor: const Color(0x55075985),
+      shadowColor: QjTokensLight.skyShade.withValues(alpha: 0.33),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: () => context.push('/ads'),
@@ -312,7 +312,7 @@ class _SearchCapsule extends StatelessWidget {
                   height: 40,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(color: _onSky, shape: BoxShape.circle),
-                  child: const QjIcon(QjIcons.arrowR, size: 18, color: Colors.white),
+                  child: const QjIcon(QjIcons.arrowR, size: 18, color: QjTokensLight.white),
                 ),
               ],
             ),
@@ -431,7 +431,7 @@ class _Trust extends StatelessWidget {
             Container(
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(QjRadius.md)),
+              decoration: BoxDecoration(color: QjTokensLight.white.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(QjRadius.md)),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -440,7 +440,7 @@ class _Trust extends StatelessWidget {
                     height: 38,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: _onSky, borderRadius: BorderRadius.circular(QjRadius.sm)),
-                    child: QjIcon(icon, size: 18, color: Colors.white),
+                    child: QjIcon(icon, size: 18, color: QjTokensLight.white),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -487,7 +487,7 @@ class _CityPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.7),
+      color: QjTokensLight.white.withValues(alpha: 0.7),
       shape: const StadiumBorder(),
       child: InkWell(
         customBorder: const StadiumBorder(),

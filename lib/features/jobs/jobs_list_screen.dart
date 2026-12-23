@@ -134,11 +134,11 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             children: [
               if (city != null) ...[
                 FilterChip(
-                  avatar: QjIcon(QjIcons.pin, size: 14, color: _query.city != null ? Colors.white : c.ink2),
+                  avatar: QjIcon(QjIcons.pin, size: 14, color: _query.city != null ? QjTokensLight.onSky : c.ink2),
                   label: Text(city.name),
                   selected: _query.city != null,
                   onSelected: (on) => _set(on ? _query.copyWith(city: city.slug) : _query.copyWith(clearCity: true)),
-                  labelStyle: TextStyle(color: _query.city != null ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+                  labelStyle: TextStyle(color: _query.city != null ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(width: 8),
               ],
@@ -201,6 +201,6 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
     label: Text(o.label),
     selected: on,
     onSelected: (_) => toggle(),
-    labelStyle: TextStyle(color: on ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+    labelStyle: TextStyle(color: on ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
   );
 }

@@ -103,7 +103,7 @@ class BusyButton extends StatelessWidget {
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)),
+                const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: QjTokensLight.onSky)),
                 const SizedBox(width: 10),
                 Text(busyLabel ?? label),
               ],
@@ -133,7 +133,7 @@ class FormErrorBanner extends StatelessWidget {
             QjIcon(QjIcons.alert, size: 18, color: context.qj.rose),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(message!, style: context.text.bodyMedium?.copyWith(color: context.qj.rose)),
+              child: Text(message!, style: context.text.bodyMedium?.copyWith(color: context.qj.roseInk)),
             ),
           ],
         ),

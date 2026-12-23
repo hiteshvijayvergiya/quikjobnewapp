@@ -391,7 +391,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
             else
               ListTile(
                 leading: QjIcon(QjIcons.ban, color: context.qj.rose),
-                title: Text(l.chatBlockWho(who), style: TextStyle(color: context.qj.rose)),
+                title: Text(l.chatBlockWho(who), style: TextStyle(color: context.qj.roseInk)),
                 onTap: () => Navigator.pop(ctx, 'block'),
               ),
           ],
@@ -714,7 +714,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                   IconButton.filled(
                     tooltip: context.l10n.chatSend,
                     onPressed: ready ? _submit : null,
-                    icon: const QjIcon(QjIcons.send, size: 20, color: Colors.white),
+                    icon: QjIcon(QjIcons.send, size: 20, color: context.qj.onCobalt),
                   ),
                 ],
               ),

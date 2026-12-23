@@ -106,7 +106,7 @@ class _Body extends ConsumerWidget {
         else ...[
           FilledButton.icon(
             onPressed: () => openSitePage(context, ref, [t.card.slug]),
-            icon: const QjIcon(QjIcons.ext, size: 18, color: Colors.white),
+            icon: const QjIcon(QjIcons.ext, size: 18, color: QjTokensLight.onSky),
             label: Text(context.l10n.toolsOpen),
           ),
           const SizedBox(height: 8),

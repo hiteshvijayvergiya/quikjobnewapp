@@ -387,7 +387,7 @@ class _FormState extends ConsumerState<_Form> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(last ? (_canSend ? context.l10n.ljPostJob : context.l10n.ljSaveChanges) : context.l10n.ljContinue),
-                                if (!last) ...[const SizedBox(width: 6), const QjIcon(QjIcons.right, size: 16, color: Colors.white)],
+                                if (!last) ...[const SizedBox(width: 6), const QjIcon(QjIcons.right, size: 16, color: QjTokensLight.onSky)],
                               ],
                             ),
                     ),

@@ -102,7 +102,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
                       selected: _status == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _status = t),
-                      labelStyle: TextStyle(color: _status == t ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+                      labelStyle: TextStyle(color: _status == t ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                     ),
                   ),
               ],
@@ -320,7 +320,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
                     ?j.statusNote,
                     if (j.status == 'rejected') context.l10n.ljFixAndSend,
                   ].join(' '),
-                  style: context.text.bodySmall?.copyWith(color: c.rose),
+                  style: context.text.bodySmall?.copyWith(color: c.roseInk),
                 ),
               ),
             ],
@@ -365,7 +365,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
       PosterAction.delete => TextButton.icon(
         onPressed: onPressed,
         icon: child,
-        label: Text(label, style: TextStyle(color: context.qj.rose)),
+        label: Text(label, style: TextStyle(color: context.qj.roseInk)),
       ),
       PosterAction.close => OutlinedButton.icon(onPressed: onPressed, icon: child, label: Text(label)),
     };

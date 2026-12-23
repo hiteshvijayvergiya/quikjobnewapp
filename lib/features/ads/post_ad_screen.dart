@@ -480,7 +480,7 @@ class _FormState extends ConsumerState<_Form> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(last ? (_canPublish ? context.l10n.adsPublishAd : context.l10n.adsSaveChanges) : context.l10n.adsContinue),
-                                if (!last) ...[const SizedBox(width: 6), const QjIcon(QjIcons.right, size: 16, color: Colors.white)],
+                                if (!last) ...[const SizedBox(width: 6), const QjIcon(QjIcons.right, size: 16, color: QjTokensLight.onSky)],
                               ],
                             ),
                     ),
@@ -997,7 +997,7 @@ class _PhotoTile extends ConsumerWidget {
                           padding: const EdgeInsets.all(6),
                           child: Text(
                             p.error ?? context.l10n.adsUploadFailed,
-                            style: context.text.bodySmall?.copyWith(color: c.rose),
+                            style: context.text.bodySmall?.copyWith(color: c.roseInk),
                             textAlign: TextAlign.center,
                             maxLines: 3,
                           ),

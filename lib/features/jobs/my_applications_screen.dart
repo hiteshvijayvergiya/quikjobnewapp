@@ -77,7 +77,7 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
                         selected: stage == o?.value,
                         showCheckmark: false,
                         onSelected: (_) => setState(() => _stage = o?.value),
-                        labelStyle: TextStyle(color: stage == o?.value ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+                        labelStyle: TextStyle(color: stage == o?.value ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                       ),
                     ),
                 ],
@@ -253,7 +253,7 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
                     TextButton.icon(
                       onPressed: _busy ? null : _withdraw,
                       icon: _busy ? const Spin() : QjIcon(QjIcons.x, size: 16, color: c.rose),
-                      label: Text(context.l10n.jobsWithdraw, style: TextStyle(color: c.rose)),
+                      label: Text(context.l10n.jobsWithdraw, style: TextStyle(color: c.roseInk)),
                     ),
                 ],
               ),
@@ -293,7 +293,7 @@ class _Steps extends ConsumerWidget {
                         height: 22,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(shape: BoxShape.circle, color: done ? c.mint : c.surface2),
-                        child: done ? const QjIcon(QjIcons.check, size: 12, color: Colors.white) : null,
+                        child: done ? const QjIcon(QjIcons.check, size: 12, color: QjTokensLight.white) : null,
                       );
                     },
                   ),

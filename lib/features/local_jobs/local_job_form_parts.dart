@@ -29,19 +29,19 @@ class FieldErrorText extends StatelessWidget {
           padding: const EdgeInsets.only(top: 6),
           child: Semantics(
             liveRegion: true,
-            child: Text(message!, style: context.text.bodySmall?.copyWith(color: context.qj.rose)),
+            child: Text(message!, style: context.text.bodySmall?.copyWith(color: context.qj.roseInk)),
           ),
         );
 }
 
 /// A selectable chip in the app's style.
 Widget choiceChip(BuildContext context, String label, bool on, VoidCallback onTap, {String? icon}) => ChoiceChip(
-  avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? Colors.white : context.qj.ink2),
+  avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? QjTokensLight.onSky : context.qj.ink2),
   showCheckmark: icon == null,
   label: Text(label),
   selected: on,
   onSelected: (_) => onTap(),
-  labelStyle: TextStyle(color: on ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+  labelStyle: TextStyle(color: on ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
 );
 
 /// A titled group of chips with its error underneath.
@@ -395,7 +395,7 @@ class Spin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: light ? Colors.white : null));
+      SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: light ? QjTokensLight.onSky : null));
 }
 
 /// A quiet line with an icon: tips and rules under a form.
@@ -440,7 +440,7 @@ class FormAlert extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title ?? context.l10n.ljCheckForm, style: context.text.titleSmall?.copyWith(color: context.qj.rose)),
+                Text(title ?? context.l10n.ljCheckForm, style: context.text.titleSmall?.copyWith(color: context.qj.roseInk)),
                 const SizedBox(height: 2),
                 Text(message, style: context.text.bodyMedium),
                 ?action,

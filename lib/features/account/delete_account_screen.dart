@@ -176,8 +176,8 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
                       style: FilledButton.styleFrom(backgroundColor: c.rose),
                       onPressed: _busy ? null : _submit,
                       icon: _busy
-                          ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                          : const QjIcon(QjIcons.trash, size: 16, color: Colors.white),
+                          ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: QjTokensLight.white))
+                          : const QjIcon(QjIcons.trash, size: 16, color: QjTokensLight.white),
                       label: Text(context.l10n.accDeleteMyAccount),
                     ),
                   ),

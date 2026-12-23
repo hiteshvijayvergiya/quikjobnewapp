@@ -204,7 +204,7 @@ class _GalleryState extends State<_Gallery> {
                         width: i == _page ? 18 : 6,
                         height: 6,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: i == _page ? 1 : 0.6),
+                          color: QjTokensLight.white.withValues(alpha: i == _page ? 1 : 0.6),
                           borderRadius: BorderRadius.circular(99),
                         ),
                       ),

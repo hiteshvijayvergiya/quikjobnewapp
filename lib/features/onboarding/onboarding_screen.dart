@@ -133,7 +133,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _Dots(count: slides.length, current: _page, active: Colors.white, idle: Colors.white54),
+                      _Dots(count: slides.length, current: _page, active: QjTokensLight.white, idle: QjTokensLight.white.withValues(alpha: 0.54)),
                       const SizedBox(height: 20),
                       SizedBox(
                         width: double.infinity,
@@ -229,7 +229,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   label: Text(c.name),
                   selected: _picked?.id == c.id,
                   onSelected: (_) => setState(() => _picked = c),
-                  labelStyle: TextStyle(color: _picked?.id == c.id ? Colors.white : context.qj.ink2, fontWeight: FontWeight.w600),
+                  labelStyle: TextStyle(color: _picked?.id == c.id ? QjTokensLight.onSky : context.qj.ink2, fontWeight: FontWeight.w600),
                 ),
             ],
           ),

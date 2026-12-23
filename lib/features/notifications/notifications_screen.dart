@@ -179,7 +179,7 @@ class _Header extends StatelessWidget {
         selected: unreadOnly == on,
         showCheckmark: false,
         onSelected: (_) => onFilter(on),
-        labelStyle: TextStyle(color: unreadOnly == on ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(color: unreadOnly == on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
       ),
     );
     return Padding(

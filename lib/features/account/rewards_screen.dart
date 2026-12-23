@@ -172,10 +172,10 @@ class _HeroState extends ConsumerState<_Hero> {
     final c = context.qj;
     final boxes = streakBoxes(w.streakDays, w.streakLength);
     final checkin = w.checkinRule;
-    final onCobalt = context.text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: .85));
+    final onCobalt = context.text.bodySmall?.copyWith(color: QjTokensLight.white.withValues(alpha: .85));
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: c.cobalt, borderRadius: BorderRadius.circular(QjRadius.lg)),
+      decoration: BoxDecoration(color: QjTokensLight.skyDeep, borderRadius: BorderRadius.circular(QjRadius.lg)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -188,11 +188,11 @@ class _HeroState extends ConsumerState<_Hero> {
                 Text(context.l10n.accYourCoins, style: onCobalt),
                 Row(
                   children: [
-                    const QjIcon(QjIcons.coin, size: 28, color: Colors.white),
+                    const QjIcon(QjIcons.coin, size: 28, color: QjTokensLight.white),
                     const SizedBox(width: 8),
                     Text(
                       Fmt.grouped(w.balance),
-                      style: context.text.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+                      style: context.text.displaySmall?.copyWith(color: QjTokensLight.white, fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
@@ -203,7 +203,7 @@ class _HeroState extends ConsumerState<_Hero> {
           const SizedBox(height: 16),
           Text(
             w.streakDays > 0 ? context.l10n.accStreakDays(w.streakDays) : context.l10n.accStartStreak,
-            style: context.text.titleSmall?.copyWith(color: Colors.white),
+            style: context.text.titleSmall?.copyWith(color: QjTokensLight.white),
           ),
           const SizedBox(height: 8),
           Semantics(
@@ -218,14 +218,14 @@ class _HeroState extends ConsumerState<_Hero> {
                       margin: EdgeInsetsDirectional.only(end: i == boxes.length - 1 ? 0 : 6),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: boxes[i] ? c.marigold : Colors.white.withValues(alpha: .15),
+                        color: boxes[i] ? c.marigold : QjTokensLight.white.withValues(alpha: .15),
                         borderRadius: BorderRadius.circular(QjRadius.sm),
                       ),
                       child: i == boxes.length - 1
-                          ? QjIcon(QjIcons.gift, size: 16, color: boxes[i] ? c.ink : Colors.white)
+                          ? QjIcon(QjIcons.gift, size: 16, color: boxes[i] ? QjTokensLight.onSky : QjTokensLight.white)
                           : boxes[i]
-                          ? QjIcon(QjIcons.check, size: 16, color: c.ink)
-                          : Text('${i + 1}', style: context.text.labelMedium?.copyWith(color: Colors.white)),
+                          ? const QjIcon(QjIcons.check, size: 16, color: QjTokensLight.onSky)
+                          : Text('${i + 1}', style: context.text.labelMedium?.copyWith(color: QjTokensLight.white)),
                     ),
                   ),
               ],
@@ -238,11 +238,11 @@ class _HeroState extends ConsumerState<_Hero> {
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: c.cobalt),
+                style: FilledButton.styleFrom(backgroundColor: QjTokensLight.white, foregroundColor: QjTokensLight.skyDeep),
                 onPressed: w.checkedInToday || w.paused || _busy ? null : _checkin,
                 icon: _busy
                     ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                    : QjIcon(w.checkedInToday ? QjIcons.check : QjIcons.coin, size: 16, color: c.cobalt),
+                    : QjIcon(w.checkedInToday ? QjIcons.check : QjIcons.coin, size: 16, color: QjTokensLight.skyDeep),
                 label: Text(w.checkedInToday ? context.l10n.accCheckedInToday : context.l10n.accCheckinButton(checkin.coins)),
               ),
             ),
@@ -293,7 +293,7 @@ class _EarnCard extends ConsumerWidget {
                     children: [
                       Text(
                         rule.type == 'game_badge' ? context.l10n.accPerBadge : '+${rule.coins}',
-                        style: context.text.titleSmall?.copyWith(color: c.mint),
+                        style: context.text.titleSmall?.copyWith(color: c.mintInk),
                       ),
                       Text(context.l10n.accUsedToday(rule.usedToday, rule.dailyCap), style: context.text.bodySmall),
                       if (done)

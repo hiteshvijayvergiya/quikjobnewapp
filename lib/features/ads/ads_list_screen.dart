@@ -92,11 +92,11 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     Widget chip(String label, bool on, VoidCallback onTap, {String? icon}) => Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: FilterChip(
-        avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? Colors.white : c.ink2),
+        avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? QjTokensLight.onSky : c.ink2),
         label: Text(label),
         selected: on,
         onSelected: (_) => onTap(),
-        labelStyle: TextStyle(color: on ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(color: on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
       ),
     );
 

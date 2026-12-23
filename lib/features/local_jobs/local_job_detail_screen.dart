@@ -353,7 +353,7 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
                       onPressed: _interested ? null : _interest,
-                      icon: QjIcon(_interested ? QjIcons.checkCircle : QjIcons.zap, size: 18, color: Colors.white),
+                      icon: QjIcon(_interested ? QjIcons.checkCircle : QjIcons.zap, size: 18, color: QjTokensLight.onSky),
                       label: Text(_interested ? context.l10n.ljSent : context.l10n.ljInterested, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),

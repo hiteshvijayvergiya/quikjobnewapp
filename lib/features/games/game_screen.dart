@@ -97,7 +97,7 @@ class _Body extends ConsumerWidget {
         else ...[
           FilledButton.icon(
             onPressed: () => openSitePage(context, ref, ['games', g.slug]),
-            icon: const QjIcon(QjIcons.play, size: 18, color: Colors.white),
+            icon: const QjIcon(QjIcons.play, size: 18, color: QjTokensLight.onSky),
             label: Text(context.l10n.gamesPlay),
           ),
           const SizedBox(height: 8),

@@ -75,12 +75,12 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
     final c = context.qj;
 
     Widget chip(String label, bool on, VoidCallback tap, {String? icon}) => FilterChip(
-      avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? Colors.white : c.ink2),
+      avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? QjTokensLight.onSky : c.ink2),
       showCheckmark: icon == null,
       label: Text(label),
       selected: on,
       onSelected: (_) => tap(),
-      labelStyle: TextStyle(color: on ? Colors.white : c.ink2, fontWeight: FontWeight.w600),
+      labelStyle: TextStyle(color: on ? QjTokensLight.onSky : c.ink2, fontWeight: FontWeight.w600),
     );
 
     final chips = [

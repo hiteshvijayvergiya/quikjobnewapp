@@ -1,4 +1,5 @@
 import '../../core/config/shared_consts.g.dart';
+
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
@@ -336,12 +337,12 @@ class ChatPhoto extends ConsumerWidget {
                     IconButton(
                       tooltip: context.l10n.chatSavePhoto,
                       onPressed: () => saveChatFile(ctx, media, bytes),
-                      icon: const QjIcon(QjIcons.download, size: 22, color: Colors.white),
+                      icon: const QjIcon(QjIcons.download, size: 22, color: QjTokensLight.white),
                     ),
                     IconButton(
                       tooltip: context.l10n.commonClose,
                       onPressed: () => Navigator.pop(ctx),
-                      icon: const QjIcon(QjIcons.x, size: 22, color: Colors.white),
+                      icon: const QjIcon(QjIcons.x, size: 22, color: QjTokensLight.white),
                     ),
                   ],
                 ),

@@ -10,16 +10,20 @@ export 'tokens.g.dart';
 class QjColors extends ThemeExtension<QjColors> {
   const QjColors({
     required this.cobalt,
+    required this.onCobalt,
     required this.cobaltDeep,
     required this.cobalt50,
     required this.cobalt100,
     required this.sky,
     required this.marigold,
     required this.marigold50,
+    required this.marigoldInk,
     required this.mint,
     required this.mint50,
+    required this.mintInk,
     required this.rose,
     required this.rose50,
+    required this.roseInk,
     required this.bg,
     required this.surface,
     required this.surface2,
@@ -31,21 +35,28 @@ class QjColors extends ThemeExtension<QjColors> {
     required this.ink3,
   });
 
-  final Color cobalt, cobaltDeep, cobalt50, cobalt100, sky, marigold, marigold50, mint, mint50, rose, rose50;
+  final Color cobalt, onCobalt, cobaltDeep, cobalt50, cobalt100, sky, marigold, marigold50, mint, mint50, rose, rose50;
+
+  /// The status tones as small text (AA on the page, cards and the 50 tints); the plain ones are for icons and fills.
+  final Color mintInk, roseInk, marigoldInk;
   final Color bg, surface, surface2, surface3, line, lineStrong, ink, ink2, ink3;
 
   static const light = QjColors(
     cobalt: QjTokensLight.cobalt,
+    onCobalt: QjTokensLight.onCobalt,
     cobaltDeep: QjTokensLight.cobaltDeep,
     cobalt50: QjTokensLight.cobalt50,
     cobalt100: QjTokensLight.cobalt100,
     sky: QjTokensLight.sky,
     marigold: QjTokensLight.marigold,
     marigold50: QjTokensLight.marigold50,
+    marigoldInk: QjTokensLight.marigoldInk,
     mint: QjTokensLight.mint,
     mint50: QjTokensLight.mint50,
+    mintInk: QjTokensLight.mintInk,
     rose: QjTokensLight.rose,
     rose50: QjTokensLight.rose50,
+    roseInk: QjTokensLight.roseInk,
     bg: QjTokensLight.bg,
     surface: QjTokensLight.surface,
     surface2: QjTokensLight.surface2,
@@ -57,20 +68,22 @@ class QjColors extends ThemeExtension<QjColors> {
     ink3: QjTokensLight.ink3,
   );
 
-  // The app keeps white text on primary buttons, so its dark primary stays the deep sky
-  // (the web swaps to --sky with ink text instead).
   static const dark = QjColors(
-    cobalt: QjTokensLight.sky600,
+    cobalt: QjTokensDark.cobalt,
+    onCobalt: QjTokensDark.onCobalt,
     cobaltDeep: QjTokensDark.cobaltDeep,
     cobalt50: QjTokensDark.cobalt50,
     cobalt100: QjTokensDark.cobalt100,
     sky: QjTokensDark.sky,
     marigold: QjTokensDark.marigold,
     marigold50: QjTokensDark.marigold50,
+    marigoldInk: QjTokensDark.marigoldInk,
     mint: QjTokensDark.mint,
     mint50: QjTokensDark.mint50,
+    mintInk: QjTokensDark.mintInk,
     rose: QjTokensDark.rose,
     rose50: QjTokensDark.rose50,
+    roseInk: QjTokensDark.roseInk,
     bg: QjTokensDark.bg,
     surface: QjTokensDark.surface,
     surface2: QjTokensDark.surface2,
@@ -104,15 +117,15 @@ ThemeData buildTheme(Brightness brightness) {
   final scheme = ColorScheme(
     brightness: brightness,
     primary: c.cobalt,
-    onPrimary: Colors.white,
+    onPrimary: c.onCobalt,
     primaryContainer: c.cobalt50,
     onPrimaryContainer: c.cobalt,
     secondary: c.marigold,
     onSecondary: QjTokensLight.onSky,
     tertiary: c.mint,
-    onTertiary: Colors.white,
+    onTertiary: QjTokensLight.onSky,
     error: c.rose,
-    onError: Colors.white,
+    onError: QjTokensLight.white,
     errorContainer: c.rose50,
     surface: c.surface,
     onSurface: c.ink,
@@ -239,9 +252,7 @@ ThemeData buildTheme(Brightness brightness) {
       surfaceTintColor: Colors.transparent,
       indicatorColor: c.cobalt100,
       height: 64,
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => s(12, FontWeight.w600, states.contains(WidgetState.selected) ? c.cobalt : c.ink3),
-      ),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) => s(12, FontWeight.w600, states.contains(WidgetState.selected) ? c.cobalt : c.ink3)),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

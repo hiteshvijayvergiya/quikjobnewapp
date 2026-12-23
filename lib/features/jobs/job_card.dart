@@ -32,7 +32,7 @@ class CompanyBadge extends ConsumerWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(color: context.qj.mint50, borderRadius: BorderRadius.circular(QjRadius.sm)),
-      child: Text(name.isEmpty ? '?' : name.characters.first.toUpperCase(), style: context.text.titleMedium?.copyWith(color: context.qj.mint)),
+      child: Text(name.isEmpty ? '?' : name.characters.first.toUpperCase(), style: context.text.titleMedium?.copyWith(color: context.qj.mintInk)),
     );
     if (logoUrl == null) return letter;
     return ClipRRect(
