@@ -5754,6 +5754,30 @@ abstract class AppLocalizations {
   /// **'Responsibilities'**
   String get jobsResponsibilities;
 
+  /// No description provided for @jobsPerks.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get jobsPerks;
+
+  /// No description provided for @jobsDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to bring'**
+  String get jobsDocuments;
+
+  /// No description provided for @jobsDocumentsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Show them at the interview or on joining. Never send copies or pay money before that.'**
+  String get jobsDocumentsNote;
+
+  /// No description provided for @jobsInterviewSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'How the interview goes'**
+  String get jobsInterviewSteps;
+
   /// No description provided for @jobsBenefits.
   ///
   /// In en, this message translates to:

@@ -3409,6 +3409,18 @@ class AppLocalizationsKn extends AppLocalizations {
   String get jobsResponsibilities => 'ಜವಾಬ್ದಾರಿಗಳು';
 
   @override
+  String get jobsPerks => 'ನಿಮಗೆ ಏನು ಸಿಗುತ್ತದೆ';
+
+  @override
+  String get jobsDocuments => 'ತರಬೇಕಾದ ದಾಖಲೆಗಳು';
+
+  @override
+  String get jobsDocumentsNote => 'ಸಂದರ್ಶನದಲ್ಲಿ ಅಥವಾ ಸೇರುವಾಗ ತೋರಿಸಿ. ಅದಕ್ಕೂ ಮೊದಲು ಪ್ರತಿ ಕಳುಹಿಸಬೇಡಿ, ಹಣ ಕೊಡಬೇಡಿ.';
+
+  @override
+  String get jobsInterviewSteps => 'ಸಂದರ್ಶನ ಹೇಗೆ ನಡೆಯುತ್ತದೆ';
+
+  @override
   String get jobsBenefits => 'ಪ್ರಯೋಜನಗಳು';
 
   @override

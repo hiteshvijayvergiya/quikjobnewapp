@@ -3403,6 +3403,18 @@ class AppLocalizationsGu extends AppLocalizations {
   String get jobsResponsibilities => 'જવાબદારીઓ';
 
   @override
+  String get jobsPerks => 'તમને શું મળશે';
+
+  @override
+  String get jobsDocuments => 'સાથે લાવવાના દસ્તાવેજ';
+
+  @override
+  String get jobsDocumentsNote => 'ઇન્ટરવ્યૂમાં કે જોડાતી વખતે બતાવો. તે પહેલાં નકલ ન મોકલો અને પૈસા ન આપો.';
+
+  @override
+  String get jobsInterviewSteps => 'ઇન્ટરવ્યૂ કેવી રીતે થશે';
+
+  @override
   String get jobsBenefits => 'લાભ';
 
   @override

@@ -127,6 +127,37 @@ class _Body extends ConsumerWidget {
           (l10n.jobsBenefits, d.benefits),
         ])
           if (text != null && text.trim().isNotEmpty) ...[_Heading(title), JobText(text, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
+        if (d.perks.isNotEmpty) ...[
+          _Heading(l10n.jobsPerks),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [for (final p in d.perks) Tag(enums.label(Enums.jobPerk, p), icon: QjIcons.check, tone: TagTone.good)],
+          ),
+        ],
+        if (d.interviewSteps.isNotEmpty) ...[
+          _Heading(l10n.jobsInterviewSteps),
+          for (final (i, s) in d.interviewSteps.indexed) _Round(i + 1, enums.label(Enums.interviewStep, s)),
+        ],
+        if (d.documents.isNotEmpty) ...[
+          _Heading(l10n.jobsDocuments),
+          for (final p in d.documents)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: QjIcon(QjIcons.doc, size: 18, color: c.cobalt),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(enums.label(Enums.jobDocument, p), style: context.text.bodyLarge)),
+                ],
+              ),
+            ),
+          Text(l10n.jobsDocumentsNote, style: context.text.bodySmall),
+        ],
         if (d.related.isNotEmpty) ...[
           _Heading(l10n.jobsSimilarJobs),
           for (final r in d.related) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(r)),
@@ -158,6 +189,29 @@ class NeverPayNote extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One interview round with its place in the order.
+class _Round extends StatelessWidget {
+  const _Round(this.number, this.label);
+  final int number;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [
+        CircleAvatar(
+          radius: 14,
+          backgroundColor: context.qj.cobalt50,
+          child: Text('$number', style: context.text.labelMedium?.copyWith(color: context.qj.cobalt)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: Text(label, style: context.text.titleSmall)),
+      ],
+    ),
+  );
 }
 
 class _Heading extends StatelessWidget {

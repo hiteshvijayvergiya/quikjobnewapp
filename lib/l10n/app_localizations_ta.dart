@@ -3454,6 +3454,18 @@ class AppLocalizationsTa extends AppLocalizations {
   String get jobsResponsibilities => 'பொறுப்புகள்';
 
   @override
+  String get jobsPerks => 'உங்களுக்கு என்ன கிடைக்கும்';
+
+  @override
+  String get jobsDocuments => 'கொண்டு வர வேண்டிய ஆவணங்கள்';
+
+  @override
+  String get jobsDocumentsNote => 'நேர்காணலில் அல்லது சேரும்போது காட்டுங்கள். அதற்கு முன் நகல்களை அனுப்பவோ பணம் கொடுக்கவோ வேண்டாம்.';
+
+  @override
+  String get jobsInterviewSteps => 'நேர்காணல் எப்படி நடக்கும்';
+
+  @override
   String get jobsBenefits => 'சலுகைகள்';
 
   @override

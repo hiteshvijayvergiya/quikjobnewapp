@@ -3400,6 +3400,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get jobsResponsibilities => 'দায়িত্ব';
 
   @override
+  String get jobsPerks => 'আপনি কী পাবেন';
+
+  @override
+  String get jobsDocuments => 'সঙ্গে আনার কাগজপত্র';
+
+  @override
+  String get jobsDocumentsNote => 'ইন্টারভিউ বা যোগ দেওয়ার দিন দেখান। তার আগে কপি পাঠাবেন না, টাকাও দেবেন না।';
+
+  @override
+  String get jobsInterviewSteps => 'ইন্টারভিউ কীভাবে হবে';
+
+  @override
   String get jobsBenefits => 'সুবিধা';
 
   @override

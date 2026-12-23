@@ -3418,6 +3418,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get jobsResponsibilities => 'ذمہ داریاں';
 
   @override
+  String get jobsPerks => 'آپ کو کیا ملے گا';
+
+  @override
+  String get jobsDocuments => 'ساتھ لانے والے کاغذات';
+
+  @override
+  String get jobsDocumentsNote => 'انہیں انٹرویو یا جوائننگ پر دکھائیں۔ اس سے پہلے کاپی نہ بھیجیں اور پیسے نہ دیں۔';
+
+  @override
+  String get jobsInterviewSteps => 'انٹرویو کیسے ہوگا';
+
+  @override
   String get jobsBenefits => 'فوائد';
 
   @override

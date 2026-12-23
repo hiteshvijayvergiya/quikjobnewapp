@@ -3413,6 +3413,18 @@ class AppLocalizationsTe extends AppLocalizations {
   String get jobsResponsibilities => 'బాధ్యతలు';
 
   @override
+  String get jobsPerks => 'మీకు ఏమి లభిస్తుంది';
+
+  @override
+  String get jobsDocuments => 'తీసుకురావాల్సిన పత్రాలు';
+
+  @override
+  String get jobsDocumentsNote => 'ఇంటర్వ్యూలో లేదా చేరేటప్పుడు చూపించండి. అంతకు ముందు కాపీలు పంపకండి, డబ్బు ఇవ్వకండి.';
+
+  @override
+  String get jobsInterviewSteps => 'ఇంటర్వ్యూ ఎలా జరుగుతుంది';
+
+  @override
   String get jobsBenefits => 'ప్రయోజనాలు';
 
   @override

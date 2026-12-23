@@ -3340,6 +3340,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get jobsResponsibilities => 'ज़िम्मेदारियां';
 
   @override
+  String get jobsPerks => 'आपको क्या मिलेगा';
+
+  @override
+  String get jobsDocuments => 'साथ लाने वाले दस्तावेज़';
+
+  @override
+  String get jobsDocumentsNote => 'इन्हें इंटरव्यू या जॉइनिंग पर दिखाएं। उससे पहले कॉपी न भेजें और पैसे न दें।';
+
+  @override
+  String get jobsInterviewSteps => 'इंटरव्यू कैसे होगा';
+
+  @override
   String get jobsBenefits => 'फ़ायदे';
 
   @override
@@ -7833,6 +7845,18 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
 
   @override
   String get jobsResponsibilities => 'Zimmedariyan';
+
+  @override
+  String get jobsPerks => 'Aapko kya milega';
+
+  @override
+  String get jobsDocuments => 'Saath laane wale documents';
+
+  @override
+  String get jobsDocumentsNote => 'Inhe interview ya joining par dikhayein. Usse pehle copy na bhejein aur paise na dein.';
+
+  @override
+  String get jobsInterviewSteps => 'Interview kaise hoga';
 
   @override
   String get jobsBenefits => 'Fayde';

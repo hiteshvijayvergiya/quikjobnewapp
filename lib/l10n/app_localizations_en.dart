@@ -3310,6 +3310,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jobsResponsibilities => 'Responsibilities';
 
   @override
+  String get jobsPerks => 'What you get';
+
+  @override
+  String get jobsDocuments => 'Documents to bring';
+
+  @override
+  String get jobsDocumentsNote => 'Show them at the interview or on joining. Never send copies or pay money before that.';
+
+  @override
+  String get jobsInterviewSteps => 'How the interview goes';
+
+  @override
   String get jobsBenefits => 'Benefits';
 
   @override

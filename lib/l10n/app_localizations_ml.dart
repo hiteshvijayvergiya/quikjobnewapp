@@ -3429,6 +3429,18 @@ class AppLocalizationsMl extends AppLocalizations {
   String get jobsResponsibilities => 'ഉത്തരവാദിത്തങ്ങൾ';
 
   @override
+  String get jobsPerks => 'നിങ്ങൾക്ക് എന്ത് ലഭിക്കും';
+
+  @override
+  String get jobsDocuments => 'കൊണ്ടുവരേണ്ട രേഖകൾ';
+
+  @override
+  String get jobsDocumentsNote => 'അഭിമുഖത്തിലോ ജോലിയിൽ ചേരുമ്പോഴോ കാണിക്കുക. അതിനു മുമ്പ് പകർപ്പ് അയയ്ക്കരുത്, പണം നൽകരുത്.';
+
+  @override
+  String get jobsInterviewSteps => 'അഭിമുഖം എങ്ങനെ നടക്കും';
+
+  @override
   String get jobsBenefits => 'ആനുകൂല്യങ്ങൾ';
 
   @override

@@ -3413,6 +3413,18 @@ class AppLocalizationsPa extends AppLocalizations {
   String get jobsResponsibilities => 'ਜ਼ਿੰਮੇਵਾਰੀਆਂ';
 
   @override
+  String get jobsPerks => 'ਤੁਹਾਨੂੰ ਕੀ ਮਿਲੇਗਾ';
+
+  @override
+  String get jobsDocuments => 'ਨਾਲ ਲਿਆਉਣ ਵਾਲੇ ਦਸਤਾਵੇਜ਼';
+
+  @override
+  String get jobsDocumentsNote => 'ਇਹ ਇੰਟਰਵਿਊ ਜਾਂ ਜੁਆਇਨਿੰਗ ਵੇਲੇ ਦਿਖਾਓ। ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਕਾਪੀ ਨਾ ਭੇਜੋ ਅਤੇ ਪੈਸੇ ਨਾ ਦਿਓ।';
+
+  @override
+  String get jobsInterviewSteps => 'ਇੰਟਰਵਿਊ ਕਿਵੇਂ ਹੋਵੇਗਾ';
+
+  @override
   String get jobsBenefits => 'ਲਾਭ';
 
   @override

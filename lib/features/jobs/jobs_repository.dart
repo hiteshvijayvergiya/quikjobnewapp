@@ -104,6 +104,9 @@ class JobDetail {
     this.requirements,
     this.responsibilities,
     this.benefits,
+    this.perks = const [],
+    this.documents = const [],
+    this.interviewSteps = const [],
     this.education,
     this.openings,
     this.region,
@@ -121,6 +124,9 @@ class JobDetail {
     requirements: j.strOr('requirements'),
     responsibilities: j.strOr('responsibilities'),
     benefits: j.strOr('benefits'),
+    perks: j.strs('perks'),
+    documents: j.strs('documents'),
+    interviewSteps: j.strs('interviewSteps'),
     education: j.strOr('education'),
     openings: j.intOr('openings'),
     region: j.strOr('region'),
@@ -136,6 +142,9 @@ class JobDetail {
   final JobCard card;
   final String description;
   final String? requirements, responsibilities, benefits, education, region;
+
+  /// Enum values; the interview steps are in the order they happen.
+  final List<String> perks, documents, interviewSteps;
   final int? openings;
   final DateTime? expiresAt;
   final List<JobQuestion> questions;

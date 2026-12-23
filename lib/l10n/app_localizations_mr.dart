@@ -3394,6 +3394,18 @@ class AppLocalizationsMr extends AppLocalizations {
   String get jobsResponsibilities => 'जबाबदाऱ्या';
 
   @override
+  String get jobsPerks => 'तुम्हाला काय मिळेल';
+
+  @override
+  String get jobsDocuments => 'सोबत आणायची कागदपत्रे';
+
+  @override
+  String get jobsDocumentsNote => 'ही मुलाखतीत किंवा रुजू होताना दाखवा. त्याआधी कॉपी पाठवू नका आणि पैसे देऊ नका.';
+
+  @override
+  String get jobsInterviewSteps => 'मुलाखत कशी होईल';
+
+  @override
   String get jobsBenefits => 'फायदे';
 
   @override
