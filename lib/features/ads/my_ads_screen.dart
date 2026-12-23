@@ -121,7 +121,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
           if (page == 1 && mounted) {
             setState(() {
               _counts = res.statusCounts;
-              _expiring = res.rows.where((a) => a.status == 'active' && sellerSteps(a, s.listingRenewWindowDays).contains('renew')).firstOrNull;
+              _expiring = res.rows.where((a) => a.status == 'active' && a.steps.contains('renew')).firstOrNull;
             });
           }
           return (res.rows, res.total);
@@ -384,7 +384,7 @@ class _AdRowState extends ConsumerState<_AdRow> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final step in sellerSteps(a, s.listingRenewWindowDays))
+                for (final step in a.steps)
                   if (step == 'edit')
                     OutlinedButton.icon(
                       onPressed: _busy == null ? _edit : null,

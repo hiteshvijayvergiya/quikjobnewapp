@@ -93,6 +93,17 @@ Map<String, dynamic> _ad({
   'rejectReason': reject,
   'statusNote': reject == null ? null : 'Use your own photos.',
   'canRenew': null,
+  // what the API sends for each status (sellerSteps in @qj/shared)
+  'steps':
+      const {
+        'draft': ['edit', 'submit', 'delete'],
+        'rejected': ['edit', 'submit', 'delete'],
+        'pending_review': ['edit', 'delete'],
+        'active': ['edit', 'sold', 'pause', 'delete'],
+        'paused': ['edit', 'resume', 'sold', 'delete'],
+        'expired': ['edit', 'sold', 'delete'],
+      }[status] ??
+      const ['delete'],
   'createdAt': '2026-12-18T10:00:00Z',
 };
 
@@ -300,15 +311,13 @@ void main() {
       expect(validateAd(v, fields, limits, publish: false).body['price'], 120000);
     });
 
-    test('seller actions follow the status, as on the web', () {
-      SellerAd a(String status, {String? expires}) => SellerAd.fromJson(_ad(status: status, expires: expires));
-      final now = DateTime(2026, 12, 19);
-      expect(sellerSteps(a('draft'), 3, now: now), ['edit', 'submit', 'delete']);
-      expect(sellerSteps(a('active', expires: '2027-01-10T00:00:00Z'), 3, now: now), ['edit', 'sold', 'pause', 'delete']);
-      expect(sellerSteps(a('active', expires: '2026-12-21T00:00:00Z'), 3, now: now), ['renew', 'edit', 'sold', 'pause', 'delete']);
-      expect(sellerSteps(a('paused'), 3, now: now), ['edit', 'resume', 'sold', 'delete']);
-      expect(sellerSteps(a('expired'), 3, now: now), ['renew', 'edit', 'sold', 'delete']);
-      expect(sellerSteps(a('sold'), 3, now: now), ['delete']);
+    test('seller buttons come from the API, in its order', () {
+      final a = SellerAd.fromJson({
+        ..._ad(status: 'active'),
+        'steps': ['renew', 'edit', 'sold', 'pause', 'delete'],
+      });
+      expect(a.steps, ['renew', 'edit', 'sold', 'pause', 'delete']);
+      expect(SellerAd.fromJson({..._ad(status: 'active')}..remove('steps')).steps, isEmpty);
     });
   });
 

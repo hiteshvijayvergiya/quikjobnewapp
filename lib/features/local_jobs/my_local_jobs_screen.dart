@@ -329,7 +329,7 @@ class _PostRowState extends ConsumerState<_PostRow> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final step in posterSteps(j, s.localJobRenewWindowDays))
+                for (final step in j.steps)
                   if (step == 'edit')
                     OutlinedButton.icon(
                       onPressed: _busy == null ? _edit : null,

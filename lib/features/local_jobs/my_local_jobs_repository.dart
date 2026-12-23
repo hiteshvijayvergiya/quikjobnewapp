@@ -43,6 +43,7 @@ class MyLocalJob {
     this.rejectReason,
     this.statusNote,
     this.canRenew,
+    this.steps = const [],
   });
 
   factory MyLocalJob.fromJson(Json j) => MyLocalJob(
@@ -60,6 +61,7 @@ class MyLocalJob {
     rejectReason: j.strOr('rejectReason'),
     statusNote: j.strOr('statusNote'),
     canRenew: j['canRenew'] as bool?,
+    steps: j.strs('steps'),
   );
 
   final LocalJobCard card;
@@ -74,8 +76,11 @@ class MyLocalJob {
   /// LocalJobRejectReason, for rejected and removed posts.
   final String? rejectReason, statusNote;
 
-  /// From the API on the full post; rows leave it to [posterSteps].
+  /// Can the poster renew now (the API's rule).
   final bool? canRenew;
+
+  /// The poster's buttons now, in order (PosterStep): the API's own rule (owner-steps in @qj/shared).
+  final List<String> steps;
 
   int get id => card.id;
   String get status => card.status;
@@ -94,8 +99,13 @@ class MyLocalJobPage {
 class LocalJobInterest {
   const LocalJobInterest({required this.id, required this.name, required this.phone, this.message, this.createdAt});
 
-  factory LocalJobInterest.fromJson(Json j) =>
-      LocalJobInterest(id: j.integer('id'), name: j.str('name'), phone: j.strOr('phone') ?? '', message: j.strOr('message'), createdAt: j.time('createdAt'));
+  factory LocalJobInterest.fromJson(Json j) => LocalJobInterest(
+    id: j.integer('id'),
+    name: j.str('name'),
+    phone: j.strOr('phone') ?? '',
+    message: j.strOr('message'),
+    createdAt: j.time('createdAt'),
+  );
 
   final int id;
   final String name;
@@ -192,32 +202,15 @@ final myLocalJobsRepositoryProvider = Provider<MyLocalJobsRepository>((ref) => M
 
 final localJobCategoriesProvider = FutureProvider.autoDispose<List<LocalJobCategory>>((ref) => ref.watch(myLocalJobsRepositoryProvider).categories());
 
-final localJobFieldsProvider = FutureProvider.autoDispose.family<List<CategoryField>, int>((ref, id) => ref.watch(myLocalJobsRepositoryProvider).fields(id));
+final localJobFieldsProvider = FutureProvider.autoDispose.family<List<CategoryField>, int>(
+  (ref, id) => ref.watch(myLocalJobsRepositoryProvider).fields(id),
+);
 
 final localJobCurrencyProvider = FutureProvider.autoDispose<String>(
   (ref) => ref.watch(myLocalJobsRepositoryProvider).currency(ref.watch(settingsProvider).defaultCountry),
 );
 
-final myLocalJobProvider =FutureProvider.autoDispose.family<MyLocalJob, int>((ref, id) => ref.watch(myLocalJobsRepositoryProvider).get(id));
-
-/// What the poster can do with a post in each status: the rules the API checks (changeLocalJobState,
-/// updateLocalJob), as posterSteps on the web, so no button leads to "can't do that".
-List<String> posterSteps(MyLocalJob j, int renewWindowDays, {DateTime? now}) {
-  const by = {
-    'draft': ['edit', 'submit', 'delete'],
-    'rejected': ['edit', 'submit', 'delete'],
-    'pending_review': ['edit', 'delete'],
-    'active': ['edit', 'close', 'delete'],
-    'closed': ['delete'],
-    'expired': ['edit', 'delete'],
-    'removed': ['delete'],
-  };
-  final steps = by[j.status] ?? const ['delete'];
-  final left = daysLeft(j.expiresAt, now: now);
-  final renewable =
-      j.canRenew ?? (j.status == 'closed' || j.status == 'expired' || (j.status == 'active' && left != null && left <= renewWindowDays));
-  return renewable && const {'active', 'closed', 'expired'}.contains(j.status) ? ['renew', ...steps] : steps;
-}
+final myLocalJobProvider = FutureProvider.autoDispose.family<MyLocalJob, int>((ref, id) => ref.watch(myLocalJobsRepositoryProvider).get(id));
 
 /// Whole days until [expiresAt], rounded up; 0 once past.
 int? daysLeft(DateTime? expiresAt, {DateTime? now}) {

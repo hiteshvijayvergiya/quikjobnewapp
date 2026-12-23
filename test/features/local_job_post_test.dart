@@ -73,7 +73,13 @@ final _fields = [
   },
 ];
 
-Map<String, dynamic> _job({int id = 41, String status = 'pending_review', String title = 'Driver needed for school van', int interests = 0}) => {
+Map<String, dynamic> _job({
+  int id = 41,
+  String status = 'pending_review',
+  String title = 'Driver needed for school van',
+  int interests = 0,
+  List<String>? steps,
+}) => {
   'id': id,
   'slug': 'driver-needed-indore-$id',
   'title': title,
@@ -108,6 +114,17 @@ Map<String, dynamic> _job({int id = 41, String status = 'pending_review', String
   'statusNote': null,
   'renewCount': 0,
   'canRenew': false,
+  // what the API sends for each status (posterSteps in @qj/shared)
+  'steps':
+      steps ??
+      const {
+        'draft': ['edit', 'submit', 'delete'],
+        'rejected': ['edit', 'submit', 'delete'],
+        'pending_review': ['edit', 'delete'],
+        'active': ['edit', 'close', 'delete'],
+        'expired': ['edit', 'delete'],
+      }[status] ??
+      const ['delete'],
   'createdAt': '2026-12-18T10:00:00Z',
 };
 
@@ -119,11 +136,22 @@ Map<String, http.Response Function(http.Request)> _formApi({String? phone = '987
   '/v1/catalog/categories': (req) {
     expect(req.url.queryParameters['vertical'], 'local_jobs');
     return ok([
-      {'id': 2, 'slug': 'driver', 'name': 'Driver', 'names': {'hi': 'ड्राइवर'}, 'icon': 'car', 'children': <Object>[]},
+      {
+        'id': 2,
+        'slug': 'driver',
+        'name': 'Driver',
+        'names': {'hi': 'ड्राइवर'},
+        'icon': 'car',
+        'children': <Object>[],
+      },
       {'id': 3, 'slug': 'cook', 'name': 'Cook', 'names': <String, String>{}, 'icon': 'chef', 'children': <Object>[]},
     ]);
   },
-  '/v1/catalog/categories/2': (_) => ok({'category': {'id': 2}, 'trail': <Object>[], 'fields': _fields}),
+  '/v1/catalog/categories/2': (_) => ok({
+    'category': {'id': 2},
+    'trail': <Object>[],
+    'fields': _fields,
+  }),
   '/v1/geo/countries': (_) => ok([
     {'code': 'IN', 'currency': 'INR'},
   ]),
@@ -239,7 +267,17 @@ void main() {
       expect(err(f('date'), '2026-02-30'), 'Enter Field as a date.');
       expect(err(f('text', min: 3), 'ab'), 'Field needs at least 3 characters.');
       expect(err(f('multiselect'), ['a', 'z']), 'Pick only listed options for Field.');
-      expect(checkAttributes([f('multiselect')], {'k': ['a', 'a']}).values, {'k': ['a']});
+      expect(
+        checkAttributes(
+          [f('multiselect')],
+          {
+            'k': ['a', 'a'],
+          },
+        ).values,
+        {
+          'k': ['a'],
+        },
+      );
     });
 
     test('limits come from settings, and a draft may skip required fields', () {
@@ -271,24 +309,13 @@ void main() {
       expect(validateLocalJob(v, fields, limits, send: false).errors['payMax'], 'Use whole amounts.');
     });
 
-    test('poster actions follow the status, as on the web', () {
-      MyLocalJob j(String status, {DateTime? expires, bool? canRenew}) =>
-          MyLocalJob.fromJson({..._job(status: status), 'expiresAt': expires?.toIso8601String(), 'canRenew': canRenew});
-      final now = DateTime(2026, 12, 19);
-      expect(posterSteps(j('draft'), 3, now: now), ['edit', 'submit', 'delete']);
-      expect(posterSteps(MyLocalJob.fromJson({..._job(status: 'active'), 'canRenew': null, 'expiresAt': '2027-01-10T00:00:00Z'}), 3, now: now), [
-        'edit',
-        'close',
-        'delete',
-      ]);
-      expect(posterSteps(MyLocalJob.fromJson({..._job(status: 'active'), 'canRenew': null, 'expiresAt': '2026-12-21T00:00:00Z'}), 3, now: now), [
-        'renew',
-        'edit',
-        'close',
-        'delete',
-      ]);
-      expect(posterSteps(j('expired', canRenew: false), 3, now: now), ['edit', 'delete']);
-      expect(posterSteps(j('closed', canRenew: true), 3, now: now), ['renew', 'delete']);
+    test('poster buttons come from the API, in its order', () {
+      final j = MyLocalJob.fromJson({
+        ..._job(status: 'closed'),
+        'steps': ['renew', 'delete'],
+      });
+      expect(j.steps, ['renew', 'delete']);
+      expect(MyLocalJob.fromJson({..._job(status: 'active')}..remove('steps')).steps, isEmpty);
     });
   });
 
@@ -342,7 +369,12 @@ void main() {
       await tester.pumpAndSettle();
       await _fillToReview(tester);
       // the free-post rule from settings, before sending
-      expect(find.textContaining('You can post ${settingsJson['local_jobs.free_posts']} jobs free every ${settingsJson['local_jobs.free_posts_days']} days.'), findsOneWidget);
+      expect(
+        find.textContaining(
+          'You can post ${settingsJson['local_jobs.free_posts']} jobs free every ${settingsJson['local_jobs.free_posts_days']} days.',
+        ),
+        findsOneWidget,
+      );
 
       await _tap(tester, find.text('Post job'));
       expect(sent, {
@@ -480,13 +512,23 @@ void main() {
     testWidgets('tabs from statusCounts; delete and close ask first, renew does not', (tester) async {
       _tall(tester);
       final calls = <String>[];
-      var rows = [_job(id: 41, status: 'active', interests: 2), _job(id: 42, status: 'expired', title: 'Cook for a family')];
+      var rows = [
+        _job(id: 41, status: 'active', interests: 2),
+        _job(id: 42, status: 'expired', title: 'Cook for a family', steps: ['renew', 'edit', 'delete']),
+      ];
       final c = await _signedIn({
         '/v1/auth/me': (_) => ok({'id': 3, 'accountType': 'seeker', 'status': 'active', 'name': 'Ravi Kumar'}),
         '/v1/me/local-jobs': (req) {
           calls.add('list ${req.url.queryParameters['status']}');
-          // list rows carry no canRenew: the app works it out from the status and end date
-          return ok([for (final r in rows) {...r}..remove('canRenew')], meta: {'page': 1, 'size': 10, 'total': rows.length, 'statusCounts': {'active': 1, 'expired': 1}});
+          return ok(
+            rows,
+            meta: {
+              'page': 1,
+              'size': 10,
+              'total': rows.length,
+              'statusCounts': {'active': 1, 'expired': 1},
+            },
+          );
         },
         '/v1/me/local-jobs/41': (req) {
           calls.add('${req.method} 41');
@@ -532,7 +574,15 @@ void main() {
       var closed = 0;
       final c = await _signedIn({
         '/v1/auth/me': (_) => ok({'id': 3, 'accountType': 'seeker', 'status': 'active', 'name': 'Ravi Kumar'}),
-        '/v1/me/local-jobs': (_) => ok([_job(status: 'active')], meta: {'page': 1, 'size': 10, 'total': 1, 'statusCounts': {'active': 1}}),
+        '/v1/me/local-jobs': (_) => ok(
+          [_job(status: 'active')],
+          meta: {
+            'page': 1,
+            'size': 10,
+            'total': 1,
+            'statusCounts': {'active': 1},
+          },
+        ),
         '/v1/me/local-jobs/41/close': (_) {
           closed++;
           return ok(_job(status: 'closed'));
@@ -554,7 +604,15 @@ void main() {
       _tall(tester);
       final c = await _signedIn({
         '/v1/auth/me': (_) => ok({'id': 3, 'accountType': 'seeker', 'status': 'active', 'name': 'Ravi Kumar'}),
-        '/v1/me/local-jobs': (_) => ok([_job(status: 'draft')], meta: {'page': 1, 'size': 10, 'total': 1, 'statusCounts': {'draft': 1}}),
+        '/v1/me/local-jobs': (_) => ok(
+          [_job(status: 'draft')],
+          meta: {
+            'page': 1,
+            'size': 10,
+            'total': 1,
+            'statusCounts': {'draft': 1},
+          },
+        ),
         '/v1/me/local-jobs/41/submit': (_) => apiError(
           400,
           'validation',

@@ -4,7 +4,6 @@ import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/config/enums.dart';
 import '../../core/json.dart';
-import '../local_jobs/my_local_jobs_repository.dart' show daysLeft;
 import 'ads_repository.dart';
 
 /// A category of a marketplace vertical (GET /v1/catalog/categories?vertical=). Ads go only on leaves.
@@ -58,6 +57,7 @@ class SellerAd {
     this.rejectReason,
     this.statusNote,
     this.canRenew,
+    this.steps = const [],
   });
 
   factory SellerAd.fromJson(Json j) => SellerAd(
@@ -77,6 +77,7 @@ class SellerAd {
     rejectReason: j.strOr('rejectReason'),
     statusNote: j.strOr('statusNote'),
     canRenew: j['canRenew'] as bool?,
+    steps: j.strs('steps'),
   );
 
   final ListingCard card;
@@ -95,8 +96,11 @@ class SellerAd {
   /// ListingRejectReason, for rejected and removed ads.
   final String? rejectReason, statusNote;
 
-  /// From the API on the full ad; rows leave it to [sellerSteps].
+  /// Can the seller renew now (the API's rule).
   final bool? canRenew;
+
+  /// The seller's buttons now, in order (SellerStep): the API's own rule (owner-steps in @qj/shared).
+  final List<String> steps;
 
   int get id => card.id;
 }
@@ -175,23 +179,3 @@ final adCategoryTreesProvider = FutureProvider.autoDispose<Map<String, List<AdCa
 });
 
 final sellerAdProvider = FutureProvider.autoDispose.family<SellerAd, int>((ref, id) => ref.watch(myAdsRepositoryProvider).get(id));
-
-/// What the seller can do with an ad in each status: the rules the API checks (changeListingState), as
-/// sellerSteps on the web, so no button leads to "can't do that". Rows carry no canRenew, so it is worked out
-/// from the status and end date; the API still refuses once the renewals run out.
-List<String> sellerSteps(SellerAd a, int renewWindowDays, {DateTime? now}) {
-  const by = {
-    'draft': ['edit', 'submit', 'delete'],
-    'rejected': ['edit', 'submit', 'delete'],
-    'pending_review': ['edit', 'delete'],
-    'active': ['edit', 'sold', 'pause', 'delete'],
-    'paused': ['edit', 'resume', 'sold', 'delete'],
-    'expired': ['edit', 'sold', 'delete'],
-    'sold': ['delete'],
-    'removed': ['delete'],
-  };
-  final steps = by[a.status] ?? const ['delete'];
-  final left = daysLeft(a.expiresAt, now: now);
-  final renewable = a.canRenew ?? (a.status == 'expired' || (a.status == 'active' && left != null && left <= renewWindowDays));
-  return renewable && (a.status == 'active' || a.status == 'expired') ? ['renew', ...steps] : steps;
-}
