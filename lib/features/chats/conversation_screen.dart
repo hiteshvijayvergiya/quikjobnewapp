@@ -511,7 +511,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               liveRegion: true,
               child: Container(
                 color: q.rose50,
-                padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4),
                 child: Row(
                   children: [
                     QjIcon(QjIcons.alert, size: 16, color: q.rose),
@@ -658,7 +658,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               ),
             if (draft != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 4, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 0),
                 child: Row(
                   children: [
                     ClipRRect(
@@ -689,7 +689,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                 ),
               ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 6, 8, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 8, 6),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -739,7 +739,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
             child: Row(
               children: [
                 QjIcon(c.blocked ? QjIcons.ban : QjIcons.lock, size: 20, color: q.ink),
@@ -780,7 +780,7 @@ class _Pinned extends ConsumerWidget {
       child: InkWell(
         onTap: path == null ? null : () => context.push(path),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 12, 8),
           child: Row(
             children: [
               SubjectThumb(s.imageUrl, size: 40),

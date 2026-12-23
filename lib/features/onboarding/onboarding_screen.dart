@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/locale.dart';
+import '../account/account_screen.dart';
 import '../../app/providers.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
@@ -104,7 +105,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             child: SafeArea(
               bottom: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 0),
                 child: Row(
                   children: [
                     QjLogo(name: ref.watch(settingsProvider).siteName, size: 28),
@@ -160,7 +161,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 8, 0),
             child: Row(
               children: [
                 QjLogo(name: ref.watch(settingsProvider).siteName, size: 28),
@@ -311,27 +312,7 @@ class _LanguageButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final Locale current = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
     return TextButton.icon(
-      onPressed: () => showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        builder: (sheet) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final l in const [Locale('en'), hinglish, Locale('hi')])
-                ListTile(
-                  title: Text(languageName(l)),
-                  trailing: l == current ? const QjIcon(QjIcons.check, size: 20) : null,
-                  selected: l == current,
-                  onTap: () {
-                    ref.read(localeProvider.notifier).set(l);
-                    Navigator.pop(sheet);
-                  },
-                ),
-            ],
-          ),
-        ),
-      ),
+      onPressed: () => showLanguageSheet(context, ref),
       icon: const QjIcon(QjIcons.globe, size: 16),
       label: Text(languageName(current)),
     );

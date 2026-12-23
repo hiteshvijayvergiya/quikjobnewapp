@@ -129,7 +129,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ),
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: Text(context.l10n.authForgotLink)),
         ),
         const SizedBox(height: 8),

@@ -70,9 +70,9 @@ class _WithFeatured extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             child,
-            Positioned(
+            PositionedDirectional(
               top: 8,
-              left: 8,
+              start: 8,
               child: Tag(context.l10n.adsFeatured, icon: QjIcons.zap, tone: TagTone.warn),
             ),
           ],

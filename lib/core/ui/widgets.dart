@@ -183,7 +183,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 24, 12, 10),
+    padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 12, 10),
     child: Row(
       children: [
         Expanded(

@@ -638,7 +638,7 @@ class _FormState extends ConsumerState<_Form> {
       decoration: InputDecoration(
         labelText: label,
         hintText: '0',
-        prefixIcon: Padding(padding: const EdgeInsets.fromLTRB(14, 14, 6, 14), child: Text(symbol)),
+        prefixIcon: Padding(padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 6, 14), child: Text(symbol)),
         prefixIconConstraints: const BoxConstraints(minWidth: 0),
         errorText: _errors[key],
         errorMaxLines: 2,

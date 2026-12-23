@@ -326,9 +326,9 @@ class ChatPhoto extends ConsumerWidget {
         child: Stack(
           children: [
             Positioned.fill(child: InteractiveViewer(child: Image.memory(bytes))),
-            Positioned(
+            PositionedDirectional(
               top: 8,
-              right: 8,
+              end: 8,
               child: SafeArea(
                 child: Row(
                   children: [

@@ -1261,5 +1261,6 @@
   "gamesCoinChip": "+{coins} coins",
   "toolsBreakTitle": "Thoda break lein: ek game khelein",
   "toolsBreakTitleEarn": "Thoda break lein: game khelein aur coins kamaayein",
-  "toolsBreakBody": "Chhote word, memory aur dimaagi games."
+  "toolsBreakBody": "Chhote word, memory aur dimaagi games.",
+  "bannerAdLabel": "Vigyapan"
 }

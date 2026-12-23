@@ -69,7 +69,7 @@ class _ProfileNudgeCardState extends ConsumerState<ProfileNudgeCard> {
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -86,7 +86,7 @@ class _ProfileNudgeCardState extends ConsumerState<ProfileNudgeCard> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -95,7 +95,7 @@ class _ProfileNudgeCardState extends ConsumerState<ProfileNudgeCard> {
                   _Meter(c.percent),
                   const SizedBox(height: 12),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: FilledButton.icon(onPressed: () => context.push(next.route), icon: QjIcon(next.icon, size: 16), label: Text(next.label)),
                   ),
                 ],

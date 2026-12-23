@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
@@ -103,6 +104,7 @@ class _Body extends ConsumerWidget {
           Text(context.l10n.gamesOpensInTab, style: context.text.bodySmall, textAlign: TextAlign.center),
         ],
         if (d.govSource case final src?) ...[const SizedBox(height: 16), GovNotice(src)],
+        if (!d.hidden) const BannerSlot(top: 24),
       ],
     );
   }

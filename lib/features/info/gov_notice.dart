@@ -58,12 +58,12 @@ class GovNotice extends ConsumerWidget {
                 children: [
                   Text(context.l10n.infoGovNotice(site), style: context.text.bodySmall),
                   TextButton(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: AlignmentDirectional.centerStart),
                     onPressed: () => openOfficial(context, source.url),
                     child: Text(context.l10n.infoOfficialSourceLink(source.name, source.host), textAlign: TextAlign.start),
                   ),
                   TextButton(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: AlignmentDirectional.centerStart),
                     onPressed: () => context.push('/disclaimer'),
                     child: Text(context.l10n.infoDisclaimerAllSources),
                   ),

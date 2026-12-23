@@ -763,7 +763,7 @@ class _FormState extends ConsumerState<_Form> {
           decoration: InputDecoration(
             labelText: context.l10n.adsAmountLabel,
             hintText: '0',
-            prefixIcon: Padding(padding: const EdgeInsets.fromLTRB(14, 14, 6, 14), child: Text(Fmt.currencySymbol(_currency).trim())),
+            prefixIcon: Padding(padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 6, 14), child: Text(Fmt.currencySymbol(_currency).trim())),
             prefixIconConstraints: const BoxConstraints(minWidth: 0),
             helperText: amount != null && amount > 0 ? Fmt.money(amount, _currency) : null,
             errorText: _errors['price'],
@@ -981,7 +981,7 @@ class _PhotoTile extends ConsumerWidget {
                 fit: StackFit.expand,
                 children: [
                   ColoredBox(color: c.surface2, child: picture),
-                  if (index == 0) Positioned(left: 6, top: 6, child: Tag(context.l10n.adsCover, tone: TagTone.brand)),
+                  if (index == 0) PositionedDirectional(start: 6, top: 6, child: Tag(context.l10n.adsCover, tone: TagTone.brand)),
                   if (p.state == PhotoState.uploading)
                     Positioned(
                       left: 0,
@@ -1004,7 +1004,7 @@ class _PhotoTile extends ConsumerWidget {
                         ),
                       ),
                     ),
-                  Positioned(right: 2, top: 2, child: small(QjIcons.x, context.l10n.adsRemovePhoto(index + 1), onRemove)),
+                  PositionedDirectional(end: 2, top: 2, child: small(QjIcons.x, context.l10n.adsRemovePhoto(index + 1), onRemove)),
                 ],
               ),
             ),

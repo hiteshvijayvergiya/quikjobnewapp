@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
@@ -130,7 +131,7 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
           child: Row(
             children: [
               Expanded(child: Text(_total == null ? '' : context.l10n.blogPostCount(_total!), style: context.text.titleMedium)),
@@ -163,6 +164,7 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
           return res;
         },
+        adEvery: ref.watch(appBannerProvider)?.feedEvery,
         itemBuilder: (context, post) => BlogCardTile(post),
         empty: EmptyState(
           icon: QjIcons.news,

@@ -121,7 +121,7 @@ class _DeleteFormState extends ConsumerState<_DeleteForm> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
             onPressed: () =>

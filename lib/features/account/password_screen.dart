@@ -151,7 +151,7 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                     ),
                     if (_had)
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton(onPressed: () => context.push('/auth/forgot-password'), child: Text(context.l10n.accForgotCurrentPassword)),
                       ),
                     const SizedBox(height: 12),

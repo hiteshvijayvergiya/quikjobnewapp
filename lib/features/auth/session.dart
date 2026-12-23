@@ -19,6 +19,8 @@ class Me {
     this.emailVerified = false,
     this.phoneVerified = false,
     this.completeness = const ProfileCompleteness(percent: 100, missing: []),
+    this.adFreeUntil,
+    this.personalisedAds = false,
   });
 
   factory Me.fromJson(Json j) => Me(
@@ -31,6 +33,8 @@ class Me {
     emailVerified: j.flag('emailVerified'),
     phoneVerified: j.flag('phoneVerified'),
     completeness: ProfileCompleteness.fromJson(j.obj('completeness')),
+    adFreeUntil: j.time('adFreeUntil'),
+    personalisedAds: j.flag('personalisedAds'),
   );
 
   final int id;
@@ -42,6 +46,12 @@ class Me {
   final bool emailVerified;
   final bool phoneVerified;
   final ProfileCompleteness completeness;
+
+  /// No-ads time bought in the coin shop; null when there is none.
+  final DateTime? adFreeUntil;
+
+  /// The "Personalised ads" privacy switch; off (or an older API) asks for non-personalised ads.
+  final bool personalisedAds;
 
   bool get isSeeker => accountType == 'seeker';
 }

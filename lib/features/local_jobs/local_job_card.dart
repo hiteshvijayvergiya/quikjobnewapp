@@ -121,7 +121,7 @@ class LocalJobCardTile extends ConsumerWidget {
                     scrollDirection: Axis.horizontal,
                     physics: const NeverScrollableScrollPhysics(),
                     child: Row(
-                      children: [for (final t in tags) Padding(padding: const EdgeInsets.only(right: 6), child: t)],
+                      children: [for (final t in tags) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: t)],
                     ),
                   ),
               ],

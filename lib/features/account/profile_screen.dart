@@ -130,8 +130,8 @@ class _HeaderState extends ConsumerState<_Header> {
               foregroundImage: url == null ? null : NetworkImage(url),
               child: Text(_initials(p.name), style: context.text.headlineSmall?.copyWith(color: c.cobalt)),
             ),
-            Positioned(
-              right: -4,
+            PositionedDirectional(
+              end: -4,
               bottom: -4,
               child: IconButton.filled(
                 tooltip: p.avatarUrl == null ? context.l10n.accAddPhoto : context.l10n.accChangePhoto,

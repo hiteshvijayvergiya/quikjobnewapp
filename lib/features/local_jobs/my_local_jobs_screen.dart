@@ -93,7 +93,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
               children: [
                 for (final t in [null, ..._tabOrder.where((t) => _always.contains(t) || (counts[t] ?? 0) > 0)])
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: ChoiceChip(
                       label: Text(
                         '${t == null ? context.l10n.notifAll : enums.label(Enums.localJobStatus, t)} ${t == null ? all : (counts[t] ?? 0)}',
@@ -121,7 +121,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
         title: Text(context.l10n.ljMyLocalPosts),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.navPost)),
           ),
         ],

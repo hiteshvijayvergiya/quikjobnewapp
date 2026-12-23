@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -168,6 +169,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
           }
           return res;
         },
+        adEvery: ref.watch(appBannerProvider)?.feedEvery,
         itemBuilder: (context, co) => CompanyTile(co),
         empty: EmptyState(
           icon: QjIcons.building,

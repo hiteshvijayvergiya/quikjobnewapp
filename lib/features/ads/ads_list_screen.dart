@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -89,7 +90,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     final title = _query.vertical == null ? context.l10n.adsBuySellRent : enums.label(Enums.vertical, _query.vertical);
 
     Widget chip(String label, bool on, VoidCallback onTap, {String? icon}) => Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsetsDirectional.only(end: 8),
       child: FilterChip(
         avatar: icon == null ? null : QjIcon(icon, size: 14, color: on ? Colors.white : c.ink2),
         label: Text(label),
@@ -144,7 +145,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
           child: Row(
             children: [
               Expanded(child: Text(_total == null ? '' : context.l10n.adsCount(_total!), style: context.text.titleMedium)),
@@ -186,6 +187,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
           return res;
         },
+        adEvery: ref.watch(appBannerProvider)?.feedEvery,
         itemBuilder: (context, ad) => AdRowTile(ad),
         empty: EmptyState(icon: QjIcons.search, title: context.l10n.adsNoMatch, message: context.l10n.adsNoMatchBody),
       ),

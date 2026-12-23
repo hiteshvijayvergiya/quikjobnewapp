@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../ads/banner_ads.dart';
 import 'widgets.dart';
 import '../../l10n/l10n.dart';
 
@@ -18,6 +19,7 @@ class PagedList<T> extends StatefulWidget {
     this.padding = const EdgeInsets.fromLTRB(16, 0, 16, 24),
     this.separator = 12,
     this.sectionOf,
+    this.adEvery,
   });
 
   final Object queryKey;
@@ -30,6 +32,9 @@ class PagedList<T> extends StatefulWidget {
 
   /// Optional group name per item (e.g. Today / Earlier); a heading shows where it changes. Items come sorted by it.
   final String Function(T item)? sectionOf;
+
+  /// One banner after every [adEvery] items (appBannerProvider's feedEvery); null for no ads.
+  final int? adEvery;
 
   @override
   State<PagedList<T>> createState() => _PagedListState<T>();
@@ -102,6 +107,20 @@ class _PagedListState<T> extends State<PagedList<T>> {
   }
 
   Widget _item(BuildContext context, int i) {
+    final every = widget.adEvery;
+    final item = _section(context, i);
+    // same spots as feedAdPositions: every n-th item, never after the last one loaded
+    if (every == null || (i + 1) % every != 0 || i >= _items.length - 1) return item;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        item,
+        BannerSlot(top: widget.separator),
+      ],
+    );
+  }
+
+  Widget _section(BuildContext context, int i) {
     final child = widget.itemBuilder(context, _items[i]);
     final sectionOf = widget.sectionOf;
     if (sectionOf == null) return child;

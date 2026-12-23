@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/ads/banner_ads.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -142,6 +143,8 @@ class _Body extends StatelessWidget {
             ),
           ),
         ],
+        // the end of the article: the only spot for an ad on this screen
+        const BannerSlot(top: 24),
       ],
     );
   }

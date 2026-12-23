@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
@@ -175,6 +176,7 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
           return res;
         },
+        adEvery: ref.watch(appBannerProvider)?.feedEvery,
         itemBuilder: (context, tool) => ToolTile(tool),
         empty: EmptyState(
           icon: QjIcons.tools,

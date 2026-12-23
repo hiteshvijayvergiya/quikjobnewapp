@@ -16,6 +16,9 @@ class QjIcon extends StatelessWidget {
   final Color? color;
   final String? semanticLabel;
 
+  /// Icons that point along the reading direction; they flip in right-to-left languages (Urdu).
+  static const _directional = {QjIcons.left, QjIcons.right, QjIcons.arrowL, QjIcons.arrowR, QjIcons.send, QjIcons.reply};
+
   /// Parsed SVG strings, kept so lists of cards do not rebuild the same markup.
   static final Map<String, String> _svg = {};
 
@@ -29,13 +32,15 @@ class QjIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tint = color ?? IconTheme.of(context).color ?? Theme.of(context).colorScheme.onSurface;
-    final icon = SvgPicture.string(
+    final svg = SvgPicture.string(
       svgFor(name, size),
       width: size,
       height: size,
       colorFilter: ColorFilter.mode(tint, BlendMode.srcIn),
       excludeFromSemantics: true,
     );
+    final rtl = _directional.contains(name) && Directionality.maybeOf(context) == TextDirection.rtl;
+    final icon = rtl ? Transform.flip(flipX: true, child: svg) : svg;
     if (semanticLabel == null) return ExcludeSemantics(child: icon);
     return Semantics(label: semanticLabel, image: true, child: icon);
   }

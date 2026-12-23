@@ -72,7 +72,7 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
                 children: [
                   for (final o in [null, ...stages])
                     Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: ChoiceChip(
                         label: Text(o?.label ?? context.l10n.jobsAll),
                         selected: stage == o?.value,
@@ -123,7 +123,7 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
         actions: [
           if (seeker)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: TextButton.icon(onPressed: _findJobs, icon: const QjIcon(QjIcons.search, size: 16), label: Text(context.l10n.jobsFindJobs)),
             ),
         ],

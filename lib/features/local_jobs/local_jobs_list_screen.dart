@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -152,7 +153,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
             ],
           ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
           child: Row(
             children: [
               Expanded(child: Text(_total == null ? '' : context.l10n.ljCount(_total!), style: context.text.titleMedium)),
@@ -177,7 +178,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
         title: Text(enums.label(Enums.vertical, 'local_jobs')),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: FilledButton.icon(
               onPressed: () => context.push('/local-jobs/post'),
               icon: const QjIcon(QjIcons.plus, size: 16, color: Colors.white),
@@ -201,6 +202,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
           if (mounted && _total != res.total) setState(() => _total = res.total);
           return (res.rows, res.total);
         },
+        adEvery: ref.watch(appBannerProvider)?.feedEvery,
         itemBuilder: (context, job) => LocalJobCardTile(job),
         empty: EmptyState(
           icon: QjIcons.search,

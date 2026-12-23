@@ -257,7 +257,7 @@ class _AlertTileState extends ConsumerState<_AlertTile> {
       child: InkWell(
         onTap: () => context.push('${widget.kind.path}/${a.id}', extra: a.name),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

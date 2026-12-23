@@ -203,7 +203,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               ),
               const SizedBox(height: 6),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(context.l10n.valPasswordMin(settings.passwordMin), style: context.text.bodySmall),
               ),
             ],

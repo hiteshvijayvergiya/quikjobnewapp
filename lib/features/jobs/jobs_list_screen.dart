@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
@@ -153,7 +154,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
           child: Row(
             children: [
               Expanded(child: Text(_total == null ? '' : context.l10n.jobsCount(_total!), style: context.text.titleMedium)),
@@ -188,6 +189,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             if (mounted && _total != res.$2) setState(() => _total = res.$2);
             return res;
           },
+          adEvery: ref.watch(appBannerProvider)?.feedEvery,
           itemBuilder: (context, job) => JobCardTile(job),
           empty: EmptyState(icon: QjIcons.search, title: context.l10n.jobsNoMatch, message: context.l10n.jobsNoMatchBody),
         ),

@@ -3395,5 +3395,9 @@
   },
   "toolsBreakTitle": "Take a break: play a game",
   "toolsBreakTitleEarn": "Take a break: play a game and earn coins",
-  "toolsBreakBody": "Quick word, memory and brain games."
+  "toolsBreakBody": "Quick word, memory and brain games.",
+  "bannerAdLabel": "Advertisement",
+  "@bannerAdLabel": {
+    "description": "Small label above an in-app banner ad, and its screen-reader name."
+  }
 }

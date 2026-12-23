@@ -74,6 +74,11 @@ class PublicSettings {
   int get chatMaxMb => _int('media.chat_max_mb', 10);
   List<String> get chatTypes => _list('media.chat_types', 'jpeg,png,webp,pdf,doc,docx');
 
+  /// In-app banner ads (shared/src/ads.ts): the AdMob unit staff set in admin, and one ad after every [adsFeedEvery] results.
+  bool get adsEnabled => _bool('ads.enabled', false);
+  String get admobBannerAndroid => _str('ads.admob_banner_android', '');
+  int get adsFeedEvery => _int('ads.feed_every', 8);
+
   int get chatMessageMax => _int('chats.message_max', 1000);
   int get chatPageSize => _int('chats.page_size', 30);
 

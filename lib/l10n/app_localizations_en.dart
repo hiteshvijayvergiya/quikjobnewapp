@@ -4423,4 +4423,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolsBreakBody => 'Quick word, memory and brain games.';
+
+  @override
+  String get bannerAdLabel => 'Advertisement';
 }

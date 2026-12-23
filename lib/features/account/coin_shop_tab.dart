@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +12,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart';
 import '../ads/my_ads_repository.dart';
+import '../auth/session.dart';
 import 'account_widgets.dart';
 import 'rewards_repository.dart';
 
@@ -85,6 +88,8 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
     try {
       final (_, perks) = await ref.read(rewardsRepositoryProvider).buy(p.id, key: _key!, listingId: ad?.id);
       _attempt = null;
+      // no-ads time lives on the session (MeResponse.adFreeUntil), which the banners read
+      if (ad == null) unawaited(ref.read(sessionProvider.notifier).refresh());
       if (!mounted) return;
       final until = ad != null ? perks.boostUntil(ad.id) : perks.adFreeUntil;
       if (until != null) {

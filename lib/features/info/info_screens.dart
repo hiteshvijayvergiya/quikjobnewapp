@@ -96,7 +96,7 @@ class SupportScreen extends ConsumerWidget {
                         ExpansionTile(
                           title: Text(f.str('q'), style: context.text.titleSmall),
                           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                          expandedAlignment: Alignment.centerLeft,
+                          expandedAlignment: AlignmentDirectional.centerStart,
                           children: [Text(f.str('a'), style: context.text.bodyMedium)],
                         ),
                     ],

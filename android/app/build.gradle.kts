@@ -29,6 +29,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob app id, from android/gradle.properties (quikjob.admobAppId)
+        manifestPlaceholders["admobAppId"] = providers.gradleProperty("quikjob.admobAppId").get()
     }
 
     buildTypes {

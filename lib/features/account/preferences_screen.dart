@@ -10,6 +10,7 @@ import '../../core/config/enums.dart';
 import '../../core/json.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../auth/session.dart';
 import 'account_repository.dart';
 import 'account_widgets.dart';
 import '../../l10n/l10n.dart';
@@ -39,6 +40,8 @@ mixin _PreferencesSaver<W extends ConsumerStatefulWidget> on ConsumerState<W> {
       final saved = await ref.read(accountRepositoryProvider).updatePreferences(change);
       if (!mounted) return;
       setState(() => prefs = saved);
+      // the "Personalised ads" switch lives on the session (MeResponse), which the banners read
+      if (change.containsKey('privacy')) unawaited(ref.read(sessionProvider.notifier).refresh());
       unawaited(SemanticsService.sendAnnouncement(View.of(context), context.l10n.accSavedAnnounce(what), Directionality.of(context)));
     } on ApiException catch (e) {
       if (mounted) {

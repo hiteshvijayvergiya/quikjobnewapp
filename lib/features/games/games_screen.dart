@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/ads/banner_ads.dart';
 import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/paged_list.dart';
@@ -75,6 +76,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
         queryKey: _query,
         header: header,
         load: (page) => repo.list(_query, page: page, size: pageSize),
+        adEvery: ref.watch(appBannerProvider)?.feedEvery,
         itemBuilder: (context, game) => GameTile(game, best: best[game.slug], coins: rules['game_play']?.coins),
         empty: EmptyState(icon: QjIcons.game, title: context.l10n.gamesEmptyTitle, message: context.l10n.gamesEmptyBody),
       ),
@@ -186,7 +188,7 @@ class EarnCoinsCard extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -201,7 +203,7 @@ class EarnCoinsCard extends StatelessWidget {
             if (win != null) line(l.gamesEarnWin(Fmt.grouped(win.coins))),
             if (rules.containsKey('game_badge')) line(l.gamesEarnBadge),
             Padding(
-              padding: const EdgeInsets.only(top: 8, right: 8),
+              padding: const EdgeInsetsDirectional.only(top: 8, end: 8),
               child: Text(l.gamesEarnSpend, style: context.text.bodySmall?.copyWith(color: c.ink3)),
             ),
             Align(

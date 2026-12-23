@@ -4472,6 +4472,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get toolsBreakBody => 'छोटे वर्ड, मेमोरी और दिमागी गेम।';
+
+  @override
+  String get bannerAdLabel => 'विज्ञापन';
 }
 
 /// The translations for Hindi, using the Latin script (`hi_Latn`).
@@ -8957,4 +8960,7 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
 
   @override
   String get toolsBreakBody => 'Chhote word, memory aur dimaagi games.';
+
+  @override
+  String get bannerAdLabel => 'Vigyapan';
 }

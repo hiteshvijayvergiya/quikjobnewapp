@@ -179,7 +179,7 @@ class _Status extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: OutlinedButton.icon(onPressed: onNewCodes, icon: const QjIcon(QjIcons.refresh, size: 16), label: Text(l.tfNewCodes)),
               ),
             ],
@@ -192,7 +192,7 @@ class _Status extends StatelessWidget {
               Text(l.tfOffWarning, style: context.text.bodyMedium),
               const SizedBox(height: 12),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     foregroundColor: c.rose,
@@ -425,7 +425,7 @@ class _BackupCodes extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: codes.join('\n')));

@@ -73,7 +73,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               children: [
                 for (final (t, label) in [(SavedTab.ads, context.l10n.savedTabAds), (SavedTab.jobs, context.l10n.savedTabJobs)])
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: ChoiceChip(
                       label: Text(_totals[t] == null ? label : '$label ${_totals[t]}'),
                       selected: tab == t,
@@ -162,8 +162,8 @@ class _WithHeart extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     children: [
       child,
-      Positioned(
-        right: 6,
+      PositionedDirectional(
+        end: 6,
         bottom: 6,
         child: IconButton.filledTonal(
           tooltip: label,

@@ -1261,5 +1261,6 @@
   "gamesCoinChip": "+{coins} कॉइन",
   "toolsBreakTitle": "थोड़ा ब्रेक लें: एक गेम खेलें",
   "toolsBreakTitleEarn": "थोड़ा ब्रेक लें: गेम खेलें और कॉइन कमाएँ",
-  "toolsBreakBody": "छोटे वर्ड, मेमोरी और दिमागी गेम।"
+  "toolsBreakBody": "छोटे वर्ड, मेमोरी और दिमागी गेम।",
+  "bannerAdLabel": "विज्ञापन"
 }

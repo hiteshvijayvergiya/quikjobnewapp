@@ -163,8 +163,14 @@ class _Hero extends ConsumerWidget {
                 children: [
                   const QjLogoMark(size: 34, onSky: true),
                   const SizedBox(width: 10),
-                  _CityPill(name: city),
-                  const Spacer(),
+                  // a long city or language must not push the bell off screen
+                  // Expanded + start alignment keeps the bell at the far edge on wide screens too
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: _CityPill(name: city),
+                    ),
+                  ),
                   IconButton(
                     // the count is read out with the button's name
                     tooltip: unread > 0 ? l.homeNotificationsUnread(unread) : l.homeNotifications,
@@ -288,7 +294,7 @@ class _SearchCapsule extends StatelessWidget {
           label: hint,
           excludeSemantics: true,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 8, 8),
             child: Row(
               children: [
                 QjIcon(QjIcons.search, size: 20, color: c.ink3),
@@ -493,7 +499,14 @@ class _CityPill extends StatelessWidget {
             children: [
               const QjIcon(QjIcons.pin, size: 16, color: _onSky),
               const SizedBox(width: 6),
-              Text(name ?? context.l10n.homePickCity, style: context.text.labelLarge?.copyWith(color: _onSky)),
+              Flexible(
+                child: Text(
+                  name ?? context.l10n.homePickCity,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.labelLarge?.copyWith(color: _onSky),
+                ),
+              ),
               const SizedBox(width: 4),
               const QjIcon(QjIcons.down, size: 16, color: _onSky),
             ],
@@ -525,14 +538,17 @@ class _GuestCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(context.l10n.homeOneAccountBody, style: context.text.bodyMedium),
           const SizedBox(height: 14),
-          Row(
+          // wraps when the two labels are long (Urdu, Malayalam) instead of overflowing
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                 onPressed: () => context.push('/auth/register'),
                 child: Text(context.l10n.commonCreateAccount),
               ),
-              const SizedBox(width: 8),
               TextButton(onPressed: () => context.push('/auth/login'), child: Text(context.l10n.commonLogIn)),
             ],
           ),

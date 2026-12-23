@@ -214,7 +214,7 @@ class _HeroState extends ConsumerState<_Hero> {
                   Expanded(
                     child: Container(
                       height: 34,
-                      margin: EdgeInsets.only(right: i == boxes.length - 1 ? 0 : 6),
+                      margin: EdgeInsetsDirectional.only(end: i == boxes.length - 1 ? 0 : 6),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: boxes[i] ? c.marigold : Colors.white.withValues(alpha: .15),
@@ -460,7 +460,7 @@ class _InviteShareState extends State<InviteShare> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 6, 6),
           decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(QjRadius.md)),
           child: Row(
             children: [

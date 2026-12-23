@@ -41,10 +41,12 @@ class AccountScreen extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(l.accountSignInPitch, style: context.text.bodyMedium),
                     const SizedBox(height: 14),
-                    Row(
+                    // wraps when the two labels are long (Urdu, Malayalam) instead of overflowing
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
                       children: [
                         FilledButton(onPressed: () => context.push('/auth/login'), child: Text(l.commonLogIn)),
-                        const SizedBox(width: 8),
                         OutlinedButton(onPressed: () => context.push('/auth/register'), child: Text(l.commonCreateAccount)),
                       ],
                     ),
@@ -252,38 +254,44 @@ class LanguagePicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final picked = ref.watch(localeProvider);
-    final options = <(Locale?, String)>[
-      (null, context.l10n.accountLanguageSystem),
-      (const Locale('en'), 'English'),
-      (hinglish, 'Hinglish'),
-      (const Locale('hi'), 'हिन्दी'),
-    ];
+    // twelve languages do not fit a chip row at 360 dp: one row with the current pick, the list in a sheet
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(context.l10n.accountLanguage, style: context.text.titleSmall),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 6,
-              runSpacing: 8,
-              children: [
-                for (final (locale, label) in options)
-                  ChoiceChip(
-                    // compact, so all four fit one row on a 360 dp phone
-                    visualDensity: VisualDensity.compact,
-                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
-                    label: Text(label),
-                    selected: picked == locale,
-                    onSelected: (_) => ref.read(localeProvider.notifier).set(locale),
-                  ),
-              ],
-            ),
-          ],
-        ),
+      child: ListTile(
+        leading: QjIcon(QjIcons.globe, size: 20, color: context.qj.cobalt),
+        title: Text(context.l10n.accountLanguage, style: context.text.titleSmall),
+        subtitle: Text(picked == null ? context.l10n.accountLanguageSystem : languageName(picked)),
+        trailing: QjIcon(QjIcons.right, size: 18, color: context.qj.ink3),
+        onTap: () => showLanguageSheet(context, ref, withAuto: true),
       ),
     );
   }
+}
+
+/// Every language the app has, each in its own script; [withAuto] adds "Auto" (by phone and country) on top.
+Future<void> showLanguageSheet(BuildContext context, WidgetRef ref, {bool withAuto = false}) {
+  final picked = ref.read(localeProvider);
+  final auto = ref.read(autoLocaleProvider);
+  final current = withAuto ? picked : picked ?? auto;
+  return showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheet) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          for (final l in [if (withAuto) null, ...appLanguages])
+            ListTile(
+              title: Text(l == null ? context.l10n.accountLanguageSystem : languageName(l)),
+              subtitle: l == null ? Text(languageName(auto)) : null,
+              trailing: l == current ? const QjIcon(QjIcons.check, size: 20) : null,
+              selected: l == current,
+              onTap: () {
+                ref.read(localeProvider.notifier).set(l);
+                Navigator.pop(sheet);
+              },
+            ),
+        ],
+      ),
+    ),
+  );
 }

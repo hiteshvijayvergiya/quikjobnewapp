@@ -82,7 +82,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
               children: [
                 for (final t in [null, ..._tabOrder.where((t) => _always.contains(t) || (counts[t] ?? 0) > 0)])
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: ChoiceChip(
                       label: Text('${t == null ? context.l10n.notifAll : enums.label(Enums.listingStatus, t)} ${t == null ? all : (counts[t] ?? 0)}'),
                       selected: _status == t,
@@ -108,7 +108,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
         title: Text(context.l10n.accountMyAds),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: TextButton.icon(onPressed: _post, icon: const QjIcon(QjIcons.plus, size: 16), label: Text(context.l10n.adsPostAnAd)),
           ),
         ],

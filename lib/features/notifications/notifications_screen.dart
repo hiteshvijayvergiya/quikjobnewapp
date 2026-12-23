@@ -173,7 +173,7 @@ class _Header extends StatelessWidget {
     final c = context.qj;
     final l = context.l10n;
     Widget chip(String label, bool on) => Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsetsDirectional.only(end: 8),
       child: ChoiceChip(
         label: Text(label),
         selected: unreadOnly == on,
@@ -248,7 +248,7 @@ class NotificationTile extends StatelessWidget {
                 ),
                 if (!read)
                   Padding(
-                    padding: const EdgeInsets.only(left: 8, top: 6),
+                    padding: const EdgeInsetsDirectional.only(start: 8, top: 6),
                     child: Container(
                       key: const ValueKey('unread-dot'),
                       width: 10,
