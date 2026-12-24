@@ -140,15 +140,18 @@ void main() {
     await c.read(trackerProvider).flush();
     expect(events.events.single, {
       'name': 'search',
-      'props': {'q': 'zzz', 'category': 'finance', 'results': 0},
+      'props': {'q': 'zzz', 'section': 'tools', 'category': 'finance', 'results': 0},
     });
   });
 
-  testWidgets('tool: an unknown slug shows not found and offers no tool', (tester) async {
+  testWidgets('tool: an unknown slug goes on to the website and offers no tool', (tester) async {
+    final opened = mockBrowser(tester);
     final c = await testContainer(fakeApi({'/v1/tools/no-such-page': (_) => apiError(404, 'not_found', 'No such tool.')}));
     await tester.pumpWidget(_app(c, '/no-such-page'));
-    await tester.pumpAndSettle();
-    expect(find.text('Page not found'), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(opened, ['open https://quikjob.in/no-such-page']);
     expect(find.text('Open tool'), findsNothing);
     expect(find.text('Try again'), findsNothing);
   });
@@ -313,7 +316,8 @@ void main() {
     expect(launched.single, 'tab https://quikjob.in/games/word-quiz');
   });
 
-  testWidgets('router: fixed paths win over /:toolSlug, and an unknown root path is not found', (tester) async {
+  testWidgets('router: fixed paths win over /:toolSlug, and an unknown root path opens on the website', (tester) async {
+    final opened = mockBrowser(tester);
     final asked = <String>[];
     final c = await testContainer(
       fakeApi({
@@ -336,13 +340,18 @@ void main() {
       ),
     );
 
-    for (final (path, screen) in [('/tools', ToolsScreen), ('/games', GamesScreen), ('/blog', null), ('/about-us', ToolScreen)]) {
+    for (final (path, screen) in [('/tools', ToolsScreen), ('/games', GamesScreen), ('/blog', null)]) {
       router.go(path);
       await tester.pumpAndSettle();
       if (screen != null) expect(find.byType(screen), findsOneWidget, reason: path);
-      if (path != '/about-us') expect(find.byType(ToolScreen), findsNothing, reason: path);
+      expect(find.byType(ToolScreen), findsNothing, reason: path);
     }
-    expect(find.text('Page not found'), findsOneWidget);
+    router.go('/about-us');
+    // no pumpAndSettle: the page that hands over to the browser has a spinner
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(opened, ['open https://quikjob.in/about-us']);
     expect(asked, ['/v1/tools/about-us']);
   });
 

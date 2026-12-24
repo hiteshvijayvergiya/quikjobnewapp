@@ -719,6 +719,8 @@ class _FormState extends ConsumerState<_Form> {
 
   List<Widget> _review(EnumRegistry enums) {
     final s = ref.watch(settingsProvider);
+    // the person's own number once it is here; until then, or offline, the usual one
+    final own = _editing ? null : ref.watch(localJobAllowanceProvider).value;
     final me = ref.watch(sessionProvider).value;
     final fields = _fields ?? const <CategoryField>[];
     final category = widget.categories.where((c) => c.id == _v.categoryId).firstOrNull;
@@ -775,7 +777,7 @@ class _FormState extends ConsumerState<_Form> {
         FormNote(
           icon: QjIcons.info,
           text:
-              '${context.l10n.ljFreePosts(s.localJobFreePosts, s.localJobFreePostsDays)} ${s.localJobAutoPublish ? context.l10n.ljAutoPublish : context.l10n.ljTeamChecks}',
+              '${context.l10n.ljFreePosts(own?.allowed ?? s.localJobFreePosts, own?.days ?? s.localJobFreePostsDays)} ${s.localJobAutoPublish ? context.l10n.ljAutoPublish : context.l10n.ljTeamChecks}',
         ),
       ],
     ];

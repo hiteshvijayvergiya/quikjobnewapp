@@ -12,6 +12,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../jobs/job_card.dart';
 import '../jobs/jobs_repository.dart';
+import '../trust/reviews_section.dart';
 import 'companies_repository.dart';
 
 /// Newest jobs first, as the web's company page lists them.
@@ -156,6 +157,7 @@ class _Body extends ConsumerWidget {
           AsyncError(:final error) => ErrorState(error: error, onRetry: () => ref.invalidate(_companyJobsProvider(co.slug))),
           _ => SkeletonCards(label: l10n.commonLoading, count: 3),
         },
+        ReviewsSection(subject: (kind: 'company', id: co.id), here: '/companies/${co.slug}'),
       ],
     );
   }

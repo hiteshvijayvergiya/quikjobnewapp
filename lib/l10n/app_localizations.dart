@@ -7619,6 +7619,948 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advertisement'**
   String get bannerAdLabel;
+
+  /// No description provided for @accountVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get accountVerification;
+
+  /// No description provided for @accountReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get accountReviews;
+
+  /// No description provided for @accountFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get accountFeedback;
+
+  /// No description provided for @verifyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team checks your document and then adds a Verified mark.'**
+  String get verifyIntro;
+
+  /// No description provided for @verifyNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No checks for your account yet'**
+  String get verifyNoneTitle;
+
+  /// No description provided for @verifyNoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'Post an ad or a local job first. Then you can ask for an identity check here.'**
+  String get verifyNoneText;
+
+  /// No description provided for @verifyCompanyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your company first. Then you can send its papers here.'**
+  String get verifyCompanyFirst;
+
+  /// No description provided for @verifyCreateCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Create company'**
+  String get verifyCreateCompany;
+
+  /// No description provided for @verifyIdentityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a mark next to your name on your ads and local jobs.'**
+  String get verifyIdentityHint;
+
+  /// No description provided for @verifyCompanyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a Verified mark for {name}.'**
+  String verifyCompanyHint(String name);
+
+  /// No description provided for @verifySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send documents'**
+  String get verifySend;
+
+  /// No description provided for @verifyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get verifyAgain;
+
+  /// No description provided for @verifyWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get verifyWithdraw;
+
+  /// No description provided for @verifyWithdrawQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back this request?'**
+  String get verifyWithdrawQ;
+
+  /// No description provided for @verifyWithdrawText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents are deleted now. You can send them again later.'**
+  String get verifyWithdrawText;
+
+  /// No description provided for @verifyNumberEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Number ends in {end}'**
+  String verifyNumberEnd(String end);
+
+  /// No description provided for @verifyDocType.
+  ///
+  /// In en, this message translates to:
+  /// **'Which document?'**
+  String get verifyDocType;
+
+  /// No description provided for @verifyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number on the document'**
+  String get verifyNumber;
+
+  /// No description provided for @verifyFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo or PDF of the document'**
+  String get verifyFiles;
+
+  /// No description provided for @verifyFileRules.
+  ///
+  /// In en, this message translates to:
+  /// **'{types}, up to {mb} MB each'**
+  String verifyFileRules(String types, int mb);
+
+  /// No description provided for @verifyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a file'**
+  String get verifyAdd;
+
+  /// No description provided for @verifyUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading'**
+  String get verifyUploading;
+
+  /// No description provided for @verifyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String verifyRemove(String name);
+
+  /// No description provided for @verifyNoAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not send your Aadhaar card. We do not accept it.'**
+  String get verifyNoAadhaar;
+
+  /// No description provided for @verifyPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only our checking team can open your documents, only for this check, and every opening is recorded.'**
+  String get verifyPrivate;
+
+  /// No description provided for @verifyKeepDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{We delete them {n} day after our answer and keep only the last characters of the number.} other{We delete them {n} days after our answer and keep only the last characters of the number.}}'**
+  String verifyKeepDays(int n);
+
+  /// No description provided for @verifyConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that {site} uses these documents to check my details.'**
+  String verifyConsent(String site);
+
+  /// No description provided for @verifySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for a check'**
+  String get verifySubmit;
+
+  /// No description provided for @verifySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. You get our answer in your notifications.'**
+  String get verifySent;
+
+  /// No description provided for @verifyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified'**
+  String get verifyBadge;
+
+  /// No description provided for @reviewScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} out of 5'**
+  String reviewScore(int n);
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{n} review} other{{n} reviews}}'**
+  String reviewCount(int n);
+
+  /// No description provided for @reviewLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The average shows once there are more reviews.'**
+  String get reviewLater;
+
+  /// No description provided for @reviewNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get reviewNone;
+
+  /// No description provided for @reviewWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get reviewWrite;
+
+  /// No description provided for @reviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your review'**
+  String get reviewEdit;
+
+  /// No description provided for @reviewDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete review'**
+  String get reviewDelete;
+
+  /// No description provided for @reviewDeleteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this review?'**
+  String get reviewDeleteQ;
+
+  /// No description provided for @reviewDeleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'It also goes from the page where people read it.'**
+  String get reviewDeleteText;
+
+  /// No description provided for @reviewStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get reviewStars;
+
+  /// No description provided for @reviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get reviewHeading;
+
+  /// No description provided for @reviewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review'**
+  String get reviewText;
+
+  /// No description provided for @reviewHintCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'How was applying or working there? Leave out names and phone numbers.'**
+  String get reviewHintCompany;
+
+  /// No description provided for @reviewHintSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Was the item as described and the deal fair? Leave out phone numbers.'**
+  String get reviewHintSeller;
+
+  /// No description provided for @reviewRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you know this company?'**
+  String get reviewRelation;
+
+  /// No description provided for @reviewSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send review'**
+  String get reviewSend;
+
+  /// No description provided for @reviewSentCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Our team reads it before it is shown.'**
+  String get reviewSentCheck;
+
+  /// No description provided for @reviewSentLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your review is shown now.'**
+  String get reviewSentLive;
+
+  /// No description provided for @reviewEditDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{You can change it for {n} day.} other{You can change it for {n} days.}}'**
+  String reviewEditDays(int n);
+
+  /// No description provided for @reviewNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name is not shown.'**
+  String get reviewNoName;
+
+  /// No description provided for @reviewShortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your first name and one letter are shown.'**
+  String get reviewShortName;
+
+  /// No description provided for @reviewAnswerCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer from the company'**
+  String get reviewAnswerCompany;
+
+  /// No description provided for @reviewAnswerSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer from the seller'**
+  String get reviewAnswerSeller;
+
+  /// No description provided for @reviewAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get reviewAnswer;
+
+  /// No description provided for @reviewYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get reviewYourAnswer;
+
+  /// No description provided for @reviewAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can answer once. Our team reads it before it is shown.'**
+  String get reviewAnswerHint;
+
+  /// No description provided for @reviewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reviewReport;
+
+  /// No description provided for @reviewReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong with this review?'**
+  String get reviewReportTitle;
+
+  /// No description provided for @reviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more'**
+  String get reviewNote;
+
+  /// No description provided for @reviewReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Our team will look at it.'**
+  String get reviewReported;
+
+  /// No description provided for @reviewWhoCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'People who applied to this company can review it.'**
+  String get reviewWhoCompany;
+
+  /// No description provided for @reviewWhoSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers the seller confirmed can review the deal.'**
+  String get reviewWhoSeller;
+
+  /// No description provided for @reviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews you wrote, and reviews about you or your company.'**
+  String get reviewIntro;
+
+  /// No description provided for @reviewToWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the deal?'**
+  String get reviewToWrite;
+
+  /// No description provided for @reviewBought.
+  ///
+  /// In en, this message translates to:
+  /// **'You bought {title}'**
+  String reviewBought(String title);
+
+  /// No description provided for @reviewWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews you wrote'**
+  String get reviewWritten;
+
+  /// No description provided for @reviewReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews about you'**
+  String get reviewReceived;
+
+  /// No description provided for @reviewWrittenNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You can review a company after you apply to one of its jobs, and a seller after a deal.'**
+  String get reviewWrittenNone;
+
+  /// No description provided for @reviewReceivedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved reviews about you or your company show here.'**
+  String get reviewReceivedNone;
+
+  /// No description provided for @reviewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More reviews'**
+  String get reviewMore;
+
+  /// No description provided for @feedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what works and what does not. Only our team reads it.'**
+  String get feedbackIntro;
+
+  /// No description provided for @feedbackStars.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you like {site}?'**
+  String feedbackStars(String site);
+
+  /// No description provided for @feedbackText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your words'**
+  String get feedbackText;
+
+  /// No description provided for @feedbackThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Our team reads every message.'**
+  String get feedbackThanks;
+
+  /// No description provided for @soldWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who bought it? They can then review the deal.'**
+  String get soldWho;
+
+  /// No description provided for @soldSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not want to say'**
+  String get soldSkip;
+
+  /// No description provided for @valAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like an Aadhaar number. We do not accept Aadhaar. Use another document.'**
+  String get valAadhaar;
+
+  /// No description provided for @valDocNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the number as it is on the document.'**
+  String get valDocNumber;
+
+  /// No description provided for @valDocType.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the document you are sending.'**
+  String get valDocType;
+
+  /// No description provided for @valDocFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo or PDF of the document.'**
+  String get valDocFiles;
+
+  /// No description provided for @valDocConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to the check first.'**
+  String get valDocConsent;
+
+  /// No description provided for @valStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 1 to 5 stars.'**
+  String get valStars;
+
+  /// No description provided for @valRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick how you know this company.'**
+  String get valRelation;
+
+  /// No description provided for @valReviewReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a reason.'**
+  String get valReviewReason;
+
+  /// No description provided for @valReviewWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what is wrong.'**
+  String get valReviewWrong;
+
+  /// No description provided for @valTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least {n} characters.'**
+  String valTooShort(int n);
+
+  /// No description provided for @accountLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Account limits'**
+  String get accountLimits;
+
+  /// No description provided for @limitsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What our team has paused on your account, why, and until when.'**
+  String get limitsIntro;
+
+  /// No description provided for @limitsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No limits'**
+  String get limitsNone;
+
+  /// No description provided for @limitsNoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can post, send messages and apply as usual.'**
+  String get limitsNoneText;
+
+  /// No description provided for @limitsPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get limitsPaused;
+
+  /// No description provided for @limitsUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String limitsUntil(String date);
+
+  /// No description provided for @limitsUntilLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'Until our team lifts it'**
+  String get limitsUntilLifted;
+
+  /// No description provided for @limitsEndedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended {date}'**
+  String limitsEndedOn(String date);
+
+  /// No description provided for @limitsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get limitsWhy;
+
+  /// No description provided for @limitsTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'From our team'**
+  String get limitsTeam;
+
+  /// No description provided for @limitsAppealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal this'**
+  String get limitsAppealTitle;
+
+  /// No description provided for @limitsAppealHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can appeal each limit once. Tell us what happened, in your own words.'**
+  String get limitsAppealHint;
+
+  /// No description provided for @limitsAppealLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal'**
+  String get limitsAppealLabel;
+
+  /// No description provided for @limitsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send appeal'**
+  String get limitsSend;
+
+  /// No description provided for @limitsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal sent. Our team reads it and answers here.'**
+  String get limitsSent;
+
+  /// No description provided for @limitsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Our answer'**
+  String get limitsAnswer;
+
+  /// No description provided for @limitsBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Some things are paused on your account.'**
+  String get limitsBanner;
+
+  /// No description provided for @limitsBannerLink.
+  ///
+  /// In en, this message translates to:
+  /// **'See why, and appeal'**
+  String get limitsBannerLink;
+
+  /// No description provided for @coursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn these skills'**
+  String get coursesTitle;
+
+  /// No description provided for @coursesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All courses'**
+  String get coursesAll;
+
+  /// No description provided for @coursesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See course'**
+  String get coursesOpen;
+
+  /// No description provided for @coursesFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get coursesFree;
+
+  /// No description provided for @coursesPaidLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid link: we may earn if you join'**
+  String get coursesPaidLink;
+
+  /// No description provided for @gateMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String gateMore(String count);
+
+  /// No description provided for @festivalSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get festivalSee;
+
+  /// No description provided for @festivalCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins and games pay {times} times the coins now.'**
+  String festivalCoins(String times);
+
+  /// No description provided for @moveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving to {city}?'**
+  String moveTitle(String city);
+
+  /// No description provided for @moveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Live ads there that can help you settle in.'**
+  String get moveBody;
+
+  /// No description provided for @moveRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and homes'**
+  String get moveRooms;
+
+  /// No description provided for @moveBikes.
+  ///
+  /// In en, this message translates to:
+  /// **'Bikes'**
+  String get moveBikes;
+
+  /// No description provided for @moveFurniture.
+  ///
+  /// In en, this message translates to:
+  /// **'Furniture'**
+  String get moveFurniture;
+
+  /// No description provided for @ljWorkAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree on a day'**
+  String get ljWorkAgree;
+
+  /// No description provided for @ljWorkAgreeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this only after you both said yes. After that day each of you can say how it went.'**
+  String get ljWorkAgreeHint;
+
+  /// No description provided for @ljWorkDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of work'**
+  String get ljWorkDay;
+
+  /// No description provided for @ljWorkSaveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the day'**
+  String get ljWorkSaveDay;
+
+  /// No description provided for @ljWorkAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed day: {date}'**
+  String ljWorkAgreed(String date);
+
+  /// No description provided for @ljWorkHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get ljWorkHow;
+
+  /// No description provided for @ljWorkCame.
+  ///
+  /// In en, this message translates to:
+  /// **'The work happened'**
+  String get ljWorkCame;
+
+  /// No description provided for @ljWorkNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person did not come'**
+  String get ljWorkNoShow;
+
+  /// No description provided for @ljWorkNotPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'I was not paid'**
+  String get ljWorkNotPaid;
+
+  /// No description provided for @ljWorkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? (optional)'**
+  String get ljWorkNote;
+
+  /// No description provided for @ljWorkSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get ljWorkSend;
+
+  /// No description provided for @ljWorkYouSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You said: {what}'**
+  String ljWorkYouSaid(String what);
+
+  /// No description provided for @ljWorkTheySaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said: {what}'**
+  String ljWorkTheySaid(String name, String what);
+
+  /// No description provided for @ljWorkAboutCame.
+  ///
+  /// In en, this message translates to:
+  /// **'the work happened'**
+  String get ljWorkAboutCame;
+
+  /// No description provided for @ljWorkAboutNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'you did not come'**
+  String get ljWorkAboutNoShow;
+
+  /// No description provided for @ljWorkAboutNotPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'they were not paid'**
+  String get ljWorkAboutNotPaid;
+
+  /// No description provided for @ljWorkWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not right'**
+  String get ljWorkWrong;
+
+  /// No description provided for @ljWorkWrongLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What really happened?'**
+  String get ljWorkWrongLabel;
+
+  /// No description provided for @ljWorkWrongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can object once, until {date}. Our team reads what both of you wrote.'**
+  String ljWorkWrongHint(String date);
+
+  /// No description provided for @ljWorkOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is decided yet.'**
+  String get ljWorkOpen;
+
+  /// No description provided for @ljWorkObjected.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is looking at it.'**
+  String get ljWorkObjected;
+
+  /// No description provided for @ljWorkUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team agreed with this report.'**
+  String get ljWorkUpheld;
+
+  /// No description provided for @ljWorkOverturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team did not accept this report.'**
+  String get ljWorkOverturned;
+
+  /// No description provided for @ljWorkReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {text}'**
+  String ljWorkReason(String text);
+
+  /// No description provided for @adsMayBeGone.
+  ///
+  /// In en, this message translates to:
+  /// **'May be gone'**
+  String get adsMayBeGone;
+
+  /// No description provided for @adsMayBeGoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has not answered for a while. Ask before you go.'**
+  String get adsMayBeGoneNote;
+
+  /// No description provided for @adsStillAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it still available? People wrote to you and got no answer.'**
+  String get adsStillAsk;
+
+  /// No description provided for @adsStillYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, still available'**
+  String get adsStillYes;
+
+  /// No description provided for @ljInterestedJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs I am interested in'**
+  String get ljInterestedJobs;
+
+  /// No description provided for @ljInterestedJobsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not shown interest yet'**
+  String get ljInterestedJobsNone;
+
+  /// No description provided for @ljInterestedJobsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"I am interested\" on a job and the poster gets your number. Those jobs show up here.'**
+  String get ljInterestedJobsHow;
+
+  /// No description provided for @bannerSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get bannerSponsored;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plans'**
+  String get plansTitle;
+
+  /// No description provided for @plansUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day}'**
+  String plansUntil(String day);
+
+  /// No description provided for @plansFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String plansFrom(String start, String end);
+
+  /// No description provided for @plansCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String plansCompany(String name);
+
+  /// No description provided for @plansAds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more free ad in each section} other{{count} more free ads in each section}}'**
+  String plansAds(int count);
+
+  /// No description provided for @plansLocalJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more free local job} other{{count} more free local jobs}}'**
+  String plansLocalJobs(int count);
+
+  /// No description provided for @plansJobsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more job post a day} other{{count} more job posts a day}}'**
+  String plansJobsDay(int count);
+
+  /// No description provided for @plansNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get plansNoAds;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -56,7 +56,7 @@ final appDataProvider = FutureProvider<AppData>((ref) async {
 
 /// Read only after the splash screen: the router holds every other screen until appDataProvider is ready.
 final enumsProvider = Provider<EnumRegistry>((ref) {
-  final locale = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
+  final locale = ref.watch(screenLocaleProvider);
   return ref.watch(appDataProvider).requireValue.enums.translated(enumLabels[locale.toString()]);
 });
 final settingsProvider = Provider<PublicSettings>((ref) => ref.watch(appDataProvider).requireValue.settings);

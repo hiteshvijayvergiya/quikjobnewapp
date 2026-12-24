@@ -151,6 +151,7 @@ class _Body extends ConsumerWidget {
                     d.poster.phoneVerified ? context.l10n.ljMobileVerified : context.l10n.ljMobileNotVerified,
                     if (d.poster.memberSince != null) context.l10n.ljMemberSince(d.poster.memberSince!.year),
                     context.l10n.ljLivePosts(d.poster.activePosts),
+                    if (d.poster.identityVerified) context.l10n.verifyBadge,
                   ].join(' · '),
                   style: context.text.bodySmall,
                 ),

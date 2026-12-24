@@ -107,4 +107,16 @@ abstract final class Enums {
   static const coinEarnType = 'CoinEarnType';
   static const inviteStatus = 'InviteStatus';
   static const inviteRejectReason = 'InviteRejectReason';
+  static const verificationKind = 'VerificationKind';
+  static const verificationStatus = 'VerificationStatus';
+  static const verificationReason = 'VerificationReason';
+  static const identityDocument = 'IdentityDocument';
+  static const reviewRelation = 'ReviewRelation';
+  static const reviewStatus = 'ReviewStatus';
+  static const reviewHideReason = 'ReviewHideReason';
+  static const reviewReportReason = 'ReviewReportReason';
+  static const restrictionKind = 'RestrictionKind';
+  static const restrictionReason = 'RestrictionReason';
+  static const appealStatus = 'AppealStatus';
+  static const courseLevel = 'CourseLevel';
 }

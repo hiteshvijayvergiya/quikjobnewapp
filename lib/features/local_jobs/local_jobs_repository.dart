@@ -86,19 +86,27 @@ class LocalJobCard {
 }
 
 class LocalJobPoster {
-  const LocalJobPoster({required this.name, this.memberSince, this.phoneVerified = false, this.phoneMasked, this.activePosts = 0});
+  const LocalJobPoster({
+    required this.name,
+    this.memberSince,
+    this.phoneVerified = false,
+    this.identityVerified = false,
+    this.phoneMasked,
+    this.activePosts = 0,
+  });
 
   factory LocalJobPoster.fromJson(Json j) => LocalJobPoster(
     name: j.str('name'),
     memberSince: j.time('memberSince'),
     phoneVerified: j.flag('phoneVerified'),
+    identityVerified: j.flag('identityVerified'),
     phoneMasked: j.strOr('phoneMasked'),
     activePosts: j.intOr('activePosts') ?? 0,
   );
 
   final String name;
   final DateTime? memberSince;
-  final bool phoneVerified;
+  final bool phoneVerified, identityVerified;
 
   /// Never the number itself ("98XXXXXX10"); null when the poster shared none.
   final String? phoneMasked;
@@ -155,7 +163,8 @@ class LocalJobDetail {
 class LocalJobContact {
   const LocalJobContact({required this.phone, required this.telUrl, required this.whatsappUrl});
 
-  factory LocalJobContact.fromJson(Json j) => LocalJobContact(phone: j.str('phone'), telUrl: j.str('telUrl'), whatsappUrl: j.str('whatsappUrl'));
+  factory LocalJobContact.fromJson(Json j) =>
+      LocalJobContact(phone: j.str('phone'), telUrl: j.str('telUrl'), whatsappUrl: j.str('whatsappUrl'));
 
   final String phone, telUrl, whatsappUrl;
 }
@@ -241,11 +250,17 @@ class LocalJobsRepository {
     List<Facet> read(String key) => [
       for (final f in facets?.objs(key) ?? const <Json>[]) Facet(f.str('value'), f.str('label'), f.intOr('count') ?? 0),
     ];
-    return LocalJobPage([for (final j in res.list) LocalJobCard.fromJson(j as Json)], res.total, categories: read('category'), cities: read('city'));
+    return LocalJobPage(
+      [for (final j in res.list) LocalJobCard.fromJson(j as Json)],
+      res.total,
+      categories: read('category'),
+      cities: read('city'),
+    );
   }
 
   /// By slug, or the old site's numeric id.
-  Future<LocalJobDetail> detail(String slug) async => LocalJobDetail.fromJson((await _api.get('/v1/local-jobs/${Uri.encodeComponent(slug)}')).map);
+  Future<LocalJobDetail> detail(String slug) async =>
+      LocalJobDetail.fromJson((await _api.get('/v1/local-jobs/${Uri.encodeComponent(slug)}')).map);
 
   /// The poster's number; counted against local_jobs.reveal_per_day and logged. via: call or whatsapp.
   Future<LocalJobContact> contact(int id, String via) async =>
@@ -265,7 +280,9 @@ final localJobDetailProvider = FutureProvider.autoDispose.family<LocalJobDetail,
   final d = await ref.watch(localJobsRepositoryProvider).detail(slug);
   // the poster's own looks and previews must not count as views
   if (ref.mounted && !d.isOwner && !d.preview) {
-    ref.read(trackerProvider).view('local_job_view', d.card.id, vertical: 'local_jobs', category: d.card.categorySlug, city: d.card.citySlug);
+    ref
+        .read(trackerProvider)
+        .view('local_job_view', d.card.id, vertical: 'local_jobs', category: d.card.categorySlug, city: d.card.citySlug);
   }
   return d;
 });

@@ -21,6 +21,7 @@ class PagedList<T> extends StatefulWidget {
     this.padding = const EdgeInsets.fromLTRB(16, 0, 16, 24),
     this.separator = 12,
     this.sectionOf,
+    this.adPlace,
     this.adEvery,
   });
 
@@ -35,7 +36,10 @@ class PagedList<T> extends StatefulWidget {
   /// Optional group name per item (e.g. Today / Earlier); a heading shows where it changes. Items come sorted by it.
   final String Function(T item)? sectionOf;
 
-  /// One banner after every [adEvery] items (appBannerProvider's feedEvery); null for no ads.
+  /// Where this list is in the shared ad list (AD_PLACES); needed with [adEvery].
+  final String? adPlace;
+
+  /// One ad after every [adEvery] items (feedEveryProvider); null for no ads.
   final int? adEvery;
 
   @override
@@ -125,13 +129,14 @@ class _PagedListState<T> extends State<PagedList<T>> {
     if (row < 8) item = Rise(index: row, child: item);
     final every = widget.adEvery;
     // same spots as feedAdPositions: every n-th item, never after the last one loaded
-    final adHere = every != null && [for (var i = from; i < from + columns; i++) i].any((i) => (i + 1) % every == 0 && i < _items.length - 1);
-    if (!adHere) return item;
+    if (every == null) return item;
+    final adAfter = [for (var i = from; i < from + columns; i++) i].where((i) => (i + 1) % every == 0 && i < _items.length - 1).firstOrNull;
+    if (adAfter == null) return item;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         item,
-        BannerSlot(top: widget.separator),
+        BannerSlot(widget.adPlace ?? '', nth: (adAfter + 1) ~/ every - 1, top: widget.separator),
       ],
     );
   }

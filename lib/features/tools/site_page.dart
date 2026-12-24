@@ -24,8 +24,8 @@ Uri? sitePageUri(String siteUrl, List<String> segments, {Map<String, String>? qu
 
 /// Pages that live on the website only (its app/(site)/(info) folder, and /help and /faq, which lead to /support).
 const webPages = {
-  'about', 'account-deletion', 'candidates', 'career-advice', 'contact', 'cookies', 'disclaimer', 'faq', 'help', //
-  'privacy', 'safety', 'salaries', 'support', 'terms',
+  'about', 'account-deletion', 'advertise', 'candidates', 'career-advice', 'contact', 'cookies', 'disclaimer', 'faq', 'grievance', 'help', //
+  'privacy', 'safety', 'salaries', 'support', 'terms', 'training', 'unsubscribe',
 };
 
 const _browser = MethodChannel('quikjob/browser');
@@ -40,18 +40,21 @@ Future<bool> _launch(Uri uri, {bool tab = false}) async {
   }
 }
 
-/// Opens one of [webPages] in the phone's browser.
-Future<void> openWebPage(BuildContext context, WidgetRef ref, String page) async {
+/// Opens one of [webPages], or another website-only path like "area/indore/vijay-nagar", in the phone's browser.
+Future<void> openWebPage(BuildContext context, WidgetRef ref, String page, {Map<String, String>? query}) async {
   final failed = context.l10n.toolsCouldNotOpenPage;
-  final uri = sitePageUri(ref.read(siteUrlProvider), [page]);
+  final uri = sitePageUri(ref.read(siteUrlProvider), page.split('/'), query: query);
   final opened = uri != null && await _launch(uri);
   if (!opened && context.mounted) showMessage(context, failed);
 }
 
-/// Where a link to one of [webPages] lands when it opens the app: on to the browser, with home left behind.
+/// Where a link to a page only the website has lands when it opens the app: on to the browser, with home left behind.
 class WebPageScreen extends ConsumerStatefulWidget {
-  const WebPageScreen(this.page, {super.key});
+  const WebPageScreen(this.page, {this.query, super.key});
   final String page;
+
+  /// Kept, as a link in an email carries its key there (/unsubscribe?u=...&k=...).
+  final Map<String, String>? query;
 
   @override
   ConsumerState<WebPageScreen> createState() => _WebPageScreenState();
@@ -62,7 +65,7 @@ class _WebPageScreenState extends ConsumerState<WebPageScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await openWebPage(context, ref, widget.page);
+      await openWebPage(context, ref, widget.page, query: widget.query);
       if (mounted) context.canPop() ? context.pop() : context.go('/');
     });
   }
@@ -119,7 +122,9 @@ bool isSafePath(String v) {
 Future<void> openInternalLink(BuildContext context, WidgetRef ref, String path) async {
   if (!isSafePath(path)) return;
   final uri = Uri.parse(path);
-  if (uri.pathSegments.length == 1 && webPages.contains(uri.pathSegments.first)) return openWebPage(context, ref, uri.pathSegments.first);
+  if (uri.pathSegments.length == 1 && webPages.contains(uri.pathSegments.first)) {
+    return openWebPage(context, ref, uri.pathSegments.first, query: uri.hasQuery ? uri.queryParameters : null);
+  }
   final router = GoRouter.of(context);
   final match = router.configuration.findMatch(uri);
   if (!match.isError && match.isNotEmpty) {

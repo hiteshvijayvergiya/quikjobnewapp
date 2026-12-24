@@ -165,7 +165,8 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
             if (mounted && _total != res.$2) setState(() => _total = res.$2);
             return res;
           },
-          adEvery: ref.watch(appBannerProvider)?.feedEvery,
+          adPlace: 'jobs_list',
+          adEvery: ref.watch(feedEveryProvider('jobs_list')),
           itemBuilder: (context, job) => JobCardTile(job),
           empty: EmptyState(icon: QjIcons.search, title: context.l10n.jobsNoMatch, message: context.l10n.jobsNoMatchBody),
         ),

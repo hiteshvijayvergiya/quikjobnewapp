@@ -2,8 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/ui/qj_icon.dart';
-import '../core/ui/widgets.dart';
 import '../features/account/account_screen.dart';
 import '../features/account/contact_screen.dart';
 import '../features/account/delete_account_screen.dart';
@@ -36,10 +34,12 @@ import '../features/jobs/apply_screen.dart';
 import '../features/jobs/job_detail_screen.dart';
 import '../features/jobs/jobs_list_screen.dart';
 import '../features/jobs/my_applications_screen.dart';
+import '../features/limits/limits_screen.dart';
 import '../features/local_jobs/local_job_detail_screen.dart';
 import '../features/local_jobs/local_job_form_screen.dart';
 import '../features/local_jobs/local_jobs_list_screen.dart';
 import '../features/local_jobs/my_local_jobs_screen.dart';
+import '../features/local_jobs/work_day.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/onboarding/home_city.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -51,8 +51,10 @@ import '../features/saved/saved_screen.dart';
 import '../features/tools/site_page.dart';
 import '../features/tools/tool_screen.dart';
 import '../features/tools/tools_screen.dart';
+import '../features/trust/feedback_screen.dart';
+import '../features/trust/my_reviews_screen.dart';
+import '../features/trust/verification_screen.dart';
 import 'providers.dart';
-import '../l10n/l10n.dart';
 
 /// Paths that need a signed-in account. The same paths as the web, so a shared link works in both.
 bool needsAccount(String path) =>
@@ -65,6 +67,7 @@ bool needsAccount(String path) =>
     path == '/post' ||
     path == '/local-jobs/post' ||
     path.startsWith('/local-jobs/my') ||
+    path == '/local-jobs/interested' ||
     path.startsWith('/saved') ||
     path == '/notifications';
 
@@ -108,16 +111,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         onboarded: ref.read(onboardingDoneProvider),
       );
     },
-    errorBuilder: (context, state) => Scaffold(
-      appBar: AppBar(),
-      body: EmptyState(
-        icon: QjIcons.search,
-        art: 'states/not-found',
-        title: context.l10n.commonPageNotFound,
-        message: context.l10n.commonPageNotFoundBody,
-        action: FilledButton(onPressed: () => context.go('/'), child: Text(context.l10n.commonGoHome)),
-      ),
-    ),
+    // The app owns every quikjob.in link, so a page only the website has (a reset link from a mail) goes on to the browser.
+    errorBuilder: (_, s) => WebPageScreen(s.uri.pathSegments.join('/'), query: s.uri.hasQuery ? s.uri.queryParameters : null),
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
@@ -202,6 +197,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ('password', (_) => const PasswordScreen()),
                     ('two-step', (_) => const TwoStepScreen()),
                     ('sessions', (_) => const SessionsScreen()),
+                    ('verification', (_) => const VerificationScreen()),
+                    ('reviews', (_) => const MyReviewsScreen()),
+                    ('feedback', (_) => const FeedbackScreen()),
+                    ('limits', (_) => const LimitsScreen()),
                     ('notifications', (_) => const NotificationSettingsScreen()),
                     ('privacy', (_) => const PrivacySettingsScreen()),
                     ('delete', (_) => const DeleteAccountScreen()),
@@ -220,7 +219,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/ads/:vertical',
-        builder: (_, s) => AdsListScreen(vertical: s.pathParameters['vertical'], initialQuery: s.uri.queryParameters['q']),
+        builder: (_, s) => AdsListScreen(
+          vertical: s.pathParameters['vertical'],
+          initialQuery: s.uri.queryParameters['q'],
+          category: s.uri.queryParameters['category'],
+          city: s.uri.queryParameters['city'],
+        ),
       ),
       GoRoute(
         path: '/ad/:slug',
@@ -242,6 +246,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // the poster's side, on the web's paths: /local-jobs/post (the form) and /local-jobs/my
       GoRoute(path: '/local-jobs/post', builder: (_, _) => const LocalJobFormScreen()),
+      GoRoute(path: '/local-jobs/interested', builder: (_, _) => const InterestedJobsScreen()),
       GoRoute(
         path: '/local-jobs/my',
         builder: (_, s) => MyLocalJobsScreen(status: s.uri.queryParameters['status']),
@@ -334,12 +339,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         redirect: (_, s) => Uri(path: '/ads', queryParameters: s.uri.hasQuery ? s.uri.queryParameters : null).toString(),
       ),
       // website-only pages, reached here by an App Link
-      for (final page in webPages) GoRoute(path: '/$page', builder: (_, _) => WebPageScreen(page)),
+      for (final page in webPages)
+        GoRoute(
+          path: '/$page',
+          builder: (_, s) => WebPageScreen(page, query: s.uri.hasQuery ? s.uri.queryParameters : null),
+        ),
+      GoRoute(path: '/area/:city/:locality', builder: (_, s) => WebPageScreen('area/${s.pathParameters['city']}/${s.pathParameters['locality']}')),
       // Last, so every fixed path above wins: one-segment tool pages like /emi-calculator. It only matches a single
-      // segment, and the screen asks the API for the slug, so any other root path shows "Page not found".
+      // segment, and the screen asks the API for the slug; any other root path (/jobs-in-pune) opens on the website.
       GoRoute(
         path: '/:toolSlug',
-        builder: (_, s) => ToolScreen(slug: s.pathParameters['toolSlug']!),
+        builder: (_, s) => ToolScreen(slug: s.pathParameters['toolSlug']!, query: s.uri.hasQuery ? s.uri.queryParameters : null),
       ),
     ],
   );

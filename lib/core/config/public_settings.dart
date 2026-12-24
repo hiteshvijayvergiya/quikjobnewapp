@@ -17,6 +17,12 @@ class PublicSettings {
   bool get signupOpen => _bool('accounts.signup_open');
   String get defaultCountry => _str('general.default_country');
 
+  /// Codes of the languages staff offer (general.languages, like "en, hi_Latn, ta"); empty means every language.
+  Set<String> get languages => {
+    for (final code in '${_values['general.languages'] ?? ''}'.split(','))
+      if (code.trim().isNotEmpty) code.trim(),
+  };
+
   /// The website address staff set (general.site_url); [fallback] is the build's SITE_URL for an older API.
   String siteUrl(String fallback) => _values['general.site_url'] is String ? _values['general.site_url'] as String : fallback;
 
@@ -37,6 +43,10 @@ class PublicSettings {
   int get notificationsPageSize => _int('accounts.notifications_page_size');
 
   int get jobsPageSize => _int('jobs.page_size');
+
+  /// Courses shown on a job; 0 shows none.
+  int get trainingBlockCount => _int('training.block_count');
+
   int get listingsPageSize => _int('listings.page_size');
   int get localJobsPageSize => _int('local_jobs.page_size');
   int get blogPageSize => _int('blog.page_size');
@@ -51,6 +61,9 @@ class PublicSettings {
   int get localJobVacanciesMax => _int('local_jobs.vacancies_max');
   int get localJobFreePosts => _int('local_jobs.free_posts');
   int get localJobFreePostsDays => _int('local_jobs.free_posts_days');
+
+  /// Agreed days on local jobs, and saying how they went (off until staff turn it on).
+  bool get localWorkOn => _bool('local_jobs.work_on');
   bool get localJobAutoPublish => _bool('local_jobs.auto_publish');
   int get localJobExpiryDays => _int('local_jobs.expiry_days');
   int get localJobRenewWindowDays => _int('local_jobs.renew_window_days');
@@ -78,6 +91,23 @@ class PublicSettings {
   /// Chat attachments: media.chat_types names MEDIA_TYPES keys (jpeg, png, webp, gif, pdf, doc, docx).
   int get chatMaxMb => _int('media.chat_max_mb');
   List<String> get chatTypes => _list('media.chat_types');
+
+  /// Verification: document files, how many per request, days they are kept after the answer, and number formats.
+  int get documentMaxMb => _int('media.document_max_mb');
+  List<String> get documentTypes => _list('media.document_types');
+  int get verifyFilesMax => _int('verify.files_max');
+  int get verifyKeepDays => _int('verify.keep_days');
+  String get gstPattern => _str('accounts.gst_pattern');
+  String get reraPattern => _str('accounts.rera_pattern');
+
+  /// Reviews: text length, page size and the days a review can be changed.
+  int get reviewTextMin => _int('reviews.text_min');
+  int get reviewTextMax => _int('reviews.text_max');
+  int get reviewPageSize => _int('reviews.page_size');
+  int get reviewEditDays => _int('reviews.edit_days');
+
+  /// Longest appeal against an account limit.
+  int get appealMax => _int('safety.appeal_max');
 
   /// In-app banner ads (shared/src/ads.ts): the AdMob unit staff set in admin, and one ad after every [adsFeedEvery] results.
   bool get adsEnabled => _bool('ads.enabled');

@@ -4380,4 +4380,547 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bannerAdLabel => 'Advertisement';
+
+  @override
+  String get accountVerification => 'Verification';
+
+  @override
+  String get accountReviews => 'Reviews';
+
+  @override
+  String get accountFeedback => 'Send feedback';
+
+  @override
+  String get verifyIntro => 'Our team checks your document and then adds a Verified mark.';
+
+  @override
+  String get verifyNoneTitle => 'No checks for your account yet';
+
+  @override
+  String get verifyNoneText => 'Post an ad or a local job first. Then you can ask for an identity check here.';
+
+  @override
+  String get verifyCompanyFirst => 'Create your company first. Then you can send its papers here.';
+
+  @override
+  String get verifyCreateCompany => 'Create company';
+
+  @override
+  String get verifyIdentityHint => 'Shows a mark next to your name on your ads and local jobs.';
+
+  @override
+  String verifyCompanyHint(String name) {
+    return 'Shows a Verified mark for $name.';
+  }
+
+  @override
+  String get verifySend => 'Send documents';
+
+  @override
+  String get verifyAgain => 'Send again';
+
+  @override
+  String get verifyWithdraw => 'Take back';
+
+  @override
+  String get verifyWithdrawQ => 'Take back this request?';
+
+  @override
+  String get verifyWithdrawText => 'Your documents are deleted now. You can send them again later.';
+
+  @override
+  String verifyNumberEnd(String end) {
+    return 'Number ends in $end';
+  }
+
+  @override
+  String get verifyDocType => 'Which document?';
+
+  @override
+  String get verifyNumber => 'Number on the document';
+
+  @override
+  String get verifyFiles => 'Photo or PDF of the document';
+
+  @override
+  String verifyFileRules(String types, int mb) {
+    return '$types, up to $mb MB each';
+  }
+
+  @override
+  String get verifyAdd => 'Add a file';
+
+  @override
+  String get verifyUploading => 'Uploading';
+
+  @override
+  String verifyRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get verifyNoAadhaar => 'Do not send your Aadhaar card. We do not accept it.';
+
+  @override
+  String get verifyPrivate => 'Only our checking team can open your documents, only for this check, and every opening is recorded.';
+
+  @override
+  String verifyKeepDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'We delete them $n days after our answer and keep only the last characters of the number.',
+      one: 'We delete them $n day after our answer and keep only the last characters of the number.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifyConsent(String site) {
+    return 'I agree that $site uses these documents to check my details.';
+  }
+
+  @override
+  String get verifySubmit => 'Send for a check';
+
+  @override
+  String get verifySent => 'Sent. You get our answer in your notifications.';
+
+  @override
+  String get verifyBadge => 'Identity verified';
+
+  @override
+  String reviewScore(int n) {
+    return '$n out of 5';
+  }
+
+  @override
+  String reviewCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reviews', one: '$n review');
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewLater => 'The average shows once there are more reviews.';
+
+  @override
+  String get reviewNone => 'No reviews yet';
+
+  @override
+  String get reviewWrite => 'Write a review';
+
+  @override
+  String get reviewEdit => 'Change your review';
+
+  @override
+  String get reviewDelete => 'Delete review';
+
+  @override
+  String get reviewDeleteQ => 'Delete this review?';
+
+  @override
+  String get reviewDeleteText => 'It also goes from the page where people read it.';
+
+  @override
+  String get reviewStars => 'Your rating';
+
+  @override
+  String get reviewHeading => 'Title';
+
+  @override
+  String get reviewText => 'Your review';
+
+  @override
+  String get reviewHintCompany => 'How was applying or working there? Leave out names and phone numbers.';
+
+  @override
+  String get reviewHintSeller => 'Was the item as described and the deal fair? Leave out phone numbers.';
+
+  @override
+  String get reviewRelation => 'How do you know this company?';
+
+  @override
+  String get reviewSend => 'Send review';
+
+  @override
+  String get reviewSentCheck => 'Thank you. Our team reads it before it is shown.';
+
+  @override
+  String get reviewSentLive => 'Thank you. Your review is shown now.';
+
+  @override
+  String reviewEditDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'You can change it for $n days.', one: 'You can change it for $n day.');
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoName => 'Your name is not shown.';
+
+  @override
+  String get reviewShortName => 'Only your first name and one letter are shown.';
+
+  @override
+  String get reviewAnswerCompany => 'Answer from the company';
+
+  @override
+  String get reviewAnswerSeller => 'Answer from the seller';
+
+  @override
+  String get reviewAnswer => 'Answer';
+
+  @override
+  String get reviewYourAnswer => 'Your answer';
+
+  @override
+  String get reviewAnswerHint => 'You can answer once. Our team reads it before it is shown.';
+
+  @override
+  String get reviewReport => 'Report';
+
+  @override
+  String get reviewReportTitle => 'What is wrong with this review?';
+
+  @override
+  String get reviewNote => 'Tell us more';
+
+  @override
+  String get reviewReported => 'Thank you. Our team will look at it.';
+
+  @override
+  String get reviewWhoCompany => 'People who applied to this company can review it.';
+
+  @override
+  String get reviewWhoSeller => 'Buyers the seller confirmed can review the deal.';
+
+  @override
+  String get reviewIntro => 'Reviews you wrote, and reviews about you or your company.';
+
+  @override
+  String get reviewToWrite => 'How was the deal?';
+
+  @override
+  String reviewBought(String title) {
+    return 'You bought $title';
+  }
+
+  @override
+  String get reviewWritten => 'Reviews you wrote';
+
+  @override
+  String get reviewReceived => 'Reviews about you';
+
+  @override
+  String get reviewWrittenNone => 'You can review a company after you apply to one of its jobs, and a seller after a deal.';
+
+  @override
+  String get reviewReceivedNone => 'Approved reviews about you or your company show here.';
+
+  @override
+  String get reviewMore => 'More reviews';
+
+  @override
+  String get feedbackIntro => 'Tell us what works and what does not. Only our team reads it.';
+
+  @override
+  String feedbackStars(String site) {
+    return 'How do you like $site?';
+  }
+
+  @override
+  String get feedbackText => 'Your words';
+
+  @override
+  String get feedbackThanks => 'Thank you. Our team reads every message.';
+
+  @override
+  String get soldWho => 'Who bought it? They can then review the deal.';
+
+  @override
+  String get soldSkip => 'I do not want to say';
+
+  @override
+  String get valAadhaar => 'This looks like an Aadhaar number. We do not accept Aadhaar. Use another document.';
+
+  @override
+  String get valDocNumber => 'Enter the number as it is on the document.';
+
+  @override
+  String get valDocType => 'Pick the document you are sending.';
+
+  @override
+  String get valDocFiles => 'Add a photo or PDF of the document.';
+
+  @override
+  String get valDocConsent => 'Agree to the check first.';
+
+  @override
+  String get valStars => 'Pick 1 to 5 stars.';
+
+  @override
+  String get valRelation => 'Pick how you know this company.';
+
+  @override
+  String get valReviewReason => 'Pick a reason.';
+
+  @override
+  String get valReviewWrong => 'Tell us what is wrong.';
+
+  @override
+  String valTooShort(int n) {
+    return 'Write at least $n characters.';
+  }
+
+  @override
+  String get accountLimits => 'Account limits';
+
+  @override
+  String get limitsIntro => 'What our team has paused on your account, why, and until when.';
+
+  @override
+  String get limitsNone => 'No limits';
+
+  @override
+  String get limitsNoneText => 'You can post, send messages and apply as usual.';
+
+  @override
+  String get limitsPaused => 'Paused';
+
+  @override
+  String limitsUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get limitsUntilLifted => 'Until our team lifts it';
+
+  @override
+  String limitsEndedOn(String date) {
+    return 'Ended $date';
+  }
+
+  @override
+  String get limitsWhy => 'Reason';
+
+  @override
+  String get limitsTeam => 'From our team';
+
+  @override
+  String get limitsAppealTitle => 'Appeal this';
+
+  @override
+  String get limitsAppealHint => 'You can appeal each limit once. Tell us what happened, in your own words.';
+
+  @override
+  String get limitsAppealLabel => 'Your appeal';
+
+  @override
+  String get limitsSend => 'Send appeal';
+
+  @override
+  String get limitsSent => 'Appeal sent. Our team reads it and answers here.';
+
+  @override
+  String get limitsAnswer => 'Our answer';
+
+  @override
+  String get limitsBanner => 'Some things are paused on your account.';
+
+  @override
+  String get limitsBannerLink => 'See why, and appeal';
+
+  @override
+  String get coursesTitle => 'Learn these skills';
+
+  @override
+  String get coursesAll => 'All courses';
+
+  @override
+  String get coursesOpen => 'See course';
+
+  @override
+  String get coursesFree => 'Free';
+
+  @override
+  String get coursesPaidLink => 'Paid link: we may earn if you join';
+
+  @override
+  String gateMore(String count) {
+    return '$count more';
+  }
+
+  @override
+  String get festivalSee => 'See details';
+
+  @override
+  String festivalCoins(String times) {
+    return 'Check-ins and games pay $times times the coins now.';
+  }
+
+  @override
+  String moveTitle(String city) {
+    return 'Moving to $city?';
+  }
+
+  @override
+  String get moveBody => 'Live ads there that can help you settle in.';
+
+  @override
+  String get moveRooms => 'Rooms and homes';
+
+  @override
+  String get moveBikes => 'Bikes';
+
+  @override
+  String get moveFurniture => 'Furniture';
+
+  @override
+  String get ljWorkAgree => 'Agree on a day';
+
+  @override
+  String get ljWorkAgreeHint => 'Do this only after you both said yes. After that day each of you can say how it went.';
+
+  @override
+  String get ljWorkDay => 'Day of work';
+
+  @override
+  String get ljWorkSaveDay => 'Save the day';
+
+  @override
+  String ljWorkAgreed(String date) {
+    return 'Agreed day: $date';
+  }
+
+  @override
+  String get ljWorkHow => 'How did it go?';
+
+  @override
+  String get ljWorkCame => 'The work happened';
+
+  @override
+  String get ljWorkNoShow => 'The other person did not come';
+
+  @override
+  String get ljWorkNotPaid => 'I was not paid';
+
+  @override
+  String get ljWorkNote => 'What happened? (optional)';
+
+  @override
+  String get ljWorkSend => 'Send';
+
+  @override
+  String ljWorkYouSaid(String what) {
+    return 'You said: $what';
+  }
+
+  @override
+  String ljWorkTheySaid(String name, String what) {
+    return '$name said: $what';
+  }
+
+  @override
+  String get ljWorkAboutCame => 'the work happened';
+
+  @override
+  String get ljWorkAboutNoShow => 'you did not come';
+
+  @override
+  String get ljWorkAboutNotPaid => 'they were not paid';
+
+  @override
+  String get ljWorkWrong => 'This is not right';
+
+  @override
+  String get ljWorkWrongLabel => 'What really happened?';
+
+  @override
+  String ljWorkWrongHint(String date) {
+    return 'You can object once, until $date. Our team reads what both of you wrote.';
+  }
+
+  @override
+  String get ljWorkOpen => 'Nothing is decided yet.';
+
+  @override
+  String get ljWorkObjected => 'Our team is looking at it.';
+
+  @override
+  String get ljWorkUpheld => 'Our team agreed with this report.';
+
+  @override
+  String get ljWorkOverturned => 'Our team did not accept this report.';
+
+  @override
+  String ljWorkReason(String text) {
+    return 'Reason: $text';
+  }
+
+  @override
+  String get adsMayBeGone => 'May be gone';
+
+  @override
+  String get adsMayBeGoneNote => 'The owner has not answered for a while. Ask before you go.';
+
+  @override
+  String get adsStillAsk => 'Is it still available? People wrote to you and got no answer.';
+
+  @override
+  String get adsStillYes => 'Yes, still available';
+
+  @override
+  String get ljInterestedJobs => 'Jobs I am interested in';
+
+  @override
+  String get ljInterestedJobsNone => 'You have not shown interest yet';
+
+  @override
+  String get ljInterestedJobsHow => 'Tap \"I am interested\" on a job and the poster gets your number. Those jobs show up here.';
+
+  @override
+  String get bannerSponsored => 'Sponsored';
+
+  @override
+  String get plansTitle => 'Your plans';
+
+  @override
+  String plansUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String plansFrom(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String plansCompany(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String plansAds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more free ads in each section',
+      one: '1 more free ad in each section',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansLocalJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count more free local jobs', one: '1 more free local job');
+    return '$_temp0';
+  }
+
+  @override
+  String plansJobsDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count more job posts a day', one: '1 more job post a day');
+    return '$_temp0';
+  }
+
+  @override
+  String get plansNoAds => 'No ads';
 }

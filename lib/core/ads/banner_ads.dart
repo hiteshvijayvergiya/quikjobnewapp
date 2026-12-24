@@ -11,6 +11,7 @@ import '../../features/auth/session.dart';
 import '../../l10n/l10n.dart';
 import '../config/public_settings.dart';
 import '../ui/theme.dart';
+import 'house_ads.dart';
 
 /*
  * In-app banner ads, by the same rules as shared/src/ads.ts: only inside lists and at the end of content screens,
@@ -45,6 +46,12 @@ final appBannerProvider = Provider<AppBanner?>((ref) {
   return appBanner(ref.watch(settingsProvider), ref.watch(sessionProvider).value, debug: kDebugMode || ref.watch(configProvider).isDev);
 });
 
+/// How many items lie between two ads in the list of [place]: with an own ad there, or with a banner. Null for no ads.
+final feedEveryProvider = Provider.family<int?, String>((ref, place) {
+  final own = ref.watch(houseAdsProvider).value?[place] ?? const [];
+  return own.isNotEmpty ? ref.watch(settingsProvider).adsFeedEvery : ref.watch(appBannerProvider)?.feedEvery;
+});
+
 /// Asks for consent where the law needs it (EEA, UK: Google's UMP form), then starts the ads SDK once.
 /// True when ads may be requested. Runs only when the first banner is about to show, so ads switched off never ask.
 final adsReadyProvider = FutureProvider<bool>((ref) async {
@@ -64,10 +71,16 @@ final adsReadyProvider = FutureProvider<bool>((ref) async {
 /// The box an ad takes: fixed, so the list does not jump when the ad arrives.
 const _adHeight = 100.0;
 
-/// One banner in a list or at the end of a content screen. Renders nothing when ads are off for this viewer;
+/// The ad of one place in a list or at the end of a content screen: the site's own ad while one runs there, else a banner. Renders nothing when ads are off for this viewer;
 /// keeps a fixed-height box while loading; a failed ad collapses quietly.
 class BannerSlot extends ConsumerStatefulWidget {
-  const BannerSlot({super.key, this.top = 0});
+  const BannerSlot(this.place, {super.key, this.nth = 0, this.top = 0});
+
+  /// The place in the shared ad list (AD_PLACES).
+  final String place;
+
+  /// Which ad of its list this is: several own ads take turns.
+  final int nth;
 
   /// Space above the ad, part of the slot so a slot that shows nothing leaves no gap.
   final double top;
@@ -108,30 +121,41 @@ class _BannerSlotState extends ConsumerState<BannerSlot> {
 
   @override
   Widget build(BuildContext context) {
+    final houseAds = ref.watch(houseAdsProvider);
+    if (houseAds.value?[widget.place] case final own? when own.isNotEmpty) {
+      final ad = own[widget.nth % own.length];
+      return _box(context.l10n.bannerSponsored, HouseAdCard(ad, key: ValueKey(ad.id), place: widget.place, height: _adHeight));
+    }
     final banner = ref.watch(appBannerProvider);
     if (banner == null || _failed) return const SizedBox.shrink();
     final ready = ref.watch(adsReadyProvider);
     if (ready.hasError || ready.value == false) return const SizedBox.shrink();
-    if (ready.value == true) _load(banner);
+    // no banner is asked for before it is known that no own ad takes its place
+    if (ready.value == true && !houseAds.isLoading) _load(banner);
     final ad = _ad;
-    return Padding(
-      padding: EdgeInsets.only(top: widget.top),
-      child: Semantics(
-        container: true,
-        label: context.l10n.bannerAdLabel,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(child: Text(context.l10n.bannerAdLabel, style: context.text.labelSmall)),
-            const SizedBox(height: 4),
-            SizedBox(
-              height: _adHeight,
-              width: AdSize.largeBanner.width.toDouble(),
-              child: ad != null && _loaded ? AdWidget(ad: ad) : null,
-            ),
-          ],
-        ),
+    return _box(
+      context.l10n.bannerAdLabel,
+      SizedBox(
+        height: _adHeight,
+        width: AdSize.largeBanner.width.toDouble(),
+        child: ad != null && _loaded ? AdWidget(ad: ad) : null,
       ),
     );
   }
+
+  Widget _box(String label, Widget child) => Padding(
+    padding: EdgeInsets.only(top: widget.top),
+    child: Semantics(
+      container: true,
+      label: label,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ExcludeSemantics(child: Text(label, style: context.text.labelSmall)),
+          const SizedBox(height: 4),
+          child,
+        ],
+      ),
+    ),
+  );
 }

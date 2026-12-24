@@ -118,11 +118,12 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
         header: header,
         load: (page) async {
           final res = await repo.list(q, page: page, size: pageSize);
-          if (page == 1 && mounted) ref.read(trackerProvider).search(q.q, results: res.$2);
+          if (page == 1 && mounted) ref.read(trackerProvider).search(q.q, section: 'blog', results: res.$2);
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
           return res;
         },
-        adEvery: ref.watch(appBannerProvider)?.feedEvery,
+        adPlace: 'blog_list',
+        adEvery: ref.watch(feedEveryProvider('blog_list')),
         itemBuilder: (context, post) => BlogCardTile(post),
         empty: EmptyState(
           icon: QjIcons.news,

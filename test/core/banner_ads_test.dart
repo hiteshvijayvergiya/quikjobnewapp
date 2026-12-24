@@ -68,6 +68,7 @@ void main() {
                 itemBuilder: (_, i) => SizedBox(height: 20, child: Text('item $i')),
                 empty: const Text('empty'),
                 // always 8, so the slots exist and must hide themselves when no ad may show
+                adPlace: 'jobs_list',
                 adEvery: 8,
               ),
             ),

@@ -4527,4 +4527,542 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get bannerAdLabel => 'പരസ്യം';
+
+  @override
+  String get accountVerification => 'സ്ഥിരീകരണം';
+
+  @override
+  String get accountReviews => 'റിവ്യൂകൾ';
+
+  @override
+  String get accountFeedback => 'അഭിപ്രായം അയയ്ക്കുക';
+
+  @override
+  String get verifyIntro => 'ഞങ്ങളുടെ ടീം നിങ്ങളുടെ രേഖ പരിശോധിച്ച ശേഷം സ്ഥിരീകരിച്ച അടയാളം ചേർക്കും.';
+
+  @override
+  String get verifyNoneTitle => 'നിങ്ങളുടെ അക്കൗണ്ടിന് ഇതുവരെ സ്ഥിരീകരണമില്ല';
+
+  @override
+  String get verifyNoneText => 'ആദ്യം ഒരു പരസ്യമോ ലോക്കൽ ജോലിയോ പോസ്റ്റ് ചെയ്യുക. പിന്നെ ഇവിടെ തിരിച്ചറിയൽ സ്ഥിരീകരണം ആവശ്യപ്പെടാം.';
+
+  @override
+  String get verifyCompanyFirst => 'ആദ്യം നിങ്ങളുടെ കമ്പനി ഉണ്ടാക്കുക. പിന്നെ അതിന്റെ രേഖകൾ ഇവിടെ അയയ്ക്കാം.';
+
+  @override
+  String get verifyCreateCompany => 'കമ്പനി ഉണ്ടാക്കുക';
+
+  @override
+  String get verifyIdentityHint => 'നിങ്ങളുടെ പരസ്യങ്ങളിലും ലോക്കൽ ജോലികളിലും പേരിനടുത്ത് അടയാളം കാണിക്കും.';
+
+  @override
+  String verifyCompanyHint(String name) {
+    return '$name എന്നതിന് സ്ഥിരീകരിച്ച അടയാളം കാണിക്കും.';
+  }
+
+  @override
+  String get verifySend => 'രേഖകൾ അയയ്ക്കുക';
+
+  @override
+  String get verifyAgain => 'വീണ്ടും അയയ്ക്കുക';
+
+  @override
+  String get verifyWithdraw => 'പിൻവലിക്കുക';
+
+  @override
+  String get verifyWithdrawQ => 'ഈ അപേക്ഷ പിൻവലിക്കണോ?';
+
+  @override
+  String get verifyWithdrawText => 'നിങ്ങളുടെ രേഖകൾ ഇപ്പോൾ തന്നെ നീക്കും. പിന്നീട് വീണ്ടും അയയ്ക്കാം.';
+
+  @override
+  String verifyNumberEnd(String end) {
+    return 'നമ്പറിന്റെ അവസാനം $end';
+  }
+
+  @override
+  String get verifyDocType => 'ഏത് രേഖ?';
+
+  @override
+  String get verifyNumber => 'രേഖയിലെ നമ്പർ';
+
+  @override
+  String get verifyFiles => 'രേഖയുടെ ഫോട്ടോ അല്ലെങ്കിൽ PDF';
+
+  @override
+  String verifyFileRules(String types, int mb) {
+    return '$types, ഓരോന്നും $mb MB വരെ';
+  }
+
+  @override
+  String get verifyAdd => 'ഫയൽ ചേർക്കുക';
+
+  @override
+  String get verifyUploading => 'അപ്‌ലോഡ് ചെയ്യുന്നു';
+
+  @override
+  String verifyRemove(String name) {
+    return '$name നീക്കുക';
+  }
+
+  @override
+  String get verifyNoAadhaar => 'നിങ്ങളുടെ ആധാർ കാർഡ് അയയ്ക്കരുത്. ഞങ്ങൾ അത് സ്വീകരിക്കില്ല.';
+
+  @override
+  String get verifyPrivate =>
+      'നിങ്ങളുടെ രേഖകൾ ഞങ്ങളുടെ പരിശോധനാ ടീമിന് മാത്രം, ഈ പരിശോധനയ്ക്ക് മാത്രം തുറക്കാം. ഓരോ തവണ തുറക്കുന്നതും രേഖപ്പെടുത്തും.';
+
+  @override
+  String verifyKeepDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'മറുപടി നൽകി $n ദിവസത്തിന് ശേഷം ഞങ്ങൾ അവ നീക്കും, നമ്പറിന്റെ അവസാന അക്ഷരങ്ങൾ മാത്രം സൂക്ഷിക്കും.',
+      one: 'മറുപടി നൽകി $n ദിവസത്തിന് ശേഷം ഞങ്ങൾ അവ നീക്കും, നമ്പറിന്റെ അവസാന അക്ഷരങ്ങൾ മാത്രം സൂക്ഷിക്കും.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifyConsent(String site) {
+    return 'എന്റെ വിവരങ്ങൾ പരിശോധിക്കാൻ $site ഈ രേഖകൾ ഉപയോഗിക്കുന്നതിന് ഞാൻ സമ്മതിക്കുന്നു.';
+  }
+
+  @override
+  String get verifySubmit => 'പരിശോധനയ്ക്ക് അയയ്ക്കുക';
+
+  @override
+  String get verifySent => 'അയച്ചു. ഞങ്ങളുടെ മറുപടി അറിയിപ്പുകളിൽ ലഭിക്കും.';
+
+  @override
+  String get verifyBadge => 'തിരിച്ചറിയൽ സ്ഥിരീകരിച്ചു';
+
+  @override
+  String reviewScore(int n) {
+    return '5-ൽ $n';
+  }
+
+  @override
+  String reviewCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n റിവ്യൂകൾ', one: '$n റിവ്യൂ');
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewLater => 'കൂടുതൽ റിവ്യൂകൾ വന്നാൽ ശരാശരി കാണിക്കും.';
+
+  @override
+  String get reviewNone => 'ഇതുവരെ റിവ്യൂകളില്ല';
+
+  @override
+  String get reviewWrite => 'റിവ്യൂ എഴുതുക';
+
+  @override
+  String get reviewEdit => 'നിങ്ങളുടെ റിവ്യൂ മാറ്റുക';
+
+  @override
+  String get reviewDelete => 'റിവ്യൂ നീക്കുക';
+
+  @override
+  String get reviewDeleteQ => 'ഈ റിവ്യൂ നീക്കണോ?';
+
+  @override
+  String get reviewDeleteText => 'ആളുകൾ വായിക്കുന്ന പേജിൽ നിന്നും ഇത് പോകും.';
+
+  @override
+  String get reviewStars => 'നിങ്ങളുടെ റേറ്റിംഗ്';
+
+  @override
+  String get reviewHeading => 'തലക്കെട്ട്';
+
+  @override
+  String get reviewText => 'നിങ്ങളുടെ റിവ്യൂ';
+
+  @override
+  String get reviewHintCompany => 'അവിടെ അപേക്ഷിച്ചതോ ജോലി ചെയ്തതോ എങ്ങനെയായിരുന്നു? പേരുകളും ഫോൺ നമ്പറുകളും എഴുതരുത്.';
+
+  @override
+  String get reviewHintSeller => 'സാധനം പറഞ്ഞതുപോലെ ആയിരുന്നോ, ഇടപാട് ന്യായമായിരുന്നോ? ഫോൺ നമ്പറുകൾ എഴുതരുത്.';
+
+  @override
+  String get reviewRelation => 'ഈ കമ്പനിയെ നിങ്ങൾക്ക് എങ്ങനെ അറിയാം?';
+
+  @override
+  String get reviewSend => 'റിവ്യൂ അയയ്ക്കുക';
+
+  @override
+  String get reviewSentCheck => 'നന്ദി. കാണിക്കുന്നതിന് മുമ്പ് ഞങ്ങളുടെ ടീം ഇത് വായിക്കും.';
+
+  @override
+  String get reviewSentLive => 'നന്ദി. നിങ്ങളുടെ റിവ്യൂ ഇപ്പോൾ കാണാം.';
+
+  @override
+  String reviewEditDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'ഇത് $n ദിവസം വരെ മാറ്റാം.', one: 'ഇത് $n ദിവസം വരെ മാറ്റാം.');
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoName => 'നിങ്ങളുടെ പേര് കാണിക്കില്ല.';
+
+  @override
+  String get reviewShortName => 'നിങ്ങളുടെ ആദ്യ പേരും ഒരു അക്ഷരവും മാത്രം കാണിക്കും.';
+
+  @override
+  String get reviewAnswerCompany => 'കമ്പനിയുടെ മറുപടി';
+
+  @override
+  String get reviewAnswerSeller => 'വിൽപ്പനക്കാരന്റെ മറുപടി';
+
+  @override
+  String get reviewAnswer => 'മറുപടി നൽകുക';
+
+  @override
+  String get reviewYourAnswer => 'നിങ്ങളുടെ മറുപടി';
+
+  @override
+  String get reviewAnswerHint => 'ഒരിക്കൽ മറുപടി നൽകാം. കാണിക്കുന്നതിന് മുമ്പ് ഞങ്ങളുടെ ടീം വായിക്കും.';
+
+  @override
+  String get reviewReport => 'റിപ്പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get reviewReportTitle => 'ഈ റിവ്യൂവിൽ എന്താണ് പ്രശ്നം?';
+
+  @override
+  String get reviewNote => 'കൂടുതൽ പറയുക';
+
+  @override
+  String get reviewReported => 'നന്ദി. ഞങ്ങളുടെ ടീം ഇത് നോക്കും.';
+
+  @override
+  String get reviewWhoCompany => 'ഈ കമ്പനിയിൽ അപേക്ഷിച്ചവർക്ക് റിവ്യൂ എഴുതാം.';
+
+  @override
+  String get reviewWhoSeller => 'വിൽപ്പനക്കാരൻ സ്ഥിരീകരിച്ച വാങ്ങുന്നവർക്ക് റിവ്യൂ എഴുതാം.';
+
+  @override
+  String get reviewIntro => 'നിങ്ങൾ എഴുതിയ റിവ്യൂകളും നിങ്ങളെയോ കമ്പനിയെയോ കുറിച്ചുള്ള റിവ്യൂകളും.';
+
+  @override
+  String get reviewToWrite => 'ഇടപാട് എങ്ങനെയായിരുന്നു?';
+
+  @override
+  String reviewBought(String title) {
+    return 'നിങ്ങൾ $title വാങ്ങി';
+  }
+
+  @override
+  String get reviewWritten => 'നിങ്ങൾ എഴുതിയ റിവ്യൂകൾ';
+
+  @override
+  String get reviewReceived => 'നിങ്ങളെക്കുറിച്ചുള്ള റിവ്യൂകൾ';
+
+  @override
+  String get reviewWrittenNone => 'ഒരു കമ്പനിയുടെ ജോലിക്ക് അപേക്ഷിച്ച ശേഷം അതിനും, ഇടപാടിന് ശേഷം വിൽപ്പനക്കാരനും റിവ്യൂ എഴുതാം.';
+
+  @override
+  String get reviewReceivedNone => 'നിങ്ങളെയോ കമ്പനിയെയോ കുറിച്ചുള്ള അംഗീകരിച്ച റിവ്യൂകൾ ഇവിടെ കാണാം.';
+
+  @override
+  String get reviewMore => 'കൂടുതൽ റിവ്യൂകൾ';
+
+  @override
+  String get feedbackIntro => 'എന്താണ് നല്ലത്, എന്താണ് അല്ലാത്തത് എന്ന് പറയുക. ഞങ്ങളുടെ ടീം മാത്രമേ ഇത് വായിക്കൂ.';
+
+  @override
+  String feedbackStars(String site) {
+    return '$site നിങ്ങൾക്ക് എങ്ങനെ തോന്നുന്നു?';
+  }
+
+  @override
+  String get feedbackText => 'നിങ്ങളുടെ വാക്കുകൾ';
+
+  @override
+  String get feedbackThanks => 'നന്ദി. ഞങ്ങളുടെ ടീം ഓരോ സന്ദേശവും വായിക്കും.';
+
+  @override
+  String get soldWho => 'ഇത് ആരാണ് വാങ്ങിയത്? അവർക്ക് പിന്നെ റിവ്യൂ എഴുതാം.';
+
+  @override
+  String get soldSkip => 'എനിക്ക് പറയാൻ താൽപ്പര്യമില്ല';
+
+  @override
+  String get valAadhaar => 'ഇത് ആധാർ നമ്പർ പോലെ തോന്നുന്നു. ഞങ്ങൾ ആധാർ സ്വീകരിക്കില്ല. മറ്റൊരു രേഖ നൽകുക.';
+
+  @override
+  String get valDocNumber => 'രേഖയിലുള്ളതുപോലെ നമ്പർ എഴുതുക.';
+
+  @override
+  String get valDocType => 'നിങ്ങൾ അയയ്ക്കുന്ന രേഖ തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get valDocFiles => 'രേഖയുടെ ഫോട്ടോ അല്ലെങ്കിൽ PDF ചേർക്കുക.';
+
+  @override
+  String get valDocConsent => 'ആദ്യം പരിശോധനയ്ക്ക് സമ്മതിക്കുക.';
+
+  @override
+  String get valStars => '1 മുതൽ 5 വരെ നക്ഷത്രം തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get valRelation => 'ഈ കമ്പനിയെ എങ്ങനെ അറിയാമെന്ന് തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get valReviewReason => 'കാരണം തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get valReviewWrong => 'എന്താണ് പ്രശ്നമെന്ന് പറയുക.';
+
+  @override
+  String valTooShort(int n) {
+    return 'കുറഞ്ഞത് $n അക്ഷരം എഴുതുക.';
+  }
+
+  @override
+  String get accountLimits => 'അക്കൗണ്ട് പരിധികൾ';
+
+  @override
+  String get limitsIntro => 'ഞങ്ങളുടെ ടീം നിങ്ങളുടെ അക്കൗണ്ടിൽ എന്താണ് നിർത്തിവെച്ചത്, എന്തുകൊണ്ട്, എപ്പോൾ വരെ.';
+
+  @override
+  String get limitsNone => 'പരിധികളില്ല';
+
+  @override
+  String get limitsNoneText => 'പതിവുപോലെ പോസ്റ്റ് ചെയ്യാം, സന്ദേശം അയയ്ക്കാം, അപേക്ഷിക്കാം.';
+
+  @override
+  String get limitsPaused => 'നിർത്തിവെച്ചു';
+
+  @override
+  String limitsUntil(String date) {
+    return '$date വരെ';
+  }
+
+  @override
+  String get limitsUntilLifted => 'ഞങ്ങളുടെ ടീം നീക്കുന്നതുവരെ';
+
+  @override
+  String limitsEndedOn(String date) {
+    return '$date-ന് അവസാനിച്ചു';
+  }
+
+  @override
+  String get limitsWhy => 'കാരണം';
+
+  @override
+  String get limitsTeam => 'ഞങ്ങളുടെ ടീമിൽ നിന്ന്';
+
+  @override
+  String get limitsAppealTitle => 'അപ്പീൽ നൽകുക';
+
+  @override
+  String get limitsAppealHint => 'ഓരോ പരിധിക്കും ഒരു തവണ അപ്പീൽ നൽകാം. എന്താണ് സംഭവിച്ചതെന്ന് നിങ്ങളുടെ വാക്കുകളിൽ പറയുക.';
+
+  @override
+  String get limitsAppealLabel => 'നിങ്ങളുടെ അപ്പീൽ';
+
+  @override
+  String get limitsSend => 'അപ്പീൽ അയയ്ക്കുക';
+
+  @override
+  String get limitsSent => 'അപ്പീൽ അയച്ചു. ഞങ്ങളുടെ ടീം വായിച്ച് ഇവിടെത്തന്നെ മറുപടി നൽകും.';
+
+  @override
+  String get limitsAnswer => 'ഞങ്ങളുടെ മറുപടി';
+
+  @override
+  String get limitsBanner => 'നിങ്ങളുടെ അക്കൗണ്ടിൽ ചില കാര്യങ്ങൾ നിർത്തിവെച്ചിരിക്കുന്നു.';
+
+  @override
+  String get limitsBannerLink => 'കാരണം കാണുക, അപ്പീൽ നൽകുക';
+
+  @override
+  String get coursesTitle => 'ഈ കഴിവുകൾ പഠിക്കൂ';
+
+  @override
+  String get coursesAll => 'എല്ലാ കോഴ്സുകളും';
+
+  @override
+  String get coursesOpen => 'കോഴ്സ് കാണുക';
+
+  @override
+  String get coursesFree => 'സൗജന്യം';
+
+  @override
+  String get coursesPaidLink => 'പെയ്ഡ് ലിങ്ക്: നിങ്ങൾ ചേർന്നാൽ ഞങ്ങൾക്ക് വരുമാനം കിട്ടാം';
+
+  @override
+  String gateMore(String count) {
+    return '$count എണ്ണം കൂടി';
+  }
+
+  @override
+  String get festivalSee => 'വിശദാംശങ്ങൾ കാണുക';
+
+  @override
+  String festivalCoins(String times) {
+    return 'ഇപ്പോൾ ചെക്ക്-ഇന്നിനും ഗെയിമുകൾക്കും $times മടങ്ങ് കോയിൻ കിട്ടും.';
+  }
+
+  @override
+  String moveTitle(String city) {
+    return '$city-ലേക്ക് പോകുകയാണോ?';
+  }
+
+  @override
+  String get moveBody => 'അവിടെ താമസം തുടങ്ങാൻ സഹായിക്കുന്ന ലൈവ് പരസ്യങ്ങൾ.';
+
+  @override
+  String get moveRooms => 'മുറികളും വീടുകളും';
+
+  @override
+  String get moveBikes => 'ബൈക്കുകൾ';
+
+  @override
+  String get moveFurniture => 'ഫർണിച്ചർ';
+
+  @override
+  String get ljWorkAgree => 'ഒരു ദിവസം തീരുമാനിക്കുക';
+
+  @override
+  String get ljWorkAgreeHint =>
+      'നിങ്ങൾ രണ്ടുപേരും സമ്മതിച്ച ശേഷം മാത്രം ഇത് ചെയ്യുക. ആ ദിവസത്തിന് ശേഷം ജോലി എങ്ങനെ നടന്നു എന്ന് രണ്ടുപേർക്കും പറയാം.';
+
+  @override
+  String get ljWorkDay => 'ജോലി ദിവസം';
+
+  @override
+  String get ljWorkSaveDay => 'ദിവസം സേവ് ചെയ്യുക';
+
+  @override
+  String ljWorkAgreed(String date) {
+    return 'തീരുമാനിച്ച ദിവസം: $date';
+  }
+
+  @override
+  String get ljWorkHow => 'എങ്ങനെ നടന്നു?';
+
+  @override
+  String get ljWorkCame => 'ജോലി നടന്നു';
+
+  @override
+  String get ljWorkNoShow => 'മറ്റേയാൾ വന്നില്ല';
+
+  @override
+  String get ljWorkNotPaid => 'എനിക്ക് പണം കിട്ടിയില്ല';
+
+  @override
+  String get ljWorkNote => 'എന്താണ് സംഭവിച്ചത്? (നിർബന്ധമില്ല)';
+
+  @override
+  String get ljWorkSend => 'അയക്കുക';
+
+  @override
+  String ljWorkYouSaid(String what) {
+    return 'നിങ്ങൾ പറഞ്ഞത്: $what';
+  }
+
+  @override
+  String ljWorkTheySaid(String name, String what) {
+    return '$name പറഞ്ഞത്: $what';
+  }
+
+  @override
+  String get ljWorkAboutCame => 'ജോലി നടന്നു';
+
+  @override
+  String get ljWorkAboutNoShow => 'നിങ്ങൾ വന്നില്ല';
+
+  @override
+  String get ljWorkAboutNotPaid => 'അവർക്ക് പണം കിട്ടിയില്ല';
+
+  @override
+  String get ljWorkWrong => 'ഇത് ശരിയല്ല';
+
+  @override
+  String get ljWorkWrongLabel => 'ശരിക്കും എന്താണ് സംഭവിച്ചത്?';
+
+  @override
+  String ljWorkWrongHint(String date) {
+    return '$date വരെ ഒരു തവണ എതിർപ്പ് അറിയിക്കാം. നിങ്ങൾ രണ്ടുപേരും എഴുതിയത് ഞങ്ങളുടെ ടീം വായിക്കും.';
+  }
+
+  @override
+  String get ljWorkOpen => 'ഇതുവരെ ഒന്നും തീരുമാനിച്ചിട്ടില്ല.';
+
+  @override
+  String get ljWorkObjected => 'ഞങ്ങളുടെ ടീം ഇത് പരിശോധിക്കുന്നു.';
+
+  @override
+  String get ljWorkUpheld => 'ഞങ്ങളുടെ ടീം ഈ പരാതി അംഗീകരിച്ചു.';
+
+  @override
+  String get ljWorkOverturned => 'ഞങ്ങളുടെ ടീം ഈ പരാതി അംഗീകരിച്ചില്ല.';
+
+  @override
+  String ljWorkReason(String text) {
+    return 'കാരണം: $text';
+  }
+
+  @override
+  String get adsMayBeGone => 'ഇനി ഇല്ലായിരിക്കാം';
+
+  @override
+  String get adsMayBeGoneNote => 'ഉടമ കുറച്ചു നാളായി മറുപടി നൽകിയിട്ടില്ല. പോകുന്നതിന് മുമ്പ് ചോദിക്കുക.';
+
+  @override
+  String get adsStillAsk => 'ഇത് ഇപ്പോഴും ലഭ്യമാണോ? ആളുകൾ നിങ്ങൾക്ക് എഴുതി, മറുപടി കിട്ടിയില്ല.';
+
+  @override
+  String get adsStillYes => 'അതെ, ഇപ്പോഴും ലഭ്യമാണ്';
+
+  @override
+  String get ljInterestedJobs => 'എനിക്ക് താൽപ്പര്യമുള്ള ജോലികൾ';
+
+  @override
+  String get ljInterestedJobsNone => 'നിങ്ങൾ ഇതുവരെ താൽപ്പര്യം അറിയിച്ചിട്ടില്ല';
+
+  @override
+  String get ljInterestedJobsHow =>
+      'ഒരു ജോലിയിൽ “എനിക്ക് താൽപ്പര്യമുണ്ട്” ടാപ്പ് ചെയ്താൽ പോസ്റ്റ് ചെയ്തയാൾക്ക് നിങ്ങളുടെ നമ്പർ ലഭിക്കും. ആ ജോലികൾ ഇവിടെ കാണാം.';
+
+  @override
+  String get bannerSponsored => 'സ്പോൺസർ ചെയ്തത്';
+
+  @override
+  String get plansTitle => 'നിങ്ങളുടെ പ്ലാനുകൾ';
+
+  @override
+  String plansUntil(String day) {
+    return '$day വരെ';
+  }
+
+  @override
+  String plansFrom(String start, String end) {
+    return '$start മുതൽ $end വരെ';
+  }
+
+  @override
+  String plansCompany(String name) {
+    return '$name എന്ന കമ്പനിക്ക്';
+  }
+
+  @override
+  String plansAds(int count) {
+    return 'ഓരോ വിഭാഗത്തിലും $count സൗജന്യ പരസ്യങ്ങൾ കൂടി';
+  }
+
+  @override
+  String plansLocalJobs(int count) {
+    return '$count സൗജന്യ ലോക്കൽ ജോലികൾ കൂടി';
+  }
+
+  @override
+  String plansJobsDay(int count) {
+    return 'ദിവസം $count ജോലി പോസ്റ്റുകൾ കൂടി';
+  }
+
+  @override
+  String get plansNoAds => 'പരസ്യങ്ങൾ കാണിക്കില്ല';
 }

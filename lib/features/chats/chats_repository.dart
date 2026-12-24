@@ -43,14 +43,22 @@ class ChatsRepository {
   }
 
   /// kind: text, image or file. A retry with the same clientId returns the first message, so nothing posts twice.
-  Future<ChatMessage> send(int id, {required String kind, String? text, String? mediaId, required String clientId}) async => ChatMessage.fromJson(
-    (await _api.post('/v1/me/conversations/$id/messages', {
+  /// notice: what a safety rule tells the sender (a warning, or that the message waits for a check).
+  Future<({ChatMessage message, String? notice})> send(
+    int id, {
+    required String kind,
+    String? text,
+    String? mediaId,
+    required String clientId,
+  }) async {
+    final res = await _api.post('/v1/me/conversations/$id/messages', {
       'kind': kind,
       if (text != null && text.isNotEmpty) 'text': text,
       'mediaId': ?mediaId,
       'clientId': clientId,
-    })).map,
-  );
+    });
+    return (message: ChatMessage.fromJson(res.map), notice: res.meta?['notice'] as String?);
+  }
 
   /// Everything up to [messageId] is read. Returns all my unread messages left.
   Future<int> markRead(int id, int messageId) async {

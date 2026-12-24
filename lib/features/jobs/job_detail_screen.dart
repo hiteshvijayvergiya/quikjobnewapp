@@ -13,6 +13,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import 'courses.dart';
 import 'job_card.dart';
 import 'job_text.dart';
 import 'jobs_repository.dart';
@@ -147,6 +148,7 @@ class _Body extends ConsumerWidget {
             ],
           ],
         ),
+        CourseBlock(d.skillSlugs),
         if (d.related.isNotEmpty) ...[
           _Heading(l10n.jobsSimilarJobs),
           for (final r in d.related) Padding(padding: const EdgeInsets.only(bottom: 12), child: JobCardTile(r)),
@@ -215,11 +217,6 @@ class _Heading extends StatelessWidget {
 }
 
 /// Saved or not, for a signed-in job seeker; false otherwise (only seekers can save jobs).
-final _savedJobProvider = FutureProvider.autoDispose.family<bool, int>((ref, id) async {
-  if (!(ref.watch(sessionProvider).value?.isSeeker ?? false)) return false;
-  return ref.watch(jobsRepositoryProvider).isSaved(id);
-});
-
 /// Save and Apply, at the bottom. Saving is for job seekers; a guest is sent to sign in and comes back.
 class _ApplyBar extends ConsumerStatefulWidget {
   const _ApplyBar(this.d);
@@ -260,7 +257,8 @@ class _ApplyBarState extends ConsumerState<_ApplyBar> {
     final open = d.applyOpen && !d.card.closed;
     final me = ref.watch(sessionProvider).value;
     final canSave = me == null || me.isSeeker;
-    final saved = _saved ?? ref.watch(_savedJobProvider(d.card.id)).value ?? false;
+    final state = ref.watch(jobStateProvider(d.card.id)).value;
+    final saved = _saved ?? state?.saved ?? false;
     return ActionBar(
       child: Row(
         children: [
@@ -274,10 +272,20 @@ class _ApplyBarState extends ConsumerState<_ApplyBar> {
             const SizedBox(width: 8),
           ],
           Expanded(
-            child: FilledButton(
-              onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
-              child: Text(open ? context.l10n.jobsApplyNow : context.l10n.jobsApplicationsClosed),
-            ),
+            child: switch (state?.stage) {
+              // one application per job: from here on it is about how that one stands
+              final stage? => OutlinedButton(
+                onPressed: () => context.push('/employee/applications'),
+                child: Text(switch (ref.watch(enumsProvider).label(Enums.applicationStage, stage)) {
+                  final label when stage == 'applied' => label,
+                  final label => context.l10n.jobsStageLabel(label),
+                }),
+              ),
+              null => FilledButton(
+                onPressed: open ? () => context.push('/jobs/${d.card.slug}/apply') : null,
+                child: Text(open ? context.l10n.jobsApplyNow : context.l10n.jobsApplicationsClosed),
+              ),
+            },
           ),
         ],
       ),

@@ -17,8 +17,14 @@ import 'ads_repository.dart';
 
 /// Marketplace search (prototype #/search, web /ads and `/ads/<vertical>`): verticals, search, sort, list.
 class AdsListScreen extends ConsumerStatefulWidget {
-  const AdsListScreen({super.key, this.vertical, this.initialQuery});
+  const AdsListScreen({super.key, this.vertical, this.initialQuery, this.category, this.city});
   final String? vertical;
+
+  /// A category's path inside the vertical, kept until another vertical is picked.
+  final String? category;
+
+  /// Instead of the home city.
+  final String? city;
   final String? initialQuery;
 
   @override
@@ -36,7 +42,12 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
   @override
   void initState() {
     super.initState();
-    _query = ListingQuery(q: widget.initialQuery, vertical: widget.vertical, city: ref.read(homeCityProvider)?.slug);
+    _query = ListingQuery(
+      q: widget.initialQuery,
+      vertical: widget.vertical,
+      category: widget.category,
+      city: widget.city ?? ref.read(homeCityProvider)?.slug,
+    );
   }
 
   @override
@@ -49,6 +60,7 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     _query = ListingQuery(
       q: q ?? _query.q,
       vertical: clearVertical ? null : vertical ?? _query.vertical,
+      category: clearVertical || vertical != null ? null : _query.category,
       city: clearCity ? null : city ?? _query.city,
       sort: sort ?? _query.sort,
     );
@@ -152,7 +164,8 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
           return res;
         },
-        adEvery: ref.watch(appBannerProvider)?.feedEvery,
+        adPlace: 'market_list',
+        adEvery: ref.watch(feedEveryProvider('market_list')),
         itemBuilder: (context, ad) => AdRowTile(ad),
         empty: EmptyState(icon: QjIcons.search, title: context.l10n.adsNoMatch, message: context.l10n.adsNoMatchBody),
       ),

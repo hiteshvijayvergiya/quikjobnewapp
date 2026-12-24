@@ -21,7 +21,7 @@ void main() {
         child: MaterialApp.router(localizationsDelegates: appLocalizationsDelegates, theme: buildTheme(Brightness.light), routerConfig: router),
       ),
     );
-    for (final page in webPages) {
+    for (final page in [...webPages, 'area/indore/vijay-nagar']) {
       opened.clear();
       router.go('/$page');
       await tester.pump();
@@ -29,6 +29,17 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(opened, ['open https://quikjob.in/$page']);
       expect(find.byType(HomeScreen), findsOneWidget, reason: page);
+    }
+    // links in mails keep their key; pages the app has never heard of and root pages that are no tool open too
+    for (final link in ['/unsubscribe?u=7&k=abc', '/auth/reset-password?token=t0k', '/some/new/page', '/jobs-in-pune?page=2']) {
+      opened.clear();
+      router.go(link);
+      // one more than above: a root page is looked up as a tool first
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(opened, ['open https://quikjob.in$link']);
+      expect(find.byType(HomeScreen), findsOneWidget, reason: link);
     }
   });
 

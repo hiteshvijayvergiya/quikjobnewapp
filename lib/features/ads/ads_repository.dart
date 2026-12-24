@@ -49,6 +49,7 @@ class ListingCard {
     this.highlights = const [],
     this.verifiedSeller = false,
     this.boosted = false,
+    this.mayBeGone = false,
     this.publishedAt,
   });
 
@@ -68,6 +69,7 @@ class ListingCard {
     highlights: Detail.listOf(j.objs('highlights')),
     verifiedSeller: j.flag('verifiedSeller'),
     boosted: j.flag('boosted'),
+    mayBeGone: j.flag('mayBeGone'),
     publishedAt: j.time('publishedAt'),
   );
 
@@ -84,6 +86,9 @@ class ListingCard {
 
   /// Boosted with coins: shown as Featured.
   final bool boosted;
+
+  /// The owner did not answer "is it still available?" yet.
+  final bool mayBeGone;
   final DateTime? publishedAt;
 
   String get place => [locality, city].whereType<String>().join(', ');
@@ -96,6 +101,7 @@ class Seller {
     this.kind,
     this.memberSince,
     this.phoneVerified = false,
+    this.identityVerified = false,
     this.phoneMasked,
     this.activeListings = 0,
     this.company,
@@ -107,6 +113,7 @@ class Seller {
     kind: j.strOr('kind'),
     memberSince: j.time('memberSince'),
     phoneVerified: j.flag('phoneVerified'),
+    identityVerified: j.flag('identityVerified'),
     phoneMasked: j.strOr('phoneMasked'),
     activeListings: j.intOr('activeListings') ?? 0,
     company: j['company'] is Map ? j.obj('company')!.strOr('name') : null,
@@ -116,7 +123,9 @@ class Seller {
   final String name;
   final String? kind, phoneMasked, company;
   final DateTime? memberSince;
-  final bool phoneVerified;
+
+  /// identityVerified: our team checked an identity document.
+  final bool phoneVerified, identityVerified;
   final int activeListings;
 }
 
@@ -163,12 +172,13 @@ class ListingDetail {
 }
 
 class ListingQuery {
-  const ListingQuery({this.q, this.vertical, this.city, this.sort});
-  final String? q, vertical, city, sort;
+  const ListingQuery({this.q, this.vertical, this.category, this.city, this.sort});
+  final String? q, vertical, category, city, sort;
 
   Map<String, Object?> toQuery(int page, int size) => {
     'q': (q?.trim().isEmpty ?? true) ? null : q!.trim(),
     'vertical': vertical,
+    'category': category,
     'city': city,
     'sort': sort,
     'page': page,

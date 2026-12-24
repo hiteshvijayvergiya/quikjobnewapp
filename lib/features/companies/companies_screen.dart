@@ -142,7 +142,8 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
           }
           return res;
         },
-        adEvery: ref.watch(appBannerProvider)?.feedEvery,
+        adPlace: 'companies_list',
+        adEvery: ref.watch(feedEveryProvider('companies_list')),
         itemBuilder: (context, co) => CompanyTile(co),
         empty: EmptyState(
           icon: QjIcons.building,

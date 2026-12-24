@@ -269,7 +269,7 @@ class LanguagePill extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Locale current = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
+    final Locale current = ref.watch(screenLocaleProvider);
     return Semantics(
       button: true,
       child: ScenePill(

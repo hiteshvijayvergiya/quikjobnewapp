@@ -11,6 +11,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../trust/reviews_section.dart';
 import '../auth/session.dart';
 import '../chats/chat_start.dart';
 import 'ad_card.dart';
@@ -65,6 +66,10 @@ class _Body extends ConsumerWidget {
             if (d.soldAt != null) Tag(context.l10n.adsSold, tone: TagTone.warn),
           ],
         ),
+        if (a.mayBeGone) ...[
+          const SizedBox(height: 10),
+          Text('${context.l10n.adsMayBeGone}. ${context.l10n.adsMayBeGoneNote}', style: context.text.bodyMedium),
+        ],
         const SizedBox(height: 10),
         Row(
           children: [
@@ -103,7 +108,11 @@ class _Body extends ConsumerWidget {
           _Heading(context.l10n.adsDescription),
           Text(d.description, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
         ],
-        if (d.seller != null) ...[_Heading(context.l10n.adsSeller), _SellerCard(d.seller!)],
+        if (d.seller != null) ...[
+          _Heading(context.l10n.adsSeller),
+          _SellerCard(d.seller!),
+          ReviewsSection(subject: (kind: 'seller', id: d.seller!.id), here: '/ad/${a.slug}'),
+        ],
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(14),
@@ -139,17 +148,7 @@ class _Body extends ConsumerWidget {
         ),
         if (d.similar.isNotEmpty) ...[
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _Heading(context.l10n.adsSimilar)),
-          SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(276),
-            child: ListView.separated(
-              clipBehavior: Clip.none,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: d.similar.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (_, i) => AdCardTile(d.similar[i], width: 190),
-            ),
-          ),
+          CardRail(children: [for (final ad in d.similar) AdCardTile(ad, width: 190)]),
         ],
       ],
     );
@@ -251,6 +250,7 @@ class _SellerCard extends ConsumerWidget {
             if (s.kind != null) enums.label(Enums.listingSellerKind, s.kind),
             if (s.memberSince != null) context.l10n.adsMemberSince(Fmt.date(s.memberSince!)),
             context.l10n.adsLiveCount(s.activeListings),
+            if (s.identityVerified) context.l10n.verifyBadge,
           ].join(' · '),
           style: context.text.bodySmall,
         ),

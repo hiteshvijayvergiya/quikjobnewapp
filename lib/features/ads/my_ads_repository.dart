@@ -58,6 +58,7 @@ class SellerAd {
     this.statusNote,
     this.canRenew,
     this.steps = const [],
+    this.askedAvailable = false,
   });
 
   factory SellerAd.fromJson(Json j) => SellerAd(
@@ -78,8 +79,11 @@ class SellerAd {
     statusNote: j.strOr('statusNote'),
     canRenew: j['canRenew'] as bool?,
     steps: j.strs('steps'),
+    askedAvailable: j.flag('askedAvailable'),
   );
 
+  /// The seller was asked "is it still available?" and has not answered.
+  final bool askedAvailable;
   final ListingCard card;
 
   /// ListingStatus; rows count an ad past its end date as expired, as the tabs do.
@@ -113,6 +117,8 @@ class MyAdsPage {
   /// Ads per ListingStatus, for the tabs.
   final Map<String, int> statusCounts;
 }
+
+typedef DealBuyer = ({int id, String name});
 
 /// Seller actions: POST /v1/me/listings/:id/(action), DELETE for delete (SellerAction in the API).
 enum SellerAction { submit, pause, resume, sold, renew, delete }
@@ -151,15 +157,24 @@ class MyAdsRepository {
 
   Future<SellerAd> update(int id, Json change) async => SellerAd.fromJson((await _api.patch('/v1/me/listings/$id', change)).map);
 
-  /// The ad after the change; null after a delete. [soldWhere] is a ListingSoldWhere, for sold only.
-  Future<SellerAd?> run(int id, SellerAction action, {String? soldWhere}) async {
+  /// People who chatted about the ad, for "who bought it?".
+  Future<List<DealBuyer>> buyers(int id) async => [
+    for (final j in (await _api.get('/v1/me/listings/$id/buyers')).list.cast<Json>()) (id: j.integer('accountId'), name: j.str('name')),
+  ];
+
+  /// The ad after the change; null after a delete. [soldWhere] is a ListingSoldWhere and [buyerId] one of [buyers], for
+  /// sold only.
+  Future<SellerAd?> run(int id, SellerAction action, {String? soldWhere, int? buyerId}) async {
     if (action == SellerAction.delete) {
       await _api.delete('/v1/me/listings/$id');
       return null;
     }
-    final body = action == SellerAction.sold && soldWhere != null ? {'soldWhere': soldWhere} : null;
+    final body = action == SellerAction.sold && soldWhere != null ? {'soldWhere': soldWhere, 'buyerId': ?buyerId} : null;
     return SellerAd.fromJson((await _api.post('/v1/me/listings/$id/${action.name}', body)).map);
   }
+
+  /// "Yes, still available": takes the question and the "May be gone" label away.
+  Future<void> stillAvailable(int id) => _api.post('/v1/me/listings/$id/still-available');
 
   /// The buyer's hearted ads, newest first.
   Future<(List<ListingCard>, int)> saved({required int page, required int size}) async {

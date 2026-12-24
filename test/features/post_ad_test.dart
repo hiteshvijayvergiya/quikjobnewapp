@@ -748,6 +748,22 @@ void main() {
       ]);
     });
 
+    testWidgets('job detail: an applied job shows its stage instead of Apply now', (tester) async {
+      _tall(tester);
+      final c = await _signedIn({
+        ..._formApi(),
+        '/v1/jobs/react-developer-21': (_) => ok(job(21)),
+        '/v1/me/job-state': (_) => ok({
+          'saved': <int>[],
+          'applied': {'21': 'shortlisted'},
+        }),
+      });
+      await tester.pumpWidget(_app(c, '/jobs/react-developer-21'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Stage: '), findsOneWidget);
+      expect(find.text('Apply now'), findsNothing);
+    });
+
     testWidgets('job detail: a guest is sent to sign in to save', (tester) async {
       _tall(tester);
       final c = await testContainer(fakeApi({'/v1/jobs/react-developer-21': (_) => ok(job(21))}));

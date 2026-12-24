@@ -104,7 +104,7 @@ class _Body extends ConsumerWidget {
           Text(context.l10n.gamesOpensInTab, style: context.text.bodySmall, textAlign: TextAlign.center),
         ],
         if (d.govSource case final src?) ...[const SizedBox(height: 16), GovNotice(src)],
-        if (!d.hidden) const BannerSlot(top: 24),
+        if (!d.hidden) const BannerSlot('game_page', top: 24),
       ],
     );
   }

@@ -19,8 +19,16 @@ Map<String, dynamic> _job([Map<String, dynamic> extra = const {}]) => {
   ...extra,
 };
 
-Future<void> _show(WidgetTester tester, Map<String, dynamic> job, {Locale? locale}) async {
-  final c = await testContainer(fakeApi({'/v1/jobs/cook-21': (_) => ok(job)}));
+Future<void> _show(WidgetTester tester, Map<String, dynamic> job, {Locale? locale, Object? courses, List<String>? asked}) async {
+  final c = await testContainer(
+    fakeApi({
+      '/v1/jobs/cook-21': (_) => ok(job),
+      '/v1/courses': (req) {
+        asked?.add(req.url.query);
+        return courses == null ? apiError(500, 'internal', 'Broken') : ok(courses);
+      },
+    }),
+  );
   if (locale != null) await c.read(localeProvider.notifier).set(locale);
   tester.view.physicalSize = const Size(400, 3000);
   tester.view.devicePixelRatio = 1;
@@ -86,5 +94,46 @@ void main() {
     expect(find.text('What you get'), findsNothing);
     expect(find.text('How the interview goes'), findsNothing);
     expect(find.text('Documents to bring'), findsNothing);
+  });
+
+  group('courses for the skills of the job', () {
+    final job = _job({
+      'skills': [
+        {'slug': 'baking', 'name': 'Baking'},
+        {'slug': 'food-safety', 'name': 'Food safety'},
+      ],
+    });
+    final course = {
+      'slug': 'bake-bread',
+      'title': 'Bake bread at home',
+      'provider': 'Test Academy',
+      'level': 'beginner',
+      'language': 'hi_Latn',
+      'price': null,
+      'currency': 'INR',
+      'paidLink': true,
+    };
+
+    testWidgets('show with their price, and say when the link is paid', (tester) async {
+      final asked = <String>[];
+      await _show(tester, job, courses: [course], asked: asked);
+      expect(Uri.splitQueryString(asked.single)['skills'], 'baking,food-safety');
+      expect(find.text('Learn these skills'), findsOneWidget);
+      expect(find.text('Bake bread at home'), findsOneWidget);
+      expect(find.text('Free'), findsOneWidget);
+      expect(find.textContaining('Hinglish'), findsOneWidget);
+      expect(find.text('Paid link: we may earn if you join'), findsOneWidget);
+    });
+
+    testWidgets('leave no trace when there are none', (tester) async {
+      await _show(tester, job, courses: const <Object>[]);
+      expect(find.text('Learn these skills'), findsNothing);
+    });
+
+    testWidgets('leave no trace when the list fails', (tester) async {
+      await _show(tester, job);
+      expect(find.text('Learn these skills'), findsNothing);
+      expect(find.text('Cook'), findsOneWidget);
+    });
   });
 }

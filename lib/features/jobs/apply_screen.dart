@@ -15,6 +15,8 @@ import '../../core/ui/widgets.dart';
 import '../../core/validation/validators.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import '../growth/growth_cards.dart';
+import '../growth/growth_repository.dart';
 import '../media/media_repository.dart';
 import '../notifications/reminders.dart';
 import 'job_detail_screen.dart' show NeverPayNote;
@@ -73,6 +75,9 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
   var _busy = false;
   var _missingChoice = false;
   ApiException? _error;
+
+  /// Sent, and the job is in another city: ads there instead of the form.
+  LifeMove? _move;
 
   @override
   void initState() {
@@ -144,6 +149,10 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
             resumeMediaId: _resumeId,
           );
       if (!mounted) return;
+      ref.invalidate(jobStateProvider(widget.job.card.id));
+      final move = await ref.read(growthRepositoryProvider).lifeMove(widget.job.card.id);
+      if (!mounted) return;
+      if (move != null) return setState(() => _move = move);
       showMessage(context, context.l10n.jobsApplicationSent);
       context.go('/jobs/${widget.job.card.slug}');
     } on ApiException catch (e) {
@@ -155,6 +164,7 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
 
   @override
   Widget build(BuildContext context) {
+    if (_move case final move?) return LifeMoveView(move, onDone: () => context.go('/employee/applications'));
     final c = context.qj;
     final job = widget.job;
     final known = {'coverNote', 'resumeMediaId', for (final q in job.questions) 'answers.${q.id}'};

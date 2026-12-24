@@ -151,12 +151,13 @@ class _AdRow extends ConsumerStatefulWidget {
 
 class _AdRowState extends ConsumerState<_AdRow> {
   SellerAction? _busy;
+  var _answering = false;
 
   /// Rent ads say "rented" (isRent on the web: a price per month or day).
   bool get _rent => const {'month', 'day'}.contains(widget.ad.card.price?.per);
 
-  /// Sold asks where it went (ListingSoldWhere); delete asks to confirm. Null when cancelled.
-  Future<({String? soldWhere})?> _confirm(SellerAction a) async {
+  /// Sold asks where it went (ListingSoldWhere) and, for a sale here, who bought it; delete asks to confirm. Null when cancelled.
+  Future<({String? soldWhere, int? buyerId})?> _confirm(SellerAction a) async {
     final title = widget.ad.card.title;
     if (a == SellerAction.delete) {
       final ok = await showDialog<bool>(
@@ -182,14 +183,18 @@ class _AdRowState extends ConsumerState<_AdRow> {
           ],
         ),
       );
-      return ok == true ? (soldWhere: null) : null;
+      return ok == true ? (soldWhere: null, buyerId: null) : null;
     }
     final options = ref.read(enumsProvider).options(Enums.listingSoldWhere);
     var where = options.firstOrNull?.value;
+    var buyer = 0; // 0: does not want to say
+    // naming the buyer is optional, so a failed list only leaves the question out
+    final buyers = ref.read(myAdsRepositoryProvider).buyers(widget.ad.id).then((b) => b, onError: (_) => const <DealBuyer>[]);
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, set) => AlertDialog(
+          scrollable: true,
           title: Text(_rent ? context.l10n.adsMarkRentedQ : context.l10n.adsMarkSoldQ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -205,6 +210,25 @@ class _AdRowState extends ConsumerState<_AdRow> {
                   children: [for (final o in options) RadioListTile<String>(value: o.value, title: Text(o.label), contentPadding: EdgeInsets.zero)],
                 ),
               ),
+              if (where == 'quikjob')
+                FutureBuilder(
+                  future: buyers,
+                  builder: (context, list) => list.data?.isEmpty ?? true
+                      ? const SizedBox.shrink()
+                      : RadioGroup<int>(
+                          groupValue: buyer,
+                          onChanged: (v) => set(() => buyer = v ?? 0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 8),
+                              Text(context.l10n.soldWho),
+                              for (final b in [...list.data!, (id: 0, name: context.l10n.soldSkip)])
+                                RadioListTile<int>(value: b.id, title: Text(b.name), contentPadding: EdgeInsets.zero),
+                            ],
+                          ),
+                        ),
+                ),
             ],
           ),
           actions: [
@@ -214,20 +238,22 @@ class _AdRowState extends ConsumerState<_AdRow> {
         ),
       ),
     );
-    return ok == true ? (soldWhere: where) : null;
+    return ok == true ? (soldWhere: where, buyerId: where == 'quikjob' && buyer != 0 ? buyer : null) : null;
   }
 
   Future<void> _run(SellerAction a) async {
     if (_busy != null) return;
     String? soldWhere;
+    int? buyerId;
     if (a == SellerAction.sold || a == SellerAction.delete) {
       final answer = await _confirm(a);
       if (answer == null) return;
       soldWhere = answer.soldWhere;
+      buyerId = answer.buyerId;
     }
     setState(() => _busy = a);
     try {
-      await ref.read(myAdsRepositoryProvider).run(widget.ad.id, a, soldWhere: soldWhere);
+      await ref.read(myAdsRepositoryProvider).run(widget.ad.id, a, soldWhere: soldWhere, buyerId: buyerId);
       if (!mounted) return;
       showMessage(context, a == SellerAction.sold && _rent ? context.l10n.adsActRentedDone : _look(a, context.l10n).$3);
       widget.onChanged();
@@ -238,6 +264,18 @@ class _AdRowState extends ConsumerState<_AdRow> {
       showMessage(context, missing.isNotEmpty ? context.l10n.adsEditToFix(missing.join(' ')) : e.formMessage);
     } finally {
       if (mounted) setState(() => _busy = null);
+    }
+  }
+
+  Future<void> _stillAvailable() async {
+    setState(() => _answering = true);
+    try {
+      await ref.read(myAdsRepositoryProvider).stillAvailable(widget.ad.id);
+      if (mounted) widget.onChanged();
+    } on ApiException catch (e) {
+      if (mounted) showMessage(context, e.formMessage);
+    } finally {
+      if (mounted) setState(() => _answering = false);
     }
   }
 
@@ -341,6 +379,12 @@ class _AdRowState extends ConsumerState<_AdRow> {
                   ),
                 ],
               ),
+            ],
+            if (a.askedAvailable) ...[
+              const SizedBox(height: 8),
+              Text(context.l10n.adsStillAsk, style: context.text.bodyMedium),
+              const SizedBox(height: 6),
+              FilledButton(onPressed: _answering ? null : _stillAvailable, child: Text(context.l10n.adsStillYes)),
             ],
             if (boostedUntil != null) ...[
               const SizedBox(height: 6),

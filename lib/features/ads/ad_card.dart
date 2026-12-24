@@ -76,24 +76,31 @@ class AdPhoto extends ConsumerWidget {
   }
 }
 
-/// The photo with a "Featured" tag on its corner when the ad is boosted; on the photo so the card keeps its height.
+/// The photo with a "Featured" tag on its corner when the ad is boosted, and "May be gone" when the owner is silent;
+/// on the photo so the card keeps its height.
 class _WithFeatured extends StatelessWidget {
   const _WithFeatured(this.ad, {required this.child});
   final ListingCard ad;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => !ad.boosted
+  Widget build(BuildContext context) => !ad.boosted && !ad.mayBeGone
       ? child
       : Stack(
           fit: StackFit.expand,
           children: [
             child,
-            PositionedDirectional(
-              top: 8,
-              start: 8,
-              child: Tag(context.l10n.adsFeatured, icon: QjIcons.zap, tone: TagTone.warn),
-            ),
+            if (ad.boosted)
+              PositionedDirectional(
+                top: 8,
+                start: 8,
+                child: Tag(context.l10n.adsFeatured, icon: QjIcons.zap, tone: TagTone.warn),
+              ),
+            if (ad.mayBeGone)
+              Align(
+                alignment: AlignmentDirectional.bottomStart,
+                child: Padding(padding: const EdgeInsets.all(8), child: Tag(context.l10n.adsMayBeGone)),
+              ),
           ],
         );
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ads/house_ads.dart';
 import '../core/config/public_settings.dart';
 import '../core/ui/theme.dart';
 import '../features/auth/session.dart';
@@ -45,6 +46,8 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
         unawaited(ref.read(chatLiveProvider)?.stop());
       },
       onShow: () {
+        // own ads start and end on their days
+        ref.invalidate(houseAdsProvider);
         unawaited(ref.read(chatLiveProvider)?.start());
         // notifications made while the app was away: the bell shows the new number
         unawaited(ref.read(notificationUnreadProvider.notifier).refresh());
@@ -95,7 +98,7 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
       darkTheme: _dark,
       themeMode: ref.watch(themeModeProvider),
       // the person's pick, else by country: Hinglish in India, English elsewhere
-      locale: ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider),
+      locale: ref.watch(screenLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       routerConfig: ref.watch(routerProvider),

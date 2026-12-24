@@ -20,12 +20,17 @@ import 'notifications_repository.dart';
   'ad_approved' || 'local_job_approved' => (QjIcons.checkCircle, c.mint, c.mint50),
   'ad_rejected' || 'local_job_rejected' => (QjIcons.alert, c.rose, c.rose50),
   'ad_expired' || 'local_job_expired' || 'reminder' => (QjIcons.clock, c.marigold, c.marigold50),
+  'local_work' => (QjIcons.hand, c.cobalt, c.cobalt50),
+  'support_reply' => (QjIcons.chat, c.cobalt, c.cobalt50),
   'new_applicant' => (QjIcons.users, c.cobalt, c.cobalt50),
   'application_update' || 'job_alert' => (QjIcons.brief, c.cobalt, c.cobalt50),
   'search_alert' => (QjIcons.search, c.cobalt, c.cobalt50),
   'chat_offer' => (QjIcons.rupee, c.cobalt, c.cobalt50),
   'coins_invite' => (QjIcons.coin, c.marigold, c.marigold50),
   'campaign' => (QjIcons.megaphone, c.cobalt, c.cobalt50),
+  'verification' => (QjIcons.shield, c.mint, c.mint50),
+  'review' => (QjIcons.star, c.marigold, c.marigold50),
+  'account_limits' => (QjIcons.lock, c.rose, c.rose50),
   _ => (QjIcons.bell, c.cobalt, c.cobalt50),
 };
 

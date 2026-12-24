@@ -47,6 +47,21 @@ void main() {
     expect(odd.read(localeProvider), isNull);
   });
 
+  test('languages staff turned off are not offered, and a phone that used one shows English', () async {
+    expect(offeredLanguages(const {}), appLanguages);
+    final c = await testContainer(
+      fakeApi({
+        '/v1/settings/public': (_) => ok({...settingsJson, 'general.languages': 'hi_Latn, ta'}),
+      }),
+      prefs: {'app.locale': 'hi'},
+    );
+    addTearDown(c.dispose);
+    expect(c.read(offeredLanguagesProvider), [const Locale('en'), hinglish, const Locale('ta')]);
+    expect(c.read(screenLocaleProvider), const Locale('en'));
+    await c.read(localeProvider.notifier).set(hinglish);
+    expect(c.read(screenLocaleProvider), hinglish);
+  });
+
   testWidgets('Account: switching to Hindi changes the app and is saved; System default clears it', (tester) async {
     final c = await testContainer(
       fakeApi({

@@ -3352,5 +3352,280 @@
   "bannerAdLabel": "Advertisement",
   "@bannerAdLabel": {
     "description": "Small label above an in-app banner ad, and its screen-reader name."
-  }
+  },
+  "accountVerification": "Verification",
+  "accountReviews": "Reviews",
+  "accountFeedback": "Send feedback",
+  "verifyIntro": "Our team checks your document and then adds a Verified mark.",
+  "verifyNoneTitle": "No checks for your account yet",
+  "verifyNoneText": "Post an ad or a local job first. Then you can ask for an identity check here.",
+  "verifyCompanyFirst": "Create your company first. Then you can send its papers here.",
+  "verifyCreateCompany": "Create company",
+  "verifyIdentityHint": "Shows a mark next to your name on your ads and local jobs.",
+  "verifyCompanyHint": "Shows a Verified mark for {name}.",
+  "@verifyCompanyHint": {"placeholders": {"name": {"type": "String"}}},
+  "verifySend": "Send documents",
+  "verifyAgain": "Send again",
+  "verifyWithdraw": "Take back",
+  "verifyWithdrawQ": "Take back this request?",
+  "verifyWithdrawText": "Your documents are deleted now. You can send them again later.",
+  "verifyNumberEnd": "Number ends in {end}",
+  "@verifyNumberEnd": {"placeholders": {"end": {"type": "String"}}},
+  "verifyDocType": "Which document?",
+  "verifyNumber": "Number on the document",
+  "verifyFiles": "Photo or PDF of the document",
+  "verifyFileRules": "{types}, up to {mb} MB each",
+  "@verifyFileRules": {"placeholders": {"types": {"type": "String"}, "mb": {"type": "int"}}},
+  "verifyAdd": "Add a file",
+  "verifyUploading": "Uploading",
+  "verifyRemove": "Remove {name}",
+  "@verifyRemove": {"placeholders": {"name": {"type": "String"}}},
+  "verifyNoAadhaar": "Do not send your Aadhaar card. We do not accept it.",
+  "verifyPrivate": "Only our checking team can open your documents, only for this check, and every opening is recorded.",
+  "verifyKeepDays": "{n, plural, =1{We delete them {n} day after our answer and keep only the last characters of the number.} other{We delete them {n} days after our answer and keep only the last characters of the number.}}",
+  "@verifyKeepDays": {"placeholders": {"n": {"type": "int"}}},
+  "verifyConsent": "I agree that {site} uses these documents to check my details.",
+  "@verifyConsent": {"placeholders": {"site": {"type": "String"}}},
+  "verifySubmit": "Send for a check",
+  "verifySent": "Sent. You get our answer in your notifications.",
+  "verifyBadge": "Identity verified",
+  "reviewScore": "{n} out of 5",
+  "@reviewScore": {"placeholders": {"n": {"type": "int"}}},
+  "reviewCount": "{n, plural, =1{{n} review} other{{n} reviews}}",
+  "@reviewCount": {"placeholders": {"n": {"type": "int"}}},
+  "reviewLater": "The average shows once there are more reviews.",
+  "reviewNone": "No reviews yet",
+  "reviewWrite": "Write a review",
+  "reviewEdit": "Change your review",
+  "reviewDelete": "Delete review",
+  "reviewDeleteQ": "Delete this review?",
+  "reviewDeleteText": "It also goes from the page where people read it.",
+  "reviewStars": "Your rating",
+  "reviewHeading": "Title",
+  "reviewText": "Your review",
+  "reviewHintCompany": "How was applying or working there? Leave out names and phone numbers.",
+  "reviewHintSeller": "Was the item as described and the deal fair? Leave out phone numbers.",
+  "reviewRelation": "How do you know this company?",
+  "reviewSend": "Send review",
+  "reviewSentCheck": "Thank you. Our team reads it before it is shown.",
+  "reviewSentLive": "Thank you. Your review is shown now.",
+  "reviewEditDays": "{n, plural, =1{You can change it for {n} day.} other{You can change it for {n} days.}}",
+  "@reviewEditDays": {"placeholders": {"n": {"type": "int"}}},
+  "reviewNoName": "Your name is not shown.",
+  "reviewShortName": "Only your first name and one letter are shown.",
+  "reviewAnswerCompany": "Answer from the company",
+  "reviewAnswerSeller": "Answer from the seller",
+  "reviewAnswer": "Answer",
+  "reviewYourAnswer": "Your answer",
+  "reviewAnswerHint": "You can answer once. Our team reads it before it is shown.",
+  "reviewReport": "Report",
+  "reviewReportTitle": "What is wrong with this review?",
+  "reviewNote": "Tell us more",
+  "reviewReported": "Thank you. Our team will look at it.",
+  "reviewWhoCompany": "People who applied to this company can review it.",
+  "reviewWhoSeller": "Buyers the seller confirmed can review the deal.",
+  "reviewIntro": "Reviews you wrote, and reviews about you or your company.",
+  "reviewToWrite": "How was the deal?",
+  "reviewBought": "You bought {title}",
+  "@reviewBought": {"placeholders": {"title": {"type": "String"}}},
+  "reviewWritten": "Reviews you wrote",
+  "reviewReceived": "Reviews about you",
+  "reviewWrittenNone": "You can review a company after you apply to one of its jobs, and a seller after a deal.",
+  "reviewReceivedNone": "Approved reviews about you or your company show here.",
+  "reviewMore": "More reviews",
+  "feedbackIntro": "Tell us what works and what does not. Only our team reads it.",
+  "feedbackStars": "How do you like {site}?",
+  "@feedbackStars": {"placeholders": {"site": {"type": "String"}}},
+  "feedbackText": "Your words",
+  "feedbackThanks": "Thank you. Our team reads every message.",
+  "soldWho": "Who bought it? They can then review the deal.",
+  "soldSkip": "I do not want to say",
+  "valAadhaar": "This looks like an Aadhaar number. We do not accept Aadhaar. Use another document.",
+  "valDocNumber": "Enter the number as it is on the document.",
+  "valDocType": "Pick the document you are sending.",
+  "valDocFiles": "Add a photo or PDF of the document.",
+  "valDocConsent": "Agree to the check first.",
+  "valStars": "Pick 1 to 5 stars.",
+  "valRelation": "Pick how you know this company.",
+  "valReviewReason": "Pick a reason.",
+  "valReviewWrong": "Tell us what is wrong.",
+  "valTooShort": "Write at least {n} characters.",
+  "@valTooShort": {"placeholders": {"n": {"type": "int"}}},
+  "accountLimits": "Account limits",
+  "limitsIntro": "What our team has paused on your account, why, and until when.",
+  "limitsNone": "No limits",
+  "limitsNoneText": "You can post, send messages and apply as usual.",
+  "limitsPaused": "Paused",
+  "limitsUntil": "Until {date}",
+  "@limitsUntil": {"placeholders": {"date": {"type": "String"}}},
+  "limitsUntilLifted": "Until our team lifts it",
+  "limitsEndedOn": "Ended {date}",
+  "@limitsEndedOn": {"placeholders": {"date": {"type": "String"}}},
+  "limitsWhy": "Reason",
+  "limitsTeam": "From our team",
+  "limitsAppealTitle": "Appeal this",
+  "limitsAppealHint": "You can appeal each limit once. Tell us what happened, in your own words.",
+  "limitsAppealLabel": "Your appeal",
+  "limitsSend": "Send appeal",
+  "limitsSent": "Appeal sent. Our team reads it and answers here.",
+  "limitsAnswer": "Our answer",
+  "limitsBanner": "Some things are paused on your account.",
+  "limitsBannerLink": "See why, and appeal",
+  "coursesTitle": "Learn these skills",
+  "coursesAll": "All courses",
+  "coursesOpen": "See course",
+  "coursesFree": "Free",
+  "coursesPaidLink": "Paid link: we may earn if you join",
+  "gateMore": "{count} more",
+  "@gateMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "festivalSee": "See details",
+  "festivalCoins": "Check-ins and games pay {times} times the coins now.",
+  "@festivalCoins": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTitle": "Moving to {city}?",
+  "@moveTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "moveBody": "Live ads there that can help you settle in.",
+  "moveRooms": "Rooms and homes",
+  "moveBikes": "Bikes",
+  "moveFurniture": "Furniture",
+  "ljWorkAgree": "Agree on a day",
+  "ljWorkAgreeHint": "Do this only after you both said yes. After that day each of you can say how it went.",
+  "ljWorkDay": "Day of work",
+  "ljWorkSaveDay": "Save the day",
+  "ljWorkAgreed": "Agreed day: {date}",
+  "@ljWorkAgreed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ljWorkHow": "How did it go?",
+  "ljWorkCame": "The work happened",
+  "ljWorkNoShow": "The other person did not come",
+  "ljWorkNotPaid": "I was not paid",
+  "ljWorkNote": "What happened? (optional)",
+  "ljWorkSend": "Send",
+  "ljWorkYouSaid": "You said: {what}",
+  "@ljWorkYouSaid": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "ljWorkTheySaid": "{name} said: {what}",
+  "@ljWorkTheySaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "ljWorkAboutCame": "the work happened",
+  "ljWorkAboutNoShow": "you did not come",
+  "ljWorkAboutNotPaid": "they were not paid",
+  "ljWorkWrong": "This is not right",
+  "ljWorkWrongLabel": "What really happened?",
+  "ljWorkWrongHint": "You can object once, until {date}. Our team reads what both of you wrote.",
+  "@ljWorkWrongHint": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ljWorkOpen": "Nothing is decided yet.",
+  "ljWorkObjected": "Our team is looking at it.",
+  "ljWorkUpheld": "Our team agreed with this report.",
+  "ljWorkOverturned": "Our team did not accept this report.",
+  "ljWorkReason": "Reason: {text}",
+  "@ljWorkReason": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "adsMayBeGone": "May be gone",
+  "adsMayBeGoneNote": "The owner has not answered for a while. Ask before you go.",
+  "adsStillAsk": "Is it still available? People wrote to you and got no answer.",
+  "adsStillYes": "Yes, still available",
+  "ljInterestedJobs": "Jobs I am interested in",
+  "ljInterestedJobsNone": "You have not shown interest yet",
+  "ljInterestedJobsHow": "Tap \"I am interested\" on a job and the poster gets your number. Those jobs show up here.",
+  "bannerSponsored": "Sponsored",
+  "plansTitle": "Your plans",
+  "plansUntil": "Until {day}",
+  "@plansUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "plansFrom": "{start} to {end}",
+  "@plansFrom": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "plansCompany": "For {name}",
+  "@plansCompany": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plansAds": "{count, plural, =1{1 more free ad in each section} other{{count} more free ads in each section}}",
+  "@plansAds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansLocalJobs": "{count, plural, =1{1 more free local job} other{{count} more free local jobs}}",
+  "@plansLocalJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansJobsDay": "{count, plural, =1{1 more job post a day} other{{count} more job posts a day}}",
+  "@plansJobsDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansNoAds": "No ads"
 }

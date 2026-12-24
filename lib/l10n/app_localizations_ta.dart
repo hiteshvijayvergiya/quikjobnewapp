@@ -4556,4 +4556,543 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get bannerAdLabel => 'விளம்பரம்';
+
+  @override
+  String get accountVerification => 'சரிபார்ப்பு';
+
+  @override
+  String get accountReviews => 'மதிப்புரைகள்';
+
+  @override
+  String get accountFeedback => 'கருத்தை அனுப்பவும்';
+
+  @override
+  String get verifyIntro => 'எங்கள் குழு உங்கள் ஆவணத்தைப் பார்த்த பிறகு சரிபார்க்கப்பட்ட குறியைச் சேர்க்கும்.';
+
+  @override
+  String get verifyNoneTitle => 'உங்கள் கணக்கிற்கு இன்னும் சரிபார்ப்பு இல்லை';
+
+  @override
+  String get verifyNoneText => 'முதலில் ஒரு விளம்பரம் அல்லது உள்ளூர் வேலையைப் பதிவிடவும். பிறகு இங்கே அடையாளச் சரிபார்ப்பைக் கேட்கலாம்.';
+
+  @override
+  String get verifyCompanyFirst => 'முதலில் உங்கள் நிறுவனத்தை உருவாக்கவும். பிறகு அதன் ஆவணங்களை இங்கே அனுப்பலாம்.';
+
+  @override
+  String get verifyCreateCompany => 'நிறுவனத்தை உருவாக்கவும்';
+
+  @override
+  String get verifyIdentityHint => 'உங்கள் விளம்பரங்களிலும் உள்ளூர் வேலைகளிலும் உங்கள் பெயருக்கு அருகில் குறி தெரியும்.';
+
+  @override
+  String verifyCompanyHint(String name) {
+    return '$name க்கு சரிபார்க்கப்பட்ட குறி தெரியும்.';
+  }
+
+  @override
+  String get verifySend => 'ஆவணங்களை அனுப்பவும்';
+
+  @override
+  String get verifyAgain => 'மீண்டும் அனுப்பவும்';
+
+  @override
+  String get verifyWithdraw => 'திரும்பப் பெறவும்';
+
+  @override
+  String get verifyWithdrawQ => 'இந்தக் கோரிக்கையைத் திரும்பப் பெறவா?';
+
+  @override
+  String get verifyWithdrawText => 'உங்கள் ஆவணங்கள் இப்போதே நீக்கப்படும். பின்னர் மீண்டும் அனுப்பலாம்.';
+
+  @override
+  String verifyNumberEnd(String end) {
+    return 'எண்ணின் இறுதி $end';
+  }
+
+  @override
+  String get verifyDocType => 'எந்த ஆவணம்?';
+
+  @override
+  String get verifyNumber => 'ஆவணத்தில் உள்ள எண்';
+
+  @override
+  String get verifyFiles => 'ஆவணத்தின் படம் அல்லது PDF';
+
+  @override
+  String verifyFileRules(String types, int mb) {
+    return '$types, ஒவ்வொன்றும் $mb MB வரை';
+  }
+
+  @override
+  String get verifyAdd => 'கோப்பைச் சேர்க்கவும்';
+
+  @override
+  String get verifyUploading => 'பதிவேற்றப்படுகிறது';
+
+  @override
+  String verifyRemove(String name) {
+    return '$name ஐ அகற்று';
+  }
+
+  @override
+  String get verifyNoAadhaar => 'உங்கள் ஆதார் அட்டையை அனுப்ப வேண்டாம். நாங்கள் அதை ஏற்பதில்லை.';
+
+  @override
+  String get verifyPrivate =>
+      'உங்கள் ஆவணங்களை எங்கள் சரிபார்ப்புக் குழு மட்டுமே, இந்தச் சரிபார்ப்புக்காக மட்டுமே திறக்க முடியும். ஒவ்வொரு முறையும் பதிவாகும்.';
+
+  @override
+  String verifyKeepDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'எங்கள் பதிலுக்கு $n நாட்களுக்குப் பிறகு அவற்றை நீக்கி, எண்ணின் கடைசி எழுத்துகளை மட்டும் வைத்திருப்போம்.',
+      one: 'எங்கள் பதிலுக்கு $n நாளுக்குப் பிறகு அவற்றை நீக்கி, எண்ணின் கடைசி எழுத்துகளை மட்டும் வைத்திருப்போம்.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifyConsent(String site) {
+    return 'என் விவரங்களைச் சரிபார்க்க $site இந்த ஆவணங்களைப் பயன்படுத்த ஒப்புக்கொள்கிறேன்.';
+  }
+
+  @override
+  String get verifySubmit => 'சரிபார்க்க அனுப்பவும்';
+
+  @override
+  String get verifySent => 'அனுப்பப்பட்டது. எங்கள் பதில் உங்கள் அறிவிப்புகளில் வரும்.';
+
+  @override
+  String get verifyBadge => 'அடையாளம் சரிபார்க்கப்பட்டது';
+
+  @override
+  String reviewScore(int n) {
+    return '5க்கு $n';
+  }
+
+  @override
+  String reviewCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n மதிப்புரைகள்', one: '$n மதிப்புரை');
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewLater => 'மேலும் மதிப்புரைகள் வந்த பிறகு சராசரி தெரியும்.';
+
+  @override
+  String get reviewNone => 'இன்னும் மதிப்புரைகள் இல்லை';
+
+  @override
+  String get reviewWrite => 'மதிப்புரை எழுதவும்';
+
+  @override
+  String get reviewEdit => 'உங்கள் மதிப்புரையை மாற்றவும்';
+
+  @override
+  String get reviewDelete => 'மதிப்புரையை நீக்கவும்';
+
+  @override
+  String get reviewDeleteQ => 'இந்த மதிப்புரையை நீக்கவா?';
+
+  @override
+  String get reviewDeleteText => 'மக்கள் படிக்கும் பக்கத்திலிருந்தும் இது நீங்கும்.';
+
+  @override
+  String get reviewStars => 'உங்கள் மதிப்பீடு';
+
+  @override
+  String get reviewHeading => 'தலைப்பு';
+
+  @override
+  String get reviewText => 'உங்கள் மதிப்புரை';
+
+  @override
+  String get reviewHintCompany => 'அங்கு விண்ணப்பித்தது அல்லது வேலை செய்தது எப்படி இருந்தது? பெயர்கள், தொலைபேசி எண்களை எழுத வேண்டாம்.';
+
+  @override
+  String get reviewHintSeller => 'பொருள் சொன்னபடி இருந்ததா, பரிவர்த்தனை நியாயமாக இருந்ததா? தொலைபேசி எண்களை எழுத வேண்டாம்.';
+
+  @override
+  String get reviewRelation => 'இந்த நிறுவனத்தை உங்களுக்கு எப்படித் தெரியும்?';
+
+  @override
+  String get reviewSend => 'மதிப்புரையை அனுப்பவும்';
+
+  @override
+  String get reviewSentCheck => 'நன்றி. காட்டும் முன் எங்கள் குழு இதைப் படிக்கும்.';
+
+  @override
+  String get reviewSentLive => 'நன்றி. உங்கள் மதிப்புரை இப்போது தெரிகிறது.';
+
+  @override
+  String reviewEditDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'இதை $n நாட்கள் வரை மாற்றலாம்.', one: 'இதை $n நாள் வரை மாற்றலாம்.');
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoName => 'உங்கள் பெயர் காட்டப்படாது.';
+
+  @override
+  String get reviewShortName => 'உங்கள் முதல் பெயரும் ஒரு எழுத்தும் மட்டுமே தெரியும்.';
+
+  @override
+  String get reviewAnswerCompany => 'நிறுவனத்தின் பதில்';
+
+  @override
+  String get reviewAnswerSeller => 'விற்பனையாளரின் பதில்';
+
+  @override
+  String get reviewAnswer => 'பதிலளிக்கவும்';
+
+  @override
+  String get reviewYourAnswer => 'உங்கள் பதில்';
+
+  @override
+  String get reviewAnswerHint => 'ஒருமுறை பதிலளிக்கலாம். காட்டும் முன் எங்கள் குழு படிக்கும்.';
+
+  @override
+  String get reviewReport => 'புகார் செய்யவும்';
+
+  @override
+  String get reviewReportTitle => 'இந்த மதிப்புரையில் என்ன தவறு?';
+
+  @override
+  String get reviewNote => 'மேலும் சொல்லவும்';
+
+  @override
+  String get reviewReported => 'நன்றி. எங்கள் குழு இதைப் பார்க்கும்.';
+
+  @override
+  String get reviewWhoCompany => 'இந்த நிறுவனத்திற்கு விண்ணப்பித்தவர்கள் மதிப்புரை எழுதலாம்.';
+
+  @override
+  String get reviewWhoSeller => 'விற்பனையாளர் உறுதிசெய்த வாங்குபவர்கள் மதிப்புரை எழுதலாம்.';
+
+  @override
+  String get reviewIntro => 'நீங்கள் எழுதிய மதிப்புரைகள், உங்களைப் பற்றி அல்லது உங்கள் நிறுவனம் பற்றிய மதிப்புரைகள்.';
+
+  @override
+  String get reviewToWrite => 'பரிவர்த்தனை எப்படி இருந்தது?';
+
+  @override
+  String reviewBought(String title) {
+    return 'நீங்கள் $title வாங்கினீர்கள்';
+  }
+
+  @override
+  String get reviewWritten => 'நீங்கள் எழுதிய மதிப்புரைகள்';
+
+  @override
+  String get reviewReceived => 'உங்களைப் பற்றிய மதிப்புரைகள்';
+
+  @override
+  String get reviewWrittenNone =>
+      'ஒரு நிறுவனத்தின் வேலைக்கு விண்ணப்பித்த பிறகு அதற்கும், பரிவர்த்தனைக்குப் பிறகு விற்பனையாளருக்கும் மதிப்புரை எழுதலாம்.';
+
+  @override
+  String get reviewReceivedNone => 'உங்களைப் பற்றி அல்லது உங்கள் நிறுவனம் பற்றி ஏற்கப்பட்ட மதிப்புரைகள் இங்கே தெரியும்.';
+
+  @override
+  String get reviewMore => 'மேலும் மதிப்புரைகள்';
+
+  @override
+  String get feedbackIntro => 'எது நன்றாக உள்ளது, எது இல்லை என்று சொல்லவும். எங்கள் குழு மட்டுமே படிக்கும்.';
+
+  @override
+  String feedbackStars(String site) {
+    return '$site உங்களுக்கு எப்படி இருக்கிறது?';
+  }
+
+  @override
+  String get feedbackText => 'உங்கள் கருத்து';
+
+  @override
+  String get feedbackThanks => 'நன்றி. எங்கள் குழு ஒவ்வொரு செய்தியையும் படிக்கும்.';
+
+  @override
+  String get soldWho => 'இதை யார் வாங்கினார்? அவர் பிறகு மதிப்புரை எழுதலாம்.';
+
+  @override
+  String get soldSkip => 'நான் சொல்ல விரும்பவில்லை';
+
+  @override
+  String get valAadhaar => 'இது ஆதார் எண் போல் தெரிகிறது. நாங்கள் ஆதாரை ஏற்பதில்லை. வேறு ஆவணம் தரவும்.';
+
+  @override
+  String get valDocNumber => 'ஆவணத்தில் உள்ளபடியே எண்ணை உள்ளிடவும்.';
+
+  @override
+  String get valDocType => 'நீங்கள் அனுப்பும் ஆவணத்தைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get valDocFiles => 'ஆவணத்தின் படம் அல்லது PDF சேர்க்கவும்.';
+
+  @override
+  String get valDocConsent => 'முதலில் சரிபார்ப்புக்கு ஒப்புக்கொள்ளவும்.';
+
+  @override
+  String get valStars => '1 முதல் 5 நட்சத்திரங்களைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get valRelation => 'இந்த நிறுவனத்தை எப்படித் தெரியும் என்பதைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get valReviewReason => 'காரணத்தைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get valReviewWrong => 'என்ன தவறு என்று சொல்லவும்.';
+
+  @override
+  String valTooShort(int n) {
+    return 'குறைந்தது $n எழுத்துகள் எழுதவும்.';
+  }
+
+  @override
+  String get accountLimits => 'கணக்கு வரம்புகள்';
+
+  @override
+  String get limitsIntro => 'எங்கள் குழு உங்கள் கணக்கில் எதை நிறுத்தியுள்ளது, ஏன், எப்போது வரை.';
+
+  @override
+  String get limitsNone => 'வரம்புகள் இல்லை';
+
+  @override
+  String get limitsNoneText => 'வழக்கம் போல் பதிவிடலாம், செய்தி அனுப்பலாம், விண்ணப்பிக்கலாம்.';
+
+  @override
+  String get limitsPaused => 'நிறுத்தப்பட்டுள்ளது';
+
+  @override
+  String limitsUntil(String date) {
+    return '$date வரை';
+  }
+
+  @override
+  String get limitsUntilLifted => 'எங்கள் குழு நீக்கும் வரை';
+
+  @override
+  String limitsEndedOn(String date) {
+    return '$date அன்று முடிந்தது';
+  }
+
+  @override
+  String get limitsWhy => 'காரணம்';
+
+  @override
+  String get limitsTeam => 'எங்கள் குழுவிடமிருந்து';
+
+  @override
+  String get limitsAppealTitle => 'மேல்முறையீடு செய்யவும்';
+
+  @override
+  String get limitsAppealHint => 'ஒவ்வொரு வரம்புக்கும் ஒரு முறை மேல்முறையீடு செய்யலாம். என்ன நடந்தது என்பதை உங்கள் சொற்களில் சொல்லுங்கள்.';
+
+  @override
+  String get limitsAppealLabel => 'உங்கள் மேல்முறையீடு';
+
+  @override
+  String get limitsSend => 'மேல்முறையீட்டை அனுப்பு';
+
+  @override
+  String get limitsSent => 'மேல்முறையீடு அனுப்பப்பட்டது. எங்கள் குழு படித்து இங்கேயே பதில் தரும்.';
+
+  @override
+  String get limitsAnswer => 'எங்கள் பதில்';
+
+  @override
+  String get limitsBanner => 'உங்கள் கணக்கில் சில நிறுத்தப்பட்டுள்ளன.';
+
+  @override
+  String get limitsBannerLink => 'காரணம் பார்த்து மேல்முறையீடு செய்யவும்';
+
+  @override
+  String get coursesTitle => 'இந்தத் திறன்களைக் கற்றுக்கொள்ளுங்கள்';
+
+  @override
+  String get coursesAll => 'எல்லா படிப்புகளும்';
+
+  @override
+  String get coursesOpen => 'படிப்பைப் பார்க்க';
+
+  @override
+  String get coursesFree => 'இலவசம்';
+
+  @override
+  String get coursesPaidLink => 'கட்டண லிங்க்: நீங்கள் சேர்ந்தால் எங்களுக்கு வருமானம் வரலாம்';
+
+  @override
+  String gateMore(String count) {
+    return 'மேலும் $count';
+  }
+
+  @override
+  String get festivalSee => 'விவரங்களைப் பார்';
+
+  @override
+  String festivalCoins(String times) {
+    return 'இப்போது செக்-இன், கேம்களுக்கு $times மடங்கு நாணயங்கள் கிடைக்கும்.';
+  }
+
+  @override
+  String moveTitle(String city) {
+    return '$city செல்கிறீர்களா?';
+  }
+
+  @override
+  String get moveBody => 'அங்கே குடியேற உதவும் நேரலை விளம்பரங்கள்.';
+
+  @override
+  String get moveRooms => 'அறைகள், வீடுகள்';
+
+  @override
+  String get moveBikes => 'பைக்குகள்';
+
+  @override
+  String get moveFurniture => 'ஃபர்னிச்சர்';
+
+  @override
+  String get ljWorkAgree => 'ஒரு நாளை முடிவு செய்யுங்கள்';
+
+  @override
+  String get ljWorkAgreeHint =>
+      'நீங்கள் இருவரும் சம்மதித்த பிறகு மட்டும் இதைச் செய்யுங்கள். அந்த நாளுக்குப் பிறகு வேலை எப்படி நடந்தது என்று இருவரும் சொல்லலாம்.';
+
+  @override
+  String get ljWorkDay => 'வேலை நாள்';
+
+  @override
+  String get ljWorkSaveDay => 'நாளைச் சேமிக்கவும்';
+
+  @override
+  String ljWorkAgreed(String date) {
+    return 'முடிவு செய்த நாள்: $date';
+  }
+
+  @override
+  String get ljWorkHow => 'எப்படி நடந்தது?';
+
+  @override
+  String get ljWorkCame => 'வேலை நடந்தது';
+
+  @override
+  String get ljWorkNoShow => 'மற்றவர் வரவில்லை';
+
+  @override
+  String get ljWorkNotPaid => 'எனக்குப் பணம் தரவில்லை';
+
+  @override
+  String get ljWorkNote => 'என்ன நடந்தது? (விருப்பம்)';
+
+  @override
+  String get ljWorkSend => 'அனுப்பவும்';
+
+  @override
+  String ljWorkYouSaid(String what) {
+    return 'நீங்கள் சொன்னது: $what';
+  }
+
+  @override
+  String ljWorkTheySaid(String name, String what) {
+    return '$name சொன்னது: $what';
+  }
+
+  @override
+  String get ljWorkAboutCame => 'வேலை நடந்தது';
+
+  @override
+  String get ljWorkAboutNoShow => 'நீங்கள் வரவில்லை';
+
+  @override
+  String get ljWorkAboutNotPaid => 'அவருக்குப் பணம் கிடைக்கவில்லை';
+
+  @override
+  String get ljWorkWrong => 'இது சரியல்ல';
+
+  @override
+  String get ljWorkWrongLabel => 'உண்மையில் என்ன நடந்தது?';
+
+  @override
+  String ljWorkWrongHint(String date) {
+    return '$date வரை ஒரு முறை ஆட்சேபம் தெரிவிக்கலாம். நீங்கள் இருவரும் எழுதியதை எங்கள் குழு படிக்கும்.';
+  }
+
+  @override
+  String get ljWorkOpen => 'இன்னும் எதுவும் முடிவாகவில்லை.';
+
+  @override
+  String get ljWorkObjected => 'எங்கள் குழு இதைப் பார்க்கிறது.';
+
+  @override
+  String get ljWorkUpheld => 'எங்கள் குழு இந்தப் புகாரை ஏற்றது.';
+
+  @override
+  String get ljWorkOverturned => 'எங்கள் குழு இந்தப் புகாரை ஏற்கவில்லை.';
+
+  @override
+  String ljWorkReason(String text) {
+    return 'காரணம்: $text';
+  }
+
+  @override
+  String get adsMayBeGone => 'இப்போது இல்லாமல் இருக்கலாம்';
+
+  @override
+  String get adsMayBeGoneNote => 'உரிமையாளர் சில நாட்களாகப் பதில் தரவில்லை. செல்வதற்கு முன் கேளுங்கள்.';
+
+  @override
+  String get adsStillAsk => 'இது இன்னும் கிடைக்குமா? சிலர் உங்களுக்கு எழுதினர், பதில் கிடைக்கவில்லை.';
+
+  @override
+  String get adsStillYes => 'ஆம், இன்னும் உள்ளது';
+
+  @override
+  String get ljInterestedJobs => 'நான் ஆர்வம் காட்டிய வேலைகள்';
+
+  @override
+  String get ljInterestedJobsNone => 'நீங்கள் இன்னும் ஆர்வம் காட்டவில்லை';
+
+  @override
+  String get ljInterestedJobsHow =>
+      'ஒரு வேலையில் “எனக்கு ஆர்வம் உள்ளது” என்பதைத் தட்டினால் போஸ்ட் செய்தவருக்கு உங்கள் எண் கிடைக்கும். அந்த வேலைகள் இங்கே தெரியும்.';
+
+  @override
+  String get bannerSponsored => 'ஸ்பான்சர் செய்யப்பட்டது';
+
+  @override
+  String get plansTitle => 'உங்கள் திட்டங்கள்';
+
+  @override
+  String plansUntil(String day) {
+    return '$day வரை';
+  }
+
+  @override
+  String plansFrom(String start, String end) {
+    return '$start முதல் $end வரை';
+  }
+
+  @override
+  String plansCompany(String name) {
+    return '$name நிறுவனத்துக்கு';
+  }
+
+  @override
+  String plansAds(int count) {
+    return 'ஒவ்வொரு பிரிவிலும் மேலும் $count இலவச விளம்பரங்கள்';
+  }
+
+  @override
+  String plansLocalJobs(int count) {
+    return 'மேலும் $count இலவச உள்ளூர் வேலைகள்';
+  }
+
+  @override
+  String plansJobsDay(int count) {
+    return 'ஒரு நாளில் மேலும் $count வேலைப் பதிவுகள்';
+  }
+
+  @override
+  String get plansNoAds => 'விளம்பரங்கள் காட்டப்படாது';
 }

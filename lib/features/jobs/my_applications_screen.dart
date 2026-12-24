@@ -155,6 +155,7 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
     try {
       await ref.read(jobsRepositoryProvider).withdraw(widget.a.id);
       if (!mounted) return;
+      ref.invalidate(jobStateProvider(widget.a.job.id));
       showMessage(context, context.l10n.jobsWithdrawn);
       widget.onChanged();
     } on ApiException catch (e) {
@@ -192,8 +193,9 @@ class _ApplicationCardState extends ConsumerState<_ApplicationCard> {
                       children: [
                         Text(j.title, style: context.text.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
                         const SizedBox(height: 2),
+                        Text(j.companyName, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                         Text(
-                          [j.companyName, if (j.place.isNotEmpty) j.place, if (salary.isNotEmpty) salary].join(' · '),
+                          [if (j.place.isNotEmpty) j.place, if (salary.isNotEmpty) salary].join(' · '),
                           style: context.text.bodySmall,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -270,6 +272,8 @@ class _Steps extends ConsumerWidget {
       label: context.l10n.jobsStageLabel(enums.label(Enums.applicationStage, stage)),
       excludeSemantics: true,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 4,
         children: [
           for (final step in ApplicationSteps.shown)
             Expanded(
@@ -291,7 +295,8 @@ class _Steps extends ConsumerWidget {
                   Text(
                     enums.label(Enums.applicationStage, step),
                     style: context.text.labelSmall?.copyWith(color: c.ink3),
-                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],

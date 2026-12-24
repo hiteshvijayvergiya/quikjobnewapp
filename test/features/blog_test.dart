@@ -109,7 +109,7 @@ void main() {
     await c.read(trackerProvider).flush();
     expect(events.events.single, {
       'name': 'search',
-      'props': {'q': 'zzz', 'results': 0},
+      'props': {'q': 'zzz', 'section': 'blog', 'results': 0},
     });
   });
 

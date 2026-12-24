@@ -178,7 +178,8 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
           if (mounted && _total != res.total) setState(() => _total = res.total);
           return (res.rows, res.total);
         },
-        adEvery: ref.watch(appBannerProvider)?.feedEvery,
+        adPlace: 'local_list',
+        adEvery: ref.watch(feedEveryProvider('local_list')),
         itemBuilder: (context, job) => LocalJobCardTile(job),
         empty: EmptyState(
           icon: QjIcons.search,

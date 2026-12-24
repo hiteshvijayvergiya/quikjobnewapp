@@ -132,20 +132,10 @@ class _Body extends StatelessWidget {
         ),
         if (d.related.isNotEmpty) ...[
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _Heading(context.l10n.blogReadNext)),
-          SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(300),
-            child: ListView.separated(
-              clipBehavior: Clip.none,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: d.related.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (_, i) => BlogCardTile(d.related[i], width: 260),
-            ),
-          ),
+          CardRail(children: [for (final post in d.related) BlogCardTile(post, width: 260)]),
         ],
         // the end of the article: the only spot for an ad on this screen
-        const BannerSlot(top: 24),
+        const BannerSlot('blog_article', top: 24),
       ],
     );
   }

@@ -128,11 +128,12 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
         header: header,
         load: (page) async {
           final res = await repo.list(q, page: page, size: pageSize);
-          if (page == 1 && mounted) ref.read(trackerProvider).search(q.term, category: q.category, results: res.$2);
+          if (page == 1 && mounted) ref.read(trackerProvider).search(q.term, section: 'tools', category: q.category, results: res.$2);
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
           return res;
         },
-        adEvery: ref.watch(appBannerProvider)?.feedEvery,
+        adPlace: 'tools_hub',
+        adEvery: ref.watch(feedEveryProvider('tools_hub')),
         itemBuilder: (context, tool) => ToolTile(tool),
         empty: EmptyState(
           icon: QjIcons.tools,

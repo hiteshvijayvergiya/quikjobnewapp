@@ -33,6 +33,11 @@ const SOURCES: [string, string, Record<string, string>][] = [
   ['components/account/text-words', 'ACCOUNT_LABELS', {
     AccountType: 'accountType', ClientKind: 'client', NotificationTopic: 'topic', NotificationChannel: 'channel', PrivacyOption: 'privacy',
     CoinEarnType: 'earn', InviteStatus: 'inviteStatus', InviteRejectReason: 'inviteReject',
+    RestrictionKind: 'limitKind', RestrictionReason: 'limitReason', AppealStatus: 'appealStatus',
+  }],
+  ['components/trust/text-words', 'TRUST_LABELS', {
+    VerificationKind: 'kind', VerificationStatus: 'status', VerificationReason: 'reason', IdentityDocument: 'document', ReviewRelation: 'relation',
+    ReviewStatus: 'reviewStatus', ReviewHideReason: 'hideReason', ReviewReportReason: 'report',
   }],
   ['components/tools/text-words', 'TOOLS_TEXT', { ToolBadge: 'badge' }],
   ['components/games/text-words', 'HUB_TEXT', { GameDifficulty: 'difficulty' }],
@@ -59,11 +64,14 @@ const dartString = (v: string) => `'${v.replaceAll('\\', '\\\\').replaceAll("'",
 
 const blog = ((await load(`${src}/components/blog/text.tsx`)) as Record<string, Record<string, { sort: Record<string, string> }>>)['BLOG_TEXT'];
 if (!blog) throw new Error('BLOG_TEXT not found');
+const training = ((await load(`${src}/components/training/text.ts`)) as Record<string, Record<string, { level: Record<string, string> }>>)['TRAINING_TEXT'];
+if (!training) throw new Error('TRAINING_TEXT not found');
 
 const out: string[] = [];
 for (const lang of LANGS) {
   const enums: Record<string, Record<string, string>> = {
     BlogSort: blog[lang]!.sort,
+    CourseLevel: training[lang]!.level,
     OtpPurpose: Object.fromEntries(OTP.map((k, i) => [k, APP_ONLY[lang]![i]!])),
     LocalJobContactVia: { call: APP_ONLY[lang]!.at(-1)!, whatsapp: 'WhatsApp' },
   };

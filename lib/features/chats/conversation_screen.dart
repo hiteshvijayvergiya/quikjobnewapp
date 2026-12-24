@@ -18,6 +18,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import '../limits/limits_screen.dart' show limitsPath;
 import '../media/media_repository.dart';
 import 'chat_format.dart';
 import 'chat_live.dart';
@@ -69,6 +70,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 
   /// Why sending is off, in the API's words (a paused account, a block), once a send was refused.
   String? _locked;
+
+  /// What a safety rule told the sender about the last message.
+  String? _notice;
   _Draft? _draft;
   var _marked = 0;
   final _files = <String, _Draft>{};
@@ -225,7 +229,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       pending: Pending.sending,
       localBytes: draft != null && draft.image ? draft.bytes : null,
     );
-    setState(() => _error = null);
+    setState(() => _error = _notice = null);
     unawaited(_deliver(item));
   }
 
@@ -242,7 +246,12 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       final sent = await _repo.send(_id, kind: item.kind, text: item.text, mediaId: mediaId, clientId: cid);
       _files.remove(cid);
       _uploaded.remove(cid);
-      if (mounted) setState(() => _items = mergeMessages(_items, [sent]));
+      if (mounted) {
+        setState(() {
+          _items = mergeMessages(_items, [sent.message]);
+          _notice = sent.notice;
+        });
+      }
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -252,6 +261,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       // blocked, paused by staff or their account closed since the chat opened: lock the composer and say why
       if (e.code == ApiErrorCode.forbidden || e.code == ApiErrorCode.badState) {
         setState(() => _locked = e.message);
+        // paused by our team: the message box then says so in the person's language
+        if (e.code == ApiErrorCode.forbidden) ref.read(sessionProvider.notifier).reload().ignore();
         await _reloadDetail();
       }
     }
@@ -506,28 +517,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           Expanded(
             child: RefreshIndicator(onRefresh: _load, child: _messages(c)),
           ),
-          if (_error != null)
-            Semantics(
-              liveRegion: true,
-              child: Container(
-                color: q.rose50,
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4),
-                child: Row(
-                  children: [
-                    QjIcon(QjIcons.alert, size: 16, color: q.rose),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(_error!, style: context.text.bodyMedium?.copyWith(color: q.rose)),
-                    ),
-                    IconButton(
-                      tooltip: context.l10n.chatDismiss,
-                      onPressed: () => setState(() => _error = null),
-                      icon: QjIcon(QjIcons.x, size: 16, color: q.rose),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          if (_notice != null) _alert(_notice!, bg: q.marigold50, fg: q.ink, onClose: () => setState(() => _notice = null)),
+          if (_error != null) _alert(_error!, bg: q.rose50, fg: q.rose, onClose: () => setState(() => _error = null)),
           if (c.canSend) _composer(c, settings.chatMessageMax) else _lockedBar(c),
         ],
       ),
@@ -725,10 +716,43 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     );
   }
 
+  Widget _alert(String text, {required Color bg, required Color fg, required VoidCallback onClose}) => Semantics(
+    liveRegion: true,
+    child: Container(
+      color: bg,
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4),
+      child: Row(
+        children: [
+          QjIcon(QjIcons.alert, size: 16, color: fg),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(text, style: context.text.bodyMedium?.copyWith(color: fg)),
+          ),
+          IconButton(
+            tooltip: context.l10n.chatDismiss,
+            onPressed: onClose,
+            icon: QjIcon(QjIcons.x, size: 16, color: fg),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  /// Back from the limits page: a limit lifted meanwhile gives the message box back.
+  Future<void> _openLimits() async {
+    await context.push(limitsPath);
+    if (mounted) await _reloadDetail();
+  }
+
   Widget _lockedBar(Conversation c) {
     final q = context.qj;
     final who = c.other.firstName;
-    final text = c.blocked ? context.l10n.chatYouBlocked(who) : _locked ?? context.l10n.chatLocked(who);
+    final paused = !c.blocked && (ref.watch(sessionProvider).value?.restrictions.contains('chat') ?? false);
+    final text = c.blocked
+        ? context.l10n.chatYouBlocked(who)
+        : paused
+        ? context.l10n.limitsBanner
+        : _locked ?? context.l10n.chatLocked(who);
     return Semantics(
       liveRegion: true,
       child: DecoratedBox(
@@ -748,6 +772,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                   child: Text(text, style: context.text.bodyMedium?.copyWith(color: q.ink)),
                 ),
                 if (c.blocked) ...[const SizedBox(width: 8), OutlinedButton(onPressed: () => _unblock(c), child: Text(context.l10n.chatUnblock))],
+                if (paused) ...[const SizedBox(width: 8), OutlinedButton(onPressed: _openLimits, child: Text(context.l10n.limitsWhy))],
               ],
             ),
           ),

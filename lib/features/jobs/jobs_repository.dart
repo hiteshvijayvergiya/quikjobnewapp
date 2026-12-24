@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/json.dart';
+import '../auth/session.dart';
 
 class Salary {
   const Salary({this.min, this.max, required this.period, required this.currency});
@@ -113,6 +114,7 @@ class JobDetail {
     this.region,
     this.expiresAt,
     this.questions = const [],
+    this.skillSlugs = const [],
     this.applyOpen = false,
     this.isOwner = false,
     this.preview = false,
@@ -137,6 +139,7 @@ class JobDetail {
     region: j.strOr('region'),
     expiresAt: j.time('expiresAt'),
     questions: [for (final q in j.objs('questions')) JobQuestion.fromJson(q)],
+    skillSlugs: [for (final s in j.objs('skills')) ?s.strOr('slug')],
     applyOpen: j.flag('applyOpen'),
     // JobDetail has no viewer yet (see QUESTIONS.md); read it when the API adds it, as listings have
     isOwner: j.obj('viewer')?.flag('isOwner') ?? false,
@@ -156,6 +159,9 @@ class JobDetail {
   final int? openings;
   final DateTime? expiresAt;
   final List<JobQuestion> questions;
+
+  /// The skills the job asks for, by slug: courses that teach them are looked up with these.
+  final List<String> skillSlugs;
   final bool applyOpen;
   final bool isOwner, preview;
   final List<JobCard> related;
@@ -222,10 +228,12 @@ class JobsRepository {
   }
 
   /// job-state answers { saved: [ids], applied: { id: stage } }.
-  Future<bool> isSaved(int id) async {
+  Future<JobState> state(int id) async {
     final res = await _api.get('/v1/me/job-state', query: {'ids': '$id'});
-    final saved = res.data is Map ? (res.data as Map)['saved'] : null;
-    return saved is List && saved.contains(id);
+    final data = res.data is Map ? res.data as Map : const <String, Object?>{};
+    final (saved, applied) = (data['saved'], data['applied']);
+    final stage = applied is Map ? applied['$id'] : null;
+    return (saved: saved is List && saved.contains(id), stage: stage is String ? stage : null);
   }
 
   Future<void> setSaved(int id, bool saved) => saved ? _api.put('/v1/me/saved-jobs/$id') : _api.delete('/v1/me/saved-jobs/$id');
@@ -260,6 +268,15 @@ class SeekerApplication {
   /// Still in play, as the web offers withdraw: not withdrawn, not turned down, not already hired.
   bool get open => !const {'withdrawn', 'rejected', 'hired'}.contains(stage);
 }
+
+/// What the signed-in seeker did with a job; [stage] is null when they did not apply.
+typedef JobState = ({bool saved, String? stage});
+
+/// Nothing for guests and employers.
+final jobStateProvider = FutureProvider.autoDispose.family<JobState, int>((ref, id) async {
+  if (!(ref.watch(sessionProvider).value?.isSeeker ?? false)) return (saved: false, stage: null);
+  return ref.watch(jobsRepositoryProvider).state(id);
+});
 
 final jobsRepositoryProvider = Provider<JobsRepository>((ref) => JobsRepository(ref.watch(apiProvider)));
 

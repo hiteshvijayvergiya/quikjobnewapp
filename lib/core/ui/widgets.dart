@@ -308,6 +308,24 @@ class TapCard extends StatelessWidget {
   );
 }
 
+/// Cards side by side, as tall as the tallest one: long words and a big text size never cut a card.
+/// For short lists: every card is built at once.
+class CardRail extends StatelessWidget {
+  const CardRail({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    // the cards' shadows reach past the row
+    clipBehavior: Clip.none,
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: IntrinsicHeight(
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: children),
+    ),
+  );
+}
+
 /// The ink card for the one thing that matters on a page. Text on it is white, in both themes.
 class InkCard extends StatelessWidget {
   const InkCard({super.key, required this.child, this.onTap, this.padding = const EdgeInsets.all(20)});
@@ -734,7 +752,7 @@ class IconTitle extends StatelessWidget {
     children: [
       Art(icon, size: 32),
       const SizedBox(width: 10),
-      Flexible(child: Text(title, overflow: TextOverflow.ellipsis)),
+      Flexible(child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis)),
     ],
   );
 }

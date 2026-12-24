@@ -62,12 +62,14 @@ class Tracker {
       track(name, {'id': id, 'vertical': vertical, 'category': category, 'city': city});
 
   /// A search with typed words. The server cleans the term (lower case, emails and numbers masked).
-  void search(String? q, {String? vertical, String? category, String? city, int? results}) {
+  /// [section] names the blog, games or tools list; the other lists send their vertical.
+  void search(String? q, {String? vertical, String? section, String? category, String? city, int? results}) {
     final term = q?.trim() ?? '';
     if (term.isEmpty) return;
     track('search', {
       'q': term.length > 500 ? term.substring(0, 500) : term,
       'vertical': vertical,
+      'section': section,
       'category': category,
       'city': city,
       'results': results,

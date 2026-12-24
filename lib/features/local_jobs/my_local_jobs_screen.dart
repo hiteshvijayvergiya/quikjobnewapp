@@ -14,6 +14,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import 'local_job_card.dart';
 import 'my_local_jobs_repository.dart';
+import 'work_day.dart';
 import '../../l10n/l10n.dart';
 
 /// Tabs in the order a poster thinks about them; a tab shows when it has posts or is always useful (as on the web).
@@ -447,14 +448,15 @@ class LocalJobInterestsScreen extends ConsumerWidget {
                     if (i.message != null) ...[const SizedBox(height: 8), Text('"${i.message}"', style: context.text.bodyMedium)],
                     if (i.phone.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
                           OutlinedButton.icon(
                             onPressed: () => _open(context, Uri.parse('tel:+$num')),
                             icon: const QjIcon(QjIcons.call, size: 16),
                             label: Text(context.l10n.ljCall),
                           ),
-                          const SizedBox(width: 8),
                           OutlinedButton.icon(
                             onPressed: () => _open(context, Uri.parse('https://wa.me/$num')),
                             icon: const QjIcon(QjIcons.wa, size: 16),
@@ -463,6 +465,7 @@ class LocalJobInterestsScreen extends ConsumerWidget {
                         ],
                       ),
                     ],
+                    if (s.localWorkOn) WorkDay(work: i.work, agree: (jobId: id, interestId: i.id)),
                   ],
                 ),
               ),

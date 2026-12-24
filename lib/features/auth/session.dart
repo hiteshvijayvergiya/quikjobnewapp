@@ -23,6 +23,7 @@ class Me {
     this.completeness = const ProfileCompleteness(percent: 100, missing: []),
     this.adFreeUntil,
     this.personalisedAds = false,
+    this.restrictions = const [],
   });
 
   factory Me.fromJson(Json j) => Me(
@@ -37,6 +38,7 @@ class Me {
     completeness: ProfileCompleteness.fromJson(j.obj('completeness')),
     adFreeUntil: j.time('adFreeUntil'),
     personalisedAds: j.flag('personalisedAds'),
+    restrictions: j.strs('restrictions'),
   );
 
   final int id;
@@ -54,6 +56,9 @@ class Me {
 
   /// The "Personalised ads" privacy switch; off (or an older API) asks for non-personalised ads.
   final bool personalisedAds;
+
+  /// What our team paused now (RestrictionKind values); empty for most people and with an older API.
+  final List<String> restrictions;
 
   bool get isSeeker => accountType == 'seeker';
 }

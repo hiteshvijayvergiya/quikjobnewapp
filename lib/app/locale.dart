@@ -46,6 +46,21 @@ List<Locale> get appLanguages {
   return [...AppLocalizations.supportedLocales]..sort((a, b) => rank(a).compareTo(rank(b)));
 }
 
+/// The languages people can pick: [appLanguages] less the ones staff turned off. English always stays, as every text has it.
+List<Locale> offeredLanguages(Set<String> offered) => [
+  for (final l in appLanguages)
+    if (offered.isEmpty || l == const Locale('en') || offered.contains(l.toString())) l,
+];
+
+/// The languages on offer now; every one until the settings are loaded.
+final offeredLanguagesProvider = Provider<List<Locale>>((ref) => offeredLanguages(ref.watch(appDataProvider).value?.settings.languages ?? const {}));
+
+/// The language on screen: the person's pick, else [autoLocale]; English when staff do not offer that one.
+final screenLocaleProvider = Provider<Locale>((ref) {
+  final Locale wanted = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
+  return ref.watch(offeredLanguagesProvider).contains(wanted) ? wanted : const Locale('en');
+});
+
 /// [autoLocale] for this phone; tests pin it to English.
 // shortcut: read once at start, so a region change applies on the next app start; listen to didChangeLocales if needed.
 final autoLocaleProvider = Provider<Locale>((ref) => autoLocale(WidgetsBinding.instance.platformDispatcher.locale));

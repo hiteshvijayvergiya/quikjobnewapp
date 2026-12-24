@@ -15,7 +15,7 @@ import 'tools_screen.dart' show hexColor;
 /// The API does not know this slug: a 404, or a 422 for a path that cannot be a slug at all.
 bool isNotFound(Object error) => error is ApiException && (error.code == ApiErrorCode.notFound || error.code == ApiErrorCode.validation);
 
-/// "Not found" for a root path (`/<slug>`) that is no tool, and for a game that does not exist.
+/// "Not found" for a game that does not exist.
 class NotFoundState extends StatelessWidget {
   const NotFoundState({super.key, required this.backPath, required this.backLabel});
   final String backPath, backLabel;
@@ -35,12 +35,17 @@ class NotFoundState extends StatelessWidget {
 /// The app sends no `tool_use` event: the web page in the browser tab sends it when the tool is used,
 /// so sending one here would count every use twice.
 class ToolScreen extends ConsumerWidget {
-  const ToolScreen({super.key, required this.slug});
+  const ToolScreen({super.key, required this.slug, this.query});
   final String slug;
+
+  /// Only for a root page that is no tool: it goes on to the website with it.
+  final Map<String, String>? query;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tool = ref.watch(toolProvider(slug));
+    // no tool: one of the website's own root pages, like /jobs-in-pune from a search engine
+    if (tool case AsyncError(:final error) when isNotFound(error)) return WebPageScreen(slug, query: query);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -50,10 +55,7 @@ class ToolScreen extends ConsumerWidget {
         ),
         title: Text(tool.value?.card.name ?? context.l10n.toolsTool),
       ),
-      body: switch (tool) {
-        AsyncError(:final error) when isNotFound(error) => NotFoundState(backPath: '/tools', backLabel: context.l10n.toolsSeeAll),
-        _ => AsyncBody(value: tool, onRetry: () => ref.invalidate(toolProvider(slug)), data: (t) => _Body(t)),
-      },
+      body: AsyncBody(value: tool, onRetry: () => ref.invalidate(toolProvider(slug)), data: (t) => _Body(t)),
     );
   }
 }
@@ -111,7 +113,7 @@ class _Body extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(context.l10n.gamesOpensInTab, style: context.text.bodySmall, textAlign: TextAlign.center),
-          const BannerSlot(top: 24),
+          const BannerSlot('tool_bottom', top: 24),
         ],
       ],
     );

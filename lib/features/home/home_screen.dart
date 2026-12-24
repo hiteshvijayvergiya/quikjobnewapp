@@ -17,6 +17,8 @@ import '../account/profile_nudge.dart';
 import '../ads/ad_card.dart';
 import '../ads/ads_repository.dart';
 import '../auth/session.dart';
+import '../growth/growth_cards.dart';
+import '../growth/growth_repository.dart';
 import '../jobs/job_card.dart';
 import '../jobs/jobs_repository.dart';
 import '../local_jobs/local_job_card.dart';
@@ -84,12 +86,14 @@ class HomeScreen extends ConsumerWidget {
                   ref.invalidate(homeJobsProvider(city?.slug));
                   ref.invalidate(homeAdsProvider(city?.slug));
                   ref.invalidate(homeLocalProvider(city?.slug));
+                  ref.invalidate(festivalProvider);
                   await ref.read(homeJobsProvider(city?.slug).future);
                 },
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 24),
                   children: [
                     _Hero(greeting: me == null ? null : _greeting(l, me.name.split(' ').first), city: city?.name),
+                    const FestivalCard(),
                     if (me == null) const _GuestCard() else const ProfileNudgeCard(),
                     SectionHeader(l.homeExplore),
                     _Categories(options: enums.options(Enums.vertical)),
@@ -767,28 +771,21 @@ class _Slider<T> extends StatelessWidget {
   final Widget Function(T item) builder;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    // grows with the phone's text size so the cards are never cut off
-    height: MediaQuery.textScalerOf(context).scale(height),
+  Widget build(BuildContext context) => ConstrainedBox(
+    // the usual height while it loads, so the page does not jump; the cards may need more
+    constraints: BoxConstraints(minHeight: MediaQuery.textScalerOf(context).scale(height)),
     // compact states: the full-page ones do not fit in a slider row; one cross-fades into the next
     child: AnimatedSwitcher(
       duration: Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 260),
       child: switch (value) {
         AsyncData(value: (:final rows, total: _)) when rows.isEmpty => Center(
+          heightFactor: 1,
           child: Text(context.l10n.homeNothingYet, style: context.text.bodyMedium),
         ),
-        AsyncData(value: (:final rows, total: _)) => ListView.separated(
-          key: const ValueKey('rows'),
-          // the cards' shadows reach past the row
-          clipBehavior: Clip.none,
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: rows.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
-          itemBuilder: (_, i) => builder(rows[i]),
-        ),
+        AsyncData(value: (:final rows, total: _)) => CardRail(key: const ValueKey('rows'), children: [for (final row in rows) builder(row)]),
         AsyncError(:final error) => Center(
           key: const ValueKey('error'),
+          heightFactor: 1,
           child: TextButton.icon(onPressed: onRetry, icon: const QjIcon(QjIcons.refresh, size: 16), label: Text(errorText(error))),
         ),
         _ => Padding(

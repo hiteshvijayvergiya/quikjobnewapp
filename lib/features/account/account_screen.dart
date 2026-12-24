@@ -11,7 +11,9 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import '../limits/limits_screen.dart';
 import '../tools/site_page.dart';
+import 'my_plans.dart';
 import 'profile_nudge.dart';
 
 /// The Account tab (prototype #/account): who is signed in, the menu, appearance and sign out.
@@ -68,8 +70,10 @@ class AccountScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 14),
+        if (me.restrictions.isNotEmpty) ...[const LimitsNotice(), const SizedBox(height: 14)],
         const ProfileStepsCard(),
         const SizedBox(height: 14),
+        const MyPlansCard(),
         _Rows([
           if (me.phone != null)
             _ContactTile(
@@ -98,6 +102,7 @@ class AccountScreen extends ConsumerWidget {
           _MenuTile('ui/search', l.alertsAdTitle, '/saved/searches'),
           _MenuTile('account/my-ads', l.accountMyAds, '/my-ads'),
           _MenuTile('account/my-local-jobs', l.accountMyLocalJobs, '/local-jobs/my'),
+          _MenuTile('account/interested', l.ljInterestedJobs, '/local-jobs/interested'),
         ],
         _WebTile('account/help', l.accountHelp, 'support'),
         _WebTile('ui/shield', l.accountSafety, 'safety'),
@@ -111,12 +116,15 @@ class AccountScreen extends ConsumerWidget {
         _Rows([
           _MenuTile('account/profile', l.accountProfile, '/account/profile'),
           _MenuTile('account/rewards', l.accountRewards, '/account/rewards'),
+          _MenuTile('account/verification', l.accountVerification, '/account/verification'),
+          _MenuTile('account/reviews', l.accountReviews, '/account/reviews'),
           _MenuTile('account/contact', l.accountContact, '/account/contact'),
           _MenuTile('account/password', l.accountPassword, '/account/password'),
           _MenuTile('account/two-step', l.tfTitle, '/account/two-step'),
           _MenuTile('account/sessions', l.accountSessions, '/account/sessions'),
           _MenuTile('account/notifications', l.accountNotifications, '/account/notifications'),
           _MenuTile('account/privacy', l.accountPrivacy, '/account/privacy'),
+          _MenuTile('account/feedback', l.accountFeedback, '/account/feedback'),
           _MenuTile('account/delete-account', l.accountDelete, '/account/delete', danger: true),
         ]),
       ],
@@ -301,11 +309,12 @@ class LanguagePicker extends ConsumerWidget {
   }
 }
 
-/// Every language the app has, each in its own script; [withAuto] adds "Auto" (by phone and country) on top.
+/// Every language on offer, each in its own script; [withAuto] adds "Auto" (by phone and country) on top.
 Future<void> showLanguageSheet(BuildContext context, WidgetRef ref, {bool withAuto = false}) {
   final picked = ref.read(localeProvider);
+  final offered = ref.read(offeredLanguagesProvider);
   final auto = ref.read(autoLocaleProvider);
-  final current = withAuto ? picked : picked ?? auto;
+  final current = withAuto ? picked : ref.read(screenLocaleProvider);
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
@@ -313,10 +322,10 @@ Future<void> showLanguageSheet(BuildContext context, WidgetRef ref, {bool withAu
       child: ListView(
         shrinkWrap: true,
         children: [
-          for (final l in [if (withAuto) null, ...appLanguages])
+          for (final l in [if (withAuto) null, ...offered])
             ListTile(
               title: Text(l == null ? context.l10n.accountLanguageSystem : languageName(l)),
-              subtitle: l == null ? Text(languageName(auto)) : null,
+              subtitle: l == null ? Text(languageName(offered.contains(auto) ? auto : const Locale('en'))) : null,
               trailing: l == current ? const QjIcon(QjIcons.check, size: 20) : null,
               selected: l == current,
               onTap: () {

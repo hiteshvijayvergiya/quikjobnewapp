@@ -11,7 +11,7 @@ import '../auth/session.dart';
 /// Tells the API the language on screen, for the signed-in person: at start, after a sign-in and when it changes.
 final languageSyncProvider = FutureProvider<void>((ref) async {
   final me = ref.watch(sessionProvider.select((s) => s.value?.id));
-  final locale = ref.watch(localeProvider) ?? ref.watch(autoLocaleProvider);
+  final locale = ref.watch(screenLocaleProvider);
   // toString gives the shared form, "hi_Latn"
   if (me != null) await _put(ref.watch(apiProvider), '/v1/me/language', {'language': locale.toString()});
 });
