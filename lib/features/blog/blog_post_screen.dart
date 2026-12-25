@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../app/providers.dart';
 import '../../core/ads/banner_ads.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
@@ -13,6 +14,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart' show AdPhoto;
 import '../info/gov_notice.dart';
+import 'blog_community_widgets.dart';
 import 'blog_list_screen.dart';
 import 'blog_repository.dart';
 
@@ -37,7 +39,7 @@ class BlogPostScreen extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   const _Body(this.d);
   final BlogPostDetail d;
 
@@ -53,9 +55,10 @@ class _Body extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final p = d.card;
     final c = context.qj;
+    final comments = ref.watch(settingsProvider).blogCommentsOn;
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),
       children: [
@@ -69,9 +72,14 @@ class _Body extends StatelessWidget {
                 const SizedBox(height: 8),
               ],
               Semantics(header: true, child: Text(p.title, style: context.text.headlineSmall)),
-              if (p.excerpt.isNotEmpty) ...[const SizedBox(height: 8), Text(p.excerpt, style: context.text.bodyLarge?.copyWith(color: c.ink2))],
+              if (p.excerpt.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(p.excerpt, style: context.text.bodyLarge?.copyWith(color: c.ink2)),
+              ],
               const SizedBox(height: 10),
               Text('${blogByline(p)} · ${context.l10n.blogReads(p.viewCount)}', style: context.text.bodySmall),
+              const SizedBox(height: 4),
+              BlogActionBar(p),
             ],
           ),
         ),
@@ -125,8 +133,10 @@ class _Body extends StatelessWidget {
                   ),
                   title: Text(p.authorName, style: context.text.titleSmall),
                   subtitle: Text(context.l10n.blogWrittenBy, style: context.text.bodySmall),
+                  trailing: BlogFollowButton(p),
                 ),
               ),
+              if (comments) BlogComments(p),
             ],
           ),
         ),

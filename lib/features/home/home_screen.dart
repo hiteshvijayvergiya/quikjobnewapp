@@ -23,6 +23,7 @@ import '../jobs/job_card.dart';
 import '../jobs/jobs_repository.dart';
 import '../local_jobs/local_job_card.dart';
 import '../local_jobs/local_jobs_repository.dart';
+import '../matching/matching_repository.dart';
 import '../notifications/notifications_repository.dart';
 import '../onboarding/home_city.dart';
 import '../tools/site_page.dart';
@@ -64,6 +65,7 @@ class HomeScreen extends ConsumerWidget {
     final jobs = ref.watch(homeJobsProvider(city?.slug));
     final local = ref.watch(homeLocalProvider(city?.slug));
     final ads = ref.watch(homeAdsProvider(city?.slug));
+    final picks = ref.watch(listingPicksProvider(city?.slug)).value;
     Widget? count<T>(AsyncValue<HomeRows<T>> rows, String Function(int n) words) => switch (rows.value?.total) {
       final n? when n > 0 => CountUp(
         n,
@@ -86,6 +88,7 @@ class HomeScreen extends ConsumerWidget {
                   ref.invalidate(homeJobsProvider(city?.slug));
                   ref.invalidate(homeAdsProvider(city?.slug));
                   ref.invalidate(homeLocalProvider(city?.slug));
+                  ref.invalidate(listingPicksProvider(city?.slug));
                   ref.invalidate(festivalProvider);
                   await ref.read(homeJobsProvider(city?.slug).future);
                 },
@@ -126,6 +129,11 @@ class HomeScreen extends ConsumerWidget {
                         builder: (job) => LocalJobCardTile(job, width: 290),
                       ),
                     ),
+                    // "Picked for you": ads from what the person looked at, or popular nearby; nothing while it loads
+                    if (picks != null && picks.items.isNotEmpty) ...[
+                      SectionHeader(picks.personal ? l.matchPicked : l.matchPopular),
+                      Rise(child: CardRail(children: [for (final ad in picks.items) AdCardTile(ad, width: 190)])),
+                    ],
                     SectionHeader(
                       city == null ? l.homeFreshAds : l.homeFreshAdsNear,
                       note: count(ads, l.adsCount),
@@ -782,7 +790,10 @@ class _Slider<T> extends StatelessWidget {
           heightFactor: 1,
           child: Text(context.l10n.homeNothingYet, style: context.text.bodyMedium),
         ),
-        AsyncData(value: (:final rows, total: _)) => CardRail(key: const ValueKey('rows'), children: [for (final row in rows) builder(row)]),
+        AsyncData(value: (:final rows, total: _)) => CardRail(
+          key: const ValueKey('rows'),
+          children: [for (final row in rows) builder(row)],
+        ),
         AsyncError(:final error) => Center(
           key: const ValueKey('error'),
           heightFactor: 1,

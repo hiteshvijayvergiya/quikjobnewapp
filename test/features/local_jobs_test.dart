@@ -113,6 +113,27 @@ void main() {
     expect(find.text('Urgent'), findsOneWidget);
   });
 
+  testWidgets('a featured post shows the Featured tag next to Urgent without overflowing the slider', (tester) async {
+    final c = await testContainer(fakeApi({}));
+    final job = LocalJobCard.fromJson({..._card(), 'featured': true, 'shifts': ['morning', 'evening']});
+    expect(LocalJobCard.fromJson(_card()).featured, isFalse);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          theme: buildTheme(Brightness.light),
+          home: Scaffold(
+            body: Center(child: SizedBox(height: 184, child: LocalJobCardTile(job, width: 290))),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Featured'), findsOneWidget);
+  });
+
   group('list', () {
     testWidgets('shows cards with served labels, searches and filters, and reports the search', (tester) async {
       final seen = <Map<String, String>>[];
@@ -162,7 +183,8 @@ void main() {
       expect(find.text('No local jobs match'), findsOneWidget);
 
       await c.read(trackerProvider).flush();
-      expect(events.events.single, {
+      // each page shown also sends a list_view; this checks the search event
+      expect(events.events.where((e) => e['name'] == 'search').single, {
         'name': 'search',
         'props': {'q': 'nothing', 'vertical': 'local_jobs', 'results': 0},
       });

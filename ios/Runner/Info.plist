@@ -80,5 +80,17 @@
 	<array>
 		<string>tel</string>
 	</array>
+	<!-- Google or LinkedIn sign-in comes back from the browser on quikjob://app/auth/oauth-return?code=... -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>in.quikjob.oauth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>quikjob</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

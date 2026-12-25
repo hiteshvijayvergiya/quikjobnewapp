@@ -18,6 +18,8 @@ abstract final class FieldMax {
   static const chatReportNote = 500;
   static const localJobReportNote = 500;
   static const localJobInterest = 300;
+  static const careerTitle = 100;
+  static const inviteNote = 500;
 }
 
 /// Application stage orders (ApplicationStage values).

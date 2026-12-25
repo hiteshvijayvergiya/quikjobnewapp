@@ -175,6 +175,7 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
               _cities = res.cities;
             });
           }
+          if (mounted) ref.read(trackerProvider).listView(vertical: 'local_jobs', category: q.category, city: q.city, results: res.rows.length, page: page);
           if (mounted && _total != res.total) setState(() => _total = res.total);
           return (res.rows, res.total);
         },

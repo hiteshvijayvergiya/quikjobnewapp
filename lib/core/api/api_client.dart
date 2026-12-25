@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
+import '../config/app_update.dart';
 import 'api_error.dart';
 import '../../l10n/l10n.dart';
 
@@ -36,6 +37,7 @@ class ApiClient {
     this.onUnauthenticated,
     ApiLog? log,
     this.retryDelay = const Duration(milliseconds: 400),
+    this.client,
   }) : _http = httpClient ?? http.Client(),
        _log = log ?? ((_) {});
 
@@ -44,6 +46,9 @@ class ApiClient {
   final Duration timeout;
   final int retries;
   final Duration retryDelay;
+
+  /// android or ios, sent as x-qj-client: the API skips the website's robot check for the app.
+  final String? client;
 
   /// Called when a request that carried a token comes back 401: the session ended on the server.
   final void Function()? onUnauthenticated;
@@ -60,7 +65,9 @@ class ApiClient {
   /// POST never is, so an apply or a sign-up cannot be sent twice.
   Future<ApiResult> send(String method, String path, {Map<String, Object?>? query, Object? body}) async {
     final uri = resolve(path, query);
-    final headers = <String, String>{'accept': 'application/json'};
+    final headers = <String, String>{'accept': 'application/json', 'x-qj-client': ?client};
+    // kept on the push token, so staff can remind people on an old app to update
+    if (client != null && appVersion.isNotEmpty) headers['x-qj-app-version'] = appVersion;
     if (body != null) headers['content-type'] = 'application/json';
     final token = await readToken();
     if (token != null) headers['authorization'] = 'Bearer $token';

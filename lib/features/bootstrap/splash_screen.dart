@@ -56,11 +56,18 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       );
     }
     // with less motion this still picture is the whole splash
-    return SplashView(ms: MediaQuery.disableAnimationsOf(context) ? SplashView.settled : 0, siteName: _siteName(ref));
+    return SplashView(
+      ms: MediaQuery.disableAnimationsOf(context) ? SplashView.settled : 0,
+      siteName: _siteName(ref),
+      tagline: _tagline(ref),
+    );
   }
 }
 
 String _siteName(WidgetRef ref) => (ref.watch(appDataProvider).value?.settings ?? const PublicSettings({})).siteName;
+
+/// Staff's splash line (app.splash_tagline); empty keeps the app's own words.
+String _tagline(WidgetRef ref) => (ref.watch(appDataProvider).value?.settings ?? const PublicSettings({})).splashTagline;
 
 class _MovingSplash extends ConsumerStatefulWidget {
   const _MovingSplash({required this.onDone});
@@ -126,6 +133,7 @@ class _MovingSplashState extends ConsumerState<_MovingSplash> with SingleTickerP
   @override
   Widget build(BuildContext context) {
     final siteName = _siteName(ref);
+    final tagline = _tagline(ref);
     return BlockSemantics(
       child: ValueListenableBuilder(
         valueListenable: _ms,
@@ -133,7 +141,7 @@ class _MovingSplashState extends ConsumerState<_MovingSplash> with SingleTickerP
           final leaving = _leaveAt == null ? 0.0 : ((ms - _leaveAt!) / _fade).clamp(0.0, 1.0);
           return Opacity(
             opacity: 1 - leaving,
-            child: SplashView(ms: ms, siteName: siteName, leaveAt: _leaveAt),
+            child: SplashView(ms: ms, siteName: siteName, tagline: tagline, leaveAt: _leaveAt),
           );
         },
       ),
@@ -144,10 +152,11 @@ class _MovingSplashState extends ConsumerState<_MovingSplash> with SingleTickerP
 /// One moment of the splash, [ms] after it started: the full mark (as Android showed it), then it is drawn again on its
 /// own pale trace while it moves up, the dot drops, and the dot runs through the pictures of everything on the site.
 class SplashView extends StatelessWidget {
-  const SplashView({super.key, required this.ms, required this.siteName, this.leaveAt});
+  const SplashView({super.key, required this.ms, required this.siteName, this.tagline = '', this.leaveAt});
 
   final double ms;
   final String siteName;
+  final String tagline;
   final double? leaveAt;
 
   /// The mark is complete here and the pictures start.
@@ -229,7 +238,7 @@ class SplashView extends StatelessWidget {
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
-                              '${l.homeHeroLine1} ${l.homeHeroLine2} ${l.homeHeroLine3}',
+                              tagline.isNotEmpty ? tagline : '${l.homeHeroLine1} ${l.homeHeroLine2} ${l.homeHeroLine3}',
                               style: context.text.bodyLarge?.copyWith(color: c.ink2, fontWeight: FontWeight.w500),
                             ),
                           ),
@@ -268,7 +277,12 @@ class _Backdrop extends StatelessWidget {
       return Image.asset('assets/images/scenes/${dark ? 'hero-night' : 'hero-day'}.webp', fit: BoxFit.cover, excludeFromSemantics: true);
     }
     if (!dark) {
-      return Image.asset('assets/images/scenes/splash.webp', fit: BoxFit.cover, alignment: Alignment.bottomCenter, excludeFromSemantics: true);
+      return Image.asset(
+        'assets/images/scenes/splash.webp',
+        fit: BoxFit.cover,
+        alignment: Alignment.bottomCenter,
+        excludeFromSemantics: true,
+      );
     }
     // the night square is a wide picture with a big logo from 54 % on: show the houses left of it, the sky melts into the ink
     return LayoutBuilder(
@@ -364,7 +378,12 @@ class _MarkPainter extends CustomPainter {
     // the dot falls in, bounces once and makes room for the first picture
     final drop = part(ms, 600, 800, Curves.linear);
     if (drop > 0 && ms < SplashView.settled) {
-      _circle(canvas, math.min(1, drop * 4), -26 * (1 - Curves.bounceOut.transform(drop)), 1 - part(ms, 820, SplashView.settled, Curves.easeIn));
+      _circle(
+        canvas,
+        math.min(1, drop * 4),
+        -26 * (1 - Curves.bounceOut.transform(drop)),
+        1 - part(ms, 820, SplashView.settled, Curves.easeIn),
+      );
     }
   }
 

@@ -4,20 +4,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
+import '../../core/config/enums.dart';
 import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
-import '../ads/ad_card.dart';
-import '../ads/my_ads_repository.dart';
 import '../auth/session.dart';
 import 'account_widgets.dart';
 import 'rewards_repository.dart';
 
-/// The coin shop (web rewards "Spend your coins"): packs that unlock a boosted ad or no ads for some days, and what
-/// is on now. Coins have no money value. [boostAd] is the ad picked on My ads, used for a boost until changed.
+/// The coin shop (web rewards "Spend your coins"): packs that unlock a boost, bump or highlight on an ad, a featured
+/// job, one more free post, or no ads, and what is on now. Coins have no money value. [boostAd] is the ad picked on
+/// My ads, used for a listing perk until changed.
 class CoinShopTab extends ConsumerStatefulWidget {
   const CoinShopTab({super.key, this.boostAd});
   final int? boostAd;
@@ -26,37 +27,73 @@ class CoinShopTab extends ConsumerStatefulWidget {
   ConsumerState<CoinShopTab> createState() => _CoinShopTabState();
 }
 
+/// What a pack goes on: a post ([id]) or a section ([vertical]); both null for the account.
+typedef _Target = ({int? id, String? vertical, String title});
+
+/// How each perk shows (PERK_UI on the web).
+String perkIcon(String perk) => switch (perk) {
+  'listing_boost' => QjIcons.zap,
+  'listing_bump' => QjIcons.up,
+  'listing_highlight' => QjIcons.sparkle,
+  'job_feature' => QjIcons.brief,
+  'local_job_feature' => QjIcons.hardhat,
+  'extra_post' => QjIcons.plusCircle,
+  _ => QjIcons.eyeOff,
+};
+
+String _perkName(AppLocalizations l, String perk) => switch (perk) {
+  'listing_boost' => l.shopPerkBoost,
+  'listing_bump' => l.shopPerkBump,
+  'listing_highlight' => l.shopPerkHighlight,
+  'job_feature' => l.shopPerkJob,
+  'local_job_feature' => l.shopPerkLocalJob,
+  _ => l.shopPerkExtraPost,
+};
+
 class _CoinShopTabState extends ConsumerState<CoinShopTab> {
   late int? _chosen = widget.boostAd;
   int? _busy;
 
   /// The purchase being tried and its key: a retry after no answer reuses the key, so it spends once.
-  (int, int?)? _attempt;
+  (int, int?, String?)? _attempt;
   String? _key;
 
   void _refresh() {
     ref.invalidate(walletProvider);
     ref.invalidate(perksProvider);
+    ref.invalidate(coinTargetsProvider);
   }
 
-  /// The ad chosen on My ads while it is still live, else the one picked in the sheet.
-  Future<SellerAd?> _pickAd() async {
-    if (_chosen != null) {
-      final ads = await ref.read(liveAdsProvider.future).catchError((_) => const <SellerAd>[]);
-      final ad = ads.where((a) => a.id == _chosen).firstOrNull;
-      if (ad != null) return ad;
-    }
+  /// The ad chosen on My ads for a listing perk while it is still live, else the post or section picked in a sheet.
+  Future<_Target?> _pickTarget(CoinPack p) async {
+    if (p.target == 'account') return (id: null, vertical: null, title: '');
+    final targets = await ref.read(coinTargetsProvider.future).catchError((_) => const CoinTargets());
     if (!mounted) return null;
-    return showModalBottomSheet<SellerAd>(context: context, showDragHandle: true, builder: (_) => const _AdPicker());
+    if (p.target == 'vertical') {
+      final names = ref.read(enumsProvider);
+      final x = await showModalBottomSheet<TargetSection>(
+        context: context,
+        showDragHandle: true,
+        builder: (_) => _SectionPicker(targets.sections),
+      );
+      return x == null ? null : (id: null, vertical: x.vertical, title: names.label(Enums.vertical, x.vertical));
+    }
+    final posts = targets.postsFor(p) ?? const [];
+    final chosen = p.target == 'listing' ? posts.where((a) => a.id == _chosen).firstOrNull : null;
+    final post =
+        chosen ??
+        await showModalBottomSheet<TargetPost>(
+          context: context,
+          showDragHandle: true,
+          builder: (_) => _PostPicker(posts: posts, perk: p.perk),
+        );
+    return post == null ? null : (id: post.id, vertical: null, title: post.title);
   }
 
   Future<void> _buy(CoinPack p) async {
     if (_busy != null) return;
-    SellerAd? ad;
-    if (p.boost) {
-      ad = await _pickAd();
-      if (ad == null || !mounted) return;
-    }
+    final target = await _pickTarget(p);
+    if (target == null || !mounted) return;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -66,7 +103,13 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(context.l10n.shopConfirmBody(p.name, context.l10n.shopDays(p.days))),
-            if (ad != null) ...[const SizedBox(height: 6), Text(context.l10n.shopConfirmAd(ad.card.title), style: context.text.titleSmall)],
+            if (target.title.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                p.target == 'listing' ? context.l10n.shopConfirmAd(target.title) : context.l10n.shopConfirmOn(target.title),
+                style: context.text.titleSmall,
+              ),
+            ],
             const SizedBox(height: 8),
             Text(context.l10n.shopConfirmNote, style: context.text.bodySmall),
           ],
@@ -79,21 +122,25 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
     );
     if (ok != true || !mounted) return;
 
-    final attempt = (p.id, ad?.id);
+    final attempt = (p.id, target.id, target.vertical);
     if (_attempt != attempt) {
       _attempt = attempt;
       _key = newBuyKey();
     }
     setState(() => _busy = p.id);
     try {
-      final (_, perks) = await ref.read(rewardsRepositoryProvider).buy(p.id, key: _key!, listingId: ad?.id);
+      final (_, perks) = await ref.read(rewardsRepositoryProvider).buy(p.id, key: _key!, targetId: target.id, vertical: target.vertical);
       _attempt = null;
       // no-ads time lives on the session (MeResponse.adFreeUntil), which the banners read
-      if (ad == null) unawaited(ref.read(sessionProvider.notifier).refresh());
+      if (p.perk == 'ad_free') unawaited(ref.read(sessionProvider.notifier).refresh());
       if (!mounted) return;
-      final until = ad != null ? perks.boostUntil(ad.id) : perks.adFreeUntil;
-      if (until != null) {
-        showMessage(context, ad != null ? context.l10n.shopDoneBoost(Fmt.date(until)) : context.l10n.shopDoneAdFree(Fmt.date(until)));
+      final on = perks.active.where((a) => a.perk == p.perk && a.targetId == target.id && a.vertical == target.vertical).firstOrNull;
+      if (p.perk == 'ad_free' && perks.adFreeUntil != null) {
+        showMessage(context, context.l10n.shopDoneAdFree(Fmt.date(perks.adFreeUntil!)));
+      } else if (p.boost && on != null) {
+        showMessage(context, context.l10n.shopDoneBoost(Fmt.date(on.until)));
+      } else if (on != null) {
+        showMessage(context, context.l10n.shopDoneUntil(Fmt.date(on.until)));
       }
       _refresh();
     } on ApiException catch (e) {
@@ -111,7 +158,9 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
   Widget build(BuildContext context) {
     final balance = ref.watch(walletProvider).value?.balance;
     final perks = ref.watch(perksProvider).value;
-    final chosen = _chosen == null ? null : ref.watch(liveAdsProvider).value?.where((a) => a.id == _chosen).firstOrNull;
+    final targets = ref.watch(coinTargetsProvider).value;
+    final enums = ref.watch(enumsProvider);
+    final chosen = _chosen == null ? null : targets?.listings.where((a) => a.id == _chosen).firstOrNull;
     final c = context.qj;
     return KeepData(
       value: ref.watch(coinPacksProvider),
@@ -137,12 +186,20 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
                 ],
               ),
             ],
-            if (perks != null && (perks.adFreeUntil != null || perks.boosts.isNotEmpty)) ...[
+            if (perks != null && (perks.adFreeUntil != null || perks.active.isNotEmpty)) ...[
               const SizedBox(height: 16),
               Text(context.l10n.shopOnNow, style: context.text.titleSmall),
               const SizedBox(height: 6),
               if (perks.adFreeUntil case final until?) _PerkLine(QjIcons.eyeOff, context.l10n.shopAdFreeUntil(Fmt.date(until))),
-              for (final b in perks.boosts) _PerkLine(QjIcons.zap, context.l10n.shopBoostedUntil(b.title, Fmt.date(b.until))),
+              for (final a in perks.active)
+                _PerkLine(
+                  perkIcon(a.perk),
+                  context.l10n.shopPerkUntil(
+                    _perkName(context.l10n, a.perk),
+                    a.vertical != null ? enums.label(Enums.vertical, a.vertical!) : a.title,
+                    Fmt.date(a.until),
+                  ),
+                ),
             ],
             if (chosen != null) ...[
               const SizedBox(height: 12),
@@ -150,7 +207,7 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
                 color: c.cobalt50,
                 child: ListTile(
                   leading: QjIcon(QjIcons.zap, size: 20, color: c.cobalt),
-                  title: Text(context.l10n.shopBoosting(chosen.card.title), style: context.text.titleSmall),
+                  title: Text(context.l10n.shopBoosting(chosen.title), style: context.text.titleSmall),
                   trailing: TextButton(onPressed: () => setState(() => _chosen = null), child: Text(context.l10n.shopPickAnother)),
                 ),
               ),
@@ -159,7 +216,18 @@ class _CoinShopTabState extends ConsumerState<CoinShopTab> {
             if (packs.isEmpty)
               EmptyState(icon: QjIcons.store, title: context.l10n.shopEmpty, message: context.l10n.shopEmptyBody)
             else
-              for (final p in packs) _PackCard(pack: p, balance: balance, busy: _busy == p.id, onBuy: _busy == null ? () => _buy(p) : null),
+              for (final p in packs)
+                _PackCard(
+                  pack: p,
+                  balance: balance,
+                  busy: _busy == p.id,
+                  freeLeft: p.target == 'vertical' && targets != null && targets.fullSections.isEmpty,
+                  onBuy: _busy == null ? () => _buy(p) : null,
+                ),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(context.l10n.accRefundNote, style: context.text.bodySmall),
+            ),
           ],
         ),
       ),
@@ -185,12 +253,15 @@ class _PerkLine extends StatelessWidget {
 }
 
 class _PackCard extends StatelessWidget {
-  const _PackCard({required this.pack, required this.balance, required this.busy, required this.onBuy});
+  const _PackCard({required this.pack, required this.balance, required this.busy, required this.freeLeft, required this.onBuy});
   final CoinPack pack;
 
   /// Null while the wallet loads: the button waits.
   final int? balance;
   final bool busy;
+
+  /// An extra post while every section still has free posts: nothing to buy yet.
+  final bool freeLeft;
   final VoidCallback? onBuy;
 
   @override
@@ -209,7 +280,7 @@ class _PackCard extends StatelessWidget {
               height: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: c.cobalt50, borderRadius: BorderRadius.circular(QjRadius.sm)),
-              child: QjIcon(pack.boost ? QjIcons.zap : QjIcons.eyeOff, size: 20, color: c.cobalt),
+              child: QjIcon(perkIcon(pack.perk), size: 20, color: c.cobalt),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -228,6 +299,8 @@ class _PackCard extends StatelessWidget {
                       Text(context.l10n.shopDays(pack.days), style: context.text.bodySmall),
                       if (short > 0)
                         FilledButton.tonal(onPressed: null, child: Text(context.l10n.shopShort(short)))
+                      else if (freeLeft)
+                        FilledButton.tonal(onPressed: null, child: Text(context.l10n.shopFreeLeft))
                       else
                         FilledButton(
                           onPressed: balance == null ? null : onBuy,
@@ -247,53 +320,73 @@ class _PackCard extends StatelessWidget {
   }
 }
 
-/// The person's live ads to pick one to boost; none yet leads to posting one.
-class _AdPicker extends ConsumerWidget {
-  const _AdPicker();
+/// The person's posts a perk can go on; none yet leads to posting one.
+class _PostPicker extends StatelessWidget {
+  const _PostPicker({required this.posts, required this.perk});
+  final List<TargetPost> posts;
+  final String perk;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: posts.isEmpty
+        ? EmptyState(
+            icon: QjIcons.tag,
+            title: perk.startsWith('listing') ? context.l10n.shopNoLiveAds : context.l10n.shopNoPosts,
+            message: perk.startsWith('listing') ? context.l10n.shopNoLiveAdsBody : context.l10n.shopNoPostsBody,
+            action: FilledButton(
+              onPressed: () {
+                Navigator.pop(context);
+                // the Post tab lives in the bottom bar
+                context.go('/post');
+              },
+              child: Text(perk.startsWith('listing') ? context.l10n.adsPostAnAd : context.l10n.accPostNow),
+            ),
+          )
+        : ListView(
+            shrinkWrap: true,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(perk == 'listing_boost' ? context.l10n.shopPickAd : context.l10n.shopPickPost, style: context.text.titleMedium),
+              ),
+              for (final a in posts)
+                ListTile(
+                  title: Text(a.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  subtitle: switch (a.until[perk]) {
+                    final until? => Text(context.l10n.adsBoostedUntil(Fmt.date(until))),
+                    null => null,
+                  },
+                  onTap: () => Navigator.pop(context, a),
+                ),
+            ],
+          ),
+  );
+}
+
+/// The sections with a free post limit; only the ones used up can take one more.
+class _SectionPicker extends ConsumerWidget {
+  const _SectionPicker(this.sections);
+  final List<TargetSection> sections;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final perks = ref.watch(perksProvider).value;
+    final enums = ref.watch(enumsProvider);
     return SafeArea(
-      child: AsyncBody(
-        value: ref.watch(liveAdsProvider),
-        onRetry: () => ref.invalidate(liveAdsProvider),
-        data: (ads) => ads.isEmpty
-            ? EmptyState(
-                icon: QjIcons.tag,
-                title: context.l10n.shopNoLiveAds,
-                message: context.l10n.shopNoLiveAdsBody,
-                action: FilledButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                    // the Post tab lives in the bottom bar
-                    context.go('/post');
-                  },
-                  child: Text(context.l10n.adsPostAnAd),
-                ),
-              )
-            : ListView(
-                shrinkWrap: true,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                    child: Text(context.l10n.shopPickAd, style: context.text.titleMedium),
-                  ),
-                  for (final a in ads)
-                    ListTile(
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(QjRadius.sm),
-                        child: SizedBox.square(dimension: 44, child: AdPhoto(a.card.coverUrl, vertical: a.card.vertical)),
-                      ),
-                      title: Text(a.card.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      subtitle: switch (perks?.boostUntil(a.id)) {
-                        final until? => Text(context.l10n.adsBoostedUntil(Fmt.date(until))),
-                        null => null,
-                      },
-                      onTap: () => Navigator.pop(context, a),
-                    ),
-                ],
-              ),
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text(context.l10n.shopPickSection, style: context.text.titleMedium),
+          ),
+          for (final x in sections)
+            ListTile(
+              enabled: x.left == 0,
+              title: Text(enums.label(Enums.vertical, x.vertical)),
+              subtitle: Text(context.l10n.shopSectionLeft(x.left, x.allowed)),
+              onTap: () => Navigator.pop(context, x),
+            ),
+        ],
       ),
     );
   }

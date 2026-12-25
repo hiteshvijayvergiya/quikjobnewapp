@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
+import '../../core/config/public_settings.dart';
 import '../../core/json.dart';
+import '../../l10n/l10n.dart';
 
 /// MIME types for the file kinds the API accepts (MEDIA_TYPES in shared), by extension.
 const _mimeByExt = {
@@ -77,3 +79,34 @@ final pickFilesProvider = Provider<Future<List<PickedFile>> Function(List<String
           (name: f.name, size: await f.length(), read: f.readAsBytes),
       ],
 );
+
+/// A resume the person picked and that passed the checks below.
+typedef ResumeFile = ({String name, String mime, Future<Uint8List> Function() read});
+
+/// Opens the picker for a resume and checks it against media.resume_types and media.resume_max_mb first, as the
+/// server drops an oversized upload without reading it. Both null when the picker was closed; else a file or a problem.
+Future<({ResumeFile? file, String? problem})> pickResumeFile(PublicSettings settings, AppLocalizations l) async {
+  final exts = extensionsFor(settings.resumeTypes);
+  final PlatformFile? file;
+  try {
+    file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: exts);
+  } on Exception {
+    return (file: null, problem: l.cpFilesOpenFailed);
+  }
+  if (file == null) return (file: null, problem: null);
+  final ext = (file.extension ?? '').toLowerCase();
+  final mime = mimeFor(file.name);
+  final size = await file.length() ?? 0;
+  final String? problem;
+  if (!exts.contains(ext) || mime == null) {
+    problem = l.jobsResumeType(settings.resumeTypes.join(', '));
+  } else if (size > settings.resumeMaxMb * 1024 * 1024) {
+    problem = l.jobsResumeTooBig(settings.resumeMaxMb);
+  } else if (size == 0) {
+    problem = l.jobsResumeEmpty;
+  } else {
+    problem = null;
+  }
+  if (problem != null) return (file: null, problem: problem);
+  return (file: (name: file.name, mime: mime!, read: file.readAsBytes), problem: null);
+}

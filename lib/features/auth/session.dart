@@ -128,6 +128,13 @@ class SessionController extends AsyncNotifier<Me?> {
   Future<SignInStep> verifyTwoFactor({required String challenge, required String code}) =>
       _start('/v1/auth/2fa/verify', {'challenge': challenge, 'code': code.trim(), 'client': clientKind});
 
+  /// Google or LinkedIn: the one-time code from the app's return link plus the secret only this app run knows.
+  Future<SignInStep> exchangeProviderCode({required String code, required String verifier}) =>
+      _start('/v1/auth/oauth/app/exchange', {'code': code, 'verifier': verifier, 'client': clientKind});
+
+  /// The emailed sign-in link, opened in the app.
+  Future<SignInStep> loginWithLink(String token) => _start('/v1/auth/magic/verify', {'token': token, 'client': clientKind});
+
   /// Fields as signupSchema expects; empty optional fields are left out.
   Future<void> signup({required String accountType, required String name, String? email, String? phone, required String password}) async =>
       await _start('/v1/auth/signup', {

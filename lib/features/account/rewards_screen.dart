@@ -26,6 +26,10 @@ Map<String, ({String icon, String text, String? go, String? href})> _earnUi(AppL
   'game_win': (icon: QjIcons.award, text: l.accEarnGameWin, go: l.accPlay, href: '/games'),
   'game_badge': (icon: QjIcons.trophy, text: l.accEarnGameBadge, go: l.accSeeGames, href: '/games'),
   'invite': (icon: QjIcons.users, text: l.accEarnInvite, go: l.accInvite, href: null),
+  'tool_use': (icon: QjIcons.tools, text: l.accEarnToolUse, go: l.accUseTools, href: '/tools'),
+  'share_visit': (icon: QjIcons.share, text: l.accEarnShareVisit, go: l.accInvite, href: null),
+  'profile_complete': (icon: QjIcons.user, text: l.accEarnProfile, go: l.accEditProfile, href: '/account/profile'),
+  'first_post': (icon: QjIcons.plus, text: l.accEarnFirstPost, go: l.accPostNow, href: '/post'),
 };
 
 const _tabs = ['earn', 'shop', 'history', 'invite'];
@@ -43,7 +47,11 @@ class RewardsScreen extends ConsumerStatefulWidget {
 }
 
 class _RewardsScreenState extends ConsumerState<RewardsScreen> with SingleTickerProviderStateMixin {
-  late final _tab = TabController(length: _tabs.length, vsync: this, initialIndex: _tabs.contains(widget.tab) ? _tabs.indexOf(widget.tab!) : 0);
+  late final _tab = TabController(
+    length: _tabs.length,
+    vsync: this,
+    initialIndex: _tabs.contains(widget.tab) ? _tabs.indexOf(widget.tab!) : 0,
+  );
 
   @override
   void dispose() {
@@ -109,7 +117,15 @@ class _EarnTab extends ConsumerWidget {
             _Hero(wallet: w),
             if (w.paused) ...[
               const SizedBox(height: 16),
-              Callout(tone: CalloutTone.warn, title: context.l10n.accEarningPaused, text: context.l10n.accPausedBody),
+              Callout(
+                tone: CalloutTone.warn,
+                title: context.l10n.accEarningPaused,
+                text: '${context.l10n.accPausedBody} ${context.l10n.accFrozenSpend}',
+              ),
+            ],
+            if (w.earnFrom case final from?) ...[
+              const SizedBox(height: 16),
+              Callout(tone: CalloutTone.warn, title: context.l10n.accEarnFrom(Fmt.date(from))),
             ],
             const SizedBox(height: 16),
             _SectionTitle(context.l10n.accWaysToEarn),
@@ -315,10 +331,11 @@ class _EarnCard extends ConsumerWidget {
                         style: context.text.titleSmall?.copyWith(color: c.mintInk),
                       ),
                       Text(context.l10n.accUsedToday(rule.usedToday, rule.dailyCap), style: context.text.bodySmall),
+                      if (rule.weeklyCap > 0) Text(context.l10n.accUsedWeek(rule.usedWeek, rule.weeklyCap), style: context.text.bodySmall),
                       if (done)
                         Tag(context.l10n.accDoneToday, icon: QjIcons.check, tone: TagTone.good)
                       else if (ui != null && ui.go != null)
-                        FilledButton.tonal(onPressed: () => rule.type == 'invite' ? onInvite() : context.push(ui.href!), child: Text(ui.go!)),
+                        FilledButton.tonal(onPressed: () => ui.href == null ? onInvite() : context.push(ui.href!), child: Text(ui.go!)),
                     ],
                   ),
                 ],
@@ -352,15 +369,22 @@ class _HistoryTab extends ConsumerWidget {
               : switch (e.kind) {
                   'expire' => QjIcons.clock,
                   'spend' => QjIcons.store,
+                  'refund' => QjIcons.rotate,
+                  'reverse' => QjIcons.history,
                   _ => QjIcons.coin,
                 },
           size: 20,
           color: c.cobalt,
         ),
-        title: Text(e.note ?? (e.type != null ? enums.label(Enums.coinEarnType, e.type) : context.l10n.accCoins), style: context.text.titleSmall),
+        title: Text(
+          e.note ?? (e.type != null ? enums.label(Enums.coinEarnType, e.type) : context.l10n.accCoins),
+          style: context.text.titleSmall,
+        ),
         subtitle: Text(switch (e.kind) {
           'adjust' => context.l10n.accByTeam(Fmt.ago(e.createdAt), ref.read(settingsProvider).siteName),
           'spend' => context.l10n.accSpentAgo(Fmt.ago(e.createdAt)),
+          'refund' => context.l10n.accRefundedAgo(Fmt.ago(e.createdAt)),
+          'reverse' => context.l10n.accReversedAgo(Fmt.ago(e.createdAt)),
           _ => Fmt.ago(e.createdAt),
         }),
         trailing: Text(signedCoins(e.amount), style: context.text.titleSmall?.copyWith(color: e.amount > 0 ? c.mint : c.ink2)),

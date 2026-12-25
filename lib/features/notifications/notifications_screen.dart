@@ -22,8 +22,11 @@ import 'notifications_repository.dart';
   'ad_expired' || 'local_job_expired' || 'reminder' => (QjIcons.clock, c.marigold, c.marigold50),
   'local_work' => (QjIcons.hand, c.cobalt, c.cobalt50),
   'support_reply' => (QjIcons.chat, c.cobalt, c.cobalt50),
+  'blog' => (QjIcons.news, c.cobalt, c.cobalt50),
   'new_applicant' => (QjIcons.users, c.cobalt, c.cobalt50),
-  'application_update' || 'job_alert' => (QjIcons.brief, c.cobalt, c.cobalt50),
+  'application_update' || 'job_alert' || 'job_match' => (QjIcons.brief, c.cobalt, c.cobalt50),
+  'candidate_invite' => (QjIcons.chat, c.cobalt, c.cobalt50),
+  'invite_answer' => (QjIcons.users, c.cobalt, c.cobalt50),
   'search_alert' => (QjIcons.search, c.cobalt, c.cobalt50),
   'chat_offer' => (QjIcons.rupee, c.cobalt, c.cobalt50),
   'coins_invite' => (QjIcons.coin, c.marigold, c.marigold50),
@@ -31,6 +34,10 @@ import 'notifications_repository.dart';
   'verification' => (QjIcons.shield, c.mint, c.mint50),
   'review' => (QjIcons.star, c.marigold, c.marigold50),
   'account_limits' => (QjIcons.lock, c.rose, c.rose50),
+  'new_sign_in' => (QjIcons.shield, c.marigold, c.marigold50),
+  'staff_message' => (QjIcons.mail, c.cobalt, c.cobalt50),
+  'account_viewed' => (QjIcons.eye, c.marigold, c.marigold50),
+  'game_reminder' => (QjIcons.game, c.marigold, c.marigold50),
   _ => (QjIcons.bell, c.cobalt, c.cobalt50),
 };
 
@@ -157,7 +164,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   : const QjIcon(QjIcons.check2, size: 20),
             ),
           if (signedIn)
-            IconButton(tooltip: l.notifSettings, onPressed: () => context.push('/account/notifications'), icon: const QjIcon(QjIcons.cog, size: 20)),
+            IconButton(
+              tooltip: l.notifSettings,
+              onPressed: () => context.push('/account/notifications'),
+              icon: const QjIcon(QjIcons.cog, size: 20),
+            ),
           const SizedBox(width: 4),
         ],
       ),
@@ -238,7 +249,10 @@ class NotificationTile extends StatelessWidget {
                         n.title,
                         style: context.text.titleSmall?.copyWith(fontWeight: read ? FontWeight.w600 : FontWeight.w800, color: c.ink),
                       ),
-                      if (n.body.isNotEmpty) ...[const SizedBox(height: 2), Text(n.body, style: context.text.bodyMedium?.copyWith(color: c.ink2))],
+                      if (n.body.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(n.body, style: context.text.bodyMedium?.copyWith(color: c.ink2)),
+                      ],
                       if (when != null) ...[const SizedBox(height: 4), Text(when, style: context.text.bodySmall?.copyWith(color: c.ink3))],
                     ],
                   ),

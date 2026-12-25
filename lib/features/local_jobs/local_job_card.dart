@@ -80,6 +80,7 @@ class LocalJobCardTile extends ConsumerWidget {
     final highlights = job.highlights.map((h) => h.display).join(' · ');
     final tags = [
       Tag(enums.label(Enums.localJobPostType, job.postType), tone: job.seeking ? TagTone.warn : TagTone.brand),
+      if (job.featured && job.live) Tag(context.l10n.adsFeatured, icon: QjIcons.star, tone: TagTone.warn),
       if (job.urgent && job.live) Tag(context.l10n.ljUrgent, icon: QjIcons.zap, tone: TagTone.warn),
     ];
 

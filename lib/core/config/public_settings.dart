@@ -34,6 +34,12 @@ class PublicSettings {
 
   /// Off: codes and reset links go by email only (AuthPolicy.smsCodes in shared), so screens hide the mobile options.
   bool get smsCodes => _bool('accounts.sms_enabled');
+
+  /// Other ways in; the API reports a provider off until its keys are set.
+  bool get googleOn => _bool('accounts.google_on');
+  bool get linkedinOn => _bool('accounts.linkedin_on');
+  bool get magicLinkOn => _bool('accounts.magic_link_on');
+  int get magicLinkMinutes => _int('accounts.magic_link_ttl_min');
   int get otpLength => _int('accounts.otp_length');
   int get otpResendSec => _int('accounts.otp_resend_sec');
 
@@ -44,12 +50,30 @@ class PublicSettings {
 
   int get jobsPageSize => _int('jobs.page_size');
 
+  /// Jobs for you on the seeker dashboard.
+  int get matchDashboardCount => _int('matching.dashboard_count');
+
+  /// A job seeker's career profile limits (jobs.profile_* settings, CareerLimits in shared).
+  int get careerSkillsMax => _int('jobs.profile_skills_max');
+  int get careerExperiencesMax => _int('jobs.profile_experiences_max');
+  int get careerEducationMax => _int('jobs.profile_education_max');
+  int get careerPreferencesMax => _int('jobs.profile_preferences_max');
+  int get careerTextMax => _int('jobs.profile_text_max');
+
   /// Courses shown on a job; 0 shows none.
   int get trainingBlockCount => _int('training.block_count');
 
   int get listingsPageSize => _int('listings.page_size');
   int get localJobsPageSize => _int('local_jobs.page_size');
   int get blogPageSize => _int('blog.page_size');
+
+  /// Blog community (blogCommentSchema and the blog.* switches in shared).
+  bool get blogCommentsOn => _bool('blog.comments_on');
+  int get blogCommentMin => _int('blog.comment_min');
+  int get blogCommentMax => _int('blog.comment_max');
+  int get blogCommentsPageSize => _int('blog.comments_page_size');
+  bool get blogNewsletterOn => _bool('blog.newsletter_on');
+  bool get blogMemberPostsOn => _bool('blog.member_posts_on');
   int get toolsPageSize => _int('tools.page_size');
   int get gamesPageSize => _int('games.page_size');
 
@@ -113,6 +137,23 @@ class PublicSettings {
   bool get adsEnabled => _bool('ads.enabled');
   String get admobBannerAndroid => _str('ads.admob_banner_android');
   int get adsFeedEvery => _int('ads.feed_every');
+
+  /// Staff switch for ads in the app only (app.ads_on); ads.enabled still turns every ad off.
+  bool get appAdsOn => _bool('app.ads_on');
+
+  /// App versions (app.* settings): below the lowest the app must update, below the newest it is asked to. Empty: no check.
+  String get androidMinVersion => _str('app.android_min_version');
+  String get androidLatestVersion => _str('app.android_latest_version');
+  String get iosMinVersion => _str('app.ios_min_version');
+  String get iosLatestVersion => _str('app.ios_latest_version');
+  String get androidStoreUrl => _str('app.android_store_url');
+  String get iosStoreUrl => _str('app.ios_store_url');
+
+  /// Staff's own words on the update screen; empty uses the app's text.
+  String get updateMessage => _str('app.update_message');
+
+  /// The line under the logo on the splash; empty uses the app's text.
+  String get splashTagline => _str('app.splash_tagline');
 
   int get chatMessageMax => _int('chats.message_max');
   int get chatPageSize => _int('chats.page_size');

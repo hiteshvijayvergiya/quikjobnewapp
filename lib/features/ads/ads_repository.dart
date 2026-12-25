@@ -17,7 +17,12 @@ class Price {
 
   static Price? fromJson(Json? j) => j == null
       ? null
-      : Price(amount: j.numOr('amount'), currency: j.strOr('currency') ?? 'INR', type: j.strOr('type') ?? 'fixed', per: j.strOr('per') ?? 'total');
+      : Price(
+          amount: j.numOr('amount'),
+          currency: j.strOr('currency') ?? 'INR',
+          type: j.strOr('type') ?? 'fixed',
+          per: j.strOr('per') ?? 'total',
+        );
 }
 
 /// A label + shown value pair ("Condition: Excellent").
@@ -49,6 +54,7 @@ class ListingCard {
     this.highlights = const [],
     this.verifiedSeller = false,
     this.boosted = false,
+    this.highlighted = false,
     this.mayBeGone = false,
     this.publishedAt,
   });
@@ -69,6 +75,7 @@ class ListingCard {
     highlights: Detail.listOf(j.objs('highlights')),
     verifiedSeller: j.flag('verifiedSeller'),
     boosted: j.flag('boosted'),
+    highlighted: j.flag('highlighted'),
     mayBeGone: j.flag('mayBeGone'),
     publishedAt: j.time('publishedAt'),
   );
@@ -86,6 +93,9 @@ class ListingCard {
 
   /// Boosted with coins: shown as Featured.
   final bool boosted;
+
+  /// Highlighted with coins: drawn with a brand-colour edge.
+  final bool highlighted;
 
   /// The owner did not answer "is it still available?" yet.
   final bool mayBeGone;
@@ -195,7 +205,8 @@ class AdsRepository {
     return ([for (final j in res.list) ListingCard.fromJson(j as Json)], res.total);
   }
 
-  Future<ListingDetail> detail(String slug) async => ListingDetail.fromJson((await _api.get('/v1/listings/${Uri.encodeComponent(slug)}')).map);
+  Future<ListingDetail> detail(String slug) async =>
+      ListingDetail.fromJson((await _api.get('/v1/listings/${Uri.encodeComponent(slug)}')).map);
 
   /// The seller's number; counts against the daily reveal limit from settings.
   Future<String?> revealPhone(int id) async => (await _api.post('/v1/listings/$id/reveal-phone')).map.strOr('phone');
@@ -225,7 +236,9 @@ final adDetailProvider = FutureProvider.autoDispose.family<ListingDetail, String
   final d = await ref.watch(adsRepositoryProvider).detail(slug);
   // the seller's own looks and previews must not count as views
   if (ref.mounted && !d.isOwner && !d.preview) {
-    ref.read(trackerProvider).view('listing_view', d.card.id, vertical: d.card.vertical, category: d.card.categorySlug, city: d.card.citySlug);
+    ref
+        .read(trackerProvider)
+        .view('listing_view', d.card.id, vertical: d.card.vertical, category: d.card.categorySlug, city: d.card.citySlug);
   }
   return d;
 });

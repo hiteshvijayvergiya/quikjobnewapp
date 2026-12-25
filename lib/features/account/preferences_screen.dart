@@ -11,6 +11,7 @@ import '../../core/json.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../auth/session.dart';
+import '../blog/blog_mine_screens.dart' show BlogNewsletterCard;
 import '../notifications/push.dart';
 import '../notifications/push_phone.dart';
 import 'account_repository.dart';
@@ -23,6 +24,7 @@ String? privacyHelp(AppLocalizations l, String option) => switch (option) {
   'show_online' => l.accPrivacyHelpShowOnline,
   'personalised_ads' => l.accPrivacyHelpPersonalisedAds,
   'profile_searchable' => l.accPrivacyHelpSearchable,
+  'whatsapp_messages' => l.accPrivacyHelpWhatsapp,
   _ => null,
 };
 
@@ -56,8 +58,11 @@ mixin _PreferencesSaver<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   }
 
   /// The loaded choices, then the ones changed here.
-  Widget withPrefs(Widget Function(Preferences p) build) =>
-      KeepData(value: ref.watch(preferencesProvider), onRetry: () => ref.invalidate(preferencesProvider), data: (loaded) => build(prefs ??= loaded));
+  Widget withPrefs(Widget Function(Preferences p) build) => KeepData(
+    value: ref.watch(preferencesProvider),
+    onRetry: () => ref.invalidate(preferencesProvider),
+    data: (loaded) => build(prefs ??= loaded),
+  );
 }
 
 /// /account/notifications: what to be told about, and how. Only the topics for this account type (the API decides).
@@ -122,7 +127,9 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
                                 t.value,
                                 c.value,
                                 on,
-                                on ? context.l10n.accTopicByChannelOn(t.label, c.label) : context.l10n.accTopicByChannelOff(t.label, c.label),
+                                on
+                                    ? context.l10n.accTopicByChannelOn(t.label, c.label)
+                                    : context.l10n.accTopicByChannelOff(t.label, c.label),
                               ),
                             ),
                         ],
@@ -131,6 +138,7 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
                   ),
                 ),
               ),
+            if (ref.watch(settingsProvider).blogNewsletterOn) const BlogNewsletterCard(),
             const SizedBox(height: 4),
             Text(context.l10n.accSafetyMessagesAlways, style: context.text.bodySmall),
           ],

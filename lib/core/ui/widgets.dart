@@ -70,7 +70,11 @@ class ErrorState extends StatelessWidget {
       icon: offline ? QjIcons.wifiOff : QjIcons.alert,
       title: offline ? context.l10n.commonOffline : context.l10n.commonCouldNotLoad,
       message: errorText(error),
-      action: OutlinedButton.icon(onPressed: onRetry, icon: const QjIcon(QjIcons.refresh, size: 16), label: Text(context.l10n.commonTryAgain)),
+      action: OutlinedButton.icon(
+        onPressed: onRetry,
+        icon: const QjIcon(QjIcons.refresh, size: 16),
+        label: Text(context.l10n.commonTryAgain),
+      ),
     );
   }
 }
@@ -133,7 +137,10 @@ class EmptyState extends StatelessWidget {
                 ),
               const SizedBox(height: 16),
               Text(title, style: context.text.headlineSmall, textAlign: TextAlign.center),
-              if (message != null) ...[const SizedBox(height: 6), Text(message!, style: context.text.bodyMedium, textAlign: TextAlign.center)],
+              if (message != null) ...[
+                const SizedBox(height: 6),
+                Text(message!, style: context.text.bodyMedium, textAlign: TextAlign.center),
+              ],
               if (action != null) ...[const SizedBox(height: 20), action!],
             ],
           ),
@@ -291,17 +298,19 @@ class ClearIfText extends StatelessWidget {
       ListenableBuilder(listenable: controller, builder: (context, _) => controller.text.isEmpty ? const SizedBox.shrink() : child);
 }
 
-/// A card that opens something: ripple, press scale and rounded clipping in one.
+/// A card that opens something: ripple, press scale and rounded clipping in one. [side] draws an edge (a highlight).
 class TapCard extends StatelessWidget {
-  const TapCard({super.key, required this.onTap, required this.child, this.color});
+  const TapCard({super.key, required this.onTap, required this.child, this.color, this.side});
   final VoidCallback? onTap;
   final Widget child;
   final Color? color;
+  final BorderSide? side;
 
   @override
   Widget build(BuildContext context) => PressScale(
     child: Card(
       color: color,
+      shape: side == null ? null : (Theme.of(context).cardTheme.shape as OutlinedBorder?)?.copyWith(side: side),
       clipBehavior: Clip.antiAlias,
       child: InkWell(onTap: onTap, child: child),
     ),
@@ -450,7 +459,10 @@ class PageTitle extends StatelessWidget {
         ),
         if (line != null) ...[
           const SizedBox(height: 2),
-          Text(line!.isEmpty ? ' ' : line!, style: context.text.bodyMedium?.copyWith(color: scene == null ? context.qj.ink3 : context.qj.ink2)),
+          Text(
+            line!.isEmpty ? ' ' : line!,
+            style: context.text.bodyMedium?.copyWith(color: scene == null ? context.qj.ink3 : context.qj.ink2),
+          ),
         ],
       ],
     );

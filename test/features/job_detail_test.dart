@@ -61,7 +61,7 @@ void main() {
     expect(find.text('What you get'), findsOneWidget);
     expect(find.text('How the interview goes'), findsOneWidget);
     expect(find.text('Documents to bring'), findsOneWidget);
-    expect(tester.getTopLeft(find.text('Phone')).dy, lessThan(tester.getTopLeft(find.text('Hr')).dy));
+    expect(tester.getTopLeft(find.text('Phone call')).dy, lessThan(tester.getTopLeft(find.text('HR round')).dy));
   });
 
   group('a walk-in', () {

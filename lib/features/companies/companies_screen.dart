@@ -207,6 +207,7 @@ class CompanyTile extends ConsumerWidget {
                 ],
               ),
             ),
+            if (co.featured) ...[Tag(context.l10n.adsFeatured, icon: QjIcons.zap, tone: TagTone.warn), const SizedBox(width: 8)],
             QjIcon(QjIcons.right, size: 16, color: c.ink3),
           ],
         ),

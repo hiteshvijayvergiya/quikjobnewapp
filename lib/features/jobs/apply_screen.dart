@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +14,7 @@ import '../../core/ui/widgets.dart';
 import '../../core/validation/validators.dart';
 import '../../l10n/l10n.dart';
 import '../auth/session.dart';
+import '../career/career_repository.dart';
 import '../growth/growth_cards.dart';
 import '../growth/growth_repository.dart';
 import '../media/media_repository.dart';
@@ -22,7 +22,8 @@ import '../notifications/reminders.dart';
 import 'job_detail_screen.dart' show NeverPayNote;
 import 'jobs_repository.dart';
 
-/// Apply to a job (web `/jobs/<slug>/apply`): screening answers, a cover note and a resume upload.
+/// Apply to a job (web `/jobs/<slug>/apply`): screening answers, a cover note and a resume: the one saved on the
+/// career profile, or a new upload.
 class ApplyScreen extends ConsumerWidget {
   const ApplyScreen({super.key, required this.slug});
   final String slug;
@@ -72,6 +73,9 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
   String? _resumeId;
   String? _resumeError;
   var _uploading = false;
+
+  /// With a resume saved on the career profile: send that one, unless the person picks a new file.
+  var _useSaved = true;
   var _busy = false;
   var _missingChoice = false;
   ApiException? _error;
@@ -95,24 +99,14 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
     super.dispose();
   }
 
+  /// The saved resume, once the career profile has loaded; none for anyone who has not saved one.
+  CareerResume? get _saved => ref.read(careerProvider).value?.resume;
+
   Future<void> _pickResume() async {
-    final settings = ref.read(settingsProvider);
-    final l10n = context.l10n;
-    final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: settings.resumeTypes);
-    if (file == null) return;
-    final ext = (file.extension ?? '').toLowerCase();
-    final mime = mimeFor(file.name);
-    final size = await file.length() ?? 0;
-    // checked here first: the server drops an oversized upload without reading it
-    String? problem;
-    if (!settings.resumeTypes.contains(ext) || mime == null) {
-      problem = l10n.jobsResumeType(settings.resumeTypes.join(', '));
-    } else if (size > settings.resumeMaxMb * 1024 * 1024) {
-      problem = l10n.jobsResumeTooBig(settings.resumeMaxMb);
-    } else if (size == 0) {
-      problem = l10n.jobsResumeEmpty;
-    }
-    if (problem != null) return setState(() => _resumeError = problem);
+    final picked = await pickResumeFile(ref.read(settingsProvider), context.l10n);
+    if (!mounted) return;
+    final file = picked.file;
+    if (file == null) return setState(() => _resumeError = picked.problem);
 
     setState(() {
       _uploading = true;
@@ -121,8 +115,8 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
       _resumeId = null;
     });
     try {
-      final bytes = await file.readAsBytes();
-      final id = await ref.read(mediaRepositoryProvider).upload(purpose: 'resume', fileName: file.name, bytes: bytes, mime: mime!);
+      final bytes = await file.read();
+      final id = await ref.read(mediaRepositoryProvider).upload(purpose: 'resume', fileName: file.name, bytes: bytes, mime: file.mime);
       if (mounted) setState(() => _resumeId = id);
     } on ApiException catch (e) {
       if (mounted) setState(() => _resumeError = e.formMessage);
@@ -146,7 +140,7 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
             widget.job.card.id,
             coverNote: _cover.text,
             answers: {..._answers, for (final e in _textAnswers.entries) e.key: e.value.text},
-            resumeMediaId: _resumeId,
+            resumeMediaId: _saved != null && _useSaved ? _saved!.id : _resumeId,
           );
       if (!mounted) return;
       ref.invalidate(jobStateProvider(widget.job.card.id));
@@ -169,6 +163,9 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
     final job = widget.job;
     final known = {'coverNote', 'resumeMediaId', for (final q in job.questions) 'answers.${q.id}'};
     final top = _error == null || _error!.fieldErrors.keys.any(known.contains) ? null : _error!.formMessage;
+    // a profile that fails to load only hides the choice: the upload still works
+    final saved = ref.watch(careerProvider).value?.resume;
+    final useSaved = saved != null && _useSaved;
 
     return Form(
       key: _form,
@@ -193,16 +190,33 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
           ],
           Text(context.l10n.jobsResume, style: context.text.titleSmall),
           const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _uploading || _busy ? null : _pickResume,
-            icon: _uploading
-                ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                : QjIcon(_resumeId != null ? QjIcons.checkCircle : QjIcons.upload, size: 18, color: _resumeId != null ? c.mint : null),
-            label: Text(
-              _uploading ? context.l10n.jobsUploadingFile(_resumeName ?? '') : (_resumeName ?? context.l10n.jobsUploadResume),
-              overflow: TextOverflow.ellipsis,
+          if (saved != null)
+            RadioGroup<bool>(
+              groupValue: _useSaved,
+              onChanged: (v) => setState(() => _useSaved = v ?? true),
+              child: Column(
+                children: [
+                  RadioListTile<bool>(
+                    value: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(context.l10n.cpUseSavedResume),
+                    subtitle: Text(saved.fileName, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+                  RadioListTile<bool>(value: false, contentPadding: EdgeInsets.zero, title: Text(context.l10n.cpUploadNewResume)),
+                ],
+              ),
             ),
-          ),
+          if (!useSaved)
+            OutlinedButton.icon(
+              onPressed: _uploading || _busy ? null : _pickResume,
+              icon: _uploading
+                  ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                  : QjIcon(_resumeId != null ? QjIcons.checkCircle : QjIcons.upload, size: 18, color: _resumeId != null ? c.mint : null),
+              label: Text(
+                _uploading ? context.l10n.jobsUploadingFile(_resumeName ?? '') : (_resumeName ?? context.l10n.jobsUploadResume),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           if ((_resumeError ?? _error?.fieldError('resumeMediaId')) case final msg?)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -224,7 +238,12 @@ class _ApplyFormState extends ConsumerState<_ApplyForm> {
           const SizedBox(height: 8),
           const NeverPayNote(),
           const SizedBox(height: 16),
-          BusyButton(label: context.l10n.jobsSendApplication, busyLabel: context.l10n.jobsSending, busy: _busy || _uploading, onPressed: _submit),
+          BusyButton(
+            label: context.l10n.jobsSendApplication,
+            busyLabel: context.l10n.jobsSending,
+            busy: _busy || _uploading,
+            onPressed: _submit,
+          ),
         ],
       ),
     );

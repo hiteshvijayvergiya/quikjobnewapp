@@ -59,6 +59,7 @@ abstract final class Enums {
   static const hiringType = 'HiringType';
   static const salaryPeriod = 'SalaryPeriod';
   static const education = 'Education';
+  static const noticePeriod = 'NoticePeriod';
   static const jobPerk = 'JobPerk';
   static const jobDocument = 'JobDocument';
   static const interviewStep = 'InterviewStep';
@@ -83,6 +84,9 @@ abstract final class Enums {
   static const localJobRejectReason = 'LocalJobRejectReason';
   static const localJobContactVia = 'LocalJobContactVia';
   static const blogSort = 'BlogSort';
+  static const blogPostStatus = 'BlogPostStatus';
+  static const blogRejectReason = 'BlogRejectReason';
+  static const blogReportReason = 'BlogReportReason';
   static const toolBadge = 'ToolBadge';
   static const gameDifficulty = 'GameDifficulty';
   static const chatInboxFilter = 'ChatInboxFilter';

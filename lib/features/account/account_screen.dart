@@ -94,6 +94,8 @@ class AccountScreen extends ConsumerWidget {
     ];
     final menu = [
       _Rows([
+        if (me?.isSeeker ?? false) _MenuTile('account/interviews', l.dashTitle, '/employee/dashboard'),
+        if (me?.isSeeker ?? false) _MenuTile('account/resume', l.cpTitle, '/employee/profile'),
         if (me?.isSeeker ?? false) _MenuTile('account/applications', l.accountMyApplications, '/employee/applications'),
         if (me?.isSeeker ?? false) _MenuTile('account/saved', l.accountSavedJobs, '/employee/saved-jobs'),
         if (me?.isSeeker ?? false) _MenuTile('account/alerts', l.alertsJobTitle, '/employee/alerts'),
@@ -103,6 +105,8 @@ class AccountScreen extends ConsumerWidget {
           _MenuTile('account/my-ads', l.accountMyAds, '/my-ads'),
           _MenuTile('account/my-local-jobs', l.accountMyLocalJobs, '/local-jobs/my'),
           _MenuTile('account/interested', l.ljInterestedJobs, '/local-jobs/interested'),
+          _MenuTile('account/feedback', l.blogMyPosts, '/account/blog-posts'),
+          _MenuTile('account/saved', l.blogSavedPosts, '/account/saved-posts'),
         ],
         _WebTile('account/help', l.accountHelp, 'support'),
         _WebTile('ui/shield', l.accountSafety, 'safety'),
@@ -121,6 +125,7 @@ class AccountScreen extends ConsumerWidget {
           _MenuTile('account/contact', l.accountContact, '/account/contact'),
           _MenuTile('account/password', l.accountPassword, '/account/password'),
           _MenuTile('account/two-step', l.tfTitle, '/account/two-step'),
+          _MenuTile('account/password', l.sigTitle, '/account/sign-in'),
           _MenuTile('account/sessions', l.accountSessions, '/account/sessions'),
           _MenuTile('account/notifications', l.accountNotifications, '/account/notifications'),
           _MenuTile('account/privacy', l.accountPrivacy, '/account/privacy'),
@@ -274,8 +279,16 @@ class _ThemePicker extends ConsumerWidget {
                 showSelectedIcon: false,
                 segments: [
                   ButtonSegment(value: ThemeMode.system, label: Text(context.l10n.accountThemeAuto)),
-                  ButtonSegment(value: ThemeMode.light, label: Text(context.l10n.accountThemeLight), icon: const QjIcon(QjIcons.sun, size: 16)),
-                  ButtonSegment(value: ThemeMode.dark, label: Text(context.l10n.accountThemeDark), icon: const QjIcon(QjIcons.moon, size: 16)),
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    label: Text(context.l10n.accountThemeLight),
+                    icon: const QjIcon(QjIcons.sun, size: 16),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    label: Text(context.l10n.accountThemeDark),
+                    icon: const QjIcon(QjIcons.moon, size: 16),
+                  ),
                 ],
                 selected: {mode},
                 onSelectionChanged: (s) => ref.read(themeModeProvider.notifier).set(s.first),

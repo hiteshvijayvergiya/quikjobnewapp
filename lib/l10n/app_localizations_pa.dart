@@ -2934,6 +2934,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accPrivacyHelpSearchable => 'ਮਾਲਕਾਂ ਦੀ ਖੋਜ ਵਿੱਚ ਤੁਹਾਡਾ ਰੈਜ਼ਿਊਮੇ ਦਿਸੇਗਾ';
 
   @override
+  String get accPrivacyHelpWhatsapp => 'ਕੋਡ ਅਤੇ ਅੱਪਡੇਟ WhatsApp \'ਤੇ, ਸਿਰਫ਼ ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ';
+
+  @override
   String accSavedAnnounce(String what) {
     return '$what। ਸੇਵ ਹੋ ਗਿਆ।';
   }
@@ -5054,4 +5057,809 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get plansNoAds => 'ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ ਦਿਖੇਗਾ';
+
+  @override
+  String get cpTitle => 'ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ';
+
+  @override
+  String get cpForSeekers => 'ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਨੌਕਰੀ ਲੱਭਣ ਵਾਲਿਆਂ ਲਈ ਹੈ';
+
+  @override
+  String get cpForSeekersBody => 'ਤੁਸੀਂ ਬਿਜ਼ਨਸ ਖਾਤੇ ਨਾਲ ਲੌਗ ਇਨ ਹੋ। ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਬਣਾਉਣ ਲਈ ਨੌਕਰੀ ਲੱਭਣ ਵਾਲੇ ਖਾਤੇ ਨਾਲ ਲੌਗ ਇਨ ਕਰੋ।';
+
+  @override
+  String cpPercent(int percent) {
+    return 'ਤੁਹਾਡੀ ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ $percent% ਪੂਰੀ ਹੈ';
+  }
+
+  @override
+  String get cpCompleteBody => 'ਮਾਲਕਾਂ ਨੂੰ ਲੋੜੀਂਦੀ ਹਰ ਗੱਲ ਦਿਖਦੀ ਹੈ।';
+
+  @override
+  String get cpIncompleteBody => 'ਹੇਠਲੇ ਹਿੱਸੇ ਜੋੜੋ, ਤਾਂ ਜੋ ਮਾਲਕ ਤੁਹਾਨੂੰ ਵਧੀਆ ਸਮਝ ਸਕਣ।';
+
+  @override
+  String get cpCompleteProfile => 'ਪ੍ਰੋਫ਼ਾਈਲ ਪੂਰੀ ਕਰੋ';
+
+  @override
+  String get cpEditProfile => 'ਪ੍ਰੋਫ਼ਾਈਲ ਬਦਲੋ';
+
+  @override
+  String get cpFinish => 'ਆਪਣੀ ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਪੂਰੀ ਕਰੋ';
+
+  @override
+  String get cpStepResume => 'ਰਿਜ਼ਿਊਮੇ';
+
+  @override
+  String get cpStepSkills => 'ਹੁਨਰ';
+
+  @override
+  String get cpStepExperience => 'ਕੰਮ ਦਾ ਤਜਰਬਾ';
+
+  @override
+  String get cpStepEducation => 'ਪੜ੍ਹਾਈ';
+
+  @override
+  String get cpStepPreference => 'ਤੁਹਾਨੂੰ ਚਾਹੀਦੀ ਨੌਕਰੀ';
+
+  @override
+  String get cpStepSalary => 'ਉਮੀਦ ਕੀਤੀ ਤਨਖ਼ਾਹ';
+
+  @override
+  String get cpStepNotice => 'ਨੋਟਿਸ ਮਿਆਦ';
+
+  @override
+  String get cpSaved => 'ਸੇਵ ਹੋ ਗਿਆ';
+
+  @override
+  String get cpDeleted => 'ਹਟਾ ਦਿੱਤਾ';
+
+  @override
+  String cpDeleteQ(String name) {
+    return '$name ਹਟਾਉਣਾ ਹੈ?';
+  }
+
+  @override
+  String get cpDeleteBody => 'ਇਹ ਤੁਹਾਡੀ ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਤੋਂ ਹਟ ਜਾਵੇਗਾ।';
+
+  @override
+  String cpListFull(int max) {
+    return 'ਹੱਦ ਪੂਰੀ: ਇੱਥੇ $max ਤੱਕ ਰੱਖ ਸਕਦੇ ਹੋ।';
+  }
+
+  @override
+  String get cpResume => 'ਸੇਵ ਕੀਤਾ ਰਿਜ਼ਿਊਮੇ';
+
+  @override
+  String get cpResumeNone => 'ਅਜੇ ਕੋਈ ਰਿਜ਼ਿਊਮੇ ਸੇਵ ਨਹੀਂ। ਇੱਥੇ ਇੱਕ ਸੇਵ ਕਰੋ ਅਤੇ ਹਰ ਅਰਜ਼ੀ ਵਿੱਚ ਵਰਤੋ।';
+
+  @override
+  String cpResumeRules(String types, int mb) {
+    return '$types ਫ਼ਾਈਲ, $mb MB ਤੱਕ।';
+  }
+
+  @override
+  String get cpUploadResume => 'ਰਿਜ਼ਿਊਮੇ ਅੱਪਲੋਡ ਕਰੋ';
+
+  @override
+  String get cpResumeReplace => 'ਰਿਜ਼ਿਊਮੇ ਬਦਲੋ';
+
+  @override
+  String get cpResumeSaved => 'ਰਿਜ਼ਿਊਮੇ ਸੇਵ ਹੋ ਗਿਆ';
+
+  @override
+  String get cpResumeDeleted => 'ਰਿਜ਼ਿਊਮੇ ਹਟਾ ਦਿੱਤਾ';
+
+  @override
+  String get cpResumeDeleteQ => 'ਸੇਵ ਕੀਤਾ ਰਿਜ਼ਿਊਮੇ ਹਟਾਉਣਾ ਹੈ?';
+
+  @override
+  String get cpResumeDeleteBody => 'ਜਿਨ੍ਹਾਂ ਮਾਲਕਾਂ ਨੂੰ ਤੁਸੀਂ ਅਰਜ਼ੀ ਭੇਜ ਚੁੱਕੇ ਹੋ, ਉਹ ਮਿਲੀ ਕਾਪੀ ਅਜੇ ਵੀ ਖੋਲ੍ਹ ਸਕਦੇ ਹਨ।';
+
+  @override
+  String get cpFilesOpenFailed => 'ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੀਆਂ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get cpSkills => 'ਹੁਨਰ';
+
+  @override
+  String cpSkillsCount(int count, int max) {
+    return '$max ਵਿੱਚੋਂ $count ਜੋੜੇ';
+  }
+
+  @override
+  String get cpAddSkill => 'ਹੁਨਰ ਜੋੜੋ';
+
+  @override
+  String get cpSkillSearch => 'ਹੁਨਰ ਲਿਖੋ, ਜਿਵੇਂ Excel ਜਾਂ ਡਰਾਈਵਿੰਗ';
+
+  @override
+  String get cpSkillsFull => 'ਹੁਨਰਾਂ ਦੀ ਹੱਦ ਪੂਰੀ';
+
+  @override
+  String cpRemoveSkill(String name) {
+    return '$name ਹਟਾਓ';
+  }
+
+  @override
+  String get cpExperience => 'ਕੰਮ ਦਾ ਤਜਰਬਾ';
+
+  @override
+  String get cpFresher => 'ਮੈਂ ਫ੍ਰੈਸ਼ਰ ਹਾਂ';
+
+  @override
+  String get cpFresherHelp => 'ਅਜੇ ਕੰਮ ਦਾ ਤਜਰਬਾ ਨਹੀਂ। ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ, ਮਾਲਕਾਂ ਨੂੰ ਪਤਾ ਲੱਗ ਜਾਵੇਗਾ।';
+
+  @override
+  String get cpAddExperience => 'ਕੰਮ ਦਾ ਤਜਰਬਾ ਜੋੜੋ';
+
+  @override
+  String get cpEditExperience => 'ਕੰਮ ਦਾ ਤਜਰਬਾ ਬਦਲੋ';
+
+  @override
+  String get cpJobTitle => 'ਅਹੁਦੇ ਦਾ ਨਾਂ';
+
+  @override
+  String get cpJobTitleHint => 'ਜਿਵੇਂ ਸੇਲਜ਼ ਐਗਜ਼ੀਕਿਊਟਿਵ';
+
+  @override
+  String get cpValJobTitle => 'ਅਹੁਦੇ ਦਾ ਨਾਂ';
+
+  @override
+  String get cpCompany => 'ਕੰਪਨੀ';
+
+  @override
+  String get cpValCompany => 'ਕੰਪਨੀ ਦਾ ਨਾਂ';
+
+  @override
+  String get cpStarted => 'ਸ਼ੁਰੂ ਕੀਤਾ';
+
+  @override
+  String get cpLeft => 'ਛੱਡਿਆ';
+
+  @override
+  String get cpMonth => 'ਮਹੀਨਾ';
+
+  @override
+  String get cpYear => 'ਸਾਲ';
+
+  @override
+  String get cpWorkHereNow => 'ਮੈਂ ਹੁਣ ਇੱਥੇ ਹੀ ਕੰਮ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ';
+
+  @override
+  String get cpPresent => 'ਹੁਣ ਤੱਕ';
+
+  @override
+  String get cpWhatYouDid => 'ਉੱਥੇ ਤੁਸੀਂ ਕੀ ਕੰਮ ਕੀਤਾ';
+
+  @override
+  String get cpWhatYouDidHint => 'ਤੁਹਾਡਾ ਕੰਮ, ਟੂਲ ਅਤੇ ਨਤੀਜੇ';
+
+  @override
+  String get cpValWhatYouDid => 'ਕੰਮ ਦੀ ਜਾਣਕਾਰੀ';
+
+  @override
+  String get cpPickMonth => 'ਮਹੀਨਾ ਚੁਣੋ।';
+
+  @override
+  String get cpStartFuture => 'ਸ਼ੁਰੂਆਤ ਅੱਗੇ ਦੀ ਤਾਰੀਖ਼ ਨਹੀਂ ਹੋ ਸਕਦੀ।';
+
+  @override
+  String get cpEndMissing => 'ਛੱਡਣ ਦਾ ਮਹੀਨਾ ਚੁਣੋ, ਜਾਂ \"ਮੈਂ ਹੁਣ ਇੱਥੇ ਹੀ ਕੰਮ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ\" ਚਾਲੂ ਕਰੋ।';
+
+  @override
+  String get cpEndBeforeStart => 'ਅੰਤ ਸ਼ੁਰੂਆਤ ਤੋਂ ਪਹਿਲਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ।';
+
+  @override
+  String get cpEndFuture => 'ਅੰਤ ਅੱਗੇ ਦੀ ਤਾਰੀਖ਼ ਨਹੀਂ ਹੋ ਸਕਦਾ।';
+
+  @override
+  String get cpEducation => 'ਪੜ੍ਹਾਈ';
+
+  @override
+  String get cpEducationNone => 'ਪਹਿਲਾਂ ਆਪਣੀ ਸਭ ਤੋਂ ਉੱਚੀ ਪੜ੍ਹਾਈ ਜੋੜੋ।';
+
+  @override
+  String get cpAddEducation => 'ਪੜ੍ਹਾਈ ਜੋੜੋ';
+
+  @override
+  String get cpEditEducation => 'ਪੜ੍ਹਾਈ ਬਦਲੋ';
+
+  @override
+  String get cpLevel => 'ਪੱਧਰ';
+
+  @override
+  String get cpPickLevel => 'ਆਪਣਾ ਪੱਧਰ ਚੁਣੋ।';
+
+  @override
+  String get cpCourse => 'ਕੋਰਸ ਜਾਂ ਡਿਗਰੀ';
+
+  @override
+  String get cpCourseHint => 'ਜਿਵੇਂ B.Com ਜਾਂ ITI ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ';
+
+  @override
+  String get cpValCourse => 'ਕੋਰਸ ਜਾਂ ਡਿਗਰੀ';
+
+  @override
+  String get cpInstitution => 'ਸਕੂਲ ਜਾਂ ਕਾਲਜ';
+
+  @override
+  String get cpValInstitution => 'ਸਕੂਲ ਜਾਂ ਕਾਲਜ ਦਾ ਨਾਂ';
+
+  @override
+  String get cpEndYear => 'ਪੂਰਾ ਹੋਣ ਦਾ ਸਾਲ';
+
+  @override
+  String get cpEndYearHelp => 'ਅਜੇ ਪੜ੍ਹ ਰਹੇ ਹੋ ਤਾਂ ਖ਼ਾਲੀ ਛੱਡੋ।';
+
+  @override
+  String get cpYearBad => 'ਸਾਲ ਭਰੋ।';
+
+  @override
+  String get cpYearTooOld => '1950 ਤੋਂ ਬਾਅਦ ਦਾ ਸਾਲ ਭਰੋ।';
+
+  @override
+  String get cpYearTooFar => 'ਇਹ ਸਾਲ ਬਹੁਤ ਅੱਗੇ ਦਾ ਹੈ।';
+
+  @override
+  String get cpStudying => 'ਅਜੇ ਪੜ੍ਹ ਰਹੇ ਹਨ';
+
+  @override
+  String get cpPreferences => 'ਤੁਹਾਨੂੰ ਚਾਹੀਦੀਆਂ ਨੌਕਰੀਆਂ';
+
+  @override
+  String cpPreferencesIntro(int max) {
+    return '$max ਤੱਕ ਜੋੜੋ। ਕਿਸੇ ਨੂੰ ਰੋਕਣਾ ਹੋਵੇ ਤਾਂ ਬੰਦ ਕਰੋ।';
+  }
+
+  @override
+  String get cpAddPreference => 'ਚਾਹੀਦੀ ਨੌਕਰੀ ਜੋੜੋ';
+
+  @override
+  String get cpEditPreference => 'ਚਾਹੀਦੀ ਨੌਕਰੀ ਬਦਲੋ';
+
+  @override
+  String get cpWantedJob => 'ਕਿਹੜੀ ਨੌਕਰੀ ਚਾਹੀਦੀ ਹੈ';
+
+  @override
+  String get cpWantedJobHint => 'ਜਿਵੇਂ ਡਿਲੀਵਰੀ ਡਰਾਈਵਰ';
+
+  @override
+  String get cpValWantedJob => 'ਚਾਹੀਦੀ ਨੌਕਰੀ';
+
+  @override
+  String get cpAnyCity => 'ਕੋਈ ਵੀ ਸ਼ਹਿਰ';
+
+  @override
+  String get cpPreferenceActive => 'ਹੁਣ ਇਹੀ ਲੱਭ ਰਹੇ ਹਾਂ';
+
+  @override
+  String get cpPayNotice => 'ਤਨਖ਼ਾਹ ਅਤੇ ਜੁਆਇਨਿੰਗ';
+
+  @override
+  String get cpExpectedSalary => 'ਹਰ ਮਹੀਨੇ ਉਮੀਦ ਕੀਤੀ ਤਨਖ਼ਾਹ';
+
+  @override
+  String get cpExpectedSalaryHelp => 'ਨਹੀਂ ਦੱਸਣਾ ਤਾਂ ਖ਼ਾਲੀ ਛੱਡੋ।';
+
+  @override
+  String get cpSalaryTooBig => 'ਇਹ ਰਕਮ ਬਹੁਤ ਵੱਡੀ ਹੈ।';
+
+  @override
+  String get cpNotice => 'ਨੋਟਿਸ ਮਿਆਦ';
+
+  @override
+  String get cpVisibility => 'ਤੁਹਾਨੂੰ ਕੌਣ ਲੱਭ ਸਕਦਾ ਹੈ';
+
+  @override
+  String get cpVisibleSwitch => 'ਮਾਲਕਾਂ ਨੂੰ ਮੇਰੀ ਪ੍ਰੋਫ਼ਾਈਲ ਦਿਖਾਓ';
+
+  @override
+  String get cpVisibleHelp =>
+      'ਚਾਲੂ ਹੋਣ ’ਤੇ ਉਮੀਦਵਾਰ ਲੱਭਣ ਵਾਲੇ ਮਾਲਕ ਤੁਹਾਡੀ ਕਰੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਦੇਖ ਸਕਦੇ ਹਨ। ਤੁਹਾਡਾ ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਈਮੇਲ ਲੁਕੇ ਰਹਿੰਦੇ ਹਨ। ਸ਼ੁਰੂ ਵਿੱਚ ਬੰਦ ਰਹਿੰਦਾ ਹੈ।';
+
+  @override
+  String get cpUseSavedResume => 'ਮੇਰਾ ਸੇਵ ਕੀਤਾ ਰਿਜ਼ਿਊਮੇ ਵਰਤੋ';
+
+  @override
+  String get cpUploadNewResume => 'ਨਵਾਂ ਅੱਪਲੋਡ ਕਰੋ';
+
+  @override
+  String get dashTitle => 'ਮੇਰਾ ਡੈਸ਼ਬੋਰਡ';
+
+  @override
+  String get dashLine => 'ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਤੁਹਾਡੀ ਨੌਕਰੀ ਦੀ ਭਾਲ';
+
+  @override
+  String get dashApplications => 'ਅਰਜ਼ੀਆਂ';
+
+  @override
+  String get dashInProgress => 'ਜਾਰੀ';
+
+  @override
+  String get dashInterviews => 'ਇੰਟਰਵਿਊ';
+
+  @override
+  String get dashOffers => 'ਆਫ਼ਰ';
+
+  @override
+  String get dashAlerts => 'ਨੌਕਰੀ ਅਲਰਟ';
+
+  @override
+  String get dashRecentApplications => 'ਹਾਲੀਆ ਅਰਜ਼ੀਆਂ';
+
+  @override
+  String get dashSeeAll => 'ਸਭ ਦੇਖੋ';
+
+  @override
+  String get dashNoSaved => 'ਕਿਸੇ ਨੌਕਰੀ ’ਤੇ ਬੁੱਕਮਾਰਕ ਦਬਾਓ, ਉਹ ਇੱਥੇ ਦਿਖੇਗੀ।';
+
+  @override
+  String get dashVisible => 'ਮਾਲਕ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਲੱਭ ਸਕਦੇ ਹਨ';
+
+  @override
+  String get dashHidden => 'ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਮਾਲਕਾਂ ਤੋਂ ਲੁਕੀ ਹੈ';
+
+  @override
+  String get authOr => 'ਜਾਂ';
+
+  @override
+  String get authContinueGoogle => 'Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ';
+
+  @override
+  String get authContinueLinkedIn => 'LinkedIn ਨਾਲ ਜਾਰੀ ਰੱਖੋ';
+
+  @override
+  String get authEmailLink => 'ਮੈਨੂੰ ਸਾਈਨ-ਇਨ ਲਿੰਕ ਈਮੇਲ ਕਰੋ';
+
+  @override
+  String get authEmailLinkHint => 'ਅਸੀਂ ਇੱਕ ਲਿੰਕ ਭੇਜਦੇ ਹਾਂ ਜੋ ਤੁਹਾਨੂੰ ਇੱਕ ਵਾਰ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
+
+  @override
+  String get authSendLink => 'ਲਿੰਕ ਭੇਜੋ';
+
+  @override
+  String get authLinkSent => 'ਆਪਣੀ ਈਮੇਲ ਦੇਖੋ';
+
+  @override
+  String authLinkSentBody(String email, int minutes) {
+    return 'ਜੇ $email ਵਰਤਣ ਵਾਲਾ ਖਾਤਾ ਹੈ, ਤਾਂ ਸਾਈਨ-ਇਨ ਲਿੰਕ ਆ ਰਿਹਾ ਹੈ। ਇਹ ਇੱਕ ਵਾਰ, $minutes ਮਿੰਟਾਂ ਲਈ ਚੱਲਦਾ ਹੈ।';
+  }
+
+  @override
+  String get authProviderFinishing => 'ਤੁਹਾਨੂੰ ਸਾਈਨ ਇਨ ਕਰ ਰਹੇ ਹਾਂ…';
+
+  @override
+  String get authProviderFailed => 'ਸਾਈਨ ਇਨ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ';
+
+  @override
+  String get authProviderStartAgain => 'ਸਾਈਨ ਇਨ ਤੇ ਵਾਪਸ ਜਾਓ';
+
+  @override
+  String get authProviderNoAccount => 'ਇਸ ਈਮੇਲ ਨਾਲ ਹਾਲੇ ਕੋਈ ਖਾਤਾ ਨਹੀਂ। ਪਹਿਲਾਂ ਸਾਈਨ-ਅੱਪ ਪੇਜ ਤੇ ਇੱਕ ਬਣਾਓ, ਫਿਰ ਇਸਨੂੰ ਲਿੰਕ ਕਰੋ।';
+
+  @override
+  String get authMagicTitle => 'ਆਪਣੇ ਲਿੰਕ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ';
+
+  @override
+  String get authMagicText => 'ਇਸ ਫ਼ੋਨ ਤੇ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਬਟਨ ਦਬਾਓ। ਲਿੰਕ ਇੱਕ ਵਾਰ ਹੀ ਚੱਲਦਾ ਹੈ।';
+
+  @override
+  String get authMagicButton => 'ਮੈਨੂੰ ਸਾਈਨ ਇਨ ਕਰੋ';
+
+  @override
+  String get sigTitle => 'ਪਾਸਕੀ ਅਤੇ Google';
+
+  @override
+  String get sigIntro => 'ਪਾਸਕੀ ਅਤੇ Google ਜਾਂ LinkedIn ਖਾਤੇ ਜੋ ਤੁਹਾਨੂੰ ਸਾਈਨ ਇਨ ਕਰ ਸਕਦੇ ਹਨ।';
+
+  @override
+  String get sigPasskeys => 'ਪਾਸਕੀ';
+
+  @override
+  String get sigPasskeysNote => 'ਵੈੱਬਸਾਈਟ ਤੇ ਪਾਸਕੀ ਜੋੜੋ। ਇੱਥੇ ਤੁਸੀਂ ਇਸਦਾ ਨਾਮ ਬਦਲ ਜਾਂ ਹਟਾ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get sigNoPasskeys => 'ਹਾਲੇ ਕੋਈ ਪਾਸਕੀ ਨਹੀਂ।';
+
+  @override
+  String get sigSynced => 'ਤੁਹਾਡੇ ਡਿਵਾਈਸਾਂ ਤੇ ਸਿੰਕ';
+
+  @override
+  String get sigOneDevice => 'ਇੱਕ ਡਿਵਾਈਸ ਤੇ';
+
+  @override
+  String get sigNeverUsed => 'ਹਾਲੇ ਵਰਤੀ ਨਹੀਂ';
+
+  @override
+  String get sigLinked => 'Google ਅਤੇ LinkedIn';
+
+  @override
+  String get sigNoLinked => 'ਕੁਝ ਵੀ ਲਿੰਕ ਨਹੀਂ। ਲਿੰਕ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਵੇਲੇ Google ਜਾਂ LinkedIn ਬਟਨ ਵਰਤੋ।';
+
+  @override
+  String get sigRename => 'ਨਾਮ ਬਦਲੋ';
+
+  @override
+  String get sigNewName => 'ਪਾਸਕੀ ਦਾ ਨਾਮ';
+
+  @override
+  String get sigRemove => 'ਹਟਾਓ';
+
+  @override
+  String sigRemoveQ(String name) {
+    return '\"$name\" ਹਟਾਉਣੀ ਹੈ?';
+  }
+
+  @override
+  String get sigRemoveBody => 'ਇਸ ਤੋਂ ਬਾਅਦ ਇਹ ਤੁਹਾਨੂੰ ਸਾਈਨ ਇਨ ਨਹੀਂ ਕਰੇਗੀ।';
+
+  @override
+  String get blogLike => 'ਪਸੰਦ';
+
+  @override
+  String blogLikeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ਪਸੰਦ', one: '$count ਪਸੰਦ', zero: '$count ਪਸੰਦ');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogSavePost => 'ਪੋਸਟ ਸੇਵ ਕਰੋ';
+
+  @override
+  String get blogUnsavePost => 'ਸੇਵ ਵਿੱਚੋਂ ਹਟਾਓ';
+
+  @override
+  String get blogPostSaved => 'ਪੋਸਟ ਸੇਵ ਹੋ ਗਈ';
+
+  @override
+  String get blogPostUnsaved => 'ਸੇਵ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤੀ';
+
+  @override
+  String get blogFollow => 'ਫਾਲੋ ਕਰੋ';
+
+  @override
+  String get blogFollowing => 'ਫਾਲੋ ਕਰ ਰਹੇ ਹੋ';
+
+  @override
+  String get blogReportPost => 'ਪੋਸਟ ਦੀ ਸ਼ਿਕਾਇਤ ਕਰੋ';
+
+  @override
+  String get blogReportComment => 'ਟਿੱਪਣੀ ਦੀ ਸ਼ਿਕਾਇਤ ਕਰੋ';
+
+  @override
+  String get blogReportAnonymous => 'ਸ਼ਿਕਾਇਤ ਕਿਸ ਨੇ ਕੀਤੀ, ਇਹ ਲੇਖਕ ਨੂੰ ਨਹੀਂ ਦੱਸਿਆ ਜਾਂਦਾ।';
+
+  @override
+  String get blogReportThanks => 'ਧੰਨਵਾਦ। ਸਾਡੀ ਟੀਮ ਇਸ ਦੀ ਜਾਂਚ ਕਰੇਗੀ।';
+
+  @override
+  String get blogComments => 'ਟਿੱਪਣੀਆਂ';
+
+  @override
+  String blogCommentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ਟਿੱਪਣੀਆਂ', one: '$count ਟਿੱਪਣੀ', zero: '$count ਟਿੱਪਣੀਆਂ');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogCommentHint => 'ਟਿੱਪਣੀ ਲਿਖੋ';
+
+  @override
+  String get blogReplyHint => 'ਜਵਾਬ ਲਿਖੋ';
+
+  @override
+  String get blogPostComment => 'ਟਿੱਪਣੀ ਭੇਜੋ';
+
+  @override
+  String get blogReply => 'ਜਵਾਬ ਦਿਓ';
+
+  @override
+  String get blogCommentHeld => 'ਤੁਹਾਡੀ ਟਿੱਪਣੀ ਜਾਂਚ ਲਈ ਰੁਕੀ ਹੈ। ਉਦੋਂ ਤੱਕ ਸਿਰਫ਼ ਤੁਸੀਂ ਇਸਨੂੰ ਦੇਖ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get blogCommentHeldTag => 'ਜਾਂਚ ਬਾਕੀ';
+
+  @override
+  String get blogCommentsEmpty => 'ਅਜੇ ਕੋਈ ਟਿੱਪਣੀ ਨਹੀਂ। ਪਹਿਲੀ ਟਿੱਪਣੀ ਤੁਸੀਂ ਲਿਖੋ।';
+
+  @override
+  String get blogSignInToComment => 'ਪਸੰਦ, ਸੇਵ ਅਤੇ ਟਿੱਪਣੀ ਲਈ ਲੌਗ ਇਨ ਕਰੋ।';
+
+  @override
+  String blogCommentTooShort(int n) {
+    return 'ਘੱਟੋ-ਘੱਟ $n ਅੱਖਰ ਲਿਖੋ।';
+  }
+
+  @override
+  String get blogDeleteCommentQ => 'ਕੀ ਇਹ ਟਿੱਪਣੀ ਹਟਾਉਣੀ ਹੈ?';
+
+  @override
+  String get blogDeleteCommentBody => 'ਇਹ ਸਭ ਲਈ ਹਟ ਜਾਵੇਗੀ।';
+
+  @override
+  String get blogCommentDeleted => 'ਟਿੱਪਣੀ ਹਟਾ ਦਿੱਤੀ';
+
+  @override
+  String get blogMoreComments => 'ਹੋਰ ਟਿੱਪਣੀਆਂ ਦੇਖੋ';
+
+  @override
+  String get blogMyPosts => 'ਮੇਰੀਆਂ ਬਲੌਗ ਪੋਸਟਾਂ';
+
+  @override
+  String get blogSavedPosts => 'ਸੇਵ ਕੀਤੀਆਂ ਪੋਸਟਾਂ';
+
+  @override
+  String get blogMyPostsIntro => 'ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ ਅਤੇ ਹਰ ਇੱਕ ਦੀ ਜਾਂਚ ਕਿੱਥੇ ਤੱਕ ਪਹੁੰਚੀ। ਲਿਖਣਾ ਅਤੇ ਬਦਲਣਾ ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਹੁੰਦਾ ਹੈ।';
+
+  @override
+  String get blogWriteOnWeb => 'ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਲਿਖੋ';
+
+  @override
+  String get blogMyPostsEmpty => 'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਪੋਸਟ ਨਹੀਂ ਲਿਖੀ';
+
+  @override
+  String get blogMyPostsEmptyBody => 'ਨੌਕਰੀ ਅਤੇ ਕੰਮ ਬਾਰੇ ਜੋ ਜਾਣਦੇ ਹੋ, ਸਾਂਝਾ ਕਰੋ। ਹਰ ਪੋਸਟ ਲਾਈਵ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ।';
+
+  @override
+  String get blogSavedEmpty => 'ਅਜੇ ਕੋਈ ਸੇਵ ਕੀਤੀ ਪੋਸਟ ਨਹੀਂ';
+
+  @override
+  String get blogSavedEmptyBody => 'ਬਾਅਦ ਵਿੱਚ ਪੜ੍ਹਨ ਲਈ ਪੋਸਟ ਉੱਤੇ ਬੁੱਕਮਾਰਕ ਦਬਾਓ।';
+
+  @override
+  String get blogEditPending => 'ਤੁਹਾਡੀ ਨਵੀਂ ਤਬਦੀਲੀ ਜਾਂਚ ਲਈ ਰੁਕੀ ਹੈ। ਉਦੋਂ ਤੱਕ ਪਾਠਕਾਂ ਨੂੰ ਪੁਰਾਣੀ ਲਿਖਤ ਦਿਸੇਗੀ।';
+
+  @override
+  String blogEditRejected(String reason) {
+    return 'ਤੁਹਾਡੀ ਪਿਛਲੀ ਤਬਦੀਲੀ ਮਨਜ਼ੂਰ ਨਹੀਂ ਹੋਈ: $reason';
+  }
+
+  @override
+  String blogNotApproved(String reason) {
+    return 'ਮਨਜ਼ੂਰ ਨਹੀਂ ਹੋਈ: $reason';
+  }
+
+  @override
+  String get blogNewsletter => 'ਹਫ਼ਤਾਵਾਰੀ ਬਲੌਗ ਈਮੇਲ';
+
+  @override
+  String blogNewsletterBody(String email) {
+    return 'ਹਫ਼ਤੇ ਵਿੱਚ ਇੱਕ ਵਾਰ, ਸਭ ਤੋਂ ਵਧੀਆ ਨਵੀਆਂ ਪੋਸਟਾਂ $email ਉੱਤੇ।';
+  }
+
+  @override
+  String get blogNewsletterNeedsEmail => 'ਇਹ ਲੈਣ ਲਈ ਈਮੇਲ ਪਤਾ ਜੋੜੋ ਅਤੇ ਤਸਦੀਕ ਕਰੋ।';
+
+  @override
+  String get blogNewsletterOn => 'ਤੁਹਾਨੂੰ ਹਫ਼ਤਾਵਾਰੀ ਬਲੌਗ ਈਮੇਲ ਮਿਲੇਗੀ।';
+
+  @override
+  String get blogNewsletterOff => 'ਹਫ਼ਤਾਵਾਰੀ ਬਲੌਗ ਈਮੇਲ ਬੰਦ ਕਰ ਦਿੱਤੀ।';
+
+  @override
+  String get matchForYou => 'ਤੁਹਾਡੇ ਲਈ ਨੌਕਰੀਆਂ';
+
+  @override
+  String get matchForYouLine => 'ਤੁਹਾਡੇ ਹੁਨਰ, ਚਾਹੀ ਨੌਕਰੀ ਅਤੇ ਹਾਲ ਹੀ ਵਿੱਚ ਵੇਖੀਆਂ ਨੌਕਰੀਆਂ ਤੋਂ ਚੁਣੀਆਂ।';
+
+  @override
+  String get matchThin => 'ਆਪਣੇ ਹੁਨਰ ਅਤੇ ਚਾਹੀ ਨੌਕਰੀ ਭਰੋ, ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਨੌਕਰੀਆਂ ਚੁਣਾਂਗੇ।';
+
+  @override
+  String get matchThinAction => 'ਪ੍ਰੋਫ਼ਾਈਲ ਭਰੋ';
+
+  @override
+  String get matchNone => 'ਹੁਣ ਕੋਈ ਨੌਕਰੀ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ। ਹਰ ਰੋਜ਼ ਨਵੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।';
+
+  @override
+  String get matchHide => 'ਦਿਲਚਸਪੀ ਨਹੀਂ';
+
+  @override
+  String get matchHidden => 'ਲੁਕਾ ਦਿੱਤਾ। ਇਹ ਫਿਰ ਨਹੀਂ ਦਿਸੇਗੀ।';
+
+  @override
+  String matchScore(int score) {
+    return '$score% ਮੇਲ';
+  }
+
+  @override
+  String matchWhySkills(int count) {
+    return 'ਮੇਲ ਖਾਂਦੇ ਹੁਨਰ: $count';
+  }
+
+  @override
+  String matchWhyTitle(String name) {
+    return '\"$name\" ਨਾਲ ਮੇਲ';
+  }
+
+  @override
+  String matchWhyCity(String name) {
+    return '$name ਵਿੱਚ';
+  }
+
+  @override
+  String get matchWhyRemote => 'ਘਰੋਂ ਕੰਮ';
+
+  @override
+  String get matchWhySalary => 'ਤੁਹਾਡੀ ਮੰਗੀ ਤਨਖਾਹ';
+
+  @override
+  String matchWhyType(String name) {
+    return '$name, ਜਿਵੇਂ ਤੁਸੀਂ ਚਾਹੁੰਦੇ ਹੋ';
+  }
+
+  @override
+  String get matchWhyExperience => 'ਤੁਹਾਡੇ ਤਜਰਬੇ ਦੇ ਯੋਗ';
+
+  @override
+  String get matchWhyBehaviour => 'ਤੁਹਾਡੀਆਂ ਵੇਖੀਆਂ ਨੌਕਰੀਆਂ ਵਰਗੀ';
+
+  @override
+  String get matchInvites => 'ਅਪਲਾਈ ਦੇ ਸੱਦੇ';
+
+  @override
+  String get matchInvitesLine => 'ਜਿਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਵੇਖੀ ਅਤੇ ਚਾਹੁੰਦੀਆਂ ਹਨ ਕਿ ਤੁਸੀਂ ਅਪਲਾਈ ਕਰੋ।';
+
+  @override
+  String get matchNoInvites => 'ਹਾਲੇ ਕੋਈ ਸੱਦਾ ਨਹੀਂ';
+
+  @override
+  String get matchNoInvitesBody => '\"ਮਾਲਕ ਮੇਰੀ ਪ੍ਰੋਫ਼ਾਈਲ ਵੇਖ ਸਕਣ\" ਚਾਲੂ ਕਰੋ ਅਤੇ ਹੁਨਰ ਅੱਪਡੇਟ ਰੱਖੋ।';
+
+  @override
+  String get matchAccept => 'ਮਨਜ਼ੂਰ ਕਰੋ';
+
+  @override
+  String get matchDecline => 'ਨਾਂਹ ਕਰੋ';
+
+  @override
+  String get matchStatusPending => 'ਤੁਹਾਡੇ ਜਵਾਬ ਦੀ ਉਡੀਕ';
+
+  @override
+  String get matchStatusAccepted => 'ਮਨਜ਼ੂਰ';
+
+  @override
+  String get matchStatusDeclined => 'ਨਾਂਹ ਕੀਤੀ';
+
+  @override
+  String matchProfileViews(int count, int days) {
+    return 'ਪਿਛਲੇ $days ਦਿਨਾਂ ਵਿੱਚ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹਣ ਵਾਲੀਆਂ ਕੰਪਨੀਆਂ: $count';
+  }
+
+  @override
+  String get matchPicked => 'ਤੁਹਾਡੇ ਲਈ ਚੁਣੇ';
+
+  @override
+  String get matchPopular => 'ਤੁਹਾਡੇ ਨੇੜੇ ਮਸ਼ਹੂਰ';
+
+  @override
+  String updateForceTitle(String siteName) {
+    return 'ਅੱਗੇ ਵਧਣ ਲਈ $siteName ਅੱਪਡੇਟ ਕਰੋ';
+  }
+
+  @override
+  String get updateSoftTitle => 'ਨਵਾਂ ਵਰਜ਼ਨ ਤਿਆਰ ਹੈ';
+
+  @override
+  String get updateMessage => 'ਸੁਧਾਰਾਂ ਅਤੇ ਨਵੇਂ ਫੀਚਰਾਂ ਨਾਲ ਨਵਾਂ ਵਰਜ਼ਨ ਤਿਆਰ ਹੈ।';
+
+  @override
+  String get updateForceNote => 'ਇਹ ਵਰਜ਼ਨ ਹੁਣ ਨਹੀਂ ਚੱਲਦਾ। ਇੱਕ ਮਿੰਟ ਲੱਗੇਗਾ।';
+
+  @override
+  String get updateNow => 'ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ';
+
+  @override
+  String get updateLater => 'ਬਾਅਦ ਵਿੱਚ';
+
+  @override
+  String get updateStoreFailed => 'ਐਪ ਸਟੋਰ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ। ਉੱਥੋਂ ਐਪ ਅੱਪਡੇਟ ਕਰੋ।';
+
+  @override
+  String get accEarnToolUse => 'ਲੌਗ ਇਨ ਹੁੰਦਿਆਂ ਕੋਈ ਵੀ ਮੁਫ਼ਤ ਟੂਲ ਵਰਤੋ। ਹਰ ਟੂਲ ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਕੌਇਨ ਦਿੰਦਾ ਹੈ।';
+
+  @override
+  String get accEarnShareVisit => 'ਜਦੋਂ ਕੋਈ ਤੁਹਾਡਾ ਸ਼ੇਅਰ ਕੀਤਾ ਲਿੰਕ ਖੋਲ੍ਹਦਾ ਹੈ ਤਾਂ ਕੌਇਨ ਮਿਲਦੇ ਹਨ। ਤੁਹਾਡੀਆਂ ਆਪਣੀਆਂ ਵਿਜ਼ਿਟਾਂ ਨਹੀਂ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ।';
+
+  @override
+  String get accEarnProfile => 'ਪ੍ਰੋਫਾਈਲ ਦਾ ਹਰ ਹਿੱਸਾ ਭਰੋ। ਇੱਕ ਵਾਰ ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
+
+  @override
+  String get accEarnFirstPost => 'ਆਪਣਾ ਪਹਿਲਾ ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਨੌਕਰੀ ਪਾਓ। ਇੱਕ ਵਾਰ ਕੌਇਨ ਮਿਲਦੇ ਹਨ।';
+
+  @override
+  String get accUseTools => 'ਟੂਲ ਦੇਖੋ';
+
+  @override
+  String get accEditProfile => 'ਪ੍ਰੋਫਾਈਲ ਐਡਿਟ ਕਰੋ';
+
+  @override
+  String get accPostNow => 'ਹੁਣੇ ਪੋਸਟ ਕਰੋ';
+
+  @override
+  String accUsedWeek(int used, int cap) {
+    return 'ਇਸ ਹਫ਼ਤੇ $cap ਵਿੱਚੋਂ $used';
+  }
+
+  @override
+  String accEarnFrom(String date) {
+    return 'ਨਵੇਂ ਖਾਤੇ $date ਤੋਂ ਕੌਇਨ ਕਮਾਉਣੇ ਸ਼ੁਰੂ ਕਰਦੇ ਹਨ। ਇਸ ਨਾਲ ਨਕਲੀ ਖਾਤੇ ਦੂਰ ਰਹਿੰਦੇ ਹਨ।';
+  }
+
+  @override
+  String get accFrozenSpend => 'ਕੌਇਨ ਖਰਚਣਾ ਵੀ ਰੋਕਿਆ ਹੋਇਆ ਹੈ।';
+
+  @override
+  String accRefundedAgo(String ago) {
+    return 'ਨਾ ਵਰਤੇ ਦਿਨਾਂ ਦੇ ਕੌਇਨ ਵਾਪਸ · $ago';
+  }
+
+  @override
+  String accReversedAgo(String ago) {
+    return 'ਟੀਮ ਨੇ ਵਾਪਸ ਲਏ · $ago';
+  }
+
+  @override
+  String get accRefundNote => 'ਜੇ ਅਨਲੌਕ ਖਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਪੋਸਟ ਹਟ ਜਾਵੇ, ਤਾਂ ਨਾ ਵਰਤੇ ਕੌਇਨ ਵਾਪਸ ਆਉਂਦੇ ਹਨ।';
+
+  @override
+  String get shopPerkBoost => 'ਬੂਸਟ ਕੀਤਾ';
+
+  @override
+  String get shopPerkBump => 'ਉੱਪਰ ਲਿਆਂਦਾ';
+
+  @override
+  String get shopPerkHighlight => 'ਹਾਈਲਾਈਟ ਕੀਤਾ';
+
+  @override
+  String get shopPerkJob => 'ਫੀਚਰਡ ਨੌਕਰੀ';
+
+  @override
+  String get shopPerkLocalJob => 'ਫੀਚਰਡ ਲੋਕਲ ਨੌਕਰੀ';
+
+  @override
+  String get shopPerkExtraPost => 'ਇੱਕ ਵਾਧੂ ਮੁਫ਼ਤ ਪੋਸਟ';
+
+  @override
+  String shopPerkUntil(String perk, String title, String date) {
+    return '$perk: $title, $date ਤੱਕ';
+  }
+
+  @override
+  String get shopPickPost => 'ਕਿਹੜੀ ਪੋਸਟ?';
+
+  @override
+  String get shopNoPosts => 'ਇਸਨੂੰ ਲਗਾਉਣ ਲਈ ਹਾਲੇ ਕੁਝ ਨਹੀਂ';
+
+  @override
+  String get shopNoPostsBody => 'ਪਹਿਲਾਂ ਪੋਸਟ ਕਰੋ, ਫਿਰ ਇੱਥੇ ਵਾਪਸ ਆਓ।';
+
+  @override
+  String get shopPickSection => 'ਕਿਹੜੇ ਭਾਗ ਵਿੱਚ ਇੱਕ ਹੋਰ ਮੁਫ਼ਤ ਪੋਸਟ ਚਾਹੀਦੀ ਹੈ?';
+
+  @override
+  String shopSectionLeft(int left, int allowed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$allowed ਵਿੱਚੋਂ $left ਮੁਫ਼ਤ ਬਾਕੀ',
+      one: '$allowed ਵਿੱਚੋਂ $left ਮੁਫ਼ਤ ਬਾਕੀ',
+      zero: 'ਸਾਰੀਆਂ $allowed ਮੁਫ਼ਤ ਪੋਸਟਾਂ ਵਰਤੀਆਂ ਗਈਆਂ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopFreeLeft => 'ਬਾਕੀ ਮੁਫ਼ਤ ਪੋਸਟਾਂ';
+
+  @override
+  String shopDoneUntil(String date) {
+    return 'ਹੋ ਗਿਆ। ਇਹ $date ਤੱਕ ਚੱਲੇਗਾ।';
+  }
+
+  @override
+  String shopConfirmOn(String title) {
+    return 'ਲਈ: $title';
+  }
 }

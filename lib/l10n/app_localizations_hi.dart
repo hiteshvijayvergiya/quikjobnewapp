@@ -2869,6 +2869,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get accPrivacyHelpSearchable => 'नियोक्ताओं की खोज में आपका रिज़्यूमे दिखेगा';
 
   @override
+  String get accPrivacyHelpWhatsapp => 'कोड और अपडेट WhatsApp पर, सिर्फ़ इसे चालू करने के बाद';
+
+  @override
   String accSavedAnnounce(String what) {
     return '$what। सेव हो गया।';
   }
@@ -4971,6 +4974,811 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get plansNoAds => 'कोई विज्ञापन नहीं दिखेगा';
+
+  @override
+  String get cpTitle => 'करियर प्रोफ़ाइल';
+
+  @override
+  String get cpForSeekers => 'करियर प्रोफ़ाइल नौकरी ढूंढने वालों के लिए है';
+
+  @override
+  String get cpForSeekersBody => 'आप बिज़नेस अकाउंट से लॉग इन हैं। करियर प्रोफ़ाइल बनाने के लिए नौकरी ढूंढने वाले अकाउंट से लॉग इन करें।';
+
+  @override
+  String cpPercent(int percent) {
+    return 'आपकी करियर प्रोफ़ाइल $percent% पूरी है';
+  }
+
+  @override
+  String get cpCompleteBody => 'नियोक्ताओं को ज़रूरी हर बात दिखती है।';
+
+  @override
+  String get cpIncompleteBody => 'नीचे वाले हिस्से जोड़ें, ताकि नियोक्ता आपको बेहतर समझ सकें।';
+
+  @override
+  String get cpCompleteProfile => 'प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get cpEditProfile => 'प्रोफ़ाइल बदलें';
+
+  @override
+  String get cpFinish => 'अपनी करियर प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get cpStepResume => 'रिज़्यूमे';
+
+  @override
+  String get cpStepSkills => 'स्किल';
+
+  @override
+  String get cpStepExperience => 'काम का अनुभव';
+
+  @override
+  String get cpStepEducation => 'पढ़ाई';
+
+  @override
+  String get cpStepPreference => 'आप कैसी नौकरी चाहते हैं';
+
+  @override
+  String get cpStepSalary => 'उम्मीद की सैलरी';
+
+  @override
+  String get cpStepNotice => 'नोटिस पीरियड';
+
+  @override
+  String get cpSaved => 'सेव हो गया';
+
+  @override
+  String get cpDeleted => 'हटा दिया';
+
+  @override
+  String cpDeleteQ(String name) {
+    return '$name हटाएं?';
+  }
+
+  @override
+  String get cpDeleteBody => 'यह आपकी करियर प्रोफ़ाइल से हट जाएगा।';
+
+  @override
+  String cpListFull(int max) {
+    return 'सीमा पूरी: यहां $max तक रख सकते हैं।';
+  }
+
+  @override
+  String get cpResume => 'सेव किया रिज़्यूमे';
+
+  @override
+  String get cpResumeNone => 'अभी कोई रिज़्यूमे सेव नहीं है। यहां एक सेव करें और हर आवेदन में उसे इस्तेमाल करें।';
+
+  @override
+  String cpResumeRules(String types, int mb) {
+    return '$types फ़ाइल, $mb MB तक।';
+  }
+
+  @override
+  String get cpUploadResume => 'रिज़्यूमे अपलोड करें';
+
+  @override
+  String get cpResumeReplace => 'रिज़्यूमे बदलें';
+
+  @override
+  String get cpResumeSaved => 'रिज़्यूमे सेव हो गया';
+
+  @override
+  String get cpResumeDeleted => 'रिज़्यूमे हटा दिया';
+
+  @override
+  String get cpResumeDeleteQ => 'सेव किया रिज़्यूमे हटाएं?';
+
+  @override
+  String get cpResumeDeleteBody => 'जिन नियोक्ताओं को आप आवेदन भेज चुके हैं, वे अपनी मिली कॉपी अब भी खोल सकते हैं।';
+
+  @override
+  String get cpFilesOpenFailed => 'आपकी फ़ाइलें नहीं खुल सकीं। फिर से कोशिश करें।';
+
+  @override
+  String get cpSkills => 'स्किल';
+
+  @override
+  String cpSkillsCount(int count, int max) {
+    return '$max में से $count जोड़े';
+  }
+
+  @override
+  String get cpAddSkill => 'स्किल जोड़ें';
+
+  @override
+  String get cpSkillSearch => 'स्किल लिखें, जैसे Excel या ड्राइविंग';
+
+  @override
+  String get cpSkillsFull => 'स्किल की सीमा पूरी';
+
+  @override
+  String cpRemoveSkill(String name) {
+    return '$name हटाएं';
+  }
+
+  @override
+  String get cpExperience => 'काम का अनुभव';
+
+  @override
+  String get cpFresher => 'मैं फ्रेशर हूं';
+
+  @override
+  String get cpFresherHelp => 'अभी काम का अनुभव नहीं है। इसे चालू करें, नियोक्ताओं को पता चल जाएगा।';
+
+  @override
+  String get cpAddExperience => 'काम का अनुभव जोड़ें';
+
+  @override
+  String get cpEditExperience => 'काम का अनुभव बदलें';
+
+  @override
+  String get cpJobTitle => 'पद का नाम';
+
+  @override
+  String get cpJobTitleHint => 'जैसे सेल्स एग्ज़ीक्यूटिव';
+
+  @override
+  String get cpValJobTitle => 'पद का नाम';
+
+  @override
+  String get cpCompany => 'कंपनी';
+
+  @override
+  String get cpValCompany => 'कंपनी का नाम';
+
+  @override
+  String get cpStarted => 'कब शुरू किया';
+
+  @override
+  String get cpLeft => 'कब छोड़ा';
+
+  @override
+  String get cpMonth => 'महीना';
+
+  @override
+  String get cpYear => 'साल';
+
+  @override
+  String get cpWorkHereNow => 'मैं अभी यहीं काम करता/करती हूं';
+
+  @override
+  String get cpPresent => 'अभी तक';
+
+  @override
+  String get cpWhatYouDid => 'वहां आपने क्या काम किया';
+
+  @override
+  String get cpWhatYouDidHint => 'आपका काम, टूल और नतीजे';
+
+  @override
+  String get cpValWhatYouDid => 'काम की जानकारी';
+
+  @override
+  String get cpPickMonth => 'महीना चुनें।';
+
+  @override
+  String get cpStartFuture => 'शुरुआत आगे की तारीख नहीं हो सकती।';
+
+  @override
+  String get cpEndMissing => 'नौकरी छोड़ने का महीना चुनें, या \"मैं अभी यहीं काम करता/करती हूं\" चालू करें।';
+
+  @override
+  String get cpEndBeforeStart => 'अंत शुरुआत से पहले नहीं हो सकता।';
+
+  @override
+  String get cpEndFuture => 'अंत आगे की तारीख नहीं हो सकता।';
+
+  @override
+  String get cpEducation => 'पढ़ाई';
+
+  @override
+  String get cpEducationNone => 'पहले अपनी सबसे ऊंची पढ़ाई जोड़ें।';
+
+  @override
+  String get cpAddEducation => 'पढ़ाई जोड़ें';
+
+  @override
+  String get cpEditEducation => 'पढ़ाई बदलें';
+
+  @override
+  String get cpLevel => 'स्तर';
+
+  @override
+  String get cpPickLevel => 'अपना स्तर चुनें।';
+
+  @override
+  String get cpCourse => 'कोर्स या डिग्री';
+
+  @override
+  String get cpCourseHint => 'जैसे B.Com या ITI इलेक्ट्रीशियन';
+
+  @override
+  String get cpValCourse => 'कोर्स या डिग्री';
+
+  @override
+  String get cpInstitution => 'स्कूल या कॉलेज';
+
+  @override
+  String get cpValInstitution => 'स्कूल या कॉलेज का नाम';
+
+  @override
+  String get cpEndYear => 'पूरा होने का साल';
+
+  @override
+  String get cpEndYearHelp => 'अभी पढ़ रहे हैं तो खाली छोड़ें।';
+
+  @override
+  String get cpYearBad => 'साल डालें।';
+
+  @override
+  String get cpYearTooOld => '1950 के बाद का साल डालें।';
+
+  @override
+  String get cpYearTooFar => 'यह साल बहुत आगे का है।';
+
+  @override
+  String get cpStudying => 'अभी पढ़ रहे हैं';
+
+  @override
+  String get cpPreferences => 'आप कैसी नौकरी चाहते हैं';
+
+  @override
+  String cpPreferencesIntro(int max) {
+    return '$max तक जोड़ें। किसी को रोकना हो तो बंद करें।';
+  }
+
+  @override
+  String get cpAddPreference => 'चाही गई नौकरी जोड़ें';
+
+  @override
+  String get cpEditPreference => 'चाही गई नौकरी बदलें';
+
+  @override
+  String get cpWantedJob => 'कौन-सी नौकरी चाहिए';
+
+  @override
+  String get cpWantedJobHint => 'जैसे डिलीवरी ड्राइवर';
+
+  @override
+  String get cpValWantedJob => 'चाही गई नौकरी';
+
+  @override
+  String get cpAnyCity => 'कोई भी शहर';
+
+  @override
+  String get cpPreferenceActive => 'अभी यही ढूंढ रहे हैं';
+
+  @override
+  String get cpPayNotice => 'सैलरी और जॉइनिंग';
+
+  @override
+  String get cpExpectedSalary => 'हर महीने उम्मीद की सैलरी';
+
+  @override
+  String get cpExpectedSalaryHelp => 'नहीं बताना तो खाली छोड़ें।';
+
+  @override
+  String get cpSalaryTooBig => 'यह रकम बहुत बड़ी है।';
+
+  @override
+  String get cpNotice => 'नोटिस पीरियड';
+
+  @override
+  String get cpVisibility => 'आपको कौन ढूंढ सकता है';
+
+  @override
+  String get cpVisibleSwitch => 'नियोक्ताओं को मेरी प्रोफ़ाइल दिखाएं';
+
+  @override
+  String get cpVisibleHelp =>
+      'चालू होने पर उम्मीदवार ढूंढने वाले नियोक्ता आपकी करियर प्रोफ़ाइल देख सकते हैं। आपका फ़ोन नंबर और ईमेल छिपे रहते हैं। शुरू में बंद रहता है।';
+
+  @override
+  String get cpUseSavedResume => 'मेरा सेव किया रिज़्यूमे भेजें';
+
+  @override
+  String get cpUploadNewResume => 'नया अपलोड करें';
+
+  @override
+  String get dashTitle => 'मेरा डैशबोर्ड';
+
+  @override
+  String get dashLine => 'आपकी नौकरी की तलाश एक नज़र में';
+
+  @override
+  String get dashApplications => 'आवेदन';
+
+  @override
+  String get dashInProgress => 'जारी';
+
+  @override
+  String get dashInterviews => 'इंटरव्यू';
+
+  @override
+  String get dashOffers => 'ऑफ़र';
+
+  @override
+  String get dashAlerts => 'जॉब अलर्ट';
+
+  @override
+  String get dashRecentApplications => 'हाल के आवेदन';
+
+  @override
+  String get dashSeeAll => 'सब देखें';
+
+  @override
+  String get dashNoSaved => 'किसी नौकरी पर बुकमार्क दबाएं, वह यहां दिखेगी।';
+
+  @override
+  String get dashVisible => 'नियोक्ता आपकी प्रोफ़ाइल ढूंढ सकते हैं';
+
+  @override
+  String get dashHidden => 'आपकी प्रोफ़ाइल नियोक्ताओं से छिपी है';
+
+  @override
+  String get authOr => 'या';
+
+  @override
+  String get authContinueGoogle => 'Google से जारी रखें';
+
+  @override
+  String get authContinueLinkedIn => 'LinkedIn से जारी रखें';
+
+  @override
+  String get authEmailLink => 'ईमेल पर साइन-इन लिंक भेजें';
+
+  @override
+  String get authEmailLinkHint => 'हम एक लिंक भेजेंगे जो एक बार साइन इन करता है। पासवर्ड की ज़रूरत नहीं।';
+
+  @override
+  String get authSendLink => 'लिंक भेजें';
+
+  @override
+  String get authLinkSent => 'अपना ईमेल देखें';
+
+  @override
+  String authLinkSentBody(String email, int minutes) {
+    return 'अगर $email से कोई खाता है, तो साइन-इन लिंक भेज दिया गया है। यह एक बार, $minutes मिनट तक काम करेगा।';
+  }
+
+  @override
+  String get authProviderFinishing => 'साइन इन हो रहा है…';
+
+  @override
+  String get authProviderFailed => 'साइन इन पूरा नहीं हुआ';
+
+  @override
+  String get authProviderStartAgain => 'साइन इन पर वापस जाएँ';
+
+  @override
+  String get authProviderNoAccount => 'इस ईमेल से अभी कोई खाता नहीं है। पहले साइन-अप पेज पर खाता बनाएँ, फिर इसे जोड़ें।';
+
+  @override
+  String get authMagicTitle => 'अपने लिंक से साइन इन करें';
+
+  @override
+  String get authMagicText => 'इस फ़ोन पर साइन इन करने के लिए बटन दबाएँ। लिंक एक बार ही काम करता है।';
+
+  @override
+  String get authMagicButton => 'मुझे साइन इन करें';
+
+  @override
+  String get sigTitle => 'पासकी और Google';
+
+  @override
+  String get sigIntro => 'पासकी और वे Google या LinkedIn खाते जिनसे आप साइन इन कर सकते हैं।';
+
+  @override
+  String get sigPasskeys => 'पासकी';
+
+  @override
+  String get sigPasskeysNote => 'पासकी वेबसाइट पर जोड़ें। यहाँ आप उसका नाम बदल या उसे हटा सकते हैं।';
+
+  @override
+  String get sigNoPasskeys => 'अभी कोई पासकी नहीं।';
+
+  @override
+  String get sigSynced => 'आपके डिवाइसों पर सिंक';
+
+  @override
+  String get sigOneDevice => 'एक डिवाइस पर';
+
+  @override
+  String get sigNeverUsed => 'अभी इस्तेमाल नहीं हुई';
+
+  @override
+  String get sigLinked => 'Google और LinkedIn';
+
+  @override
+  String get sigNoLinked => 'कोई नहीं जुड़ा। साइन इन करते समय Google या LinkedIn बटन से जोड़ें।';
+
+  @override
+  String get sigRename => 'नाम बदलें';
+
+  @override
+  String get sigNewName => 'पासकी का नाम';
+
+  @override
+  String get sigRemove => 'हटाएँ';
+
+  @override
+  String sigRemoveQ(String name) {
+    return '\"$name\" हटाएँ?';
+  }
+
+  @override
+  String get sigRemoveBody => 'इससे साइन इन होना बंद हो जाएगा।';
+
+  @override
+  String get blogLike => 'पसंद';
+
+  @override
+  String blogLikeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count पसंद', one: '$count पसंद', zero: '$count पसंद');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogSavePost => 'पोस्ट सेव करें';
+
+  @override
+  String get blogUnsavePost => 'सेव से हटाएँ';
+
+  @override
+  String get blogPostSaved => 'पोस्ट सेव हो गई';
+
+  @override
+  String get blogPostUnsaved => 'सेव से हटा दी गई';
+
+  @override
+  String get blogFollow => 'फ़ॉलो करें';
+
+  @override
+  String get blogFollowing => 'फ़ॉलो कर रहे हैं';
+
+  @override
+  String get blogReportPost => 'पोस्ट की शिकायत करें';
+
+  @override
+  String get blogReportComment => 'टिप्पणी की शिकायत करें';
+
+  @override
+  String get blogReportAnonymous => 'लेखक को नहीं बताया जाता कि शिकायत किसने की।';
+
+  @override
+  String get blogReportThanks => 'धन्यवाद। हमारी टीम इसे जाँचेगी।';
+
+  @override
+  String get blogComments => 'टिप्पणियाँ';
+
+  @override
+  String blogCommentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count टिप्पणियाँ', one: '$count टिप्पणी', zero: '$count टिप्पणियाँ');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogCommentHint => 'टिप्पणी लिखें';
+
+  @override
+  String get blogReplyHint => 'जवाब लिखें';
+
+  @override
+  String get blogPostComment => 'टिप्पणी भेजें';
+
+  @override
+  String get blogReply => 'जवाब दें';
+
+  @override
+  String get blogCommentHeld => 'आपकी टिप्पणी जाँच के लिए रुकी है। तब तक सिर्फ़ आप इसे देख सकते हैं।';
+
+  @override
+  String get blogCommentHeldTag => 'जाँच बाकी';
+
+  @override
+  String get blogCommentsEmpty => 'अभी कोई टिप्पणी नहीं। पहली टिप्पणी आप लिखें।';
+
+  @override
+  String get blogSignInToComment => 'पसंद, सेव और टिप्पणी के लिए लॉग इन करें।';
+
+  @override
+  String blogCommentTooShort(int n) {
+    return 'कम से कम $n अक्षर लिखें।';
+  }
+
+  @override
+  String get blogDeleteCommentQ => 'यह टिप्पणी हटाएँ?';
+
+  @override
+  String get blogDeleteCommentBody => 'यह सबके लिए हट जाएगी।';
+
+  @override
+  String get blogCommentDeleted => 'टिप्पणी हटा दी गई';
+
+  @override
+  String get blogMoreComments => 'और टिप्पणियाँ देखें';
+
+  @override
+  String get blogMyPosts => 'मेरी ब्लॉग पोस्ट';
+
+  @override
+  String get blogSavedPosts => 'सेव की गई पोस्ट';
+
+  @override
+  String get blogMyPostsIntro => 'आपकी पोस्ट और हर पोस्ट की जाँच कहाँ तक पहुँची। लिखना और बदलना वेबसाइट पर होता है।';
+
+  @override
+  String get blogWriteOnWeb => 'वेबसाइट पर लिखें';
+
+  @override
+  String get blogMyPostsEmpty => 'आपने अभी कोई पोस्ट नहीं लिखी';
+
+  @override
+  String get blogMyPostsEmptyBody => 'नौकरी और काम के बारे में जो जानते हैं, वह बाँटें। हर पोस्ट लाइव होने से पहले जाँची जाती है।';
+
+  @override
+  String get blogSavedEmpty => 'अभी कोई सेव की गई पोस्ट नहीं';
+
+  @override
+  String get blogSavedEmptyBody => 'बाद में पढ़ने के लिए पोस्ट पर बुकमार्क दबाएँ।';
+
+  @override
+  String get blogEditPending => 'आपका नया बदलाव जाँच के लिए रुका है। तब तक पाठकों को पुराना टेक्स्ट दिखेगा।';
+
+  @override
+  String blogEditRejected(String reason) {
+    return 'आपका पिछला बदलाव मंज़ूर नहीं हुआ: $reason';
+  }
+
+  @override
+  String blogNotApproved(String reason) {
+    return 'मंज़ूर नहीं हुई: $reason';
+  }
+
+  @override
+  String get blogNewsletter => 'हफ़्ते का ब्लॉग ईमेल';
+
+  @override
+  String blogNewsletterBody(String email) {
+    return 'हफ़्ते में एक बार, सबसे अच्छी नई पोस्ट $email पर।';
+  }
+
+  @override
+  String get blogNewsletterNeedsEmail => 'इसे पाने के लिए ईमेल पता जोड़ें और वेरिफ़ाई करें।';
+
+  @override
+  String get blogNewsletterOn => 'आपको हफ़्ते का ब्लॉग ईमेल मिलेगा।';
+
+  @override
+  String get blogNewsletterOff => 'हफ़्ते का ब्लॉग ईमेल बंद कर दिया गया।';
+
+  @override
+  String get matchForYou => 'आपके लिए नौकरियां';
+
+  @override
+  String get matchForYouLine => 'आपकी स्किल, पसंद की नौकरी और हाल में देखी नौकरियों से चुनी गईं।';
+
+  @override
+  String get matchThin => 'अपनी स्किल और पसंद की नौकरी भरें, हम आपके लिए नौकरियां चुनेंगे।';
+
+  @override
+  String get matchThinAction => 'प्रोफ़ाइल भरें';
+
+  @override
+  String get matchNone => 'अभी कोई खुली नौकरी आपकी प्रोफ़ाइल से मेल नहीं खाती। हर दिन नई नौकरियां आती हैं।';
+
+  @override
+  String get matchHide => 'दिलचस्पी नहीं';
+
+  @override
+  String get matchHidden => 'छिपा दिया। यह फिर नहीं दिखेगी।';
+
+  @override
+  String matchScore(int score) {
+    return '$score% मेल';
+  }
+
+  @override
+  String matchWhySkills(int count) {
+    return 'मेल खाती स्किल: $count';
+  }
+
+  @override
+  String matchWhyTitle(String name) {
+    return '\"$name\" से मेल';
+  }
+
+  @override
+  String matchWhyCity(String name) {
+    return '$name में';
+  }
+
+  @override
+  String get matchWhyRemote => 'घर से काम';
+
+  @override
+  String get matchWhySalary => 'आपकी मांगी सैलरी';
+
+  @override
+  String matchWhyType(String name) {
+    return '$name, जैसा आप चाहते हैं';
+  }
+
+  @override
+  String get matchWhyExperience => 'आपके अनुभव के लायक';
+
+  @override
+  String get matchWhyBehaviour => 'आपकी देखी नौकरियों जैसी';
+
+  @override
+  String get matchInvites => 'आवेदन के न्योते';
+
+  @override
+  String get matchInvitesLine => 'जिन कंपनियों ने आपकी प्रोफ़ाइल देखी और चाहती हैं कि आप आवेदन करें।';
+
+  @override
+  String get matchNoInvites => 'अभी कोई न्योता नहीं';
+
+  @override
+  String get matchNoInvitesBody => '\"कंपनियां मेरी प्रोफ़ाइल देख सकें\" चालू करें और अपनी स्किल अपडेट रखें।';
+
+  @override
+  String get matchAccept => 'मंज़ूर करें';
+
+  @override
+  String get matchDecline => 'मना करें';
+
+  @override
+  String get matchStatusPending => 'आपके जवाब का इंतज़ार';
+
+  @override
+  String get matchStatusAccepted => 'मंज़ूर';
+
+  @override
+  String get matchStatusDeclined => 'मना किया';
+
+  @override
+  String matchProfileViews(int count, int days) {
+    return 'पिछले $days दिनों में आपकी प्रोफ़ाइल खोलने वाली कंपनियां: $count';
+  }
+
+  @override
+  String get matchPicked => 'आपके लिए चुने गए';
+
+  @override
+  String get matchPopular => 'आपके पास लोकप्रिय';
+
+  @override
+  String updateForceTitle(String siteName) {
+    return 'आगे बढ़ने के लिए $siteName अपडेट करें';
+  }
+
+  @override
+  String get updateSoftTitle => 'नया वर्शन तैयार है';
+
+  @override
+  String get updateMessage => 'नया वर्शन तैयार है, सुधार और नई सुविधाओं के साथ।';
+
+  @override
+  String get updateForceNote => 'यह वर्शन अब काम नहीं करता। बस एक मिनट लगेगा।';
+
+  @override
+  String get updateNow => 'अभी अपडेट करें';
+
+  @override
+  String get updateLater => 'बाद में';
+
+  @override
+  String get updateStoreFailed => 'ऐप स्टोर नहीं खुल सका। वहीं से ऐप अपडेट करें।';
+
+  @override
+  String get accEarnToolUse => 'लॉग इन रहते हुए कोई भी फ़्री टूल इस्तेमाल करें। हर टूल पर दिन में एक बार कॉइन मिलते हैं।';
+
+  @override
+  String get accEarnShareVisit => 'जब कोई आपका शेयर किया लिंक खोले, तब कॉइन मिलते हैं। खुद खोलने पर नहीं मिलते।';
+
+  @override
+  String get accEarnProfile => 'अपनी प्रोफ़ाइल का हर हिस्सा भरें। एक बार मिलते हैं।';
+
+  @override
+  String get accEarnFirstPost => 'अपना पहला विज्ञापन या जॉब डालें। एक बार मिलते हैं।';
+
+  @override
+  String get accUseTools => 'टूल देखें';
+
+  @override
+  String get accEditProfile => 'प्रोफ़ाइल बदलें';
+
+  @override
+  String get accPostNow => 'अभी पोस्ट करें';
+
+  @override
+  String accUsedWeek(int used, int cap) {
+    return 'इस हफ़्ते $cap में से $used';
+  }
+
+  @override
+  String accEarnFrom(String date) {
+    return 'नए अकाउंट $date से कॉइन कमाना शुरू करते हैं। इससे नकली अकाउंट दूर रहते हैं।';
+  }
+
+  @override
+  String get accFrozenSpend => 'कॉइन खर्च करना भी अभी रुका है।';
+
+  @override
+  String accRefundedAgo(String ago) {
+    return 'बचे दिनों के कॉइन वापस · $ago';
+  }
+
+  @override
+  String accReversedAgo(String ago) {
+    return 'टीम ने वापस लिए · $ago';
+  }
+
+  @override
+  String get accRefundNote => 'अगर अनलॉक खत्म होने से पहले पोस्ट हट जाए, तो बचे कॉइन वापस मिलते हैं।';
+
+  @override
+  String get shopPerkBoost => 'बूस्ट किया';
+
+  @override
+  String get shopPerkBump => 'ऊपर किया';
+
+  @override
+  String get shopPerkHighlight => 'हाइलाइट किया';
+
+  @override
+  String get shopPerkJob => 'फ़ीचर्ड जॉब';
+
+  @override
+  String get shopPerkLocalJob => 'फ़ीचर्ड लोकल जॉब';
+
+  @override
+  String get shopPerkExtraPost => 'एक और फ़्री पोस्ट';
+
+  @override
+  String shopPerkUntil(String perk, String title, String date) {
+    return '$perk: $title, $date तक';
+  }
+
+  @override
+  String get shopPickPost => 'कौन सी पोस्ट?';
+
+  @override
+  String get shopNoPosts => 'अभी इसे लगाने के लिए कुछ नहीं है';
+
+  @override
+  String get shopNoPostsBody => 'पहले पोस्ट करें, फिर यहाँ लौटें।';
+
+  @override
+  String get shopPickSection => 'किस सेक्शन में एक और फ़्री पोस्ट चाहिए?';
+
+  @override
+  String shopSectionLeft(int left, int allowed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$allowed में से $left फ़्री बाकी',
+      one: '$allowed में से $left फ़्री बाकी',
+      zero: 'सभी $allowed फ़्री पोस्ट हो गईं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopFreeLeft => 'फ़्री पोस्ट बाकी हैं';
+
+  @override
+  String shopDoneUntil(String date) {
+    return 'हो गया। यह $date तक चलेगा।';
+  }
+
+  @override
+  String shopConfirmOn(String title) {
+    return 'किस पर: $title';
+  }
 }
 
 /// The translations for Hindi, using the Latin script (`hi_Latn`).
@@ -7844,6 +8652,9 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
   String get accPrivacyHelpSearchable => 'Aapka resume employer search mein dikhega';
 
   @override
+  String get accPrivacyHelpWhatsapp => 'Codes aur updates WhatsApp par, sirf ise on karne ke baad';
+
+  @override
   String accSavedAnnounce(String what) {
     return '$what. Save ho gaya.';
   }
@@ -9956,4 +10767,809 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
 
   @override
   String get plansNoAds => 'Koi ad nahi dikhega';
+
+  @override
+  String get cpTitle => 'Career profile';
+
+  @override
+  String get cpForSeekers => 'Career profile job dhoondhne walon ke liye hai';
+
+  @override
+  String get cpForSeekersBody => 'Aap business account se logged in hain. Career profile banane ke liye job seeker account se log in karein.';
+
+  @override
+  String cpPercent(int percent) {
+    return 'Aapki career profile $percent% poori hai';
+  }
+
+  @override
+  String get cpCompleteBody => 'Employers ko zaroori har baat dikhti hai.';
+
+  @override
+  String get cpIncompleteBody => 'Neeche wale hisse jodein, taaki employers aapko behtar samajh sakein.';
+
+  @override
+  String get cpCompleteProfile => 'Profile poori karein';
+
+  @override
+  String get cpEditProfile => 'Profile badlein';
+
+  @override
+  String get cpFinish => 'Apni career profile poori karein';
+
+  @override
+  String get cpStepResume => 'Resume';
+
+  @override
+  String get cpStepSkills => 'Skills';
+
+  @override
+  String get cpStepExperience => 'Kaam ka experience';
+
+  @override
+  String get cpStepEducation => 'Padhai';
+
+  @override
+  String get cpStepPreference => 'Aapko kaisi job chahiye';
+
+  @override
+  String get cpStepSalary => 'Expected salary';
+
+  @override
+  String get cpStepNotice => 'Notice period';
+
+  @override
+  String get cpSaved => 'Save ho gaya';
+
+  @override
+  String get cpDeleted => 'Hata diya';
+
+  @override
+  String cpDeleteQ(String name) {
+    return '$name hatayein?';
+  }
+
+  @override
+  String get cpDeleteBody => 'Yeh aapki career profile se hat jayega.';
+
+  @override
+  String cpListFull(int max) {
+    return 'Limit poori: yahan $max tak rakh sakte hain.';
+  }
+
+  @override
+  String get cpResume => 'Saved resume';
+
+  @override
+  String get cpResumeNone => 'Abhi koi resume save nahi hai. Yahan ek save karein aur har application mein use karein.';
+
+  @override
+  String cpResumeRules(String types, int mb) {
+    return '$types file, $mb MB tak.';
+  }
+
+  @override
+  String get cpUploadResume => 'Resume upload karein';
+
+  @override
+  String get cpResumeReplace => 'Resume badlein';
+
+  @override
+  String get cpResumeSaved => 'Resume save ho gaya';
+
+  @override
+  String get cpResumeDeleted => 'Resume hata diya';
+
+  @override
+  String get cpResumeDeleteQ => 'Saved resume hatayein?';
+
+  @override
+  String get cpResumeDeleteBody => 'Jin employers ko aap application bhej chuke hain, woh apni mili copy ab bhi khol sakte hain.';
+
+  @override
+  String get cpFilesOpenFailed => 'Aapki files nahi khul payi. Phir se try karein.';
+
+  @override
+  String get cpSkills => 'Skills';
+
+  @override
+  String cpSkillsCount(int count, int max) {
+    return '$max mein se $count jode';
+  }
+
+  @override
+  String get cpAddSkill => 'Skill jodein';
+
+  @override
+  String get cpSkillSearch => 'Skill likhein, jaise Excel ya driving';
+
+  @override
+  String get cpSkillsFull => 'Skills ki limit poori';
+
+  @override
+  String cpRemoveSkill(String name) {
+    return '$name hatayein';
+  }
+
+  @override
+  String get cpExperience => 'Kaam ka experience';
+
+  @override
+  String get cpFresher => 'Main fresher hoon';
+
+  @override
+  String get cpFresherHelp => 'Abhi kaam ka experience nahi hai. Ise on karein, employers ko pata chal jayega.';
+
+  @override
+  String get cpAddExperience => 'Kaam ka experience jodein';
+
+  @override
+  String get cpEditExperience => 'Kaam ka experience badlein';
+
+  @override
+  String get cpJobTitle => 'Job title';
+
+  @override
+  String get cpJobTitleHint => 'Jaise Sales executive';
+
+  @override
+  String get cpValJobTitle => 'job title';
+
+  @override
+  String get cpCompany => 'Company';
+
+  @override
+  String get cpValCompany => 'company ka naam';
+
+  @override
+  String get cpStarted => 'Kab shuru kiya';
+
+  @override
+  String get cpLeft => 'Kab chhoda';
+
+  @override
+  String get cpMonth => 'Mahina';
+
+  @override
+  String get cpYear => 'Saal';
+
+  @override
+  String get cpWorkHereNow => 'Main abhi yahin kaam karta/karti hoon';
+
+  @override
+  String get cpPresent => 'Ab tak';
+
+  @override
+  String get cpWhatYouDid => 'Wahan aapne kya kaam kiya';
+
+  @override
+  String get cpWhatYouDidHint => 'Aapka kaam, tools aur results';
+
+  @override
+  String get cpValWhatYouDid => 'kaam ki jaankari';
+
+  @override
+  String get cpPickMonth => 'Mahina chunein.';
+
+  @override
+  String get cpStartFuture => 'Shuruaat aage ki date nahi ho sakti.';
+
+  @override
+  String get cpEndMissing => 'Job chhodne ka mahina chunein, ya \"Main abhi yahin kaam karta/karti hoon\" on karein.';
+
+  @override
+  String get cpEndBeforeStart => 'End shuruaat se pehle nahi ho sakta.';
+
+  @override
+  String get cpEndFuture => 'End aage ki date nahi ho sakta.';
+
+  @override
+  String get cpEducation => 'Padhai';
+
+  @override
+  String get cpEducationNone => 'Pehle apni sabse oonchi padhai jodein.';
+
+  @override
+  String get cpAddEducation => 'Padhai jodein';
+
+  @override
+  String get cpEditEducation => 'Padhai badlein';
+
+  @override
+  String get cpLevel => 'Level';
+
+  @override
+  String get cpPickLevel => 'Apna level chunein.';
+
+  @override
+  String get cpCourse => 'Course ya degree';
+
+  @override
+  String get cpCourseHint => 'Jaise B.Com ya ITI Electrician';
+
+  @override
+  String get cpValCourse => 'course ya degree';
+
+  @override
+  String get cpInstitution => 'School ya college';
+
+  @override
+  String get cpValInstitution => 'school ya college ka naam';
+
+  @override
+  String get cpEndYear => 'Poora hone ka saal';
+
+  @override
+  String get cpEndYearHelp => 'Abhi padh rahe hain to khaali chhodein.';
+
+  @override
+  String get cpYearBad => 'Saal daalein.';
+
+  @override
+  String get cpYearTooOld => '1950 ke baad ka saal daalein.';
+
+  @override
+  String get cpYearTooFar => 'Yeh saal bahut aage ka hai.';
+
+  @override
+  String get cpStudying => 'Abhi padh rahe hain';
+
+  @override
+  String get cpPreferences => 'Aapko kaisi jobs chahiye';
+
+  @override
+  String cpPreferencesIntro(int max) {
+    return '$max tak jodein. Kisi ko rokna ho to off karein.';
+  }
+
+  @override
+  String get cpAddPreference => 'Chahi gayi job jodein';
+
+  @override
+  String get cpEditPreference => 'Chahi gayi job badlein';
+
+  @override
+  String get cpWantedJob => 'Kaun si job chahiye';
+
+  @override
+  String get cpWantedJobHint => 'Jaise Delivery driver';
+
+  @override
+  String get cpValWantedJob => 'chahi gayi job';
+
+  @override
+  String get cpAnyCity => 'Koi bhi shahar';
+
+  @override
+  String get cpPreferenceActive => 'Abhi yahi dhoondh rahe hain';
+
+  @override
+  String get cpPayNotice => 'Salary aur joining';
+
+  @override
+  String get cpExpectedSalary => 'Har mahine expected salary';
+
+  @override
+  String get cpExpectedSalaryHelp => 'Nahi batana to khaali chhodein.';
+
+  @override
+  String get cpSalaryTooBig => 'Yeh amount bahut bada hai.';
+
+  @override
+  String get cpNotice => 'Notice period';
+
+  @override
+  String get cpVisibility => 'Aapko kaun dhoondh sakta hai';
+
+  @override
+  String get cpVisibleSwitch => 'Employers ko meri profile dikhayein';
+
+  @override
+  String get cpVisibleHelp =>
+      'On hone par candidates dhoondhne wale employers aapki career profile dekh sakte hain. Aapka phone number aur email chhupe rehte hain. Shuru mein off rehta hai.';
+
+  @override
+  String get cpUseSavedResume => 'Mera saved resume bhejein';
+
+  @override
+  String get cpUploadNewResume => 'Naya upload karein';
+
+  @override
+  String get dashTitle => 'Mera dashboard';
+
+  @override
+  String get dashLine => 'Aapki job search ek nazar mein';
+
+  @override
+  String get dashApplications => 'Applications';
+
+  @override
+  String get dashInProgress => 'Chal rahe';
+
+  @override
+  String get dashInterviews => 'Interviews';
+
+  @override
+  String get dashOffers => 'Offers';
+
+  @override
+  String get dashAlerts => 'Job alerts';
+
+  @override
+  String get dashRecentApplications => 'Recent applications';
+
+  @override
+  String get dashSeeAll => 'Sab dekhein';
+
+  @override
+  String get dashNoSaved => 'Kisi job par bookmark dabayein, woh yahan dikhegi.';
+
+  @override
+  String get dashVisible => 'Employers aapki profile dhoondh sakte hain';
+
+  @override
+  String get dashHidden => 'Aapki profile employers se chhupi hai';
+
+  @override
+  String get authOr => 'ya';
+
+  @override
+  String get authContinueGoogle => 'Google se continue karein';
+
+  @override
+  String get authContinueLinkedIn => 'LinkedIn se continue karein';
+
+  @override
+  String get authEmailLink => 'Email par sign-in link bhejein';
+
+  @override
+  String get authEmailLinkHint => 'Hum ek link bhejenge jo ek baar sign in karta hai. Password ki zaroorat nahi.';
+
+  @override
+  String get authSendLink => 'Link bhejein';
+
+  @override
+  String get authLinkSent => 'Apna email dekhein';
+
+  @override
+  String authLinkSentBody(String email, int minutes) {
+    return 'Agar $email se koi account hai, to sign-in link bhej diya gaya hai. Ye ek baar, $minutes minute tak chalega.';
+  }
+
+  @override
+  String get authProviderFinishing => 'Sign in ho raha hai…';
+
+  @override
+  String get authProviderFailed => 'Sign in poora nahi hua';
+
+  @override
+  String get authProviderStartAgain => 'Sign in par wapas jaayein';
+
+  @override
+  String get authProviderNoAccount => 'Is email se abhi koi account nahi hai. Pehle sign-up page par account banayein, phir ise jodein.';
+
+  @override
+  String get authMagicTitle => 'Apne link se sign in karein';
+
+  @override
+  String get authMagicText => 'Is phone par sign in karne ke liye button dabayein. Link ek hi baar chalta hai.';
+
+  @override
+  String get authMagicButton => 'Mujhe sign in karein';
+
+  @override
+  String get sigTitle => 'Passkey aur Google';
+
+  @override
+  String get sigIntro => 'Passkey aur woh Google ya LinkedIn accounts jinse aap sign in kar sakte hain.';
+
+  @override
+  String get sigPasskeys => 'Passkeys';
+
+  @override
+  String get sigPasskeysNote => 'Passkey website par jodein. Yahan aap uska naam badal ya use hata sakte hain.';
+
+  @override
+  String get sigNoPasskeys => 'Abhi koi passkey nahi.';
+
+  @override
+  String get sigSynced => 'Aapke devices par sync';
+
+  @override
+  String get sigOneDevice => 'Ek device par';
+
+  @override
+  String get sigNeverUsed => 'abhi use nahi hui';
+
+  @override
+  String get sigLinked => 'Google aur LinkedIn';
+
+  @override
+  String get sigNoLinked => 'Koi nahi juda. Sign in karte waqt Google ya LinkedIn button se jodein.';
+
+  @override
+  String get sigRename => 'Naam badlein';
+
+  @override
+  String get sigNewName => 'Passkey ka naam';
+
+  @override
+  String get sigRemove => 'Hatayein';
+
+  @override
+  String sigRemoveQ(String name) {
+    return '\"$name\" hatayein?';
+  }
+
+  @override
+  String get sigRemoveBody => 'Isse sign in hona band ho jayega.';
+
+  @override
+  String get blogLike => 'Pasand';
+
+  @override
+  String blogLikeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pasand', one: '$count pasand', zero: '$count pasand');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogSavePost => 'Post save karein';
+
+  @override
+  String get blogUnsavePost => 'Save se hatayein';
+
+  @override
+  String get blogPostSaved => 'Post save ho gayi';
+
+  @override
+  String get blogPostUnsaved => 'Save se hata di gayi';
+
+  @override
+  String get blogFollow => 'Follow karein';
+
+  @override
+  String get blogFollowing => 'Follow kar rahe hain';
+
+  @override
+  String get blogReportPost => 'Post ki shikayat karein';
+
+  @override
+  String get blogReportComment => 'Comment ki shikayat karein';
+
+  @override
+  String get blogReportAnonymous => 'Likhne wale ko nahi bataya jata ki shikayat kisne ki.';
+
+  @override
+  String get blogReportThanks => 'Dhanyavaad. Hamari team ise check karegi.';
+
+  @override
+  String get blogComments => 'Comments';
+
+  @override
+  String blogCommentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count comments', one: '$count comment', zero: '$count comments');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogCommentHint => 'Comment likhein';
+
+  @override
+  String get blogReplyHint => 'Jawab likhein';
+
+  @override
+  String get blogPostComment => 'Comment bhejein';
+
+  @override
+  String get blogReply => 'Jawab dein';
+
+  @override
+  String get blogCommentHeld => 'Aapka comment review ke liye ruka hai. Tab tak sirf aap ise dekh sakte hain.';
+
+  @override
+  String get blogCommentHeldTag => 'Review baaki';
+
+  @override
+  String get blogCommentsEmpty => 'Abhi koi comment nahi. Pehla comment aap likhein.';
+
+  @override
+  String get blogSignInToComment => 'Pasand, save aur comment ke liye log in karein.';
+
+  @override
+  String blogCommentTooShort(int n) {
+    return 'Kam se kam $n akshar likhein.';
+  }
+
+  @override
+  String get blogDeleteCommentQ => 'Yeh comment hatayein?';
+
+  @override
+  String get blogDeleteCommentBody => 'Yeh sabke liye hat jayega.';
+
+  @override
+  String get blogCommentDeleted => 'Comment hata diya gaya';
+
+  @override
+  String get blogMoreComments => 'Aur comments dekhein';
+
+  @override
+  String get blogMyPosts => 'Meri blog posts';
+
+  @override
+  String get blogSavedPosts => 'Save ki gayi posts';
+
+  @override
+  String get blogMyPostsIntro => 'Aapki posts aur har post ka review kahan tak pahuncha. Likhna aur badalna website par hota hai.';
+
+  @override
+  String get blogWriteOnWeb => 'Website par likhein';
+
+  @override
+  String get blogMyPostsEmpty => 'Aapne abhi koi post nahi likhi';
+
+  @override
+  String get blogMyPostsEmptyBody => 'Naukri aur kaam ke baare mein jo jaante hain, woh share karein. Har post live hone se pehle check hoti hai.';
+
+  @override
+  String get blogSavedEmpty => 'Abhi koi save ki gayi post nahi';
+
+  @override
+  String get blogSavedEmptyBody => 'Baad mein padhne ke liye post par bookmark dabayein.';
+
+  @override
+  String get blogEditPending => 'Aapka naya badlav review ke liye ruka hai. Tab tak padhne walon ko purana text dikhega.';
+
+  @override
+  String blogEditRejected(String reason) {
+    return 'Aapka pichhla badlav manzoor nahi hua: $reason';
+  }
+
+  @override
+  String blogNotApproved(String reason) {
+    return 'Manzoor nahi hui: $reason';
+  }
+
+  @override
+  String get blogNewsletter => 'Hafte ka blog email';
+
+  @override
+  String blogNewsletterBody(String email) {
+    return 'Hafte mein ek baar, sabse achhi nayi posts $email par.';
+  }
+
+  @override
+  String get blogNewsletterNeedsEmail => 'Ise paane ke liye email address jodein aur verify karein.';
+
+  @override
+  String get blogNewsletterOn => 'Aapko hafte ka blog email milega.';
+
+  @override
+  String get blogNewsletterOff => 'Hafte ka blog email band kar diya gaya.';
+
+  @override
+  String get matchForYou => 'Aapke liye jobs';
+
+  @override
+  String get matchForYouLine => 'Aapki skills, pasand ki job aur haal mein dekhi jobs se chuni gayi.';
+
+  @override
+  String get matchThin => 'Apni skills aur pasand ki job bharein, hum aapke liye jobs chunenge.';
+
+  @override
+  String get matchThinAction => 'Profile bharein';
+
+  @override
+  String get matchNone => 'Abhi koi khuli job aapki profile se match nahi karti. Har din nayi jobs aati hain.';
+
+  @override
+  String get matchHide => 'Interest nahi';
+
+  @override
+  String get matchHidden => 'Chhupa diya. Yeh phir nahi dikhegi.';
+
+  @override
+  String matchScore(int score) {
+    return '$score% match';
+  }
+
+  @override
+  String matchWhySkills(int count) {
+    return 'Match karne wali skills: $count';
+  }
+
+  @override
+  String matchWhyTitle(String name) {
+    return '\"$name\" se match';
+  }
+
+  @override
+  String matchWhyCity(String name) {
+    return '$name mein';
+  }
+
+  @override
+  String get matchWhyRemote => 'Ghar se kaam';
+
+  @override
+  String get matchWhySalary => 'Aapki maangi salary';
+
+  @override
+  String matchWhyType(String name) {
+    return '$name, jaisa aap chahte hain';
+  }
+
+  @override
+  String get matchWhyExperience => 'Aapke experience ke layak';
+
+  @override
+  String get matchWhyBehaviour => 'Aapki dekhi jobs jaisi';
+
+  @override
+  String get matchInvites => 'Apply ke invitations';
+
+  @override
+  String get matchInvitesLine => 'Jin companies ne aapki profile dekhi aur chahti hain ki aap apply karein.';
+
+  @override
+  String get matchNoInvites => 'Abhi koi invitation nahi';
+
+  @override
+  String get matchNoInvitesBody => '\"Employers meri profile dekh sakein\" on karein aur skills update rakhein.';
+
+  @override
+  String get matchAccept => 'Accept karein';
+
+  @override
+  String get matchDecline => 'Mana karein';
+
+  @override
+  String get matchStatusPending => 'Aapke jawab ka intezaar';
+
+  @override
+  String get matchStatusAccepted => 'Accepted';
+
+  @override
+  String get matchStatusDeclined => 'Mana kiya';
+
+  @override
+  String matchProfileViews(int count, int days) {
+    return 'Pichhle $days dinon mein aapki profile kholne wali companies: $count';
+  }
+
+  @override
+  String get matchPicked => 'Aapke liye chune gaye';
+
+  @override
+  String get matchPopular => 'Aapke paas popular';
+
+  @override
+  String updateForceTitle(String siteName) {
+    return 'Aage badhne ke liye $siteName update karein';
+  }
+
+  @override
+  String get updateSoftTitle => 'Naya version taiyaar hai';
+
+  @override
+  String get updateMessage => 'Naya version taiyaar hai, sudhaar aur naye features ke saath.';
+
+  @override
+  String get updateForceNote => 'Yeh version ab kaam nahi karta. Bas ek minute lagega.';
+
+  @override
+  String get updateNow => 'Abhi update karein';
+
+  @override
+  String get updateLater => 'Baad mein';
+
+  @override
+  String get updateStoreFailed => 'App store nahi khul saka. Wahin se app update karein.';
+
+  @override
+  String get accEarnToolUse => 'Log in rehte hue koi bhi free tool use karein. Har tool par din mein ek baar coins milte hain.';
+
+  @override
+  String get accEarnShareVisit => 'Jab koi aapka share kiya link khole, tab coins milte hain. Khud kholne par nahi milte.';
+
+  @override
+  String get accEarnProfile => 'Apni profile ka har hissa bharein. Ek baar milte hain.';
+
+  @override
+  String get accEarnFirstPost => 'Apna pehla ad ya job daalein. Ek baar milte hain.';
+
+  @override
+  String get accUseTools => 'Tools dekhein';
+
+  @override
+  String get accEditProfile => 'Profile badlein';
+
+  @override
+  String get accPostNow => 'Abhi post karein';
+
+  @override
+  String accUsedWeek(int used, int cap) {
+    return 'Is hafte $cap mein se $used';
+  }
+
+  @override
+  String accEarnFrom(String date) {
+    return 'Naye account $date se coins kamana shuru karte hain. Isse nakli account door rehte hain.';
+  }
+
+  @override
+  String get accFrozenSpend => 'Coins kharch karna bhi abhi ruka hai.';
+
+  @override
+  String accRefundedAgo(String ago) {
+    return 'Bache dinon ke coins wapas · $ago';
+  }
+
+  @override
+  String accReversedAgo(String ago) {
+    return 'Team ne wapas liye · $ago';
+  }
+
+  @override
+  String get accRefundNote => 'Agar unlock khatam hone se pehle post hat jaaye, to bache coins wapas milte hain.';
+
+  @override
+  String get shopPerkBoost => 'Boost kiya';
+
+  @override
+  String get shopPerkBump => 'Upar kiya';
+
+  @override
+  String get shopPerkHighlight => 'Highlight kiya';
+
+  @override
+  String get shopPerkJob => 'Featured job';
+
+  @override
+  String get shopPerkLocalJob => 'Featured local job';
+
+  @override
+  String get shopPerkExtraPost => 'Ek aur free post';
+
+  @override
+  String shopPerkUntil(String perk, String title, String date) {
+    return '$perk: $title, $date tak';
+  }
+
+  @override
+  String get shopPickPost => 'Kaun si post?';
+
+  @override
+  String get shopNoPosts => 'Abhi ise lagane ke liye kuch nahi hai';
+
+  @override
+  String get shopNoPostsBody => 'Pehle post karein, phir yahan lautein.';
+
+  @override
+  String get shopPickSection => 'Kis section mein ek aur free post chahiye?';
+
+  @override
+  String shopSectionLeft(int left, int allowed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$allowed mein se $left free baaki',
+      one: '$allowed mein se $left free baaki',
+      zero: 'Sabhi $allowed free post ho gayi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopFreeLeft => 'Free post baaki hain';
+
+  @override
+  String shopDoneUntil(String date) {
+    return 'Ho gaya. Ye $date tak chalega.';
+  }
+
+  @override
+  String shopConfirmOn(String title) {
+    return 'Kis par: $title';
+  }
 }

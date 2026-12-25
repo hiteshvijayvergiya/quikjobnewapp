@@ -162,6 +162,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
           load: (page) async {
             final res = await repo.list(_query, page: page, size: pageSize);
             if (page == 1 && mounted) ref.read(trackerProvider).search(_query.q, vertical: 'jobs', city: _query.city, results: res.$2);
+            if (mounted) ref.read(trackerProvider).listView(vertical: 'jobs', city: _query.city, results: res.$1.length, page: page);
             if (mounted && _total != res.$2) setState(() => _total = res.$2);
             return res;
           },

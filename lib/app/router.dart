@@ -11,12 +11,14 @@ import '../features/account/preferences_screen.dart';
 import '../features/account/profile_screen.dart';
 import '../features/account/rewards_screen.dart';
 import '../features/account/sessions_screen.dart';
+import '../features/account/sign_in_methods_screen.dart';
 import '../features/ads/ad_detail_screen.dart';
 import '../features/ads/ads_list_screen.dart';
 import '../features/ads/my_ads_screen.dart';
 import '../features/ads/post_ad_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
 import '../features/blog/blog_list_screen.dart';
+import '../features/blog/blog_mine_screens.dart';
 import '../features/chats/conversation_screen.dart';
 import '../features/chats/inbox_screen.dart';
 import '../features/blog/blog_post_screen.dart';
@@ -24,8 +26,12 @@ import '../features/auth/login_code_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/otp_screen.dart';
 import '../features/auth/session.dart';
+import '../features/auth/sign_in_link_screens.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/bootstrap/splash_screen.dart';
+import '../features/career/career_screen.dart';
+import '../features/career/dashboard_screen.dart';
+import '../features/matching/matching_screens.dart';
 import '../features/companies/companies_screen.dart';
 import '../features/companies/company_screen.dart';
 import '../features/home/home_screen.dart';
@@ -133,6 +139,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => OtpScreen(purpose: s.uri.queryParameters['purpose'] ?? 'verify_email', next: s.uri.queryParameters['next']),
       ),
       GoRoute(path: '/auth/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
+      // Google / LinkedIn back from the browser (quikjob://app/auth/oauth-return), or its web callback opened by App Links
+      GoRoute(
+        path: '/auth/oauth-return',
+        builder: (_, s) => ProviderReturnScreen(code: s.uri.queryParameters['code'] ?? ''),
+      ),
+      GoRoute(
+        path: '/auth/oauth/:provider/callback',
+        builder: (_, s) => ProviderCallbackScreen(uri: s.uri),
+      ),
+      GoRoute(
+        path: '/auth/magic',
+        builder: (_, s) => MagicLinkScreen(token: s.uri.queryParameters['token'] ?? ''),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
@@ -197,14 +216,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ('password', (_) => const PasswordScreen()),
                     ('two-step', (_) => const TwoStepScreen()),
                     ('sessions', (_) => const SessionsScreen()),
+                    ('sign-in', (_) => const SignInMethodsScreen()),
                     ('verification', (_) => const VerificationScreen()),
                     ('reviews', (_) => const MyReviewsScreen()),
                     ('feedback', (_) => const FeedbackScreen()),
                     ('limits', (_) => const LimitsScreen()),
                     ('notifications', (_) => const NotificationSettingsScreen()),
+                    ('blog-posts', (_) => const MyBlogPostsScreen()),
+                    ('saved-posts', (_) => const SavedBlogPostsScreen()),
                     ('privacy', (_) => const PrivacySettingsScreen()),
                     ('delete', (_) => const DeleteAccountScreen()),
-                    ('rewards', (s) => RewardsScreen(tab: s.uri.queryParameters['tab'], boostAd: int.tryParse(s.uri.queryParameters['boost'] ?? ''))),
+                    (
+                      'rewards',
+                      (s) => RewardsScreen(tab: s.uri.queryParameters['tab'], boostAd: int.tryParse(s.uri.queryParameters['boost'] ?? '')),
+                    ),
                   ])
                     GoRoute(path: path, parentNavigatorKey: _rootKey, builder: (_, s) => screen(s)),
                 ],
@@ -332,6 +357,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/employee/applications',
         builder: (_, s) => MyApplicationsScreen(stage: s.uri.queryParameters['stage']),
       ),
+      // the job seeker's dashboard and career profile, on the web's paths
+      GoRoute(path: '/employee/dashboard', builder: (_, _) => const SeekerDashboardScreen()),
+      // jobs picked for the seeker and employers' invitations, on the web's paths (the match notifications link here)
+      GoRoute(path: '/employee/jobs-for-you', builder: (_, _) => const JobsForYouScreen()),
+      GoRoute(path: '/employee/invites', builder: (_, _) => const InvitesScreen()),
+      GoRoute(path: '/employee/profile', builder: (_, _) => const CareerScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       // a shared link to the web's search opens the ads search, as the search box on Home does
       GoRoute(
@@ -344,7 +375,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: '/$page',
           builder: (_, s) => WebPageScreen(page, query: s.uri.hasQuery ? s.uri.queryParameters : null),
         ),
-      GoRoute(path: '/area/:city/:locality', builder: (_, s) => WebPageScreen('area/${s.pathParameters['city']}/${s.pathParameters['locality']}')),
+      GoRoute(
+        path: '/area/:city/:locality',
+        builder: (_, s) => WebPageScreen('area/${s.pathParameters['city']}/${s.pathParameters['locality']}'),
+      ),
       // Last, so every fixed path above wins: one-segment tool pages like /emi-calculator. It only matches a single
       // segment, and the screen asks the API for the slug; any other root path (/jobs-in-pune) opens on the website.
       GoRoute(

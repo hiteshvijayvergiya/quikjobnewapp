@@ -38,6 +38,7 @@ class JobCard {
     this.publishedAt,
     this.appliesCount = 0,
     this.closed = false,
+    this.featured = false,
   });
 
   factory JobCard.fromJson(Json j) {
@@ -63,12 +64,16 @@ class JobCard {
       publishedAt: j.time('publishedAt'),
       appliesCount: j.intOr('appliesCount') ?? 0,
       closed: j.flag('closed'),
+      featured: j.flag('featured'),
     );
   }
 
   final int id;
   final String slug, title, companyName;
   final bool companyVerified, closed;
+
+  /// Staff featured it (until a time still ahead): lists show it first with a "Featured" tag.
+  final bool featured;
   final String? companyLogoUrl, city, locality, workMode, employmentType, hiringType;
 
   /// Slugs for analytics props.

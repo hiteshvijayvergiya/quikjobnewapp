@@ -8,20 +8,35 @@ import '../../core/api/api_client.dart';
 import '../../core/format.dart';
 import '../../core/json.dart';
 import '../../l10n/l10n.dart';
-import '../ads/my_ads_repository.dart';
 
-/// One way to earn that is on, with how often it paid today (CoinRuleToday in shared/src/schemas/coins.ts).
+/// One way to earn that is on, with how often it paid today and this week (CoinRuleToday in shared/src/schemas/coins.ts).
 class CoinRule {
-  const CoinRule({required this.type, required this.coins, required this.dailyCap, required this.usedToday});
+  const CoinRule({
+    required this.type,
+    required this.coins,
+    required this.dailyCap,
+    required this.usedToday,
+    this.weeklyCap = 0,
+    this.usedWeek = 0,
+  });
 
-  factory CoinRule.fromJson(Json j) =>
-      CoinRule(type: j.str('type'), coins: j.integer('coins'), dailyCap: j.integer('dailyCap'), usedToday: j.integer('usedToday'));
+  factory CoinRule.fromJson(Json j) => CoinRule(
+    type: j.str('type'),
+    coins: j.integer('coins'),
+    dailyCap: j.integer('dailyCap'),
+    usedToday: j.integer('usedToday'),
+    weeklyCap: j.intOr('weeklyCap') ?? 0,
+    usedWeek: j.intOr('usedWeek') ?? 0,
+  );
 
   /// CoinEarnType.
   final String type;
-  final int coins, dailyCap, usedToday;
 
-  int get leftToday => dailyCap - usedToday;
+  /// [weeklyCap] 0: no weekly cap.
+  final int coins, dailyCap, usedToday, weeklyCap, usedWeek;
+
+  /// What can still pay today: the daily cap, or the weekly one when that is closer.
+  int get leftToday => weeklyCap > 0 ? min(dailyCap - usedToday, weeklyCap - usedWeek) : dailyCap - usedToday;
 }
 
 /// GET /v1/me/coins (CoinWallet).
@@ -36,6 +51,7 @@ class CoinWallet {
     required this.streakBonus,
     required this.rules,
     required this.expiryDays,
+    this.earnFrom,
   });
 
   factory CoinWallet.fromJson(Json j) {
@@ -50,12 +66,16 @@ class CoinWallet {
       streakBonus: streak.integer('bonus'),
       rules: [for (final r in j.objs('rules')) CoinRule.fromJson(r)],
       expiryDays: j.integer('expiryDays'),
+      earnFrom: j.time('earnFrom'),
     );
   }
 
   final int balance, lifetimeEarned, streakDays, streakLength, streakBonus, expiryDays;
   final bool paused, checkedInToday;
   final List<CoinRule> rules;
+
+  /// A new account earns from then on (coins.new_account_hours); null once it does.
+  final DateTime? earnFrom;
 
   CoinRule? get checkinRule => rules.where((r) => r.type == 'daily_checkin').firstOrNull;
 }
@@ -82,7 +102,7 @@ class CoinEntry {
 
   final int id, amount;
 
-  /// CoinEntryKind (earn, adjust, expire, spend) and CoinEarnType.
+  /// CoinEntryKind (earn, adjust, expire, spend, refund, reverse) and CoinEarnType.
   final String kind;
   final String? type, note;
   final DateTime? createdAt;
@@ -92,7 +112,8 @@ class CoinEntry {
 class CheckinResult {
   const CheckinResult({required this.result, required this.coins, required this.balance});
 
-  factory CheckinResult.fromJson(Json j) => CheckinResult(result: j.str('result'), coins: j.integer('coins'), balance: j.integer('balance'));
+  factory CheckinResult.fromJson(Json j) =>
+      CheckinResult(result: j.str('result'), coins: j.integer('coins'), balance: j.integer('balance'));
 
   final String result;
   final int coins, balance;
@@ -138,9 +159,27 @@ class InviteSummary {
   final List<MyInvite> invites;
 }
 
-/// A pack in the coin shop (CoinPack): [price] coins unlock [perk] (CoinPerk: listing_boost or ad_free) for [days].
+/// What a perk goes on (PERK_TARGET in shared/src/enums.ts): one of the person's ads, jobs or local jobs, a section, or the account.
+const perkTarget = {
+  'listing_boost': 'listing',
+  'listing_bump': 'listing',
+  'listing_highlight': 'listing',
+  'ad_free': 'account',
+  'job_feature': 'job',
+  'local_job_feature': 'local_job',
+  'extra_post': 'vertical',
+};
+
+/// A pack in the coin shop (CoinPack): [price] coins unlock [perk] (CoinPerk) for [days].
 class CoinPack {
-  const CoinPack({required this.id, required this.perk, required this.name, required this.description, required this.days, required this.price});
+  const CoinPack({
+    required this.id,
+    required this.perk,
+    required this.name,
+    required this.description,
+    required this.days,
+    required this.price,
+  });
 
   factory CoinPack.fromJson(Json j) => CoinPack(
     id: j.integer('id'),
@@ -155,6 +194,9 @@ class CoinPack {
   final String perk, name, description;
 
   bool get boost => perk == 'listing_boost';
+
+  /// listing, job, local_job, vertical or account.
+  String get target => perkTarget[perk] ?? 'account';
 }
 
 /// One of the person's ads that is boosted, and until when.
@@ -165,19 +207,97 @@ class PerkBoost {
   final DateTime until;
 }
 
+/// An unlock running now. [title] is the post's; [vertical] is set for an extra post in a section.
+class ActivePerk {
+  const ActivePerk({required this.id, required this.perk, required this.title, required this.until, this.targetId, this.vertical});
+  final int id;
+  final int? targetId;
+  final String perk, title;
+  final String? vertical;
+  final DateTime until;
+}
+
 /// GET /v1/me/perks (MyPerks): what coins have unlocked and until when.
 class MyPerks {
-  const MyPerks({this.adFreeUntil, this.boosts = const []});
+  const MyPerks({this.adFreeUntil, this.boosts = const [], this.active = const []});
 
   factory MyPerks.fromJson(Json j) => MyPerks(
     adFreeUntil: j.time('adFreeUntil'),
-    boosts: [for (final b in j.objs('boosts')) PerkBoost(listingId: b.integer('listingId'), title: b.str('title'), until: b.time('until')!)],
+    boosts: [
+      for (final b in j.objs('boosts')) PerkBoost(listingId: b.integer('listingId'), title: b.str('title'), until: b.time('until')!),
+    ],
+    active: [
+      for (final a in j.objs('active'))
+        ActivePerk(
+          id: a.integer('id'),
+          perk: a.str('perk'),
+          title: a.str('title'),
+          until: a.time('until')!,
+          targetId: a['targetId'] as int?,
+          vertical: a.strOr('vertical'),
+        ),
+    ],
   );
 
   final DateTime? adFreeUntil;
   final List<PerkBoost> boosts;
+  final List<ActivePerk> active;
 
   DateTime? boostUntil(int listingId) => boosts.where((b) => b.listingId == listingId).firstOrNull?.until;
+}
+
+/// One of the person's posts a perk can go on (CoinTargetPost). [until] maps a perk running on it to its end.
+class TargetPost {
+  const TargetPost({required this.id, required this.title, this.until = const {}});
+
+  factory TargetPost.fromJson(Json j) => TargetPost(
+    id: j.integer('id'),
+    title: j.str('title'),
+    until: {for (final e in (j.obj('until') ?? const {}).entries) e.key: DateTime.parse(e.value as String)},
+  );
+
+  final int id;
+  final String title;
+  final Map<String, DateTime> until;
+}
+
+/// A section with a free post limit: what is used and left now.
+class TargetSection {
+  const TargetSection({required this.vertical, required this.allowed, required this.left});
+  final String vertical;
+  final int allowed, left;
+}
+
+/// GET /v1/me/coins/targets (CoinTargets): what the person can put a perk on.
+class CoinTargets {
+  const CoinTargets({this.listings = const [], this.jobs = const [], this.localJobs = const [], this.sections = const []});
+
+  factory CoinTargets.fromJson(Json j) => CoinTargets(
+    listings: [for (final p in j.objs('listings')) TargetPost.fromJson(p)],
+    jobs: [for (final p in j.objs('jobs')) TargetPost.fromJson(p)],
+    localJobs: [for (final p in j.objs('localJobs')) TargetPost.fromJson(p)],
+    sections: [
+      for (final x in j.objs('sections'))
+        TargetSection(vertical: x.str('vertical'), allowed: x.integer('allowed'), left: x.integer('left')),
+    ],
+  );
+
+  final List<TargetPost> listings, jobs, localJobs;
+  final List<TargetSection> sections;
+
+  /// The posts [pack] can go on; null when it needs no post (a section or the account).
+  List<TargetPost>? postsFor(CoinPack pack) => switch (pack.target) {
+    'listing' => listings,
+    'job' => jobs,
+    'local_job' => localJobs,
+    _ => null,
+  };
+
+  /// An extra post is sold only where the free posts are used up.
+  List<TargetSection> get fullSections => [
+    for (final x in sections)
+      if (x.left == 0) x,
+  ];
 }
 
 /// A fresh key for one purchase attempt: sending the same attempt again with it spends once.
@@ -208,9 +328,12 @@ class RewardsRepository {
 
   Future<MyPerks> perks() async => MyPerks.fromJson((await _api.get('/v1/me/perks')).map);
 
-  /// Spends the pack's price; a boost names one of the person's own live ads. Returns the new balance and perks.
-  Future<(int, MyPerks)> buy(int packId, {required String key, int? listingId}) async {
-    final j = (await _api.post('/v1/me/coins/packs/$packId/buy', {'key': key, 'listingId': ?listingId})).map;
+  Future<CoinTargets> targets() async => CoinTargets.fromJson((await _api.get('/v1/me/coins/targets')).map);
+
+  /// Spends the pack's price; a post perk names one of the person's own posts ([targetId]), an extra post a section
+  /// ([vertical]). Returns the new balance and perks.
+  Future<(int, MyPerks)> buy(int packId, {required String key, int? targetId, String? vertical}) async {
+    final j = (await _api.post('/v1/me/coins/packs/$packId/buy', {'key': key, 'targetId': ?targetId, 'vertical': ?vertical})).map;
     return (j.integer('balance'), MyPerks.fromJson(j.obj('perks')!));
   }
 }
@@ -223,12 +346,7 @@ final coinPacksProvider = FutureProvider.autoDispose<List<CoinPack>>((ref) => re
 
 final perksProvider = FutureProvider.autoDispose<MyPerks>((ref) => ref.watch(rewardsRepositoryProvider).perks());
 
-/// The person's live ads, the only ones a boost can go on.
-// shortcut: first page only (listingsPageSize ads); add paging to the picker if sellers keep more live ads than that.
-final liveAdsProvider = FutureProvider.autoDispose<List<SellerAd>>((ref) async {
-  final size = ref.watch(settingsProvider).listingsPageSize;
-  return (await ref.watch(myAdsRepositoryProvider).list(status: 'active', page: 1, size: size)).rows;
-});
+final coinTargetsProvider = FutureProvider.autoDispose<CoinTargets>((ref) => ref.watch(rewardsRepositoryProvider).targets());
 
 final inviteProvider = FutureProvider.autoDispose<InviteSummary>((ref) => ref.watch(rewardsRepositoryProvider).invite());
 

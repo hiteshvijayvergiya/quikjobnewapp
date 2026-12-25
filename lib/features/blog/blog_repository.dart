@@ -28,6 +28,10 @@ class BlogPostCard {
     this.updatedAt,
     this.readingMinutes = 0,
     this.viewCount = 0,
+    this.authorId,
+    this.likeCount = 0,
+    this.commentCount = 0,
+    this.byMember = false,
   });
 
   factory BlogPostCard.fromJson(Json j) => BlogPostCard(
@@ -43,6 +47,10 @@ class BlogPostCard {
     updatedAt: j.time('updatedAt'),
     readingMinutes: j.intOr('readingMinutes') ?? 0,
     viewCount: j.intOr('viewCount') ?? 0,
+    authorId: j.obj('author')?.intOr('id'),
+    likeCount: j.intOr('likeCount') ?? 0,
+    commentCount: j.intOr('commentCount') ?? 0,
+    byMember: j.flag('byMember'),
   );
 
   final int id;
@@ -51,7 +59,13 @@ class BlogPostCard {
   final BlogRef? category;
   final List<BlogRef> tags;
   final DateTime? publishedAt, updatedAt;
-  final int readingMinutes, viewCount;
+  final int readingMinutes, viewCount, likeCount, commentCount;
+
+  /// The author's account id; null for posts by the QuikJob team (nobody to follow).
+  final int? authorId;
+
+  /// Written by a member, not by staff.
+  final bool byMember;
 
   /// The date shown on the post: published, or last updated for old imports without one.
   DateTime? get shownDate => publishedAt ?? updatedAt;
@@ -97,8 +111,12 @@ class BlogQuery {
     'size': size,
   };
 
-  BlogQuery copyWith({String? q, String? category, bool clearCategory = false, bool clearTag = false, String? sort}) =>
-      BlogQuery(q: q ?? this.q, category: clearCategory ? null : category ?? this.category, tag: clearTag ? null : tag, sort: sort ?? this.sort);
+  BlogQuery copyWith({String? q, String? category, bool clearCategory = false, bool clearTag = false, String? sort}) => BlogQuery(
+    q: q ?? this.q,
+    category: clearCategory ? null : category ?? this.category,
+    tag: clearTag ? null : tag,
+    sort: sort ?? this.sort,
+  );
 }
 
 class BlogRepository {
@@ -110,7 +128,8 @@ class BlogRepository {
     return ([for (final j in res.list) BlogPostCard.fromJson(j as Json)], res.total);
   }
 
-  Future<BlogPostDetail> detail(String slug) async => BlogPostDetail.fromJson((await _api.get('/v1/blog/posts/${Uri.encodeComponent(slug)}')).map);
+  Future<BlogPostDetail> detail(String slug) async =>
+      BlogPostDetail.fromJson((await _api.get('/v1/blog/posts/${Uri.encodeComponent(slug)}')).map);
 
   /// Public categories that have published posts.
   Future<List<BlogRef>> categories() async => [

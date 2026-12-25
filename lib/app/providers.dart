@@ -34,6 +34,7 @@ final apiProvider = Provider<ApiClient>((ref) {
     // the server ended this session (signed out elsewhere, expired): drop it here too
     onUnauthenticated: () => ref.read(sessionProvider.notifier).expired(),
     log: kDebugMode ? (line) => debugPrint('[api] $line') : null,
+    client: SessionController.clientKind,
   );
   return api;
 });

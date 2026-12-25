@@ -296,5 +296,9 @@ void main() {
     expect(notificationLook('job_alert', colors).$1, QjIcons.brief);
     expect(notificationLook('search_alert', colors).$1, QjIcons.search);
     expect(notificationLook('search_alert', colors).$2, colors.cobalt);
+    // every NotificationType has its own look, none falls back to the bell
+    for (final t in ['staff_message', 'account_viewed', 'blog', 'game_reminder', 'new_sign_in', 'candidate_invite']) {
+      expect(notificationLook(t, colors).$1, isNot(QjIcons.bell), reason: t);
+    }
   });
 }

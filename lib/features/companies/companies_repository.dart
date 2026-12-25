@@ -19,6 +19,7 @@ class Company {
     this.size,
     this.openJobs = 0,
     this.jobsPosted = 0,
+    this.featured = false,
     this.coverUrl,
     this.about,
     this.mission,
@@ -41,6 +42,7 @@ class Company {
     size: j.strOr('size'),
     openJobs: j.intOr('openJobs') ?? 0,
     jobsPosted: j.intOr('jobsPosted') ?? 0,
+    featured: j.flag('featured'),
     coverUrl: j.strOr('coverUrl'),
     about: j.strOr('about'),
     mission: j.strOr('mission'),
@@ -57,6 +59,9 @@ class Company {
   final int id;
   final String slug, name, kind;
   final bool verified;
+
+  /// Staff placed it on the home page (until a time still ahead): shown with a "Featured" tag.
+  final bool featured;
   final String? logoUrl, industry, city, size;
   final int openJobs, jobsPosted;
   final String? coverUrl, about, mission, benefits, website, headquarters;

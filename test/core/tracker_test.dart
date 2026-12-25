@@ -113,6 +113,17 @@ void main() {
         'props': {'q': 'React developer', 'vertical': 'jobs', 'city': 'indore', 'results': 42},
       });
     });
+
+    test('list_view: a page of a list shown, with its place and card count, unknown parts left out', () async {
+      final api = _Events();
+      final c = await testContainer(fakeApi({'/v1/events': api.handle}));
+      final t = c.read(trackerProvider)..listView(vertical: 'cars', city: 'indore', results: 20, page: 2);
+      await t.flush();
+      expect(api.events.single, {
+        'name': 'list_view',
+        'props': {'vertical': 'cars', 'city': 'indore', 'results': 20, 'page': 2},
+      });
+    });
   });
 
   group('detail views', () {

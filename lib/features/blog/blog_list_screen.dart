@@ -13,6 +13,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../ads/ad_card.dart' show AdPhoto;
+import '../auth/session.dart';
 import 'blog_repository.dart';
 
 /// "Priya Sharma · 18 Dec 2026 · 6 min read".
@@ -98,7 +99,9 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
           padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
           child: Row(
             children: [
-              Expanded(child: Text(_total == null ? '' : Fmt.counted(_total!, context.l10n.blogPostCount), style: context.text.titleMedium)),
+              Expanded(
+                child: Text(_total == null ? '' : Fmt.counted(_total!, context.l10n.blogPostCount), style: context.text.titleMedium),
+              ),
               TextButton.icon(
                 onPressed: () => _pickSort(enums),
                 icon: const QjIcon(QjIcons.sort, size: 16),
@@ -110,9 +113,24 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
       ],
     );
 
+    final signedIn = ref.watch(sessionProvider).value != null;
     return ListPage(
       title: context.l10n.blogTitle,
       back: '/',
+      actions: [
+        if (signedIn) ...[
+          IconButton(
+            tooltip: context.l10n.blogSavedPosts,
+            onPressed: () => context.push('/account/saved-posts'),
+            icon: const QjIcon(QjIcons.bookmark, size: 20),
+          ),
+          IconButton(
+            tooltip: context.l10n.blogMyPosts,
+            onPressed: () => context.push('/account/blog-posts'),
+            icon: const QjIcon(QjIcons.edit, size: 20),
+          ),
+        ],
+      ],
       body: PagedList<BlogPostCard>(
         queryKey: q,
         header: header,
@@ -136,8 +154,11 @@ class _BlogListScreenState extends ConsumerState<BlogListScreen> {
 }
 
 class BlogCardTile extends StatelessWidget {
-  const BlogCardTile(this.post, {super.key, this.width});
+  const BlogCardTile(this.post, {super.key, this.width, this.onTap});
   final BlogPostCard post;
+
+  /// Instead of opening the post, e.g. to reload a list when the reader comes back.
+  final VoidCallback? onTap;
 
   /// Set inside horizontal sliders.
   final double? width;
@@ -148,7 +169,7 @@ class BlogCardTile extends StatelessWidget {
     child: Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.push('/blog/${post.slug}'),
+        onTap: onTap ?? () => context.push('/blog/${post.slug}'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

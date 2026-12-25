@@ -119,6 +119,7 @@ class AdCardTile extends ConsumerWidget {
       width: width,
       child: TapCard(
         onTap: () => context.push('/ad/${ad.slug}'),
+        side: ad.highlighted ? BorderSide(color: c.cobalt, width: 2) : null,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -186,6 +187,7 @@ class AdRowTile extends ConsumerWidget {
     final price = priceText(ad.price, enums);
     return TapCard(
       onTap: () => context.push('/ad/${ad.slug}'),
+      side: ad.highlighted ? BorderSide(color: c.cobalt, width: 2) : null,
       // grows with large text instead of clipping it
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 128),

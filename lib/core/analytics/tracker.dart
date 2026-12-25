@@ -61,6 +61,11 @@ class Tracker {
   void view(String name, int id, {String? vertical, String? category, String? city}) =>
       track(name, {'id': id, 'vertical': vertical, 'category': category, 'city': city});
 
+  /// list_view: one page of a list shown, the first step of the marketplace funnels (impressions).
+  /// [results] is how many cards the page showed; [vertical] must be a Vertical value or null.
+  void listView({String? vertical, String? category, String? city, required int results, required int page}) =>
+      track('list_view', {'vertical': vertical, 'category': category, 'city': city, 'results': results.clamp(0, 1000), 'page': page});
+
   /// A search with typed words. The server cleans the term (lower case, emails and numbers masked).
   /// [section] names the blog, games or tools list; the other lists send their vertical.
   void search(String? q, {String? vertical, String? section, String? category, String? city, int? results}) {

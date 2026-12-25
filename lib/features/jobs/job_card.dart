@@ -105,7 +105,10 @@ class JobCardTile extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  if (job.closed) Tag(context.l10n.jobsClosed),
+                  if (job.closed)
+                    Tag(context.l10n.jobsClosed)
+                  else if (job.featured)
+                    Tag(context.l10n.adsFeatured, icon: QjIcons.zap, tone: TagTone.warn),
                 ],
               ),
               if (salary.isNotEmpty) ...[

@@ -36,6 +36,13 @@
                 <data android:scheme="https" android:host="quikjob.in"/>
                 <data android:scheme="https" android:host="www.quikjob.in"/>
             </intent-filter>
+            <!-- Google or LinkedIn sign-in comes back from the browser on quikjob://app/auth/oauth-return?code=... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="quikjob" android:host="app" android:pathPrefix="/auth/oauth-return"/>
+            </intent-filter>
         </activity>
         <!-- AdMob app id: set in android/gradle.properties (quikjob.admobAppId), not here. -->
         <meta-data

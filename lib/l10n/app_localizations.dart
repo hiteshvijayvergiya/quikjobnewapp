@@ -4950,6 +4950,12 @@ abstract class AppLocalizations {
   /// **'Your resume appears in employer search'**
   String get accPrivacyHelpSearchable;
 
+  /// No description provided for @accPrivacyHelpWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes and updates on WhatsApp, only after you turn this on'**
+  String get accPrivacyHelpWhatsapp;
+
   /// No description provided for @accSavedAnnounce.
   ///
   /// In en, this message translates to:
@@ -8561,6 +8567,1476 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No ads'**
   String get plansNoAds;
+
+  /// No description provided for @cpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Career profile'**
+  String get cpTitle;
+
+  /// No description provided for @cpForSeekers.
+  ///
+  /// In en, this message translates to:
+  /// **'The career profile is for job seekers'**
+  String get cpForSeekers;
+
+  /// No description provided for @cpForSeekersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in with a business account. Log in with a job seeker account to build your career profile.'**
+  String get cpForSeekersBody;
+
+  /// No description provided for @cpPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your career profile is {percent}% complete'**
+  String cpPercent(int percent);
+
+  /// No description provided for @cpCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers see everything they need.'**
+  String get cpCompleteBody;
+
+  /// No description provided for @cpIncompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the parts below so employers can judge you better.'**
+  String get cpIncompleteBody;
+
+  /// No description provided for @cpCompleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete profile'**
+  String get cpCompleteProfile;
+
+  /// No description provided for @cpEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get cpEditProfile;
+
+  /// No description provided for @cpFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your career profile'**
+  String get cpFinish;
+
+  /// No description provided for @cpStepResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get cpStepResume;
+
+  /// No description provided for @cpStepSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get cpStepSkills;
+
+  /// No description provided for @cpStepExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Work experience'**
+  String get cpStepExperience;
+
+  /// No description provided for @cpStepEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get cpStepEducation;
+
+  /// No description provided for @cpStepPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Job you want'**
+  String get cpStepPreference;
+
+  /// No description provided for @cpStepSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected salary'**
+  String get cpStepSalary;
+
+  /// No description provided for @cpStepNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice period'**
+  String get cpStepNotice;
+
+  /// No description provided for @cpSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get cpSaved;
+
+  /// No description provided for @cpDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get cpDeleted;
+
+  /// No description provided for @cpDeleteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String cpDeleteQ(String name);
+
+  /// No description provided for @cpDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes it from your career profile.'**
+  String get cpDeleteBody;
+
+  /// No description provided for @cpListFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached: you can keep {max} here.'**
+  String cpListFull(int max);
+
+  /// No description provided for @cpResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved resume'**
+  String get cpResume;
+
+  /// No description provided for @cpResumeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No resume saved yet. Save one here and use it for every application.'**
+  String get cpResumeNone;
+
+  /// No description provided for @cpResumeRules.
+  ///
+  /// In en, this message translates to:
+  /// **'{types} file, up to {mb} MB.'**
+  String cpResumeRules(String types, int mb);
+
+  /// No description provided for @cpUploadResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload resume'**
+  String get cpUploadResume;
+
+  /// No description provided for @cpResumeReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace resume'**
+  String get cpResumeReplace;
+
+  /// No description provided for @cpResumeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume saved'**
+  String get cpResumeSaved;
+
+  /// No description provided for @cpResumeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume deleted'**
+  String get cpResumeDeleted;
+
+  /// No description provided for @cpResumeDeleteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your saved resume?'**
+  String get cpResumeDeleteQ;
+
+  /// No description provided for @cpResumeDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers you already applied to can still open the copy they got.'**
+  String get cpResumeDeleteBody;
+
+  /// No description provided for @cpFilesOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open your files. Try again.'**
+  String get cpFilesOpenFailed;
+
+  /// No description provided for @cpSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get cpSkills;
+
+  /// No description provided for @cpSkillsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} added'**
+  String cpSkillsCount(int count, int max);
+
+  /// No description provided for @cpAddSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a skill'**
+  String get cpAddSkill;
+
+  /// No description provided for @cpSkillSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a skill, like Excel or driving'**
+  String get cpSkillSearch;
+
+  /// No description provided for @cpSkillsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill limit reached'**
+  String get cpSkillsFull;
+
+  /// No description provided for @cpRemoveSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String cpRemoveSkill(String name);
+
+  /// No description provided for @cpExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Work experience'**
+  String get cpExperience;
+
+  /// No description provided for @cpFresher.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a fresher'**
+  String get cpFresher;
+
+  /// No description provided for @cpFresherHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'No work experience yet. Turn this on and employers will know.'**
+  String get cpFresherHelp;
+
+  /// No description provided for @cpAddExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Add work experience'**
+  String get cpAddExperience;
+
+  /// No description provided for @cpEditExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit work experience'**
+  String get cpEditExperience;
+
+  /// No description provided for @cpJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title'**
+  String get cpJobTitle;
+
+  /// No description provided for @cpJobTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Sales executive'**
+  String get cpJobTitleHint;
+
+  /// No description provided for @cpValJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'your job title'**
+  String get cpValJobTitle;
+
+  /// No description provided for @cpCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get cpCompany;
+
+  /// No description provided for @cpValCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'the company name'**
+  String get cpValCompany;
+
+  /// No description provided for @cpStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get cpStarted;
+
+  /// No description provided for @cpLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get cpLeft;
+
+  /// No description provided for @cpMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get cpMonth;
+
+  /// No description provided for @cpYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get cpYear;
+
+  /// No description provided for @cpWorkHereNow.
+  ///
+  /// In en, this message translates to:
+  /// **'I work here now'**
+  String get cpWorkHereNow;
+
+  /// No description provided for @cpPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get cpPresent;
+
+  /// No description provided for @cpWhatYouDid.
+  ///
+  /// In en, this message translates to:
+  /// **'What you did there'**
+  String get cpWhatYouDid;
+
+  /// No description provided for @cpWhatYouDidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work, tools and results'**
+  String get cpWhatYouDidHint;
+
+  /// No description provided for @cpValWhatYouDid.
+  ///
+  /// In en, this message translates to:
+  /// **'what you did there'**
+  String get cpValWhatYouDid;
+
+  /// No description provided for @cpPickMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a month.'**
+  String get cpPickMonth;
+
+  /// No description provided for @cpStartFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The start cannot be in the future.'**
+  String get cpStartFuture;
+
+  /// No description provided for @cpEndMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the month you left, or turn on \"I work here now\".'**
+  String get cpEndMissing;
+
+  /// No description provided for @cpEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end cannot be before the start.'**
+  String get cpEndBeforeStart;
+
+  /// No description provided for @cpEndFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The end cannot be in the future.'**
+  String get cpEndFuture;
+
+  /// No description provided for @cpEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get cpEducation;
+
+  /// No description provided for @cpEducationNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your highest education first.'**
+  String get cpEducationNone;
+
+  /// No description provided for @cpAddEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add education'**
+  String get cpAddEducation;
+
+  /// No description provided for @cpEditEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit education'**
+  String get cpEditEducation;
+
+  /// No description provided for @cpLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get cpLevel;
+
+  /// No description provided for @cpPickLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your level.'**
+  String get cpPickLevel;
+
+  /// No description provided for @cpCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course or degree'**
+  String get cpCourse;
+
+  /// No description provided for @cpCourseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Like B.Com or ITI Electrician'**
+  String get cpCourseHint;
+
+  /// No description provided for @cpValCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'the course or degree'**
+  String get cpValCourse;
+
+  /// No description provided for @cpInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'School or college'**
+  String get cpInstitution;
+
+  /// No description provided for @cpValInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'the school or college'**
+  String get cpValInstitution;
+
+  /// No description provided for @cpEndYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year finished'**
+  String get cpEndYear;
+
+  /// No description provided for @cpEndYearHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if you are still studying.'**
+  String get cpEndYearHelp;
+
+  /// No description provided for @cpYearBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year.'**
+  String get cpYearBad;
+
+  /// No description provided for @cpYearTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year after 1950.'**
+  String get cpYearTooOld;
+
+  /// No description provided for @cpYearTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'That year is too far ahead.'**
+  String get cpYearTooFar;
+
+  /// No description provided for @cpStudying.
+  ///
+  /// In en, this message translates to:
+  /// **'Still studying'**
+  String get cpStudying;
+
+  /// No description provided for @cpPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs you want'**
+  String get cpPreferences;
+
+  /// No description provided for @cpPreferencesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up to {max}. Turn one off to pause it.'**
+  String cpPreferencesIntro(int max);
+
+  /// No description provided for @cpAddPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a job you want'**
+  String get cpAddPreference;
+
+  /// No description provided for @cpEditPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit job you want'**
+  String get cpEditPreference;
+
+  /// No description provided for @cpWantedJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Job you want'**
+  String get cpWantedJob;
+
+  /// No description provided for @cpWantedJobHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Delivery driver'**
+  String get cpWantedJobHint;
+
+  /// No description provided for @cpValWantedJob.
+  ///
+  /// In en, this message translates to:
+  /// **'the job you want'**
+  String get cpValWantedJob;
+
+  /// No description provided for @cpAnyCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Any city'**
+  String get cpAnyCity;
+
+  /// No description provided for @cpPreferenceActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for this now'**
+  String get cpPreferenceActive;
+
+  /// No description provided for @cpPayNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary and joining'**
+  String get cpPayNotice;
+
+  /// No description provided for @cpExpectedSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected salary per month'**
+  String get cpExpectedSalary;
+
+  /// No description provided for @cpExpectedSalaryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep it to yourself.'**
+  String get cpExpectedSalaryHelp;
+
+  /// No description provided for @cpSalaryTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is too large.'**
+  String get cpSalaryTooBig;
+
+  /// No description provided for @cpNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice period'**
+  String get cpNotice;
+
+  /// No description provided for @cpVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can find you'**
+  String get cpVisibility;
+
+  /// No description provided for @cpVisibleSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my profile to employers'**
+  String get cpVisibleSwitch;
+
+  /// No description provided for @cpVisibleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When on, employers searching for candidates can see your career profile. Your phone number and email stay hidden. Off by default.'**
+  String get cpVisibleHelp;
+
+  /// No description provided for @cpUseSavedResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my saved resume'**
+  String get cpUseSavedResume;
+
+  /// No description provided for @cpUploadNewResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a new one'**
+  String get cpUploadNewResume;
+
+  /// No description provided for @dashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My dashboard'**
+  String get dashTitle;
+
+  /// No description provided for @dashLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your job search at a glance'**
+  String get dashLine;
+
+  /// No description provided for @dashApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get dashApplications;
+
+  /// No description provided for @dashInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get dashInProgress;
+
+  /// No description provided for @dashInterviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Interviews'**
+  String get dashInterviews;
+
+  /// No description provided for @dashOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get dashOffers;
+
+  /// No description provided for @dashAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Job alerts'**
+  String get dashAlerts;
+
+  /// No description provided for @dashRecentApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent applications'**
+  String get dashRecentApplications;
+
+  /// No description provided for @dashSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashSeeAll;
+
+  /// No description provided for @dashNoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on a job to keep it here.'**
+  String get dashNoSaved;
+
+  /// No description provided for @dashVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers can find your profile'**
+  String get dashVisible;
+
+  /// No description provided for @dashHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is hidden from employers'**
+  String get dashHidden;
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// No description provided for @authContinueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueGoogle;
+
+  /// No description provided for @authContinueLinkedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with LinkedIn'**
+  String get authContinueLinkedIn;
+
+  /// No description provided for @authEmailLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a sign-in link'**
+  String get authEmailLink;
+
+  /// No description provided for @authEmailLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We send a link that signs you in once. No password needed.'**
+  String get authEmailLinkHint;
+
+  /// No description provided for @authSendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get authSendLink;
+
+  /// No description provided for @authLinkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get authLinkSent;
+
+  /// No description provided for @authLinkSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account uses {email}, a sign-in link is on its way. It works once, for {minutes} minutes.'**
+  String authLinkSentBody(String email, int minutes);
+
+  /// No description provided for @authProviderFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing you in…'**
+  String get authProviderFinishing;
+
+  /// No description provided for @authProviderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in did not finish'**
+  String get authProviderFailed;
+
+  /// No description provided for @authProviderStartAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authProviderStartAgain;
+
+  /// No description provided for @authProviderNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account uses this email yet. Create one on the sign-up page first, then link it.'**
+  String get authProviderNoAccount;
+
+  /// No description provided for @authMagicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your link'**
+  String get authMagicTitle;
+
+  /// No description provided for @authMagicText.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button to sign in on this phone. The link works once.'**
+  String get authMagicText;
+
+  /// No description provided for @authMagicButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign me in'**
+  String get authMagicButton;
+
+  /// No description provided for @sigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys and Google'**
+  String get sigTitle;
+
+  /// No description provided for @sigIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys and the Google or LinkedIn accounts that can sign you in.'**
+  String get sigIntro;
+
+  /// No description provided for @sigPasskeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys'**
+  String get sigPasskeys;
+
+  /// No description provided for @sigPasskeysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a passkey on the website. Here you can rename or remove one.'**
+  String get sigPasskeysNote;
+
+  /// No description provided for @sigNoPasskeys.
+  ///
+  /// In en, this message translates to:
+  /// **'No passkeys yet.'**
+  String get sigNoPasskeys;
+
+  /// No description provided for @sigSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced to your devices'**
+  String get sigSynced;
+
+  /// No description provided for @sigOneDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On one device'**
+  String get sigOneDevice;
+
+  /// No description provided for @sigNeverUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'not used yet'**
+  String get sigNeverUsed;
+
+  /// No description provided for @sigLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Google and LinkedIn'**
+  String get sigLinked;
+
+  /// No description provided for @sigNoLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'None linked. Use the Google or LinkedIn button when you sign in to link one.'**
+  String get sigNoLinked;
+
+  /// No description provided for @sigRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get sigRename;
+
+  /// No description provided for @sigNewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey name'**
+  String get sigNewName;
+
+  /// No description provided for @sigRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get sigRemove;
+
+  /// No description provided for @sigRemoveQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\"?'**
+  String sigRemoveQ(String name);
+
+  /// No description provided for @sigRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will stop signing you in.'**
+  String get sigRemoveBody;
+
+  /// No description provided for @blogLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get blogLike;
+
+  /// No description provided for @blogLikeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 like} other{{count} likes}}'**
+  String blogLikeCount(int count);
+
+  /// No description provided for @blogSavePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Save post'**
+  String get blogSavePost;
+
+  /// No description provided for @blogUnsavePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get blogUnsavePost;
+
+  /// No description provided for @blogPostSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Post saved'**
+  String get blogPostSaved;
+
+  /// No description provided for @blogPostUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved'**
+  String get blogPostUnsaved;
+
+  /// No description provided for @blogFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get blogFollow;
+
+  /// No description provided for @blogFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get blogFollowing;
+
+  /// No description provided for @blogReportPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Report post'**
+  String get blogReportPost;
+
+  /// No description provided for @blogReportComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Report comment'**
+  String get blogReportComment;
+
+  /// No description provided for @blogReportAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'The writer is not told who reported.'**
+  String get blogReportAnonymous;
+
+  /// No description provided for @blogReportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Our team will check it.'**
+  String get blogReportThanks;
+
+  /// No description provided for @blogComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get blogComments;
+
+  /// No description provided for @blogCommentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 comment} other{{count} comments}}'**
+  String blogCommentCount(int count);
+
+  /// No description provided for @blogCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment'**
+  String get blogCommentHint;
+
+  /// No description provided for @blogReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reply'**
+  String get blogReplyHint;
+
+  /// No description provided for @blogPostComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Post comment'**
+  String get blogPostComment;
+
+  /// No description provided for @blogReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get blogReply;
+
+  /// No description provided for @blogCommentHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Your comment is waiting for review. Only you can see it until then.'**
+  String get blogCommentHeld;
+
+  /// No description provided for @blogCommentHeldTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get blogCommentHeldTag;
+
+  /// No description provided for @blogCommentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet. Be the first to write one.'**
+  String get blogCommentsEmpty;
+
+  /// No description provided for @blogSignInToComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to like, save and comment.'**
+  String get blogSignInToComment;
+
+  /// No description provided for @blogCommentTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least {n} characters.'**
+  String blogCommentTooShort(int n);
+
+  /// No description provided for @blogDeleteCommentQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get blogDeleteCommentQ;
+
+  /// No description provided for @blogDeleteCommentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for everyone.'**
+  String get blogDeleteCommentBody;
+
+  /// No description provided for @blogCommentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment deleted'**
+  String get blogCommentDeleted;
+
+  /// No description provided for @blogMoreComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more comments'**
+  String get blogMoreComments;
+
+  /// No description provided for @blogMyPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'My blog posts'**
+  String get blogMyPosts;
+
+  /// No description provided for @blogSavedPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved posts'**
+  String get blogSavedPosts;
+
+  /// No description provided for @blogMyPostsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your posts and where each one is in review. You write and edit them on the website.'**
+  String get blogMyPostsIntro;
+
+  /// No description provided for @blogWriteOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Write on the website'**
+  String get blogWriteOnWeb;
+
+  /// No description provided for @blogMyPostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not written a post yet'**
+  String get blogMyPostsEmpty;
+
+  /// No description provided for @blogMyPostsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share what you know about jobs and work. Every post is checked before it goes live.'**
+  String get blogMyPostsEmptyBody;
+
+  /// No description provided for @blogSavedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved posts yet'**
+  String get blogSavedEmpty;
+
+  /// No description provided for @blogSavedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on a post to read it later.'**
+  String get blogSavedEmptyBody;
+
+  /// No description provided for @blogEditPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest edit is waiting for review. Readers see the old text until then.'**
+  String get blogEditPending;
+
+  /// No description provided for @blogEditRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last edit was not approved: {reason}'**
+  String blogEditRejected(String reason);
+
+  /// No description provided for @blogNotApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved: {reason}'**
+  String blogNotApproved(String reason);
+
+  /// No description provided for @blogNewsletter.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly blog email'**
+  String get blogNewsletter;
+
+  /// No description provided for @blogNewsletterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The best new posts, once a week, to {email}.'**
+  String blogNewsletterBody(String email);
+
+  /// No description provided for @blogNewsletterNeedsEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Add and verify an email address to get it.'**
+  String get blogNewsletterNeedsEmail;
+
+  /// No description provided for @blogNewsletterOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You will get the weekly blog email.'**
+  String get blogNewsletterOn;
+
+  /// No description provided for @blogNewsletterOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly blog email turned off.'**
+  String get blogNewsletterOff;
+
+  /// No description provided for @matchForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs for you'**
+  String get matchForYou;
+
+  /// No description provided for @matchForYouLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked from your skills, the jobs you want and what you looked at lately.'**
+  String get matchForYouLine;
+
+  /// No description provided for @matchThin.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your skills and the job you want, and we will pick jobs for you.'**
+  String get matchThin;
+
+  /// No description provided for @matchThinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in your profile'**
+  String get matchThinAction;
+
+  /// No description provided for @matchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No open job fits your profile right now. New jobs come in every day.'**
+  String get matchNone;
+
+  /// No description provided for @matchHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get matchHide;
+
+  /// No description provided for @matchHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. You will not see it again.'**
+  String get matchHidden;
+
+  /// No description provided for @matchScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}% match'**
+  String matchScore(int score);
+
+  /// No description provided for @matchWhySkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills that match: {count}'**
+  String matchWhySkills(int count);
+
+  /// No description provided for @matchWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits \"{name}\"'**
+  String matchWhyTitle(String name);
+
+  /// No description provided for @matchWhyCity.
+  ///
+  /// In en, this message translates to:
+  /// **'In {name}'**
+  String matchWhyCity(String name);
+
+  /// No description provided for @matchWhyRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Work from home'**
+  String get matchWhyRemote;
+
+  /// No description provided for @matchWhySalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays what you asked for'**
+  String get matchWhySalary;
+
+  /// No description provided for @matchWhyType.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, as you want'**
+  String matchWhyType(String name);
+
+  /// No description provided for @matchWhyExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits your experience'**
+  String get matchWhyExperience;
+
+  /// No description provided for @matchWhyBehaviour.
+  ///
+  /// In en, this message translates to:
+  /// **'Like jobs you looked at'**
+  String get matchWhyBehaviour;
+
+  /// No description provided for @matchInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations to apply'**
+  String get matchInvites;
+
+  /// No description provided for @matchInvitesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers who found your profile and want you to apply.'**
+  String get matchInvitesLine;
+
+  /// No description provided for @matchNoInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'No invitations yet'**
+  String get matchNoInvites;
+
+  /// No description provided for @matchNoInvitesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on \"Let employers find my profile\" and keep your skills up to date.'**
+  String get matchNoInvitesBody;
+
+  /// No description provided for @matchAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get matchAccept;
+
+  /// No description provided for @matchDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get matchDecline;
+
+  /// No description provided for @matchStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get matchStatusPending;
+
+  /// No description provided for @matchStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get matchStatusAccepted;
+
+  /// No description provided for @matchStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get matchStatusDeclined;
+
+  /// No description provided for @matchProfileViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies that opened your profile in the last {days} days: {count}'**
+  String matchProfileViews(int count, int days);
+
+  /// No description provided for @matchPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked for you'**
+  String get matchPicked;
+
+  /// No description provided for @matchPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular near you'**
+  String get matchPopular;
+
+  /// No description provided for @updateForceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {siteName} to go on'**
+  String updateForceTitle(String siteName);
+
+  /// No description provided for @updateSoftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready'**
+  String get updateSoftTitle;
+
+  /// No description provided for @updateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready, with fixes and new features.'**
+  String get updateMessage;
+
+  /// No description provided for @updateForceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This version no longer works. It takes a minute.'**
+  String get updateForceNote;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateStoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the app store. Update the app from there.'**
+  String get updateStoreFailed;
+
+  /// No description provided for @accEarnToolUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use any free tool while logged in. Each tool pays once a day.'**
+  String get accEarnToolUse;
+
+  /// No description provided for @accEarnShareVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid when someone opens a link you shared. Your own visits do not count.'**
+  String get accEarnShareVisit;
+
+  /// No description provided for @accEarnProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every part of your profile. Pays once.'**
+  String get accEarnProfile;
+
+  /// No description provided for @accEarnFirstPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Put up your first ad or job. Pays once.'**
+  String get accEarnFirstPost;
+
+  /// No description provided for @accUseTools.
+  ///
+  /// In en, this message translates to:
+  /// **'See tools'**
+  String get accUseTools;
+
+  /// No description provided for @accEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get accEditProfile;
+
+  /// No description provided for @accPostNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Post now'**
+  String get accPostNow;
+
+  /// No description provided for @accUsedWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {cap} this week'**
+  String accUsedWeek(int used, int cap);
+
+  /// No description provided for @accEarnFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'New accounts start earning coins on {date}. This keeps fake accounts out.'**
+  String accEarnFrom(String date);
+
+  /// No description provided for @accFrozenSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending coins is on hold too.'**
+  String get accFrozenSpend;
+
+  /// No description provided for @accRefundedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins back for unused days · {ago}'**
+  String accRefundedAgo(String ago);
+
+  /// No description provided for @accReversedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back by the team · {ago}'**
+  String accReversedAgo(String ago);
+
+  /// No description provided for @accRefundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If a post goes down before its unlock ends, the unused coins come back.'**
+  String get accRefundNote;
+
+  /// No description provided for @shopPerkBoost.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosted'**
+  String get shopPerkBoost;
+
+  /// No description provided for @shopPerkBump.
+  ///
+  /// In en, this message translates to:
+  /// **'Bumped'**
+  String get shopPerkBump;
+
+  /// No description provided for @shopPerkHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlighted'**
+  String get shopPerkHighlight;
+
+  /// No description provided for @shopPerkJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured job'**
+  String get shopPerkJob;
+
+  /// No description provided for @shopPerkLocalJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured local job'**
+  String get shopPerkLocalJob;
+
+  /// No description provided for @shopPerkExtraPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra free post'**
+  String get shopPerkExtraPost;
+
+  /// No description provided for @shopPerkUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{perk}: {title} until {date}'**
+  String shopPerkUntil(String perk, String title, String date);
+
+  /// No description provided for @shopPickPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Which post?'**
+  String get shopPickPost;
+
+  /// No description provided for @shopNoPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to put this on yet'**
+  String get shopNoPosts;
+
+  /// No description provided for @shopNoPostsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Post first, then come back here.'**
+  String get shopNoPostsBody;
+
+  /// No description provided for @shopPickSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Which section do you want one more free post in?'**
+  String get shopPickSection;
+
+  /// No description provided for @shopSectionLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left, plural, =0{All {allowed} free posts used} =1{{left} of {allowed} free left} other{{left} of {allowed} free left}}'**
+  String shopSectionLeft(int left, int allowed);
+
+  /// No description provided for @shopFreeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Free posts left'**
+  String get shopFreeLeft;
+
+  /// No description provided for @shopDoneUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. It runs until {date}.'**
+  String shopDoneUntil(String date);
+
+  /// No description provided for @shopConfirmOn.
+  ///
+  /// In en, this message translates to:
+  /// **'For: {title}'**
+  String shopConfirmOn(String title);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

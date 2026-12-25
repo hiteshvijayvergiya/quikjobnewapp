@@ -2838,6 +2838,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accPrivacyHelpSearchable => 'Your resume appears in employer search';
 
   @override
+  String get accPrivacyHelpWhatsapp => 'Codes and updates on WhatsApp, only after you turn this on';
+
+  @override
   String accSavedAnnounce(String what) {
     return '$what. Saved.';
   }
@@ -4923,4 +4926,809 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plansNoAds => 'No ads';
+
+  @override
+  String get cpTitle => 'Career profile';
+
+  @override
+  String get cpForSeekers => 'The career profile is for job seekers';
+
+  @override
+  String get cpForSeekersBody => 'You are signed in with a business account. Log in with a job seeker account to build your career profile.';
+
+  @override
+  String cpPercent(int percent) {
+    return 'Your career profile is $percent% complete';
+  }
+
+  @override
+  String get cpCompleteBody => 'Employers see everything they need.';
+
+  @override
+  String get cpIncompleteBody => 'Add the parts below so employers can judge you better.';
+
+  @override
+  String get cpCompleteProfile => 'Complete profile';
+
+  @override
+  String get cpEditProfile => 'Edit profile';
+
+  @override
+  String get cpFinish => 'Finish your career profile';
+
+  @override
+  String get cpStepResume => 'Resume';
+
+  @override
+  String get cpStepSkills => 'Skills';
+
+  @override
+  String get cpStepExperience => 'Work experience';
+
+  @override
+  String get cpStepEducation => 'Education';
+
+  @override
+  String get cpStepPreference => 'Job you want';
+
+  @override
+  String get cpStepSalary => 'Expected salary';
+
+  @override
+  String get cpStepNotice => 'Notice period';
+
+  @override
+  String get cpSaved => 'Saved';
+
+  @override
+  String get cpDeleted => 'Deleted';
+
+  @override
+  String cpDeleteQ(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get cpDeleteBody => 'This removes it from your career profile.';
+
+  @override
+  String cpListFull(int max) {
+    return 'Limit reached: you can keep $max here.';
+  }
+
+  @override
+  String get cpResume => 'Saved resume';
+
+  @override
+  String get cpResumeNone => 'No resume saved yet. Save one here and use it for every application.';
+
+  @override
+  String cpResumeRules(String types, int mb) {
+    return '$types file, up to $mb MB.';
+  }
+
+  @override
+  String get cpUploadResume => 'Upload resume';
+
+  @override
+  String get cpResumeReplace => 'Replace resume';
+
+  @override
+  String get cpResumeSaved => 'Resume saved';
+
+  @override
+  String get cpResumeDeleted => 'Resume deleted';
+
+  @override
+  String get cpResumeDeleteQ => 'Delete your saved resume?';
+
+  @override
+  String get cpResumeDeleteBody => 'Employers you already applied to can still open the copy they got.';
+
+  @override
+  String get cpFilesOpenFailed => 'Could not open your files. Try again.';
+
+  @override
+  String get cpSkills => 'Skills';
+
+  @override
+  String cpSkillsCount(int count, int max) {
+    return '$count of $max added';
+  }
+
+  @override
+  String get cpAddSkill => 'Add a skill';
+
+  @override
+  String get cpSkillSearch => 'Type a skill, like Excel or driving';
+
+  @override
+  String get cpSkillsFull => 'Skill limit reached';
+
+  @override
+  String cpRemoveSkill(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get cpExperience => 'Work experience';
+
+  @override
+  String get cpFresher => 'I am a fresher';
+
+  @override
+  String get cpFresherHelp => 'No work experience yet. Turn this on and employers will know.';
+
+  @override
+  String get cpAddExperience => 'Add work experience';
+
+  @override
+  String get cpEditExperience => 'Edit work experience';
+
+  @override
+  String get cpJobTitle => 'Job title';
+
+  @override
+  String get cpJobTitleHint => 'Like Sales executive';
+
+  @override
+  String get cpValJobTitle => 'your job title';
+
+  @override
+  String get cpCompany => 'Company';
+
+  @override
+  String get cpValCompany => 'the company name';
+
+  @override
+  String get cpStarted => 'Started';
+
+  @override
+  String get cpLeft => 'Left';
+
+  @override
+  String get cpMonth => 'Month';
+
+  @override
+  String get cpYear => 'Year';
+
+  @override
+  String get cpWorkHereNow => 'I work here now';
+
+  @override
+  String get cpPresent => 'Now';
+
+  @override
+  String get cpWhatYouDid => 'What you did there';
+
+  @override
+  String get cpWhatYouDidHint => 'Your work, tools and results';
+
+  @override
+  String get cpValWhatYouDid => 'what you did there';
+
+  @override
+  String get cpPickMonth => 'Pick a month.';
+
+  @override
+  String get cpStartFuture => 'The start cannot be in the future.';
+
+  @override
+  String get cpEndMissing => 'Pick the month you left, or turn on \"I work here now\".';
+
+  @override
+  String get cpEndBeforeStart => 'The end cannot be before the start.';
+
+  @override
+  String get cpEndFuture => 'The end cannot be in the future.';
+
+  @override
+  String get cpEducation => 'Education';
+
+  @override
+  String get cpEducationNone => 'Add your highest education first.';
+
+  @override
+  String get cpAddEducation => 'Add education';
+
+  @override
+  String get cpEditEducation => 'Edit education';
+
+  @override
+  String get cpLevel => 'Level';
+
+  @override
+  String get cpPickLevel => 'Pick your level.';
+
+  @override
+  String get cpCourse => 'Course or degree';
+
+  @override
+  String get cpCourseHint => 'Like B.Com or ITI Electrician';
+
+  @override
+  String get cpValCourse => 'the course or degree';
+
+  @override
+  String get cpInstitution => 'School or college';
+
+  @override
+  String get cpValInstitution => 'the school or college';
+
+  @override
+  String get cpEndYear => 'Year finished';
+
+  @override
+  String get cpEndYearHelp => 'Leave empty if you are still studying.';
+
+  @override
+  String get cpYearBad => 'Enter a year.';
+
+  @override
+  String get cpYearTooOld => 'Enter a year after 1950.';
+
+  @override
+  String get cpYearTooFar => 'That year is too far ahead.';
+
+  @override
+  String get cpStudying => 'Still studying';
+
+  @override
+  String get cpPreferences => 'Jobs you want';
+
+  @override
+  String cpPreferencesIntro(int max) {
+    return 'Add up to $max. Turn one off to pause it.';
+  }
+
+  @override
+  String get cpAddPreference => 'Add a job you want';
+
+  @override
+  String get cpEditPreference => 'Edit job you want';
+
+  @override
+  String get cpWantedJob => 'Job you want';
+
+  @override
+  String get cpWantedJobHint => 'Like Delivery driver';
+
+  @override
+  String get cpValWantedJob => 'the job you want';
+
+  @override
+  String get cpAnyCity => 'Any city';
+
+  @override
+  String get cpPreferenceActive => 'Looking for this now';
+
+  @override
+  String get cpPayNotice => 'Salary and joining';
+
+  @override
+  String get cpExpectedSalary => 'Expected salary per month';
+
+  @override
+  String get cpExpectedSalaryHelp => 'Leave empty to keep it to yourself.';
+
+  @override
+  String get cpSalaryTooBig => 'That amount is too large.';
+
+  @override
+  String get cpNotice => 'Notice period';
+
+  @override
+  String get cpVisibility => 'Who can find you';
+
+  @override
+  String get cpVisibleSwitch => 'Show my profile to employers';
+
+  @override
+  String get cpVisibleHelp =>
+      'When on, employers searching for candidates can see your career profile. Your phone number and email stay hidden. Off by default.';
+
+  @override
+  String get cpUseSavedResume => 'Use my saved resume';
+
+  @override
+  String get cpUploadNewResume => 'Upload a new one';
+
+  @override
+  String get dashTitle => 'My dashboard';
+
+  @override
+  String get dashLine => 'Your job search at a glance';
+
+  @override
+  String get dashApplications => 'Applications';
+
+  @override
+  String get dashInProgress => 'In progress';
+
+  @override
+  String get dashInterviews => 'Interviews';
+
+  @override
+  String get dashOffers => 'Offers';
+
+  @override
+  String get dashAlerts => 'Job alerts';
+
+  @override
+  String get dashRecentApplications => 'Recent applications';
+
+  @override
+  String get dashSeeAll => 'See all';
+
+  @override
+  String get dashNoSaved => 'Tap the bookmark on a job to keep it here.';
+
+  @override
+  String get dashVisible => 'Employers can find your profile';
+
+  @override
+  String get dashHidden => 'Your profile is hidden from employers';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authContinueGoogle => 'Continue with Google';
+
+  @override
+  String get authContinueLinkedIn => 'Continue with LinkedIn';
+
+  @override
+  String get authEmailLink => 'Email me a sign-in link';
+
+  @override
+  String get authEmailLinkHint => 'We send a link that signs you in once. No password needed.';
+
+  @override
+  String get authSendLink => 'Send link';
+
+  @override
+  String get authLinkSent => 'Check your email';
+
+  @override
+  String authLinkSentBody(String email, int minutes) {
+    return 'If an account uses $email, a sign-in link is on its way. It works once, for $minutes minutes.';
+  }
+
+  @override
+  String get authProviderFinishing => 'Signing you in…';
+
+  @override
+  String get authProviderFailed => 'Sign-in did not finish';
+
+  @override
+  String get authProviderStartAgain => 'Back to sign in';
+
+  @override
+  String get authProviderNoAccount => 'No account uses this email yet. Create one on the sign-up page first, then link it.';
+
+  @override
+  String get authMagicTitle => 'Sign in with your link';
+
+  @override
+  String get authMagicText => 'Press the button to sign in on this phone. The link works once.';
+
+  @override
+  String get authMagicButton => 'Sign me in';
+
+  @override
+  String get sigTitle => 'Passkeys and Google';
+
+  @override
+  String get sigIntro => 'Passkeys and the Google or LinkedIn accounts that can sign you in.';
+
+  @override
+  String get sigPasskeys => 'Passkeys';
+
+  @override
+  String get sigPasskeysNote => 'Add a passkey on the website. Here you can rename or remove one.';
+
+  @override
+  String get sigNoPasskeys => 'No passkeys yet.';
+
+  @override
+  String get sigSynced => 'Synced to your devices';
+
+  @override
+  String get sigOneDevice => 'On one device';
+
+  @override
+  String get sigNeverUsed => 'not used yet';
+
+  @override
+  String get sigLinked => 'Google and LinkedIn';
+
+  @override
+  String get sigNoLinked => 'None linked. Use the Google or LinkedIn button when you sign in to link one.';
+
+  @override
+  String get sigRename => 'Rename';
+
+  @override
+  String get sigNewName => 'Passkey name';
+
+  @override
+  String get sigRemove => 'Remove';
+
+  @override
+  String sigRemoveQ(String name) {
+    return 'Remove \"$name\"?';
+  }
+
+  @override
+  String get sigRemoveBody => 'It will stop signing you in.';
+
+  @override
+  String get blogLike => 'Like';
+
+  @override
+  String blogLikeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count likes', one: '1 like');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogSavePost => 'Save post';
+
+  @override
+  String get blogUnsavePost => 'Remove from saved';
+
+  @override
+  String get blogPostSaved => 'Post saved';
+
+  @override
+  String get blogPostUnsaved => 'Removed from saved';
+
+  @override
+  String get blogFollow => 'Follow';
+
+  @override
+  String get blogFollowing => 'Following';
+
+  @override
+  String get blogReportPost => 'Report post';
+
+  @override
+  String get blogReportComment => 'Report comment';
+
+  @override
+  String get blogReportAnonymous => 'The writer is not told who reported.';
+
+  @override
+  String get blogReportThanks => 'Thanks. Our team will check it.';
+
+  @override
+  String get blogComments => 'Comments';
+
+  @override
+  String blogCommentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count comments', one: '1 comment');
+    return '$_temp0';
+  }
+
+  @override
+  String get blogCommentHint => 'Write a comment';
+
+  @override
+  String get blogReplyHint => 'Write a reply';
+
+  @override
+  String get blogPostComment => 'Post comment';
+
+  @override
+  String get blogReply => 'Reply';
+
+  @override
+  String get blogCommentHeld => 'Your comment is waiting for review. Only you can see it until then.';
+
+  @override
+  String get blogCommentHeldTag => 'Waiting for review';
+
+  @override
+  String get blogCommentsEmpty => 'No comments yet. Be the first to write one.';
+
+  @override
+  String get blogSignInToComment => 'Log in to like, save and comment.';
+
+  @override
+  String blogCommentTooShort(int n) {
+    return 'Write at least $n characters.';
+  }
+
+  @override
+  String get blogDeleteCommentQ => 'Delete this comment?';
+
+  @override
+  String get blogDeleteCommentBody => 'It will be removed for everyone.';
+
+  @override
+  String get blogCommentDeleted => 'Comment deleted';
+
+  @override
+  String get blogMoreComments => 'Show more comments';
+
+  @override
+  String get blogMyPosts => 'My blog posts';
+
+  @override
+  String get blogSavedPosts => 'Saved posts';
+
+  @override
+  String get blogMyPostsIntro => 'Your posts and where each one is in review. You write and edit them on the website.';
+
+  @override
+  String get blogWriteOnWeb => 'Write on the website';
+
+  @override
+  String get blogMyPostsEmpty => 'You have not written a post yet';
+
+  @override
+  String get blogMyPostsEmptyBody => 'Share what you know about jobs and work. Every post is checked before it goes live.';
+
+  @override
+  String get blogSavedEmpty => 'No saved posts yet';
+
+  @override
+  String get blogSavedEmptyBody => 'Tap the bookmark on a post to read it later.';
+
+  @override
+  String get blogEditPending => 'Your latest edit is waiting for review. Readers see the old text until then.';
+
+  @override
+  String blogEditRejected(String reason) {
+    return 'Your last edit was not approved: $reason';
+  }
+
+  @override
+  String blogNotApproved(String reason) {
+    return 'Not approved: $reason';
+  }
+
+  @override
+  String get blogNewsletter => 'Weekly blog email';
+
+  @override
+  String blogNewsletterBody(String email) {
+    return 'The best new posts, once a week, to $email.';
+  }
+
+  @override
+  String get blogNewsletterNeedsEmail => 'Add and verify an email address to get it.';
+
+  @override
+  String get blogNewsletterOn => 'You will get the weekly blog email.';
+
+  @override
+  String get blogNewsletterOff => 'Weekly blog email turned off.';
+
+  @override
+  String get matchForYou => 'Jobs for you';
+
+  @override
+  String get matchForYouLine => 'Picked from your skills, the jobs you want and what you looked at lately.';
+
+  @override
+  String get matchThin => 'Add your skills and the job you want, and we will pick jobs for you.';
+
+  @override
+  String get matchThinAction => 'Fill in your profile';
+
+  @override
+  String get matchNone => 'No open job fits your profile right now. New jobs come in every day.';
+
+  @override
+  String get matchHide => 'Not interested';
+
+  @override
+  String get matchHidden => 'Hidden. You will not see it again.';
+
+  @override
+  String matchScore(int score) {
+    return '$score% match';
+  }
+
+  @override
+  String matchWhySkills(int count) {
+    return 'Skills that match: $count';
+  }
+
+  @override
+  String matchWhyTitle(String name) {
+    return 'Fits \"$name\"';
+  }
+
+  @override
+  String matchWhyCity(String name) {
+    return 'In $name';
+  }
+
+  @override
+  String get matchWhyRemote => 'Work from home';
+
+  @override
+  String get matchWhySalary => 'Pays what you asked for';
+
+  @override
+  String matchWhyType(String name) {
+    return '$name, as you want';
+  }
+
+  @override
+  String get matchWhyExperience => 'Fits your experience';
+
+  @override
+  String get matchWhyBehaviour => 'Like jobs you looked at';
+
+  @override
+  String get matchInvites => 'Invitations to apply';
+
+  @override
+  String get matchInvitesLine => 'Employers who found your profile and want you to apply.';
+
+  @override
+  String get matchNoInvites => 'No invitations yet';
+
+  @override
+  String get matchNoInvitesBody => 'Turn on \"Let employers find my profile\" and keep your skills up to date.';
+
+  @override
+  String get matchAccept => 'Accept';
+
+  @override
+  String get matchDecline => 'Decline';
+
+  @override
+  String get matchStatusPending => 'Waiting for you';
+
+  @override
+  String get matchStatusAccepted => 'Accepted';
+
+  @override
+  String get matchStatusDeclined => 'Declined';
+
+  @override
+  String matchProfileViews(int count, int days) {
+    return 'Companies that opened your profile in the last $days days: $count';
+  }
+
+  @override
+  String get matchPicked => 'Picked for you';
+
+  @override
+  String get matchPopular => 'Popular near you';
+
+  @override
+  String updateForceTitle(String siteName) {
+    return 'Update $siteName to go on';
+  }
+
+  @override
+  String get updateSoftTitle => 'A new version is ready';
+
+  @override
+  String get updateMessage => 'A new version is ready, with fixes and new features.';
+
+  @override
+  String get updateForceNote => 'This version no longer works. It takes a minute.';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateStoreFailed => 'Could not open the app store. Update the app from there.';
+
+  @override
+  String get accEarnToolUse => 'Use any free tool while logged in. Each tool pays once a day.';
+
+  @override
+  String get accEarnShareVisit => 'Paid when someone opens a link you shared. Your own visits do not count.';
+
+  @override
+  String get accEarnProfile => 'Fill in every part of your profile. Pays once.';
+
+  @override
+  String get accEarnFirstPost => 'Put up your first ad or job. Pays once.';
+
+  @override
+  String get accUseTools => 'See tools';
+
+  @override
+  String get accEditProfile => 'Edit profile';
+
+  @override
+  String get accPostNow => 'Post now';
+
+  @override
+  String accUsedWeek(int used, int cap) {
+    return '$used of $cap this week';
+  }
+
+  @override
+  String accEarnFrom(String date) {
+    return 'New accounts start earning coins on $date. This keeps fake accounts out.';
+  }
+
+  @override
+  String get accFrozenSpend => 'Spending coins is on hold too.';
+
+  @override
+  String accRefundedAgo(String ago) {
+    return 'Coins back for unused days · $ago';
+  }
+
+  @override
+  String accReversedAgo(String ago) {
+    return 'Taken back by the team · $ago';
+  }
+
+  @override
+  String get accRefundNote => 'If a post goes down before its unlock ends, the unused coins come back.';
+
+  @override
+  String get shopPerkBoost => 'Boosted';
+
+  @override
+  String get shopPerkBump => 'Bumped';
+
+  @override
+  String get shopPerkHighlight => 'Highlighted';
+
+  @override
+  String get shopPerkJob => 'Featured job';
+
+  @override
+  String get shopPerkLocalJob => 'Featured local job';
+
+  @override
+  String get shopPerkExtraPost => 'Extra free post';
+
+  @override
+  String shopPerkUntil(String perk, String title, String date) {
+    return '$perk: $title until $date';
+  }
+
+  @override
+  String get shopPickPost => 'Which post?';
+
+  @override
+  String get shopNoPosts => 'Nothing to put this on yet';
+
+  @override
+  String get shopNoPostsBody => 'Post first, then come back here.';
+
+  @override
+  String get shopPickSection => 'Which section do you want one more free post in?';
+
+  @override
+  String shopSectionLeft(int left, int allowed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left of $allowed free left',
+      one: '$left of $allowed free left',
+      zero: 'All $allowed free posts used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopFreeLeft => 'Free posts left';
+
+  @override
+  String shopDoneUntil(String date) {
+    return 'Done. It runs until $date.';
+  }
+
+  @override
+  String shopConfirmOn(String title) {
+    return 'For: $title';
+  }
 }

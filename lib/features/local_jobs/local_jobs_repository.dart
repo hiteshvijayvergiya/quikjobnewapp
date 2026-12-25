@@ -38,6 +38,7 @@ class LocalJobCard {
     this.vacancies = 1,
     this.shifts = const [],
     this.urgent = false,
+    this.featured = false,
     this.startsOn,
     this.verifiedPoster = false,
     this.highlights = const [],
@@ -61,6 +62,7 @@ class LocalJobCard {
     vacancies: j.intOr('vacancies') ?? 1,
     shifts: j.strs('shifts'),
     urgent: j.flag('urgent'),
+    featured: j.flag('featured'),
     startsOn: j.time('startsOn'),
     verifiedPoster: j.flag('verifiedPoster'),
     highlights: Detail.listOf(j.objs('highlights')),
@@ -77,6 +79,9 @@ class LocalJobCard {
   final int vacancies;
   final List<String> shifts;
   final bool urgent, verifiedPoster;
+
+  /// Staff featured it (until a time still ahead): lists show it first with a "Featured" tag.
+  final bool featured;
   final DateTime? startsOn, publishedAt;
   final List<Detail> highlights;
 

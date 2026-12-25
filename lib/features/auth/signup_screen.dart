@@ -11,6 +11,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../../core/validation/validators.dart';
 import 'auth_widgets.dart';
+import 'other_sign_ins.dart';
 import 'session.dart';
 
 /// Picture per account type: drawing only, names come from the AccountType enum.
@@ -222,6 +223,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       ),
       const SizedBox(height: 24),
       BusyButton(label: context.l10n.commonCreateAccount, busyLabel: context.l10n.authCreatingAccount, busy: _busy, onPressed: _submit),
+      // or skip the form: Google or LinkedIn make the account with the type just picked
+      OtherSignIns(from: widget.from, accountType: _type, emailLink: false),
     ];
   }
 }

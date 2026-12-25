@@ -9,6 +9,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import 'auth_widgets.dart';
+import 'other_sign_ins.dart';
 import 'session.dart';
 import 'two_factor_step.dart';
 
@@ -142,6 +143,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           icon: QjIcon(settings.smsCodes ? QjIcons.phone : QjIcons.mail, size: 18),
           label: Text(context.l10n.authLoginWithOtp),
         ),
+        OtherSignIns(from: widget.from),
         const SizedBox(height: 20),
         Wrap(
           alignment: WrapAlignment.center,

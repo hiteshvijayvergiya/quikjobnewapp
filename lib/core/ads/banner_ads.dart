@@ -30,7 +30,8 @@ typedef AppBanner = ({String unit, bool nonPersonalised, int feedEvery});
 /// The banner set-up, or null when no ad may load (off, unit missing or malformed, or no-ads time). appBannerUnit in shared.
 AppBanner? appBanner(PublicSettings s, Me? me, {DateTime? now, bool debug = kDebugMode}) {
   final until = me?.adFreeUntil;
-  if (!s.adsEnabled || (until != null && until.isAfter(now ?? DateTime.now())) || !_admobUnit.hasMatch(s.admobBannerAndroid)) return null;
+  final adFree = until != null && until.isAfter(now ?? DateTime.now());
+  if (!s.adsEnabled || !s.appAdsOn || adFree || !_admobUnit.hasMatch(s.admobBannerAndroid)) return null;
   return (unit: debug ? testBannerUnit : s.admobBannerAndroid, nonPersonalised: !(me?.personalisedAds ?? false), feedEvery: s.adsFeedEvery);
 }
 

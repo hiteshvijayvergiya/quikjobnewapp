@@ -283,21 +283,23 @@ class PlaceField extends StatelessWidget {
 }
 
 /// The search-and-pick sheet behind [PlaceField], also used by list filters. Null when closed without a pick.
+/// [icon] marks each row; other lists of names (skills) pass their own.
 Future<Place?> pickPlace(
   BuildContext context, {
   required String title,
   required String placeholder,
   required Future<List<Place>> Function(String q) search,
+  String icon = QjIcons.pin,
 }) => showModalBottomSheet<Place>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search),
+  builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search, icon: icon),
 );
 
 class _PlaceSheet extends StatefulWidget {
-  const _PlaceSheet({required this.title, required this.placeholder, required this.search});
-  final String title, placeholder;
+  const _PlaceSheet({required this.title, required this.placeholder, required this.search, required this.icon});
+  final String title, placeholder, icon;
   final Future<List<Place>> Function(String q) search;
 
   @override
@@ -368,11 +370,11 @@ class _PlaceSheetState extends State<_PlaceSheet> {
                   : list == null
                   ? const LoadingState()
                   : list.isEmpty
-                  ? EmptyState(icon: QjIcons.pin, title: context.l10n.ljNoPlaceMatch, message: context.l10n.ljKeepTyping)
+                  ? EmptyState(icon: widget.icon, title: context.l10n.ljNoPlaceMatch, message: context.l10n.ljKeepTyping)
                   : ListView.builder(
                       itemCount: list.length,
                       itemBuilder: (context, i) => ListTile(
-                        leading: QjIcon(QjIcons.pin, size: 18, color: context.qj.ink3),
+                        leading: QjIcon(widget.icon, size: 18, color: context.qj.ink3),
                         title: Text(list[i].name),
                         subtitle: list[i].sub == null ? null : Text(list[i].sub!),
                         onTap: () => Navigator.pop(context, list[i]),

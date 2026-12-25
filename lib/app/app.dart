@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +8,9 @@ import '../core/ads/house_ads.dart';
 import '../core/config/public_settings.dart';
 import '../core/ui/theme.dart';
 import '../features/auth/session.dart';
+import '../core/config/app_update.dart';
 import '../features/bootstrap/splash_screen.dart';
+import '../features/bootstrap/update_screen.dart';
 import '../features/chats/chat_live.dart';
 import '../features/notifications/notifications_repository.dart';
 import '../features/notifications/push.dart';
@@ -108,9 +111,13 @@ class _QuikJobAppState extends ConsumerState<QuikJobApp> {
         if (data != null && data.settings.maintenance) {
           return MaintenanceScreen(siteName: data.settings.siteName, onRetry: () => ref.invalidate(appDataProvider));
         }
+        // app.<platform>_min_version / _latest_version: too old must update, a little old is asked to
+        final update = data == null ? AppUpdate.none : appUpdateNow(data.settings);
+        if (update == AppUpdate.force) return UpdateScreen(settings: data!.settings, ios: Platform.isIOS);
+        final page = ButtonsShade(child: child ?? const SizedBox.shrink());
         return AnnotatedRegion(
           value: systemBars(Theme.of(context).brightness),
-          child: ButtonsShade(child: child ?? const SizedBox.shrink()),
+          child: update == AppUpdate.soft ? SoftUpdate(settings: data!.settings, ios: Platform.isIOS, child: page) : page,
         );
       },
     );
