@@ -36,3 +36,14 @@ abstract final class PublicStatuses {
   static const listing = {'active', 'sold', 'expired'};
   static const localJob = {'active', 'closed', 'expired'};
 }
+
+/// SELLER_KINDS: who can post in each vertical ("You are"); a vertical not named takes the default. First is the pick.
+abstract final class SellerKinds {
+  static const byVertical = {
+    'default': ['owner', 'dealer'],
+    'property': ['owner', 'agent', 'builder'],
+    'services': ['pro'],
+  };
+
+  static List<String> of(String vertical) => byVertical[vertical] ?? byVertical['default']!;
+}

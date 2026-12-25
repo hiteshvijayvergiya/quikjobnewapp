@@ -5731,4 +5731,194 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopConfirmOn(String title) {
     return 'For: $title';
   }
+
+  @override
+  String perfHead(int days) {
+    return 'Your numbers, last $days days';
+  }
+
+  @override
+  String get perfLive => 'Live';
+
+  @override
+  String get perfViews => 'Views';
+
+  @override
+  String get perfChats => 'Chats';
+
+  @override
+  String get perfAnswered => 'Answered';
+
+  @override
+  String get perfReplyTime => 'Usual reply time';
+
+  @override
+  String get perfNumbers => 'Numbers shown';
+
+  @override
+  String get perfOffers => 'Offers';
+
+  @override
+  String get perfSold => 'Sold here';
+
+  @override
+  String get perfCalls => 'Calls and WhatsApp';
+
+  @override
+  String get perfInterested => 'Interested';
+
+  @override
+  String get perfFilled => 'Filled';
+
+  @override
+  String get perfMin => 'min';
+
+  @override
+  String get perfHours => 'h';
+
+  @override
+  String get perfTip => 'People talk to you more when you answer within an hour.';
+
+  @override
+  String get gamesShare => 'Share';
+
+  @override
+  String gamesShareText(String game, String site, String link) {
+    return 'Play $game with me on $site: $link';
+  }
+
+  @override
+  String get adsStepDetailsHeadProperty => 'Describe your property';
+
+  @override
+  String get adsTitleHintProperty => 'Type, size and area, like 2 BHK flat in Baner';
+
+  @override
+  String get adsDescriptionHintProperty => 'Size, floor, facing, parking, water and what is nearby';
+
+  @override
+  String get adsStepDetailsHeadService => 'Describe your service';
+
+  @override
+  String get adsTitleHintService => 'The service and the areas you cover';
+
+  @override
+  String get adsDescriptionHintService => 'What you do, your experience, timings and charges';
+
+  @override
+  String attrDateFrom(String label, String date) {
+    return '$label can be $date or later.';
+  }
+
+  @override
+  String attrDateUntil(String label, String date) {
+    return '$label can be $date or earlier.';
+  }
+
+  @override
+  String get adsShare => 'Share';
+
+  @override
+  String adsShareText(String title, String site, String link) {
+    return '$title on $site: $link';
+  }
+
+  @override
+  String get adsCopyLink => 'Copy link';
+
+  @override
+  String get adsFilters => 'Filters';
+
+  @override
+  String adsFiltersOn(int count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get adsFilterCategory => 'Category';
+
+  @override
+  String adsFilterAllIn(String vertical) {
+    return 'All of $vertical';
+  }
+
+  @override
+  String get adsFilterPrice => 'Price';
+
+  @override
+  String get adsFilterMin => 'Min';
+
+  @override
+  String get adsFilterMax => 'Max';
+
+  @override
+  String get adsFilterPostedBy => 'Posted by';
+
+  @override
+  String get adsFilterPosted => 'Posted';
+
+  @override
+  String get adsFilterAnyTime => 'Any time';
+
+  @override
+  String get adsFilterClear => 'Clear all';
+
+  @override
+  String get adsFilterShow => 'Show results';
+
+  @override
+  String get adsFilterRangeBad => 'The lowest cannot be more than the highest.';
+
+  @override
+  String get adsFilterPickSection => 'Pick a section above to filter by its details.';
+
+  @override
+  String adsMoreNear(String city) {
+    return 'More ads near $city';
+  }
+
+  @override
+  String get adsMoreNearBody => 'Nearby cities first, then the rest of India.';
+
+  @override
+  String get adsTakePhoto => 'Take photo';
+
+  @override
+  String adsSearchField(String field) {
+    return 'Search $field';
+  }
+
+  @override
+  String get adsPickerNoMatch => 'No match. Try another spelling.';
+
+  @override
+  String get adsSellFaster => 'Sell faster';
+
+  @override
+  String get adsSellFasterBody => 'Feature this ad with coins: it shows above the others for a few days.';
+
+  @override
+  String get adsBoostWithCoins => 'Boost with coins';
+
+  @override
+  String get adsYourAd => 'Your ad';
+
+  @override
+  String get adsPostJobsSub => 'For employers: hire staff';
+
+  @override
+  String get adsPostLocalSub => 'Daily, part-time or home work';
+
+  @override
+  String get adsNeedEmployer => 'Job posts need an employer account';
+
+  @override
+  String get adsNeedEmployerBody =>
+      'Your account is not an employer account. Sign up with an employer account to post jobs and review applicants. For local work like drivers or helpers, post a local job instead.';
+
+  @override
+  String get adsEmployerOnWeb => 'Career jobs are posted on the website, where you also see applicants.';
+
+  @override
+  String get adsOpenWebsite => 'Open the website';
 }

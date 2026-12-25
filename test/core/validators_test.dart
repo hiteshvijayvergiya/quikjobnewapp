@@ -79,6 +79,8 @@ void main() {
       expect(Fmt.money(1234567, 'AED'), 'AED 1,234,567');
       expect(Fmt.moneyShort(1140000, 'INR'), '₹11.4 L');
       expect(Fmt.moneyShort(12000000, 'INR'), '₹1.2 Cr');
+      expect(Fmt.moneyShort(525000, 'INR'), '₹5.25 L');
+      expect(Fmt.moneyShort(150000000, 'INR'), '₹15 Cr');
       expect(Fmt.range(60000, 110000, 'INR'), '₹60,000–1.1 L');
       expect(Fmt.counted(128400, (n) => '$n ads'), '1,28,400 ads');
     });

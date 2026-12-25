@@ -67,6 +67,23 @@ Future<void> _show(WidgetTester tester, ProviderContainer c, Widget child) async
 }
 
 void main() {
+  test('list filters become the web query (f.key params) and count one per pick', () {
+    const f = AdFilters(
+      category: 'flats-for-rent',
+      priceMin: 5000,
+      sellerKind: ['owner'],
+      attrs: {'bedrooms': AttrFilter(values: ['2', '3']), 'deposit': AttrFilter(max: 50000)},
+    );
+    final q = ListingQuery(q: '  ', vertical: 'property', city: 'indore', filters: f).toQuery(1, 20);
+    expect(q['q'], isNull);
+    expect(q['category'], 'flats-for-rent');
+    expect(q['f.bedrooms'], ['2', '3']);
+    expect(q['f.deposit.max'], 50000);
+    expect(q['f.deposit.min'], isNull);
+    expect(f.count, 6);
+    expect(const AdFilters().count, 0);
+  });
+
   testWidgets('a worker says they were not paid, and sees where it stands', (tester) async {
     Object? sent;
     final c = await testContainer(

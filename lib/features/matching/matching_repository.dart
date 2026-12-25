@@ -6,6 +6,7 @@ import '../../core/json.dart';
 import '../../l10n/l10n.dart';
 import '../ads/ads_repository.dart';
 import '../jobs/jobs_repository.dart';
+import '../local_jobs/local_jobs_repository.dart';
 
 /// One reason a job fits (MatchReason in shared/src/schemas/matching.ts): a kind with its numbers or name.
 class MatchReason {
@@ -70,6 +71,9 @@ class SeekerInvite {
 /// Ads picked from what the person looked at, or popular in their city when signed out (GET /v1/picks).
 typedef ListingPicks = ({bool personal, List<ListingCard> items});
 
+/// Local jobs picked the same way (GET /v1/picks?vertical=local_jobs).
+typedef LocalJobPicks = ({bool personal, List<LocalJobCard> items});
+
 /// Jobs for you, picks, invitations and profile views (api/src/routes/matching.ts).
 class MatchingRepository {
   MatchingRepository(this._api);
@@ -92,6 +96,12 @@ class MatchingRepository {
     final m = res.map;
     if (m['kind'] != 'listings') return null;
     return (personal: m['personal'] == true, items: [for (final a in (m['items'] as List? ?? const [])) ListingCard.fromJson(a as Json)]);
+  }
+
+  Future<LocalJobPicks?> localJobPicks({String? city}) async {
+    final m = (await _api.get('/v1/picks', query: {'vertical': 'local_jobs', 'city': city})).map;
+    if (m['kind'] != 'local_jobs') return null;
+    return (personal: m['personal'] == true, items: [for (final j in (m['items'] as List? ?? const [])) LocalJobCard.fromJson(j as Json)]);
   }
 
   Future<(List<SeekerInvite>, int)> invites({required int page, required int size}) async {
@@ -117,6 +127,10 @@ final dashboardMatchesProvider = FutureProvider.autoDispose<JobsForYouPage>(
 
 final listingPicksProvider = FutureProvider.autoDispose.family<ListingPicks?, String?>(
   (ref, city) => ref.watch(matchingRepositoryProvider).picks(city: city),
+);
+
+final localJobPicksProvider = FutureProvider.autoDispose.family<LocalJobPicks?, String?>(
+  (ref, city) => ref.watch(matchingRepositoryProvider).localJobPicks(city: city),
 );
 
 final profileViewsProvider = FutureProvider.autoDispose<({int companies, int days})>(

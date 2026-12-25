@@ -28,7 +28,7 @@ const SOURCES: [string, string, Record<string, string>][] = [
   }],
   ['components/listings/text-words', 'MARKET_LABELS', {
     Vertical: 'vertical', ListingStatus: 'status', ListingSort: 'sort', ListingPriceType: 'priceType', ListingPricePer: 'pricePer', ListingSellerKind: 'sellerKind',
-    ListingRejectReason: 'rejectReason', ListingSoldWhere: 'soldWhere', ProjectStatus: 'projectStatus',
+    ListingRejectReason: 'rejectReason', ListingSoldWhere: 'soldWhere', ProjectStatus: 'projectStatus', PostedWithin: 'postedWithin',
   }],
   ['components/account/text-words', 'ACCOUNT_LABELS', {
     AccountType: 'accountType', ClientKind: 'client', NotificationTopic: 'topic', NotificationChannel: 'channel', PrivacyOption: 'privacy',

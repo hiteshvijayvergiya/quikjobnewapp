@@ -531,10 +531,18 @@ class BackTo extends StatelessWidget {
   final String path;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: context.l10n.commonBack,
-    onPressed: () => context.canPop() ? context.pop() : context.go(path),
-    icon: const QjIcon(QjIcons.arrowL, size: 22),
+  Widget build(BuildContext context) => PopScope(
+    // A page opened with go() (e.g. My ads after posting) is alone on the stack: the phone's back key would close
+    // the app, so it goes to [path] like the button.
+    canPop: GoRouter.maybeOf(context)?.canPop() ?? true,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) context.go(path);
+    },
+    child: IconButton(
+      tooltip: context.l10n.commonBack,
+      onPressed: () => context.canPop() ? context.pop() : context.go(path),
+      icon: const QjIcon(QjIcons.arrowL, size: 22),
+    ),
   );
 }
 

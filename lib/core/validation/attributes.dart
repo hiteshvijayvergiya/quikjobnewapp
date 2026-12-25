@@ -1,4 +1,5 @@
 import '../../l10n/l10n.dart';
+import '../format.dart';
 import '../json.dart';
 
 /// One choice of a select or multiselect field.
@@ -91,6 +92,9 @@ bool _realDate(String v) {
   return d != null && d.toIso8601String().startsWith(v);
 }
 
+/// dayFrom in shared: the local day [days] after [now]. A date field's min and max count days from today.
+DateTime dayFrom(DateTime now, num days) => DateTime(now.year, now.month, now.day + days.truncate());
+
 /// checkValue in shared: the cleaned value, or the error to show.
 (Object?, String?) _check(CategoryField f, Object v, DateTime now) {
   final values = {for (final o in f.options) o.value};
@@ -138,7 +142,11 @@ bool _realDate(String v) {
       if (v == 'true' || v == 'false') return (v == 'true', null);
       return (null, appL10n.attrYesNo(f.label));
     case 'date':
-      return v is String && _realDate(v) ? (v, null) : (null, appL10n.attrAsDate(f.label));
+      if (v is! String || !_realDate(v)) return (null, appL10n.attrAsDate(f.label));
+      final day = DateTime.parse(v);
+      if (f.min != null && day.isBefore(dayFrom(now, f.min!))) return (null, appL10n.attrDateFrom(f.label, Fmt.date(dayFrom(now, f.min!))));
+      if (f.max != null && day.isAfter(dayFrom(now, f.max!))) return (null, appL10n.attrDateUntil(f.label, Fmt.date(dayFrom(now, f.max!))));
+      return (v, null);
   }
   // a type newer than this build: leave it to the API
   return (v, null);

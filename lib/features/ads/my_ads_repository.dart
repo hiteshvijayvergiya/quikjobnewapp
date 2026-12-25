@@ -8,13 +8,17 @@ import 'ads_repository.dart';
 
 /// A category of a marketplace vertical (GET /v1/catalog/categories?vertical=). Ads go only on leaves.
 class AdCategory {
-  const AdCategory({required this.id, required this.name, this.children = const []});
+  const AdCategory({required this.id, required this.name, this.slug = '', this.children = const []});
 
-  factory AdCategory.fromJson(Json j) =>
-      AdCategory(id: j.integer('id'), name: j.str('name'), children: [for (final c in j.objs('children')) AdCategory.fromJson(c)]);
+  factory AdCategory.fromJson(Json j) => AdCategory(
+    id: j.integer('id'),
+    name: j.str('name'),
+    slug: j.strOr('slug') ?? '',
+    children: [for (final c in j.objs('children')) AdCategory.fromJson(c)],
+  );
 
   final int id;
-  final String name;
+  final String name, slug;
   final List<AdCategory> children;
 
   bool get leaf => children.isEmpty;
@@ -125,8 +129,17 @@ enum SellerAction { submit, pause, resume, sold, renew, delete }
 
 /// The seller's side of ads (api routes/listings.ts "sellers"), the category trees the form needs, and saved ads.
 class MyAdsRepository {
-  MyAdsRepository(this._api);
+  MyAdsRepository(this._api, {this.changed});
   final ApiClient _api;
+
+  /// Told after each write, so the seller's lists and numbers load again.
+  final void Function()? changed;
+
+  Future<T> _wrote<T>(Future<T> write) async {
+    final out = await write;
+    changed?.call();
+    return out;
+  }
 
   /// Each vertical's tree; a vertical with no live categories cannot take an ad, so it is left out (as on the web).
   Future<Map<String, List<AdCategory>>> trees(List<String> verticals) async {
@@ -153,9 +166,9 @@ class MyAdsRepository {
   Future<SellerAd> get(int id) async => SellerAd.fromJson((await _api.get('/v1/me/listings/$id')).map);
 
   /// A new ad; `submit: true` in [body] sends it at once (live or in review), else it stays a draft.
-  Future<SellerAd> create(Json body) async => SellerAd.fromJson((await _api.post('/v1/me/listings', body)).map);
+  Future<SellerAd> create(Json body) async => SellerAd.fromJson((await _wrote(_api.post('/v1/me/listings', body))).map);
 
-  Future<SellerAd> update(int id, Json change) async => SellerAd.fromJson((await _api.patch('/v1/me/listings/$id', change)).map);
+  Future<SellerAd> update(int id, Json change) async => SellerAd.fromJson((await _wrote(_api.patch('/v1/me/listings/$id', change))).map);
 
   /// People who chatted about the ad, for "who bought it?".
   Future<List<DealBuyer>> buyers(int id) async => [
@@ -166,11 +179,11 @@ class MyAdsRepository {
   /// sold only.
   Future<SellerAd?> run(int id, SellerAction action, {String? soldWhere, int? buyerId}) async {
     if (action == SellerAction.delete) {
-      await _api.delete('/v1/me/listings/$id');
+      await _wrote(_api.delete('/v1/me/listings/$id'));
       return null;
     }
     final body = action == SellerAction.sold && soldWhere != null ? {'soldWhere': soldWhere, 'buyerId': ?buyerId} : null;
-    return SellerAd.fromJson((await _api.post('/v1/me/listings/$id/${action.name}', body)).map);
+    return SellerAd.fromJson((await _wrote(_api.post('/v1/me/listings/$id/${action.name}', body))).map);
   }
 
   /// "Yes, still available": takes the question and the "May be gone" label away.
@@ -183,7 +196,9 @@ class MyAdsRepository {
   }
 }
 
-final myAdsRepositoryProvider = Provider<MyAdsRepository>((ref) => MyAdsRepository(ref.watch(apiProvider)));
+final myAdsRepositoryProvider = Provider<MyAdsRepository>(
+  (ref) => MyAdsRepository(ref.watch(apiProvider), changed: () => ref.read(myPostsChangedProvider.notifier).bump()),
+);
 
 /// Verticals that hold ads (LISTING_VERTICALS in shared): every Vertical but the two job modules.
 List<String> listingVerticals(List<String> all) => all.where((v) => v != 'jobs' && v != 'local_jobs').toList();

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../core/ads/banner_ads.dart';
@@ -10,6 +11,8 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../account/rewards_repository.dart';
+import '../auth/session.dart';
 import '../info/gov_notice.dart';
 import '../tools/site_page.dart';
 import '../tools/tool_screen.dart' show NotFoundState, isNotFound;
@@ -102,10 +105,39 @@ class _Body extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(context.l10n.gamesOpensInTab, style: context.text.bodySmall, textAlign: TextAlign.center),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => _share(context, ref, g),
+            icon: const QjIcon(QjIcons.wa, size: 18),
+            label: Text(context.l10n.gamesShare),
+          ),
         ],
         if (d.govSource case final src?) ...[const SizedBox(height: 16), GovNotice(src)],
         if (!d.hidden) const BannerSlot('game_page', top: 24),
       ],
     );
   }
+}
+
+/// WhatsApp with the game's web link. A signed-in player's invite code rides on it (?s=), like the invite link,
+/// so real visits from it earn share coins (POST /v1/share-visits on the web page).
+Future<void> _share(BuildContext context, WidgetRef ref, GameCard g) async {
+  final l = context.l10n;
+  final site = ref.read(settingsProvider).siteName;
+  String? code;
+  if (ref.read(sessionProvider).value != null) {
+    try {
+      code = (await ref.read(rewardsRepositoryProvider).invite()).code;
+    } catch (_) {
+      // the link still works without the code; it just earns nothing
+    }
+  }
+  final link = sitePageUri(ref.read(siteUrlProvider), ['games', g.slug], query: code == null ? null : {'s': code});
+  if (link == null) {
+    if (context.mounted) showMessage(context, l.toolsCouldNotOpenPage);
+    return;
+  }
+  final text = l.gamesShareText(g.name, site, '$link');
+  final opened = await launchUrl(Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}'), mode: LaunchMode.externalApplication);
+  if (!opened && context.mounted) showMessage(context, l.accCouldNotOpen);
 }

@@ -181,19 +181,100 @@ class ListingDetail {
   final List<ListingCard> similar;
 }
 
-class ListingQuery {
-  const ListingQuery({this.q, this.vertical, this.category, this.city, this.sort});
-  final String? q, vertical, category, city, sort;
+/// One category field filter: option values, or a number range (`f.key`, `f.key.min`, `f.key.max` in the URL).
+class AttrFilter {
+  const AttrFilter({this.values = const [], this.min, this.max});
+  final List<String> values;
+  final num? min, max;
 
-  Map<String, Object?> toQuery(int page, int size) => {
-    'q': (q?.trim().isEmpty ?? true) ? null : q!.trim(),
-    'vertical': vertical,
+  bool get isEmpty => values.isEmpty && min == null && max == null;
+}
+
+/// What the filter sheet picks (AdFilters on the web): a sub-category, price, posted within, posted by and the
+/// category's own fields. Search, vertical, city and sort stay on the list screen.
+class AdFilters {
+  const AdFilters({this.category, this.priceMin, this.priceMax, this.postedWithin, this.sellerKind = const [], this.attrs = const {}});
+  final String? category;
+  final int? priceMin, priceMax;
+
+  /// PostedWithin: days, as a string ('1', '7', ...).
+  final String? postedWithin;
+  final List<String> sellerKind;
+  final Map<String, AttrFilter> attrs;
+
+  /// For the count on the Filters button: one per picked value or range.
+  int get count =>
+      (category != null ? 1 : 0) +
+      (priceMin != null || priceMax != null ? 1 : 0) +
+      (postedWithin != null ? 1 : 0) +
+      sellerKind.length +
+      attrs.values.fold(0, (n, f) => n + f.values.length + (f.min != null || f.max != null ? 1 : 0));
+
+  Map<String, Object?> toQuery() => {
     'category': category,
-    'city': city,
-    'sort': sort,
-    'page': page,
-    'size': size,
+    'priceMin': priceMin,
+    'priceMax': priceMax,
+    'postedWithin': postedWithin,
+    'sellerKind': sellerKind,
+    for (final MapEntry(:key, :value) in attrs.entries) ...{'f.$key': value.values, 'f.$key.min': value.min, 'f.$key.max': value.max},
   };
+}
+
+class ListingQuery {
+  const ListingQuery({this.q, this.vertical, this.city, this.sort, this.filters = const AdFilters()});
+  final String? q, vertical, city, sort;
+  final AdFilters filters;
+
+  String? get category => filters.category;
+
+  Map<String, Object?> toFilters() => {'q': (q?.trim().isEmpty ?? true) ? null : q!.trim(), 'vertical': vertical, 'city': city, ...filters.toQuery()};
+
+  Map<String, Object?> toQuery(int page, int size) => {...toFilters(), 'sort': sort, 'page': page, 'size': size};
+}
+
+/// One value of a list facet with its count; [label] is English from the API for enum and yes/no values.
+class FacetValue {
+  const FacetValue(this.value, this.label, this.count);
+  final String value, label;
+  final int count;
+
+  static List<FacetValue> listOf(List<Json> raw) => [for (final f in raw) FacetValue(f.str('value'), f.str('label'), f.intOr('count') ?? 0)];
+}
+
+/// A category field as a filter (AttributeFacet): values for select, multiselect and yes/no; a range for numbers.
+class AttrFacet {
+  const AttrFacet({required this.key, required this.label, required this.type, this.unit, this.values = const [], this.min, this.max});
+  factory AttrFacet.fromJson(Json j) => AttrFacet(
+    key: j.str('key'),
+    label: j.str('label'),
+    type: j.str('type'),
+    unit: j.strOr('unit'),
+    values: FacetValue.listOf(j.objs('values')),
+    min: j.numOr('min'),
+    max: j.numOr('max'),
+  );
+  final String key, label, type;
+  final String? unit;
+  final List<FacetValue> values;
+  final num? min, max;
+
+  bool get isRange => type == 'number' || type == 'year' || type == 'range';
+}
+
+/// meta.facets of GET /v1/listings?facets=true (ListingFacets in shared).
+class ListingFacets {
+  const ListingFacets({this.category = const [], this.sellerKind = const [], this.postedWithin = const [], this.attributes = const []});
+  factory ListingFacets.fromJson(Json j) => ListingFacets(
+    category: FacetValue.listOf(j.objs('category')),
+    sellerKind: FacetValue.listOf(j.objs('sellerKind')),
+    postedWithin: FacetValue.listOf(j.objs('postedWithin')),
+    attributes: [for (final a in j.objs('attributes')) AttrFacet.fromJson(a)],
+  );
+
+  /// The next level under the picked category: values are slug paths.
+  final List<FacetValue> category;
+  final List<FacetValue> sellerKind, postedWithin;
+  final List<AttrFacet> attributes;
 }
 
 class AdsRepository {
@@ -205,20 +286,32 @@ class AdsRepository {
     return ([for (final j in res.list) ListingCard.fromJson(j as Json)], res.total);
   }
 
+  /// The filter choices for a query, with counts (the list itself is not needed: one row).
+  Future<ListingFacets> facets(ListingQuery query) async {
+    final res = await _api.get('/v1/listings', query: {...query.toQuery(1, 1), 'facets': true});
+    final raw = res.meta?['facets'];
+    return raw is Map<String, dynamic> ? ListingFacets.fromJson(raw) : const ListingFacets();
+  }
+
+  /// The same filters outside the query's city, nearest cities first; for a city list with few results.
+  Future<List<ListingCard>> nearby(ListingQuery query) async {
+    final res = await _api.get('/v1/listings/nearby', query: query.toFilters());
+    return [for (final j in res.list) ListingCard.fromJson(j as Json)];
+  }
+
   Future<ListingDetail> detail(String slug) async =>
       ListingDetail.fromJson((await _api.get('/v1/listings/${Uri.encodeComponent(slug)}')).map);
 
   /// The seller's number; counts against the daily reveal limit from settings.
   Future<String?> revealPhone(int id) async => (await _api.post('/v1/listings/$id/reveal-phone')).map.strOr('phone');
 
-  Future<bool> isSaved(int id) async {
-    final res = await _api.get(
-      '/v1/me/listing-state',
-      query: {
-        'ids': [id],
-      },
-    );
-    return _savedIn(res.data, id);
+  Future<bool> isSaved(int id) async => (await savedStates([id]))[id] ?? false;
+
+  /// Saved or not for the ads on screen, in one call (listing-state takes up to 100 ids).
+  Future<Map<int, bool>> savedStates(List<int> ids) async {
+    if (ids.isEmpty) return const {};
+    final res = await _api.get('/v1/me/listing-state', query: {'ids': ids.toSet().take(100).toList()});
+    return {for (final id in ids) id: _savedIn(res.data, id)};
   }
 
   Future<void> setSaved(int id, bool saved) => saved ? _api.put('/v1/me/saved-listings/$id') : _api.delete('/v1/me/saved-listings/$id');

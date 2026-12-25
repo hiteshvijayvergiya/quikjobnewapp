@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
@@ -78,6 +79,16 @@ final pickFilesProvider = Provider<Future<List<PickedFile>> Function(List<String
         for (final f in await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: extensions))
           (name: f.name, size: await f.length(), read: f.readAsBytes),
       ],
+);
+
+/// Takes one photo with the camera (image_picker; file_picker has no camera); null when cancelled. A provider, so tests
+/// need no camera.
+final takePhotoProvider = Provider<Future<PickedFile?> Function()>(
+  (ref) => () async {
+    // a phone photo is often 5+ MB: a smaller copy still shows well on an ad and stays under media.image_max_mb
+    final x = await ImagePicker().pickImage(source: ImageSource.camera, maxWidth: 2560, imageQuality: 85);
+    return x == null ? null : (name: x.name, size: await x.length(), read: x.readAsBytes);
+  },
 );
 
 /// A resume the person picked and that passed the checks below.

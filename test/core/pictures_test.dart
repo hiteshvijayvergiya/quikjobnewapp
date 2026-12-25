@@ -15,13 +15,26 @@ import '../helpers.dart';
 void main() {
   test('a kind of work, a tool and an area find their picture by slug', () {
     expect(localWorkArt('house-painter'), 'painter');
-    expect(localWorkArt('data-entry'), isNull);
+    expect(localWorkArt('data-entry'), 'data-entry');
+    expect(localWorkArt('astrologer'), 'other-work');
     expect(localWorkArt(null), isNull);
     expect(toolArt('emi-calculator'), 'emi');
     // whole words only: "image-..." is not "age"
     expect(toolArt('image-resizer'), isNull);
     expect(verticalArt('cars'), 'categories/cars');
     expect(verticalArt(null), 'categories/services');
+  });
+
+  test('every seeded local-work category has its own picture, and it is in the app', () {
+    // the slugs seeded in quikjobnew/api/src/db/seed-data/job-categories.json ("local")
+    const seeded = 'driver delivery courier cook kitchen-helper waiter dishwasher housekeeping hotel-staff barista baker security-guard '
+        'bouncer watchman maid cook-home babysitter caretaker cleaner sweeper electrician plumber carpenter painter welder mason mechanic '
+        'ac-technician mobile-repair fitter fabricator construction helper loader factory-worker machine-operator warehouse packing '
+        'office-boy receptionist telecaller data-entry cashier retail-sales salesman store-keeper beautician barber tailor gardener '
+        'cobbler laundry photographer nurse ward-boy pharmacist lab-technician teacher trainer farm-worker dairy-worker customer-support other-work';
+    final slugs = seeded.split(' ');
+    expect(slugs.map(localWorkArt).toSet().length, slugs.length);
+    expect(workPictures.where((n) => !File('assets/images/local-work/$n.webp').existsSync()), isEmpty);
   });
 
   // a missing picture shows as an empty space, not as an error: catch a wrong name here

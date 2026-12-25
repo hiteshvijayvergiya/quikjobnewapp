@@ -265,6 +265,10 @@ void main() {
       expect(err(f('year'), '2030'), 'Field can be at most 2027.');
       expect(err(f('year'), '20'), 'Enter Field as a year, like 2026.');
       expect(err(f('date'), '2026-02-30'), 'Enter Field as a date.');
+      // a date field's min and max count days from today
+      expect(err(f('date', min: 0), '2026-12-18'), startsWith('Field can be '));
+      expect(err(f('date', min: 0), '2026-12-19'), isNull);
+      expect(err(f('date', max: 30), '2027-01-19'), startsWith('Field can be '));
       expect(err(f('text', min: 3), 'ab'), 'Field needs at least 3 characters.');
       expect(err(f('multiselect'), ['a', 'z']), 'Pick only listed options for Field.');
       expect(

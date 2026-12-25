@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/providers.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../l10n/l10n.dart';
@@ -45,7 +46,10 @@ class AppShell extends ConsumerWidget {
             // the count is read out with the tab's name
             unreadLabel: (n) => i == _account ? l.accountUnreadTooltip(n) : l.navUnreadTooltip(labels[i], n),
             // a second tap on the current tab goes back to its first screen
-            onTap: () => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            onTap: () {
+              if (i == _post) ref.read(postTabOpenedProvider.notifier).bump();
+              shell.goBranch(i, initialLocation: i == shell.currentIndex);
+            },
           ),
         ),
     ];

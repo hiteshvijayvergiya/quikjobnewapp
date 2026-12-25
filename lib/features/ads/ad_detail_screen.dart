@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,8 +15,12 @@ import '../../l10n/l10n.dart';
 import '../trust/reviews_section.dart';
 import '../auth/session.dart';
 import '../chats/chat_start.dart';
+import '../tools/site_page.dart';
 import 'ad_card.dart';
 import 'ads_repository.dart';
+import 'my_ads_repository.dart';
+import 'my_ads_screen.dart';
+import 'saved_ads.dart';
 
 /// One ad (prototype #/item/:id, web `/ad/<slug>`): photo gallery, price, details, seller,
 /// and a sticky bar with save, show number and chat.
@@ -27,7 +32,14 @@ class AdDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(adDetailProvider(slug));
     return Scaffold(
-      appBar: AppBar(leading: const BackTo('/ads')),
+      appBar: AppBar(
+        leading: const BackTo('/ads'),
+        actions: [
+          // previews (not public yet) have no page others can open
+          if (ad.value case final d? when !d.preview)
+            IconButton(tooltip: context.l10n.adsShare, onPressed: () => shareAd(context, ref, d.card), icon: const QjIcon(QjIcons.share, size: 20)),
+        ],
+      ),
       body: AsyncBody<ListingDetail>(value: ad, onRetry: () => ref.invalidate(adDetailProvider(slug)), data: (d) => _Body(d)),
       bottomNavigationBar: ad.value == null || ad.value!.isOwner ? null : _ContactBar(ad.value!),
     );
@@ -52,6 +64,7 @@ class _Body extends ConsumerWidget {
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (d.isOwner) _OwnerCard(d),
         if (price.isNotEmpty) Text(price, style: context.text.displaySmall),
         if (a.price?.type == 'negotiable') Text(enums.label(Enums.listingPriceType, 'negotiable'), style: context.text.bodySmall),
         const SizedBox(height: 6),
@@ -260,11 +273,76 @@ class _SellerCard extends ConsumerWidget {
   }
 }
 
-/// Saved or not, for the signed-in person; false when signed out.
-final _savedProvider = FutureProvider.autoDispose.family<bool, int>((ref, id) async {
-  if (ref.watch(sessionProvider).value == null) return false;
-  return ref.watch(adsRepositoryProvider).isSaved(id);
-});
+/// The ad's link by WhatsApp or copied (InviteShare in rewards: no share package in the app).
+Future<void> shareAd(BuildContext context, WidgetRef ref, ListingCard card) async {
+  final l = context.l10n;
+  final link = sitePageUri(ref.read(siteUrlProvider), ['ad', card.slug]);
+  if (link == null) {
+    showMessage(context, l.toolsCouldNotOpenPage);
+    return;
+  }
+  final text = l.adsShareText(card.title, ref.read(settingsProvider).siteName, '$link');
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheet) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: const QjIcon(QjIcons.wa, size: 20),
+            title: const Text('WhatsApp'),
+            onTap: () async {
+              Navigator.pop(sheet);
+              final opened = await launchUrl(Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}'), mode: LaunchMode.externalApplication);
+              if (!opened && context.mounted) showMessage(context, l.accCouldNotOpen);
+            },
+          ),
+          ListTile(
+            leading: const QjIcon(QjIcons.copy, size: 20),
+            title: Text(l.adsCopyLink),
+            onTap: () async {
+              Navigator.pop(sheet);
+              await Clipboard.setData(ClipboardData(text: '$link'));
+              if (context.mounted) showMessage(context, l.accLinkCopied);
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The owner's own ad: the My ads card with its stats and actions (the owner banner on the web).
+class _OwnerCard extends ConsumerWidget {
+  const _OwnerCard(this.d);
+  final ListingDetail d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = d.card.id;
+    final ad = ref.watch(sellerAdProvider(id)).value;
+    if (ad == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.l10n.adsYourAd, style: context.text.titleSmall),
+          const SizedBox(height: 6),
+          MyAdCard(
+            ad: ad,
+            ownPage: true,
+            onChanged: ([_]) {
+              ref.invalidate(sellerAdProvider(id));
+              ref.invalidate(adDetailProvider(d.card.slug));
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 class _ContactBar extends ConsumerStatefulWidget {
   const _ContactBar(this.d);
@@ -276,7 +354,6 @@ class _ContactBar extends ConsumerStatefulWidget {
 
 class _ContactBarState extends ConsumerState<_ContactBar> {
   var _revealing = false;
-  bool? _saved;
   String? _phone;
 
   /// Saving and calling need an account: send the person to sign in, then back here.
@@ -284,30 +361,6 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
     if (ref.read(sessionProvider).value != null) return true;
     context.push(Uri(path: '/auth/login', queryParameters: {'from': '/ad/${widget.d.card.slug}'}).toString());
     return false;
-  }
-
-  Future<void> _toggleSave(bool current) async {
-    if (!_signedIn()) return;
-    setState(() => _saved = !current);
-    try {
-      final card = widget.d.card;
-      await ref.read(adsRepositoryProvider).setSaved(card.id, !current);
-      // EVENT_PROPS has `save` only; an unsave is not reported
-      if (!current) {
-        ref.read(trackerProvider).track('save', {
-          'subject': 'listing',
-          'id': card.id,
-          'vertical': card.vertical,
-          'category': card.categorySlug,
-          'city': card.citySlug,
-        });
-      }
-      if (mounted) showMessage(context, !current ? context.l10n.adsSavedMsg : context.l10n.savedRemoved);
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() => _saved = current);
-      showMessage(context, e.formMessage);
-    }
   }
 
   Future<void> _call() async {
@@ -335,14 +388,16 @@ class _ContactBarState extends ConsumerState<_ContactBar> {
   @override
   Widget build(BuildContext context) {
     final c = context.qj;
-    final saved = _saved ?? ref.watch(_savedProvider(widget.d.card.id)).value ?? false;
+    final card = widget.d.card;
+    ref.read(savedAdsProvider.notifier).want(card.id);
+    final saved = ref.watch(savedAdsProvider.select((m) => m[card.id] ?? false));
     return ActionBar(
       child: Row(
         children: [
           IconButton.outlined(
             tooltip: saved ? context.l10n.adsRemoveFromSaved : context.l10n.commonSave,
             isSelected: saved,
-            onPressed: () => _toggleSave(saved),
+            onPressed: () => toggleSavedAd(context, ref, card, from: '/ad/${card.slug}'),
             icon: QjIcon(QjIcons.heart, size: 20, color: saved ? c.rose : c.ink2),
           ),
           const SizedBox(width: 8),

@@ -5874,4 +5874,194 @@ class AppLocalizationsMl extends AppLocalizations {
   String shopConfirmOn(String title) {
     return 'ഇതിന്: $title';
   }
+
+  @override
+  String perfHead(int days) {
+    return 'കഴിഞ്ഞ $days ദിവസത്തെ നിങ്ങളുടെ കണക്ക്';
+  }
+
+  @override
+  String get perfLive => 'ലൈവ്';
+
+  @override
+  String get perfViews => 'കാഴ്ചകൾ';
+
+  @override
+  String get perfChats => 'ചാറ്റുകൾ';
+
+  @override
+  String get perfAnswered => 'മറുപടി നൽകിയവ';
+
+  @override
+  String get perfReplyTime => 'സാധാരണ മറുപടി സമയം';
+
+  @override
+  String get perfNumbers => 'നമ്പർ കണ്ടവ';
+
+  @override
+  String get perfOffers => 'ഓഫറുകൾ';
+
+  @override
+  String get perfSold => 'ഇവിടെ വിറ്റു';
+
+  @override
+  String get perfCalls => 'കോൾ & WhatsApp';
+
+  @override
+  String get perfInterested => 'താൽപ്പര്യം കാണിച്ചവർ';
+
+  @override
+  String get perfFilled => 'നിറഞ്ഞു';
+
+  @override
+  String get perfMin => 'മിനി';
+
+  @override
+  String get perfHours => 'മണി';
+
+  @override
+  String get perfTip => 'ഒരു മണിക്കൂറിനുള്ളിൽ മറുപടി നൽകിയാൽ കൂടുതൽ പേർ സംസാരിക്കും.';
+
+  @override
+  String get gamesShare => 'പങ്കിടുക';
+
+  @override
+  String gamesShareText(String game, String site, String link) {
+    return '$site-ൽ എന്നോടൊപ്പം $game കളിക്കൂ: $link';
+  }
+
+  @override
+  String get adsStepDetailsHeadProperty => 'നിങ്ങളുടെ പ്രോപ്പർട്ടിയെക്കുറിച്ച് പറയൂ';
+
+  @override
+  String get adsTitleHintProperty => 'തരം, വലിപ്പം, സ്ഥലം, ഉദാ. ബാനറിൽ 2 BHK ഫ്ലാറ്റ്';
+
+  @override
+  String get adsDescriptionHintProperty => 'വലിപ്പം, നില, ദിശ, പാർക്കിംഗ്, വെള്ളം, അടുത്തുള്ളവ';
+
+  @override
+  String get adsStepDetailsHeadService => 'നിങ്ങളുടെ സേവനത്തെക്കുറിച്ച് പറയൂ';
+
+  @override
+  String get adsTitleHintService => 'സേവനവും നിങ്ങൾ ജോലി ചെയ്യുന്ന സ്ഥലങ്ങളും';
+
+  @override
+  String get adsDescriptionHintService => 'നിങ്ങൾ എന്ത് ചെയ്യുന്നു, പരിചയം, സമയം, നിരക്ക്';
+
+  @override
+  String attrDateFrom(String label, String date) {
+    return '$label $date അല്ലെങ്കിൽ അതിനുശേഷം ആയിരിക്കണം.';
+  }
+
+  @override
+  String attrDateUntil(String label, String date) {
+    return '$label $date അല്ലെങ്കിൽ അതിനുമുമ്പ് ആയിരിക്കണം.';
+  }
+
+  @override
+  String get adsShare => 'ഷെയർ ചെയ്യൂ';
+
+  @override
+  String adsShareText(String title, String site, String link) {
+    return '$site-ൽ $title: $link';
+  }
+
+  @override
+  String get adsCopyLink => 'ലിങ്ക് പകർത്തൂ';
+
+  @override
+  String get adsFilters => 'ഫിൽട്ടറുകൾ';
+
+  @override
+  String adsFiltersOn(int count) {
+    return 'ഫിൽട്ടറുകൾ ($count)';
+  }
+
+  @override
+  String get adsFilterCategory => 'വിഭാഗം';
+
+  @override
+  String adsFilterAllIn(String vertical) {
+    return 'എല്ലാ $vertical';
+  }
+
+  @override
+  String get adsFilterPrice => 'വില';
+
+  @override
+  String get adsFilterMin => 'കുറഞ്ഞത്';
+
+  @override
+  String get adsFilterMax => 'കൂടിയത്';
+
+  @override
+  String get adsFilterPostedBy => 'ആര് ഇട്ടു';
+
+  @override
+  String get adsFilterPosted => 'എപ്പോൾ ഇട്ടു';
+
+  @override
+  String get adsFilterAnyTime => 'എപ്പോഴും';
+
+  @override
+  String get adsFilterClear => 'എല്ലാം മായ്ക്കൂ';
+
+  @override
+  String get adsFilterShow => 'ഫലങ്ങൾ കാണൂ';
+
+  @override
+  String get adsFilterRangeBad => 'കുറഞ്ഞത് കൂടിയതിനേക്കാൾ കൂടുതലാകരുത്.';
+
+  @override
+  String get adsFilterPickSection => 'വിവരങ്ങൾ കൊണ്ട് ഫിൽട്ടർ ചെയ്യാൻ മുകളിൽ ഒരു വിഭാഗം തിരഞ്ഞെടുക്കൂ.';
+
+  @override
+  String adsMoreNear(String city) {
+    return '$city അടുത്ത് കൂടുതൽ പരസ്യങ്ങൾ';
+  }
+
+  @override
+  String get adsMoreNearBody => 'ആദ്യം അടുത്തുള്ള നഗരങ്ങൾ, പിന്നെ ഇന്ത്യ മുഴുവൻ.';
+
+  @override
+  String get adsTakePhoto => 'ഫോട്ടോ എടുക്കൂ';
+
+  @override
+  String adsSearchField(String field) {
+    return '$field തിരയുക';
+  }
+
+  @override
+  String get adsPickerNoMatch => 'ഒന്നും കിട്ടിയില്ല. മറ്റൊരു സ്പെല്ലിങ് നോക്കൂ.';
+
+  @override
+  String get adsSellFaster => 'വേഗം വിൽക്കൂ';
+
+  @override
+  String get adsSellFasterBody => 'കോയിനുകൾ കൊണ്ട് ഈ പരസ്യം ഫീച്ചർ ചെയ്യൂ: കുറച്ച് ദിവസം ഇത് മറ്റുള്ളവയ്ക്ക് മുകളിൽ കാണും.';
+
+  @override
+  String get adsBoostWithCoins => 'കോയിനുകൾ കൊണ്ട് ബൂസ്റ്റ് ചെയ്യൂ';
+
+  @override
+  String get adsYourAd => 'നിങ്ങളുടെ പരസ്യം';
+
+  @override
+  String get adsPostJobsSub => 'തൊഴിലുടമകൾക്ക്: ജീവനക്കാരെ നിയമിക്കൂ';
+
+  @override
+  String get adsPostLocalSub => 'ദിവസ, പാർട്ട് ടൈം അല്ലെങ്കിൽ വീട്ടു ജോലി';
+
+  @override
+  String get adsNeedEmployer => 'ജോലി പോസ്റ്റ് ചെയ്യാൻ തൊഴിലുടമ അക്കൗണ്ട് വേണം';
+
+  @override
+  String get adsNeedEmployerBody =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് തൊഴിലുടമ അക്കൗണ്ട് അല്ല. ജോലികൾ പോസ്റ്റ് ചെയ്യാനും അപേക്ഷകരെ കാണാനും തൊഴിലുടമ അക്കൗണ്ടിൽ സൈൻ അപ്പ് ചെയ്യൂ. ഡ്രൈവർ, ഹെൽപ്പർ പോലുള്ള ലോക്കൽ ജോലികൾക്ക് ലോക്കൽ ജോലി പോസ്റ്റ് ചെയ്യൂ.';
+
+  @override
+  String get adsEmployerOnWeb => 'കരിയർ ജോലികൾ വെബ്സൈറ്റിലാണ് പോസ്റ്റ് ചെയ്യുന്നത്, അവിടെത്തന്നെ അപേക്ഷകരെയും കാണാം.';
+
+  @override
+  String get adsOpenWebsite => 'വെബ്സൈറ്റ് തുറക്കൂ';
 }

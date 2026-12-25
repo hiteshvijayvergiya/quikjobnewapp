@@ -10037,6 +10037,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For: {title}'**
   String shopConfirmOn(String title);
+
+  /// No description provided for @perfHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Your numbers, last {days} days'**
+  String perfHead(int days);
+
+  /// No description provided for @perfLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get perfLive;
+
+  /// No description provided for @perfViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get perfViews;
+
+  /// No description provided for @perfChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get perfChats;
+
+  /// No description provided for @perfAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get perfAnswered;
+
+  /// No description provided for @perfReplyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual reply time'**
+  String get perfReplyTime;
+
+  /// No description provided for @perfNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers shown'**
+  String get perfNumbers;
+
+  /// No description provided for @perfOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get perfOffers;
+
+  /// No description provided for @perfSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold here'**
+  String get perfSold;
+
+  /// No description provided for @perfCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls and WhatsApp'**
+  String get perfCalls;
+
+  /// No description provided for @perfInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Interested'**
+  String get perfInterested;
+
+  /// No description provided for @perfFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get perfFilled;
+
+  /// No description provided for @perfMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get perfMin;
+
+  /// No description provided for @perfHours.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get perfHours;
+
+  /// No description provided for @perfTip.
+  ///
+  /// In en, this message translates to:
+  /// **'People talk to you more when you answer within an hour.'**
+  String get perfTip;
+
+  /// No description provided for @gamesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get gamesShare;
+
+  /// No description provided for @gamesShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {game} with me on {site}: {link}'**
+  String gamesShareText(String game, String site, String link);
+
+  /// No description provided for @adsStepDetailsHeadProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your property'**
+  String get adsStepDetailsHeadProperty;
+
+  /// No description provided for @adsTitleHintProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type, size and area, like 2 BHK flat in Baner'**
+  String get adsTitleHintProperty;
+
+  /// No description provided for @adsDescriptionHintProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Size, floor, facing, parking, water and what is nearby'**
+  String get adsDescriptionHintProperty;
+
+  /// No description provided for @adsStepDetailsHeadService.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your service'**
+  String get adsStepDetailsHeadService;
+
+  /// No description provided for @adsTitleHintService.
+  ///
+  /// In en, this message translates to:
+  /// **'The service and the areas you cover'**
+  String get adsTitleHintService;
+
+  /// No description provided for @adsDescriptionHintService.
+  ///
+  /// In en, this message translates to:
+  /// **'What you do, your experience, timings and charges'**
+  String get adsDescriptionHintService;
+
+  /// No description provided for @attrDateFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} can be {date} or later.'**
+  String attrDateFrom(String label, String date);
+
+  /// No description provided for @attrDateUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} can be {date} or earlier.'**
+  String attrDateUntil(String label, String date);
+
+  /// No description provided for @adsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get adsShare;
+
+  /// No description provided for @adsShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} on {site}: {link}'**
+  String adsShareText(String title, String site, String link);
+
+  /// No description provided for @adsCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get adsCopyLink;
+
+  /// No description provided for @adsFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get adsFilters;
+
+  /// No description provided for @adsFiltersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String adsFiltersOn(int count);
+
+  /// No description provided for @adsFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get adsFilterCategory;
+
+  /// No description provided for @adsFilterAllIn.
+  ///
+  /// In en, this message translates to:
+  /// **'All of {vertical}'**
+  String adsFilterAllIn(String vertical);
+
+  /// No description provided for @adsFilterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get adsFilterPrice;
+
+  /// No description provided for @adsFilterMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get adsFilterMin;
+
+  /// No description provided for @adsFilterMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get adsFilterMax;
+
+  /// No description provided for @adsFilterPostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted by'**
+  String get adsFilterPostedBy;
+
+  /// No description provided for @adsFilterPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted'**
+  String get adsFilterPosted;
+
+  /// No description provided for @adsFilterAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get adsFilterAnyTime;
+
+  /// No description provided for @adsFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get adsFilterClear;
+
+  /// No description provided for @adsFilterShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get adsFilterShow;
+
+  /// No description provided for @adsFilterRangeBad.
+  ///
+  /// In en, this message translates to:
+  /// **'The lowest cannot be more than the highest.'**
+  String get adsFilterRangeBad;
+
+  /// No description provided for @adsFilterPickSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a section above to filter by its details.'**
+  String get adsFilterPickSection;
+
+  /// No description provided for @adsMoreNear.
+  ///
+  /// In en, this message translates to:
+  /// **'More ads near {city}'**
+  String adsMoreNear(String city);
+
+  /// No description provided for @adsMoreNearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby cities first, then the rest of India.'**
+  String get adsMoreNearBody;
+
+  /// No description provided for @adsTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get adsTakePhoto;
+
+  /// No description provided for @adsSearchField.
+  ///
+  /// In en, this message translates to:
+  /// **'Search {field}'**
+  String adsSearchField(String field);
+
+  /// No description provided for @adsPickerNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No match. Try another spelling.'**
+  String get adsPickerNoMatch;
+
+  /// No description provided for @adsSellFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell faster'**
+  String get adsSellFaster;
+
+  /// No description provided for @adsSellFasterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature this ad with coins: it shows above the others for a few days.'**
+  String get adsSellFasterBody;
+
+  /// No description provided for @adsBoostWithCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost with coins'**
+  String get adsBoostWithCoins;
+
+  /// No description provided for @adsYourAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ad'**
+  String get adsYourAd;
+
+  /// No description provided for @adsPostJobsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For employers: hire staff'**
+  String get adsPostJobsSub;
+
+  /// No description provided for @adsPostLocalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily, part-time or home work'**
+  String get adsPostLocalSub;
+
+  /// No description provided for @adsNeedEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Job posts need an employer account'**
+  String get adsNeedEmployer;
+
+  /// No description provided for @adsNeedEmployerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not an employer account. Sign up with an employer account to post jobs and review applicants. For local work like drivers or helpers, post a local job instead.'**
+  String get adsNeedEmployerBody;
+
+  /// No description provided for @adsEmployerOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Career jobs are posted on the website, where you also see applicants.'**
+  String get adsEmployerOnWeb;
+
+  /// No description provided for @adsOpenWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the website'**
+  String get adsOpenWebsite;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

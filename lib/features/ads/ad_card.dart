@@ -10,6 +10,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import 'ads_repository.dart';
+import 'saved_ads.dart';
 
 /// "₹11.4 L", "₹25,000 Per month", or the price type label (Free, Price on request).
 String priceText(Price? p, EnumRegistry enums) {
@@ -126,7 +127,13 @@ class AdCardTile extends ConsumerWidget {
           children: [
             AspectRatio(
               aspectRatio: 4 / 3,
-              child: _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _WithFeatured(ad, child: AdPhoto(ad.coverUrl, vertical: ad.vertical)),
+                  PositionedDirectional(top: 4, end: 4, child: SaveHeart(ad, onPhoto: true)),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -177,15 +184,18 @@ class AdCardTile extends ConsumerWidget {
 
 /// The single-column row used on search pages (photo left, details right).
 class AdRowTile extends ConsumerWidget {
-  const AdRowTile(this.ad, {super.key});
+  const AdRowTile(this.ad, {super.key, this.heart = true});
   final ListingCard ad;
+
+  /// False where the screen draws its own save control (Saved).
+  final bool heart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enums = ref.watch(enumsProvider);
     final c = context.qj;
     final price = priceText(ad.price, enums);
-    return TapCard(
+    final card = TapCard(
       onTap: () => context.push('/ad/${ad.slug}'),
       side: ad.highlighted ? BorderSide(color: c.cobalt, width: 2) : null,
       // grows with large text instead of clipping it
@@ -201,7 +211,8 @@ class AdRowTile extends ConsumerWidget {
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(12),
+                  // the end keeps room for the heart
+                  padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 44, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -234,6 +245,13 @@ class AdRowTile extends ConsumerWidget {
           ),
         ),
       ),
+    );
+    if (!heart) return card;
+    return Stack(
+      children: [
+        card,
+        PositionedDirectional(top: 4, end: 4, child: SaveHeart(ad)),
+      ],
     );
   }
 }

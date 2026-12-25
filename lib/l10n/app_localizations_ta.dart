@@ -5909,4 +5909,194 @@ class AppLocalizationsTa extends AppLocalizations {
   String shopConfirmOn(String title) {
     return 'இதற்கு: $title';
   }
+
+  @override
+  String perfHead(int days) {
+    return 'கடந்த $days நாட்களில் உங்கள் எண்ணிக்கை';
+  }
+
+  @override
+  String get perfLive => 'நேரலை';
+
+  @override
+  String get perfViews => 'பார்வைகள்';
+
+  @override
+  String get perfChats => 'அரட்டைகள்';
+
+  @override
+  String get perfAnswered => 'பதிலளித்தவை';
+
+  @override
+  String get perfReplyTime => 'வழக்கமான பதில் நேரம்';
+
+  @override
+  String get perfNumbers => 'எண் பார்த்தவை';
+
+  @override
+  String get perfOffers => 'சலுகைகள்';
+
+  @override
+  String get perfSold => 'இங்கே விற்றது';
+
+  @override
+  String get perfCalls => 'அழைப்பு & WhatsApp';
+
+  @override
+  String get perfInterested => 'ஆர்வம் காட்டியவர்கள்';
+
+  @override
+  String get perfFilled => 'நிரம்பியது';
+
+  @override
+  String get perfMin => 'நிமி';
+
+  @override
+  String get perfHours => 'மணி';
+
+  @override
+  String get perfTip => 'ஒரு மணி நேரத்தில் பதிலளித்தால் அதிகம் பேர் பேசுவார்கள்.';
+
+  @override
+  String get gamesShare => 'பகிரவும்';
+
+  @override
+  String gamesShareText(String game, String site, String link) {
+    return '$site இல் என்னுடன் $game விளையாடுங்கள்: $link';
+  }
+
+  @override
+  String get adsStepDetailsHeadProperty => 'உங்கள் சொத்தைப் பற்றிச் சொல்லுங்கள்';
+
+  @override
+  String get adsTitleHintProperty => 'வகை, அளவு, பகுதி, எ.கா. பானேரில் 2 BHK ஃபிளாட்';
+
+  @override
+  String get adsDescriptionHintProperty => 'அளவு, தளம், திசை, பார்க்கிங், தண்ணீர், அருகில் உள்ளவை';
+
+  @override
+  String get adsStepDetailsHeadService => 'உங்கள் சேவையைப் பற்றிச் சொல்லுங்கள்';
+
+  @override
+  String get adsTitleHintService => 'சேவையும் நீங்கள் வேலை செய்யும் பகுதிகளும்';
+
+  @override
+  String get adsDescriptionHintService => 'நீங்கள் என்ன செய்கிறீர்கள், அனுபவம், நேரம், கட்டணம்';
+
+  @override
+  String attrDateFrom(String label, String date) {
+    return '$label $date அல்லது அதற்குப் பிறகு இருக்க வேண்டும்.';
+  }
+
+  @override
+  String attrDateUntil(String label, String date) {
+    return '$label $date அல்லது அதற்கு முன் இருக்க வேண்டும்.';
+  }
+
+  @override
+  String get adsShare => 'பகிருங்கள்';
+
+  @override
+  String adsShareText(String title, String site, String link) {
+    return '$site இல் $title: $link';
+  }
+
+  @override
+  String get adsCopyLink => 'இணைப்பை நகலெடு';
+
+  @override
+  String get adsFilters => 'வடிகட்டிகள்';
+
+  @override
+  String adsFiltersOn(int count) {
+    return 'வடிகட்டிகள் ($count)';
+  }
+
+  @override
+  String get adsFilterCategory => 'வகை';
+
+  @override
+  String adsFilterAllIn(String vertical) {
+    return 'அனைத்து $vertical';
+  }
+
+  @override
+  String get adsFilterPrice => 'விலை';
+
+  @override
+  String get adsFilterMin => 'குறைந்தபட்சம்';
+
+  @override
+  String get adsFilterMax => 'அதிகபட்சம்';
+
+  @override
+  String get adsFilterPostedBy => 'பதிவிட்டவர்';
+
+  @override
+  String get adsFilterPosted => 'பதிவிட்ட நேரம்';
+
+  @override
+  String get adsFilterAnyTime => 'எப்போது வேண்டுமானாலும்';
+
+  @override
+  String get adsFilterClear => 'அனைத்தையும் அழி';
+
+  @override
+  String get adsFilterShow => 'முடிவுகளைக் காட்டு';
+
+  @override
+  String get adsFilterRangeBad => 'குறைந்தபட்சம் அதிகபட்சத்தை விட அதிகமாக இருக்க முடியாது.';
+
+  @override
+  String get adsFilterPickSection => 'விவரங்களால் வடிகட்ட மேலே ஒரு பிரிவைத் தேர்ந்தெடுங்கள்.';
+
+  @override
+  String adsMoreNear(String city) {
+    return '$city அருகில் மேலும் விளம்பரங்கள்';
+  }
+
+  @override
+  String get adsMoreNearBody => 'முதலில் அருகிலுள்ள நகரங்கள், பிறகு இந்தியா முழுவதும்.';
+
+  @override
+  String get adsTakePhoto => 'புகைப்படம் எடு';
+
+  @override
+  String adsSearchField(String field) {
+    return '$field தேடு';
+  }
+
+  @override
+  String get adsPickerNoMatch => 'பொருத்தம் இல்லை. வேறு எழுத்துக்கூட்டலை முயலுங்கள்.';
+
+  @override
+  String get adsSellFaster => 'விரைவாக விற்கவும்';
+
+  @override
+  String get adsSellFasterBody => 'நாணயங்களால் இந்த விளம்பரத்தை சிறப்பிக்கவும்: சில நாட்கள் இது மற்றவற்றுக்கு மேலே தெரியும்.';
+
+  @override
+  String get adsBoostWithCoins => 'நாணயங்களால் பூஸ்ட் செய்யுங்கள்';
+
+  @override
+  String get adsYourAd => 'உங்கள் விளம்பரம்';
+
+  @override
+  String get adsPostJobsSub => 'முதலாளிகளுக்கு: பணியாளர்களை நியமியுங்கள்';
+
+  @override
+  String get adsPostLocalSub => 'தினசரி, பகுதி நேர அல்லது வீட்டு வேலை';
+
+  @override
+  String get adsNeedEmployer => 'வேலை இட முதலாளி அக்கவுண்ட் தேவை';
+
+  @override
+  String get adsNeedEmployerBody =>
+      'உங்கள் அக்கவுண்ட் முதலாளி அக்கவுண்ட் அல்ல. வேலைகளைப் பதிவிடவும் விண்ணப்பதாரர்களைப் பார்க்கவும் முதலாளி அக்கவுண்ட்டுடன் பதிவு செய்யுங்கள். டிரைவர், ஹெல்பர் போன்ற உள்ளூர் வேலைகளுக்கு உள்ளூர் வேலை இடுங்கள்.';
+
+  @override
+  String get adsEmployerOnWeb => 'தொழில் வேலைகள் இணையதளத்தில் பதிவிடப்படுகின்றன, அங்கேயே விண்ணப்பதாரர்களும் தெரிவார்கள்.';
+
+  @override
+  String get adsOpenWebsite => 'இணையதளத்தைத் திற';
 }

@@ -13,6 +13,7 @@ import '../onboarding/home_city.dart';
 import '../saved/alerts_repository.dart';
 import '../saved/alerts_screen.dart';
 import 'ad_card.dart';
+import 'ad_filters_sheet.dart';
 import 'ads_repository.dart';
 
 /// Marketplace search (prototype #/search, web /ads and `/ads/<vertical>`): verticals, search, sort, list.
@@ -36,6 +37,9 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
   late ListingQuery _query;
   int? _total;
 
+  /// Ads outside the city when the city has few (listings.fallback_below); set after the first page.
+  Future<List<ListingCard>>? _nearby;
+
   /// Job verticals have their own screens; the marketplace shows the rest.
   static const _notAds = {'jobs', 'local_jobs'};
 
@@ -45,8 +49,8 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     _query = ListingQuery(
       q: widget.initialQuery,
       vertical: widget.vertical,
-      category: widget.category,
       city: widget.city ?? ref.read(homeCityProvider)?.slug,
+      filters: AdFilters(category: widget.category),
     );
   }
 
@@ -56,16 +60,31 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     super.dispose();
   }
 
-  void _set({String? q, String? vertical, bool clearVertical = false, String? city, bool clearCity = false, String? sort}) => setState(() {
+  void _set({
+    String? q,
+    String? vertical,
+    bool clearVertical = false,
+    String? city,
+    bool clearCity = false,
+    String? sort,
+    AdFilters? filters,
+  }) => setState(() {
     _query = ListingQuery(
       q: q ?? _query.q,
       vertical: clearVertical ? null : vertical ?? _query.vertical,
-      category: clearVertical || vertical != null ? null : _query.category,
       city: clearCity ? null : city ?? _query.city,
       sort: sort ?? _query.sort,
+      // another vertical has other sections and fields
+      filters: filters ?? (clearVertical || vertical != null ? const AdFilters() : _query.filters),
     );
     _total = null;
+    _nearby = null;
   });
+
+  Future<void> _pickFilters() async {
+    final picked = await showAdFilters(context, _query);
+    if (picked != null) _set(filters: picked);
+  }
 
   Future<void> _pickSort(EnumRegistry enums) async {
     final picked = await showModalBottomSheet<String>(
@@ -96,7 +115,8 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
     final repo = ref.watch(adsRepositoryProvider);
     final city = ref.watch(homeCityProvider);
     final verticals = enums.options(Enums.vertical).where((o) => !_notAds.contains(o.value)).toList();
-    final filters = {'q': _query.q, 'vertical': _query.vertical, 'city': _query.city};
+    final filters = _query.toFilters();
+    final applied = _query.filters.count;
     final title = _query.vertical == null ? context.l10n.adsBuySellRent : enums.label(Enums.vertical, _query.vertical);
 
     final header = Column(
@@ -133,10 +153,21 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              TextButton.icon(
-                onPressed: () => _pickSort(enums),
-                icon: const QjIcon(QjIcons.sort, size: 16),
-                label: Text(enums.label(Enums.listingSort, _query.sort ?? 'relevance')),
+              Flexible(
+                child: Wrap(
+                  children: [
+                    TextButton.icon(
+                      onPressed: _pickFilters,
+                      icon: const QjIcon(QjIcons.sliders, size: 16),
+                      label: Text(applied == 0 ? context.l10n.adsFilters : context.l10n.adsFiltersOn(applied)),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => _pickSort(enums),
+                      icon: const QjIcon(QjIcons.sort, size: 16),
+                      label: Text(enums.label(Enums.listingSort, _query.sort ?? 'relevance')),
+                    ),
+                  ],
+                ),
               ),
               IconButton(
                 tooltip: context.l10n.alertsSaveSearch,
@@ -163,13 +194,52 @@ class _AdsListScreenState extends ConsumerState<AdsListScreen> {
           if (page == 1 && mounted) ref.read(trackerProvider).search(_query.q, vertical: _query.vertical, city: _query.city, results: res.$2);
           if (mounted) ref.read(trackerProvider).listView(vertical: _query.vertical, city: _query.city, results: res.$1.length, page: page);
           if (mounted && _total != res.$2) setState(() => _total = res.$2);
+          final below = ref.read(settingsProvider).listingsFallbackBelow;
+          if (page == 1 && mounted && _query.city != null && res.$2 < below) {
+            // a block body: an arrow would hand setState the Future and fail in debug builds
+            setState(() {
+              _nearby = repo.nearby(_query);
+            });
+          }
           return res;
         },
         adPlace: 'market_list',
         adEvery: ref.watch(feedEveryProvider('market_list')),
         itemBuilder: (context, ad) => AdRowTile(ad),
+        footer: _nearby == null ? null : _NearbyAds(_nearby!, city: city?.slug == _query.city ? city!.name : _query.city!),
         empty: EmptyState(icon: QjIcons.search, title: context.l10n.adsNoMatch, message: context.l10n.adsNoMatchBody),
       ),
     );
   }
+}
+
+/// "More ads near `city`": the same search in other cities, nearest first, under a short list.
+class _NearbyAds extends StatelessWidget {
+  const _NearbyAds(this.ads, {required this.city});
+  final Future<List<ListingCard>> ads;
+  final String city;
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<ListingCard>>(
+    future: ads,
+    builder: (context, snap) {
+      final rows = snap.data ?? const [];
+      // a failed or empty extra list just stays away: the main list already answered
+      if (rows.isEmpty) return const SizedBox.shrink();
+      final text = Theme.of(context).textTheme;
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(header: true, child: Text(context.l10n.adsMoreNear(city), style: text.titleMedium)),
+            const SizedBox(height: 4),
+            Text(context.l10n.adsMoreNearBody, style: text.bodySmall),
+            const SizedBox(height: 12),
+            for (final ad in rows) Padding(padding: const EdgeInsets.only(bottom: 12), child: AdRowTile(ad)),
+          ],
+        ),
+      );
+    },
+  );
 }

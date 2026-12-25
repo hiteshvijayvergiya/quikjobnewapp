@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/format.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
@@ -12,6 +13,9 @@ import '../../l10n/l10n.dart';
 
 /// Option lists this short show as chips; longer ones as a dropdown (CHIP_MAX on the web).
 const _chipMax = 6;
+
+/// Dropdowns this long (brands) open a list with a search box instead (SEARCH_MIN on the web).
+const _searchMin = 15;
 
 /// A field's label line: "Experience (years) *".
 String fieldLabel(String label, {String? unit, bool required = false}) =>
@@ -114,6 +118,29 @@ class AttributeInput extends StatelessWidget {
               choiceChip(context, o.label, value == o.value, () => onChanged(value == o.value && !f.required ? '' : o.value)),
           ],
         );
+      case 'select' when f.options.length >= _searchMin:
+        final picked = f.options.where((o) => o.value == value).firstOrNull;
+        return Semantics(
+          button: true,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(QjRadius.md),
+            onTap: () async {
+              final v = await pickOption(context, f);
+              if (v != null) onChanged(v);
+            },
+            child: InputDecorator(
+              isEmpty: picked == null,
+              decoration: InputDecoration(
+                labelText: label,
+                hintText: context.l10n.ljChooseLabel(f.label.toLowerCase()),
+                helperText: hint,
+                errorText: error,
+                suffixIcon: const QjIcon(QjIcons.down, size: 18),
+              ),
+              child: Text(picked?.label ?? ''),
+            ),
+          ),
+        );
       case 'select':
         return DropdownButtonFormField<String>(
           initialValue: f.options.any((o) => o.value == value) ? value as String : null,
@@ -195,7 +222,13 @@ class AttributeInput extends StatelessWidget {
         return InkWell(
           borderRadius: BorderRadius.circular(QjRadius.md),
           onTap: () async {
-            final picked = await pickDay(context, day);
+            final now = DateTime.now();
+            final picked = await pickDay(
+              context,
+              day,
+              first: f.min == null ? null : dayFrom(now, f.min!),
+              last: f.max == null ? null : dayFrom(now, f.max!),
+            );
             if (picked != null) onChanged(picked);
           },
           child: InputDecorator(
@@ -205,7 +238,7 @@ class AttributeInput extends StatelessWidget {
               errorText: error,
               suffixIcon: const Padding(padding: EdgeInsets.all(12), child: QjIcon(QjIcons.cal, size: 18)),
             ),
-            child: Text(day.isEmpty ? context.l10n.ljPickDate : day),
+            child: Text(day.isEmpty ? context.l10n.ljPickDate : (DateTime.tryParse(day) == null ? day : Fmt.date(DateTime.parse(day)))),
           ),
         );
       default:
@@ -290,12 +323,16 @@ Future<Place?> pickPlace(
   required String placeholder,
   required Future<List<Place>> Function(String q) search,
   String icon = QjIcons.pin,
-}) => showModalBottomSheet<Place>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
-  builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search, icon: icon),
-);
+}) {
+  // the sheet gives focus back to the field typed in before it on close, which brings the keyboard up again
+  FocusManager.instance.primaryFocus?.unfocus();
+  return showModalBottomSheet<Place>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => _PlaceSheet(title: title, placeholder: placeholder, search: search, icon: icon),
+  );
+}
 
 class _PlaceSheet extends StatefulWidget {
   const _PlaceSheet({required this.title, required this.placeholder, required this.search, required this.icon});
@@ -451,4 +488,57 @@ class FormAlert extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A long option list (brands) in a sheet with a search box; the picked value, or null when closed.
+Future<String?> pickOption(BuildContext context, CategoryField f) => showModalBottomSheet<String>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (context) => _OptionSearch(field: f),
+);
+
+class _OptionSearch extends StatefulWidget {
+  const _OptionSearch({required this.field});
+  final CategoryField field;
+
+  @override
+  State<_OptionSearch> createState() => _OptionSearchState();
+}
+
+class _OptionSearchState extends State<_OptionSearch> {
+  var _find = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final f = widget.field;
+    final words = _find.trim().toLowerCase();
+    final list = [for (final o in f.options) if (o.label.toLowerCase().contains(words)) o];
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.75,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: TextField(
+                autofocus: true,
+                decoration: InputDecoration(prefixIcon: const QjIcon(QjIcons.search, size: 18), hintText: context.l10n.adsSearchField(f.label.toLowerCase())),
+                onChanged: (v) => setState(() => _find = v),
+              ),
+            ),
+            Expanded(
+              child: list.isEmpty
+                  ? Center(child: Text(context.l10n.adsPickerNoMatch, style: context.text.bodyMedium))
+                  : ListView.builder(
+                      itemCount: list.length,
+                      itemBuilder: (context, i) => ListTile(title: Text(list[i].label), onTap: () => Navigator.pop(context, list[i].value)),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

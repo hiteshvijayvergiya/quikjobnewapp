@@ -5836,4 +5836,194 @@ class AppLocalizationsBn extends AppLocalizations {
   String shopConfirmOn(String title) {
     return 'জন্য: $title';
   }
+
+  @override
+  String perfHead(int days) {
+    return 'গত $days দিনে আপনার হিসাব';
+  }
+
+  @override
+  String get perfLive => 'লাইভ';
+
+  @override
+  String get perfViews => 'ভিউ';
+
+  @override
+  String get perfChats => 'চ্যাট';
+
+  @override
+  String get perfAnswered => 'উত্তর দিয়েছেন';
+
+  @override
+  String get perfReplyTime => 'উত্তরের সাধারণ সময়';
+
+  @override
+  String get perfNumbers => 'নম্বর দেখা হয়েছে';
+
+  @override
+  String get perfOffers => 'অফার';
+
+  @override
+  String get perfSold => 'এখানে বিক্রি';
+
+  @override
+  String get perfCalls => 'কল ও WhatsApp';
+
+  @override
+  String get perfInterested => 'আগ্রহী';
+
+  @override
+  String get perfFilled => 'পূরণ হয়েছে';
+
+  @override
+  String get perfMin => 'মিনিট';
+
+  @override
+  String get perfHours => 'ঘণ্টা';
+
+  @override
+  String get perfTip => 'এক ঘণ্টার মধ্যে উত্তর দিলে বেশি মানুষ কথা বলেন।';
+
+  @override
+  String get gamesShare => 'শেয়ার করুন';
+
+  @override
+  String gamesShareText(String game, String site, String link) {
+    return '$site-এ আমার সঙ্গে $game খেলুন: $link';
+  }
+
+  @override
+  String get adsStepDetailsHeadProperty => 'আপনার প্রপার্টির বিবরণ দিন';
+
+  @override
+  String get adsTitleHintProperty => 'ধরন, মাপ ও এলাকা, যেমন বানেরে 2 BHK ফ্ল্যাট';
+
+  @override
+  String get adsDescriptionHintProperty => 'মাপ, তলা, কোন দিকে মুখ, পার্কিং, জল আর কাছাকাছি কী আছে';
+
+  @override
+  String get adsStepDetailsHeadService => 'আপনার পরিষেবার বিবরণ দিন';
+
+  @override
+  String get adsTitleHintService => 'পরিষেবা আর আপনি কোন এলাকায় কাজ করেন';
+
+  @override
+  String get adsDescriptionHintService => 'আপনি কী করেন, অভিজ্ঞতা, সময় ও চার্জ';
+
+  @override
+  String attrDateFrom(String label, String date) {
+    return '$label $date বা তার পরের হতে হবে।';
+  }
+
+  @override
+  String attrDateUntil(String label, String date) {
+    return '$label $date বা তার আগের হতে হবে।';
+  }
+
+  @override
+  String get adsShare => 'শেয়ার করুন';
+
+  @override
+  String adsShareText(String title, String site, String link) {
+    return '$site-এ $title: $link';
+  }
+
+  @override
+  String get adsCopyLink => 'লিংক কপি করুন';
+
+  @override
+  String get adsFilters => 'ফিল্টার';
+
+  @override
+  String adsFiltersOn(int count) {
+    return 'ফিল্টার ($count)';
+  }
+
+  @override
+  String get adsFilterCategory => 'বিভাগ';
+
+  @override
+  String adsFilterAllIn(String vertical) {
+    return 'সব $vertical';
+  }
+
+  @override
+  String get adsFilterPrice => 'দাম';
+
+  @override
+  String get adsFilterMin => 'সর্বনিম্ন';
+
+  @override
+  String get adsFilterMax => 'সর্বোচ্চ';
+
+  @override
+  String get adsFilterPostedBy => 'কে পোস্ট করেছে';
+
+  @override
+  String get adsFilterPosted => 'কবে পোস্ট';
+
+  @override
+  String get adsFilterAnyTime => 'যেকোনো সময়';
+
+  @override
+  String get adsFilterClear => 'সব মুছুন';
+
+  @override
+  String get adsFilterShow => 'ফলাফল দেখুন';
+
+  @override
+  String get adsFilterRangeBad => 'সর্বনিম্ন সর্বোচ্চের বেশি হতে পারে না।';
+
+  @override
+  String get adsFilterPickSection => 'বিস্তারিত দিয়ে ফিল্টার করতে উপরে একটি বিভাগ বেছে নিন।';
+
+  @override
+  String adsMoreNear(String city) {
+    return '$city-এর কাছে আরও বিজ্ঞাপন';
+  }
+
+  @override
+  String get adsMoreNearBody => 'আগে কাছের শহর, তারপর সারা ভারত।';
+
+  @override
+  String get adsTakePhoto => 'ছবি তুলুন';
+
+  @override
+  String adsSearchField(String field) {
+    return '$field খুঁজুন';
+  }
+
+  @override
+  String get adsPickerNoMatch => 'কিছু মেলেনি। অন্য বানান চেষ্টা করুন।';
+
+  @override
+  String get adsSellFaster => 'তাড়াতাড়ি বিক্রি করুন';
+
+  @override
+  String get adsSellFasterBody => 'কয়েন দিয়ে এই বিজ্ঞাপনটি ফিচার করুন: কয়েক দিন এটি অন্যদের উপরে দেখাবে।';
+
+  @override
+  String get adsBoostWithCoins => 'কয়েন দিয়ে বুস্ট করুন';
+
+  @override
+  String get adsYourAd => 'আপনার বিজ্ঞাপন';
+
+  @override
+  String get adsPostJobsSub => 'নিয়োগকর্তাদের জন্য: কর্মী নিন';
+
+  @override
+  String get adsPostLocalSub => 'দৈনিক, পার্ট-টাইম বা বাড়ির কাজ';
+
+  @override
+  String get adsNeedEmployer => 'চাকরি পোস্ট করতে নিয়োগকর্তা অ্যাকাউন্ট লাগবে';
+
+  @override
+  String get adsNeedEmployerBody =>
+      'আপনার অ্যাকাউন্টটি নিয়োগকর্তা অ্যাকাউন্ট নয়। চাকরি পোস্ট করতে ও আবেদনকারী দেখতে নিয়োগকর্তা অ্যাকাউন্ট দিয়ে সাইন আপ করুন। ড্রাইভার বা হেল্পারের মতো লোকাল কাজের জন্য লোকাল চাকরি পোস্ট করুন।';
+
+  @override
+  String get adsEmployerOnWeb => 'ক্যারিয়ার চাকরি ওয়েবসাইটে পোস্ট হয়, সেখানেই আবেদনকারীদের দেখা যায়।';
+
+  @override
+  String get adsOpenWebsite => 'ওয়েবসাইট খুলুন';
 }

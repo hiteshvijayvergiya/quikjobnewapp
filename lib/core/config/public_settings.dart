@@ -64,6 +64,9 @@ class PublicSettings {
   int get trainingBlockCount => _int('training.block_count');
 
   int get listingsPageSize => _int('listings.page_size');
+
+  /// A city ad list shorter than this gets nearby and all-India ads under it (GET /v1/listings/nearby); 0 is off.
+  int get listingsFallbackBelow => _int('listings.fallback_below');
   int get localJobsPageSize => _int('local_jobs.page_size');
   int get blogPageSize => _int('blog.page_size');
 
@@ -101,6 +104,9 @@ class PublicSettings {
   int get listingPhotosMax => _int('listings.photos_max');
   int get listingRenewWindowDays => _int('listings.renew_window_days');
   bool get listingAutoPublish => _bool('listings.auto_publish');
+
+  /// Category slugs whose new ads start at "Per month" (rent, PG), comma-separated.
+  String get listingMonthlyPriceCategories => _str('listings.monthly_price_categories');
 
   /// Most events in one POST /v1/events.
   int get analyticsBatchMax => _int('analytics.batch_max');

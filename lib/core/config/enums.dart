@@ -73,6 +73,7 @@ abstract final class Enums {
   static const listingPriceType = 'ListingPriceType';
   static const listingPricePer = 'ListingPricePer';
   static const listingSellerKind = 'ListingSellerKind';
+  static const postedWithin = 'PostedWithin';
   static const otpPurpose = 'OtpPurpose';
   static const accountStatus = 'AccountStatus';
   static const localJobPostType = 'LocalJobPostType';

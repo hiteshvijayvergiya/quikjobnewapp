@@ -11,6 +11,8 @@ import '../../core/ui/paged_list.dart';
 import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
+import '../../core/ui/motion.dart';
+import '../matching/matching_repository.dart';
 import '../onboarding/home_city.dart';
 import 'local_job_card.dart';
 import 'local_jobs_repository.dart';
@@ -97,6 +99,10 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
       if (q.city != null && q.city != home?.slug) (q.city!, _cities.where((f) => f.value == q.city).firstOrNull?.label ?? _named(q.city!)),
     ];
 
+    // "Picked for you" only on the plain list, like the web hub; nothing while it loads or when it fails
+    final plain = (q.q?.trim().isEmpty ?? true) && q.category == null && q.postType == null && q.shift.isEmpty && !q.urgent && !q.verified;
+    final picks = plain ? ref.watch(localJobPicksProvider(q.city)).value : null;
+
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -147,6 +153,11 @@ class _LocalJobsListScreenState extends ConsumerState<LocalJobsListScreen> {
             label: Text(enums.label(Enums.localJobSort, q.sort ?? 'relevance')),
           ),
         ),
+        if (picks != null && picks.items.isNotEmpty) ...[
+          SectionHeader(picks.personal ? context.l10n.matchPicked : context.l10n.matchPopular),
+          Rise(child: CardRail(children: [for (final job in picks.items) LocalJobCardTile(job, width: 290)])),
+          const SizedBox(height: 8),
+        ],
       ],
     );
 

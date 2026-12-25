@@ -9,6 +9,7 @@ import '../../core/ui/qj_icon.dart';
 import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../ads/saved_ads.dart';
 import '../ads/ad_card.dart';
 import '../ads/ads_repository.dart';
 import '../ads/my_ads_repository.dart';
@@ -39,6 +40,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     try {
       if (tab == SavedTab.ads) {
         await ref.read(adsRepositoryProvider).setSaved(id, false);
+        ref.invalidate(savedAdsProvider); // hearts on other screens ask again
       } else {
         await ref.read(jobsRepositoryProvider).setSaved(id, false);
       }
@@ -110,7 +112,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 key: ValueKey('saved-ad-${ad.id}'),
                 label: context.l10n.savedRemoveItem(ad.title),
                 onUnsave: () => _unsave(SavedTab.ads, ad.id),
-                child: AdRowTile(ad),
+                child: AdRowTile(ad, heart: false),
               ),
               empty: EmptyState(
                 icon: QjIcons.heart,

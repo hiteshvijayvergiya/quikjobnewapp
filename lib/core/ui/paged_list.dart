@@ -23,6 +23,7 @@ class PagedList<T> extends StatefulWidget {
     this.sectionOf,
     this.adPlace,
     this.adEvery,
+    this.footer,
   });
 
   final Object queryKey;
@@ -41,6 +42,9 @@ class PagedList<T> extends StatefulWidget {
 
   /// One ad after every [adEvery] items (feedEveryProvider); null for no ads.
   final int? adEvery;
+
+  /// Shown under the last page, and under [empty] when nothing matched (e.g. ads from nearby cities).
+  final Widget? footer;
 
   @override
   State<PagedList<T>> createState() => _PagedListState<T>();
@@ -97,7 +101,9 @@ class _PagedListState<T> extends State<PagedList<T>> {
         _total = rows.isEmpty ? _items.length : total;
         _page++;
       });
-    } on Object catch (e) {
+    } on Object catch (e, st) {
+      // the error state only says "something went wrong": keep the cause in the debug log
+      debugPrint('PagedList page ${_page + 1} failed: $e\n$st');
       if (mounted && gen == _generation) setState(() => _error = e);
     } finally {
       if (mounted && gen == _generation) setState(() => _loading = false);
@@ -167,6 +173,8 @@ class _PagedListState<T> extends State<PagedList<T>> {
 
   Widget _list(BuildContext context, int columns) {
     final firstLoad = _items.isEmpty;
+    final footer = widget.footer;
+    final emptyWithFooter = firstLoad && footer != null && _error == null && !_loading && _page > 0;
     final Widget? state = firstLoad
         ? (_error != null
               ? ErrorState(error: _error!, onRetry: _next)
@@ -189,7 +197,10 @@ class _PagedListState<T> extends State<PagedList<T>> {
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             if (widget.header != null) SliverToBoxAdapter(child: widget.header),
-            if (state != null)
+            if (emptyWithFooter) ...[
+              SliverToBoxAdapter(child: widget.empty),
+              SliverToBoxAdapter(child: footer),
+            ] else if (state != null)
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Padding(padding: const EdgeInsets.only(bottom: 48), child: state),
@@ -212,6 +223,8 @@ class _PagedListState<T> extends State<PagedList<T>> {
                         )
                       : _loading
                       ? const SizedBox(height: 48, child: LoadingState(small: true))
+                      : !_hasMore && footer != null
+                      ? footer
                       : const SizedBox.shrink(),
                 ),
               ),

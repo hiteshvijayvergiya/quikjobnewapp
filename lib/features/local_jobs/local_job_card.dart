@@ -22,25 +22,46 @@ String categoryIcon(String? icon) => icon != null && qjIconMarkup.containsKey(ic
 /// Path of a post, the same as the web: `/local-jobs/post/<slug>`.
 String localJobPath(String slug) => '/local-jobs/post/$slug';
 
-/// The kind of work a category's slug names, as a 3D picture (same words as the web's localWorkArt); null for none.
-String? localWorkArt(String? categorySlug) => _workArt.entries.where((e) => e.key.hasMatch(categorySlug ?? '')).firstOrNull?.value;
-final _workArt = {
-  RegExp('paint'): 'painter',
-  RegExp('cook|chef|kitchen|catering'): 'cook',
-  RegExp('plumb'): 'plumber',
-  RegExp('carpent|wood'): 'carpenter',
-  RegExp('secur|guard|watch'): 'security',
-  RegExp('maid|house-?help|domestic'): 'house-help',
-  RegExp('clean|sweep'): 'cleaner',
-  RegExp('load|labou?r|helper|shift|mover|packer'): 'helper',
-  RegExp('electric'): 'electrician',
+/// The kind of work a category's slug names, as a 3D picture under local-work/ (same as the web's workPicture):
+/// every current slug has its own, later slugs get the closest by a word, else the toolbox; null for no slug.
+String? localWorkArt(String? categorySlug) {
+  final s = categorySlug ?? '';
+  if (s.isEmpty) return null;
+  if (workPictures.contains(s)) return s;
+  return _alias[s] ?? _byWord.entries.where((e) => e.key.hasMatch(s)).firstOrNull?.value ?? 'other-work';
+}
+
+/// Every picture in assets/images/local-work.
+const workPictures = {
+  'ac-technician', 'babysitter', 'baker', 'barber', 'barista', 'beautician', 'bouncer', 'caretaker', 'carpenter', 'cashier', //
+  'cleaner', 'cobbler', 'construction', 'cook', 'cook-home', 'courier', 'customer-support', 'dairy-worker', 'data-entry', //
+  'delivery', 'dishwasher', 'driver', 'electrician', 'fabricator', 'factory-worker', 'farm-worker', 'fitter', 'gardener', //
+  'helper', 'hotel-staff', 'house-help', 'housekeeping', 'kitchen-helper', 'lab-technician', 'laundry', 'loader', //
+  'machine-operator', 'mason', 'mechanic', 'mobile-repair', 'nurse', 'office-boy', 'other-work', 'packing', 'painter', //
+  'pharmacist', 'photographer', 'plumber', 'receptionist', 'retail-sales', 'salesman', 'security', 'store-keeper', //
+  'sweeper', 'tailor', 'telecaller', 'trainer', 'tutor', 'waiter', 'ward-boy', 'warehouse', 'watchman', 'welder',
+};
+
+/// Current slugs whose picture has an older name.
+const _alias = {'security-guard': 'security', 'maid': 'house-help', 'teacher': 'tutor'};
+final _byWord = {
+  RegExp('chef|cater'): 'cook',
+  RegExp('secur|guard'): 'security',
+  RegExp('nanny|baby'): 'babysitter',
+  RegExp('maid|domestic'): 'house-help',
+  RegExp('rider'): 'delivery',
   RegExp('driv'): 'driver',
-  RegExp('deliver|courier|rider'): 'delivery',
-  RegExp('tailor|stitch'): 'tailor',
-  RegExp('mechanic|repair'): 'mechanic',
+  RegExp('electric'): 'electrician',
+  RegExp('plumb'): 'plumber',
+  RegExp('paint'): 'painter',
+  RegExp('carpent|wood'): 'carpenter',
+  RegExp('stitch'): 'tailor',
+  RegExp('repair|technician'): 'mechanic',
   RegExp('beaut|salon|parlou?r'): 'beautician',
   RegExp('garden|mali'): 'gardener',
-  RegExp('tutor|teach|coach'): 'tutor',
+  RegExp('tutor|teach'): 'tutor',
+  RegExp('coach'): 'trainer',
+  RegExp('labou?r|shift|mover'): 'helper',
 };
 
 /// The kind of work in a soft square; amber for "looking for work" posts.

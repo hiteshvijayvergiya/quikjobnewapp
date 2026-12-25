@@ -266,6 +266,8 @@ ThemeData buildTheme(Brightness brightness) {
       backgroundColor: c.surface,
       selectedColor: c.chosen,
       deleteIconColor: c.onChosen,
+      // chips that show a tick (form choices) draw it on the dark chosen fill, where the default ink is invisible
+      checkmarkColor: c.onChosen,
       side: WidgetStateBorderSide.resolveWith((st) => BorderSide(color: st.contains(WidgetState.selected) ? c.chosen : c.line)),
       shape: pill,
       labelStyle: s(14, FontWeight.w600, WidgetStateColor.resolveWith((st) => st.contains(WidgetState.selected) ? c.onChosen : c.ink2)),

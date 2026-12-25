@@ -72,3 +72,18 @@ final trackerProvider = Provider<Tracker>(
     batchMax: () => ref.read(settingsProvider).analyticsBatchMax,
   ),
 );
+
+/// Bumped after any write to the person's own ads or local jobs (post, edit, sold, hide, delete, renew, filled), so
+/// "My ads", "My local posts" and their performance cards load again wherever they are open.
+final myPostsChangedProvider = NotifierProvider<Bumps, int>(Bumps.new);
+
+/// A counter to watch: each [bump] tells the watchers to load again.
+class Bumps extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+/// Bumped each time the Post tab is tapped, so a finished post ("Your ad is live") gives way to a fresh form.
+final postTabOpenedProvider = NotifierProvider<Bumps, int>(Bumps.new);

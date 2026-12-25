@@ -179,8 +179,17 @@ enum PosterAction { submit, close, renew, delete }
 
 /// The poster's side of local jobs (api routes/local-jobs.ts "posters"), plus the catalog and place lookups the form needs.
 class MyLocalJobsRepository {
-  MyLocalJobsRepository(this._api);
+  MyLocalJobsRepository(this._api, {this.changed});
   final ApiClient _api;
+
+  /// Told after each write, so the poster's lists and numbers load again.
+  final void Function()? changed;
+
+  Future<T> _wrote<T>(Future<T> write) async {
+    final out = await write;
+    changed?.call();
+    return out;
+  }
 
   /// Only leaves take posts (the tree is flat today; a parent would not), as on the web.
   Future<List<LocalJobCategory>> categories() async {
@@ -245,17 +254,17 @@ class MyLocalJobsRepository {
   Future<MyLocalJob> get(int id) async => MyLocalJob.fromJson((await _api.get('/v1/me/local-jobs/$id')).map);
 
   /// A new post; `submit: true` in [body] sends it at once (live or in review), else it stays a draft.
-  Future<MyLocalJob> create(Json body) async => MyLocalJob.fromJson((await _api.post('/v1/me/local-jobs', body)).map);
+  Future<MyLocalJob> create(Json body) async => MyLocalJob.fromJson((await _wrote(_api.post('/v1/me/local-jobs', body))).map);
 
-  Future<MyLocalJob> update(int id, Json change) async => MyLocalJob.fromJson((await _api.patch('/v1/me/local-jobs/$id', change)).map);
+  Future<MyLocalJob> update(int id, Json change) async => MyLocalJob.fromJson((await _wrote(_api.patch('/v1/me/local-jobs/$id', change))).map);
 
   /// The post after the change; null after a delete.
   Future<MyLocalJob?> run(int id, PosterAction action) async {
     if (action == PosterAction.delete) {
-      await _api.delete('/v1/me/local-jobs/$id');
+      await _wrote(_api.delete('/v1/me/local-jobs/$id'));
       return null;
     }
-    return MyLocalJob.fromJson((await _api.post('/v1/me/local-jobs/$id/${action.name}')).map);
+    return MyLocalJob.fromJson((await _wrote(_api.post('/v1/me/local-jobs/$id/${action.name}'))).map);
   }
 
   Future<(List<LocalJobInterest>, int)> interests(int id, {required int page, required int size}) async {
@@ -287,7 +296,9 @@ class MyLocalJobsRepository {
   }
 }
 
-final myLocalJobsRepositoryProvider = Provider<MyLocalJobsRepository>((ref) => MyLocalJobsRepository(ref.watch(apiProvider)));
+final myLocalJobsRepositoryProvider = Provider<MyLocalJobsRepository>(
+  (ref) => MyLocalJobsRepository(ref.watch(apiProvider), changed: () => ref.read(myPostsChangedProvider.notifier).bump()),
+);
 
 final localJobAllowanceProvider = FutureProvider.autoDispose<({int allowed, int days})>(
   (ref) => ref.watch(myLocalJobsRepositoryProvider).allowance(),

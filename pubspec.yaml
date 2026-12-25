@@ -26,6 +26,7 @@ dependencies:
   google_mobile_ads: ^9.3.0
   http: ^1.7.0
   # needed by the code flutter gen-l10n writes (lib/l10n)
+  image_picker: ^1.2.4
   intl: any
   material_ui: ^1.1.0
   shared_preferences: ^2.5.6

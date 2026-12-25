@@ -33,7 +33,7 @@ abstract final class Fmt {
   /// Full amount with symbol: ₹1,10,000.
   static String money(num amount, String currency) => '${currencySymbol(currency)}${grouped(amount, currency: currency)}';
 
-  /// Short amount for cards: ₹11.4 L, ₹1.2 Cr, ₹45,000. Other currencies stay grouped.
+  /// Short amount for cards: ₹11.4 L, ₹5.25 L, ₹1.2 Cr, ₹45,000. Other currencies stay grouped.
   static String moneyShort(num amount, String currency) {
     if (currency != 'INR') return money(amount, currency);
     if (amount >= 10000000) return '₹${_trim(amount / 10000000)} Cr';
@@ -52,10 +52,8 @@ abstract final class Fmt {
     return one == null ? '' : moneyShort(one, currency);
   }
 
-  static String _trim(double v) {
-    final s = v.toStringAsFixed(v >= 100 ? 0 : 1);
-    return s.endsWith('.0') ? s.substring(0, s.length - 2) : s;
-  }
+  /// Two decimals at most, as the web's inr(): one would round ₹5,25,000 up to "5.3 L".
+  static String _trim(double v) => v.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
 
   /// "just now", "5 min ago", "2 h ago", "3 d ago", then the date.
   static String ago(DateTime? time, {DateTime? now}) {

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../account/performance_card.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
@@ -50,7 +51,11 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
   /// Bumped to load the list again after an action.
   var _round = 0;
 
-  void _reload() => setState(() => _round++);
+  /// After an action: load again, and follow the post to its new tab when it left the one shown.
+  void _reload([String? status]) => setState(() {
+    _round++;
+    if (_status != null && status != null && status != _status) _status = status;
+  });
 
   Future<void> _post() async {
     await context.push('/local-jobs/post');
@@ -83,6 +88,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
               ),
             ),
           ),
+        if (all > 0) PerformanceCard(PerformancePart.localJobs, onStatus: (t) => setState(() => _status = t)),
         if (all > 0)
           SizedBox(
             height: 48,
@@ -119,11 +125,17 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
         ),
       ],
       body: PagedList<MyLocalJob>(
-        queryKey: (_status, _round),
+        queryKey: (_status, _round, ref.watch(myPostsChangedProvider)),
         header: header,
         load: (page) async {
           final res = await repo.list(status: _status, page: page, size: s.localJobsPageSize);
-          if (page == 1 && mounted) setState(() => _counts = res.statusCounts);
+          if (page == 1 && mounted) {
+            setState(() {
+              _counts = res.statusCounts;
+              // a tab shown only while it has posts (draft...) is gone once emptied, say by an edit that sent it
+              if (_status != null && !_always.contains(_status) && (res.statusCounts[_status] ?? 0) == 0) _status = null;
+            });
+          }
           return (res.rows, res.total);
         },
         itemBuilder: (context, job) => _PostRow(key: ValueKey('my-${job.id}'), job: job, onChanged: _reload),
@@ -151,7 +163,7 @@ class _MyLocalJobsScreenState extends ConsumerState<MyLocalJobsScreen> {
 class _PostRow extends ConsumerStatefulWidget {
   const _PostRow({super.key, required this.job, required this.onChanged});
   final MyLocalJob job;
-  final VoidCallback onChanged;
+  final void Function([String? status]) onChanged;
 
   @override
   ConsumerState<_PostRow> createState() => _PostRowState();
@@ -196,10 +208,11 @@ class _PostRowState extends ConsumerState<_PostRow> {
     if ((a == PosterAction.close || a == PosterAction.delete) && !await _confirm(a)) return;
     setState(() => _busy = a);
     try {
-      await ref.read(myLocalJobsRepositoryProvider).run(widget.job.id, a);
+      final saved = await ref.read(myLocalJobsRepositoryProvider).run(widget.job.id, a);
       if (!mounted) return;
       showMessage(context, _look(context.l10n, a).$3);
-      widget.onChanged();
+      // a sent draft leaves the Draft tab: follow it to live or in review
+      widget.onChanged(a == PosterAction.submit ? saved?.status : null);
     } on ApiException catch (e) {
       if (!mounted) return;
       // sending an unfinished draft names what is missing, so the poster knows what to edit

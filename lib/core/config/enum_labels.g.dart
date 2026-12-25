@@ -235,6 +235,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob पर', 'elsewhere': 'कहीं और', 'not_selling': 'बेचना नहीं है'},
     'ProjectStatus': {'pending_review': 'जांच में', 'active': 'लाइव', 'rejected': 'अस्वीकार', 'removed': 'स्टाफ ने हटाया'},
+    'PostedWithin': {'1': 'पिछले 24 घंटे', '3': 'पिछले 3 दिन', '7': 'पिछले 7 दिन', '15': 'पिछले 15 दिन', '30': 'पिछले 30 दिन'},
     'AccountType': {
       'seeker': 'नौकरी ढूंढने वाले',
       'employer': 'नियोक्ता',
@@ -590,6 +591,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob par', 'elsewhere': 'Kahin aur', 'not_selling': 'Bechna nahi hai'},
     'ProjectStatus': {'pending_review': 'Review mein', 'active': 'Live', 'rejected': 'Reject hua', 'removed': 'Staff ne hataya'},
+    'PostedWithin': {'1': 'Pichhle 24 ghante', '3': 'Pichhle 3 din', '7': 'Pichhle 7 din', '15': 'Pichhle 15 din', '30': 'Pichhle 30 din'},
     'AccountType': {
       'seeker': 'Job seeker',
       'employer': 'Employer',
@@ -951,6 +953,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob-এ', 'elsewhere': 'অন্য কোথাও', 'not_selling': 'বিক্রি করব না'},
     'ProjectStatus': {'pending_review': 'যাচাই চলছে', 'active': 'লাইভ', 'rejected': 'প্রত্যাখ্যাত', 'removed': 'স্টাফ সরিয়েছে'},
+    'PostedWithin': {'1': 'গত 24 ঘণ্টা', '3': 'গত 3 দিন', '7': 'গত 7 দিন', '15': 'গত 15 দিন', '30': 'গত 30 দিন'},
     'AccountType': {
       'seeker': 'চাকরিপ্রার্থী',
       'employer': 'নিয়োগকর্তা',
@@ -1306,6 +1309,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob లో', 'elsewhere': 'వేరే చోట', 'not_selling': 'అమ్మకూడదని నిర్ణయించాను'},
     'ProjectStatus': {'pending_review': 'రివ్యూలో ఉంది', 'active': 'లైవ్', 'rejected': 'తిరస్కరించారు', 'removed': 'స్టాఫ్ తొలగించారు'},
+    'PostedWithin': {'1': 'గత 24 గంటలు', '3': 'గత 3 రోజులు', '7': 'గత 7 రోజులు', '15': 'గత 15 రోజులు', '30': 'గత 30 రోజులు'},
     'AccountType': {
       'seeker': 'జాబ్ వెతికేవారు',
       'employer': 'యజమాని',
@@ -1661,6 +1665,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob वर', 'elsewhere': 'दुसरीकडे', 'not_selling': 'विकायचे नाही'},
     'ProjectStatus': {'pending_review': 'तपासणीत', 'active': 'लाइव्ह', 'rejected': 'नाकारले', 'removed': 'स्टाफने काढले'},
+    'PostedWithin': {'1': 'मागील 24 तास', '3': 'मागील 3 दिवस', '7': 'मागील 7 दिवस', '15': 'मागील 15 दिवस', '30': 'मागील 30 दिवस'},
     'AccountType': {
       'seeker': 'नोकरी शोधणारे',
       'employer': 'नियोक्ता',
@@ -2021,6 +2026,13 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'rejected': 'நிராகரிக்கப்பட்டது',
       'removed': 'ஊழியர்கள் நீக்கினர்',
     },
+    'PostedWithin': {
+      '1': 'கடந்த 24 மணி நேரம்',
+      '3': 'கடந்த 3 நாட்கள்',
+      '7': 'கடந்த 7 நாட்கள்',
+      '15': 'கடந்த 15 நாட்கள்',
+      '30': 'கடந்த 30 நாட்கள்',
+    },
     'AccountType': {
       'seeker': 'வேலை தேடுபவர்',
       'employer': 'முதலாளி',
@@ -2376,6 +2388,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob પર', 'elsewhere': 'બીજે ક્યાંક', 'not_selling': 'વેચવું નથી'},
     'ProjectStatus': {'pending_review': 'તપાસમાં', 'active': 'લાઇવ', 'rejected': 'નકારેલ', 'removed': 'સ્ટાફે દૂર કર્યું'},
+    'PostedWithin': {'1': 'છેલ્લા 24 કલાક', '3': 'છેલ્લા 3 દિવસ', '7': 'છેલ્લા 7 દિવસ', '15': 'છેલ્લા 15 દિવસ', '30': 'છેલ્લા 30 દિવસ'},
     'AccountType': {
       'seeker': 'નોકરી શોધનાર',
       'employer': 'નિયોક્તા',
@@ -2742,6 +2755,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
       'rejected': 'ತಿರಸ್ಕರಿಸಲಾಗಿದೆ',
       'removed': 'ಸಿಬ್ಬಂದಿ ತೆಗೆದಿದ್ದಾರೆ',
     },
+    'PostedWithin': {'1': 'ಕಳೆದ 24 ಗಂಟೆ', '3': 'ಕಳೆದ 3 ದಿನ', '7': 'ಕಳೆದ 7 ದಿನ', '15': 'ಕಳೆದ 15 ದಿನ', '30': 'ಕಳೆದ 30 ದಿನ'},
     'AccountType': {
       'seeker': 'ಉದ್ಯೋಗ ಹುಡುಕುವವರು',
       'employer': 'ಉದ್ಯೋಗದಾತ',
@@ -3118,6 +3132,13 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob-ൽ', 'elsewhere': 'മറ്റെവിടെയോ', 'not_selling': 'വിൽക്കേണ്ടെന്ന് തീരുമാനിച്ചു'},
     'ProjectStatus': {'pending_review': 'പരിശോധനയിൽ', 'active': 'ലൈവ്', 'rejected': 'നിരസിച്ചു', 'removed': 'സ്റ്റാഫ് നീക്കം ചെയ്തു'},
+    'PostedWithin': {
+      '1': 'കഴിഞ്ഞ 24 മണിക്കൂർ',
+      '3': 'കഴിഞ്ഞ 3 ദിവസം',
+      '7': 'കഴിഞ്ഞ 7 ദിവസം',
+      '15': 'കഴിഞ്ഞ 15 ദിവസം',
+      '30': 'കഴിഞ്ഞ 30 ദിവസം',
+    },
     'AccountType': {
       'seeker': 'ജോലി തേടുന്നവർ',
       'employer': 'തൊഴിലുടമ',
@@ -3477,6 +3498,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob ’ਤੇ', 'elsewhere': 'ਕਿਤੇ ਹੋਰ', 'not_selling': 'ਵੇਚਣਾ ਨਹੀਂ'},
     'ProjectStatus': {'pending_review': 'ਜਾਂਚ ਵਿੱਚ', 'active': 'ਲਾਈਵ', 'rejected': 'ਰੱਦ ਕੀਤਾ', 'removed': 'ਸਟਾਫ ਨੇ ਹਟਾਇਆ'},
+    'PostedWithin': {'1': 'ਪਿਛਲੇ 24 ਘੰਟੇ', '3': 'ਪਿਛਲੇ 3 ਦਿਨ', '7': 'ਪਿਛਲੇ 7 ਦਿਨ', '15': 'ਪਿਛਲੇ 15 ਦਿਨ', '30': 'ਪਿਛਲੇ 30 ਦਿਨ'},
     'AccountType': {
       'seeker': 'ਨੌਕਰੀ ਲੱਭਣ ਵਾਲੇ',
       'employer': 'ਮਾਲਕ',
@@ -3832,6 +3854,7 @@ const Map<String, Map<String, Map<String, String>>> enumLabels = {
     },
     'ListingSoldWhere': {'quikjob': 'QuikJob پر', 'elsewhere': 'کہیں اور', 'not_selling': 'بیچنا نہیں ہے'},
     'ProjectStatus': {'pending_review': 'جانچ میں', 'active': 'لائیو', 'rejected': 'مسترد', 'removed': 'اسٹاف نے ہٹایا'},
+    'PostedWithin': {'1': 'پچھلے 24 گھنٹے', '3': 'پچھلے 3 دن', '7': 'پچھلے 7 دن', '15': 'پچھلے 15 دن', '30': 'پچھلے 30 دن'},
     'AccountType': {
       'seeker': 'نوکری ڈھونڈنے والے',
       'employer': 'آجر',

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../account/performance_card.dart';
 import '../../app/providers.dart';
 import '../../core/api/api_error.dart';
 import '../../core/config/enums.dart';
@@ -40,7 +41,12 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
   /// Bumped to load the list again after an action.
   var _round = 0;
 
-  void _reload() => setState(() => _round++);
+  /// After an action: load again, and follow the ad to its new tab when it left the one shown (a published draft
+  /// would otherwise leave "Nothing here" behind).
+  void _reload([String? status]) => setState(() {
+    _round++;
+    if (_status != null && status != null && status != _status) _status = status;
+  });
 
   // the Post tab lives in the bottom bar
   void _post() => context.go('/post');
@@ -70,6 +76,7 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
               ),
             ),
           ),
+        if (all > 0) PerformanceCard(PerformancePart.listings, onStatus: (t) => setState(() => _status = t)),
         if (all > 0)
           SizedBox(
             height: 48,
@@ -104,19 +111,21 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
         ),
       ],
       body: PagedList<SellerAd>(
-        queryKey: (_status, _round),
+        queryKey: (_status, _round, ref.watch(myPostsChangedProvider)),
         header: header,
         load: (page) async {
           final res = await repo.list(status: _status, page: page, size: s.listingsPageSize);
           if (page == 1 && mounted) {
             setState(() {
               _counts = res.statusCounts;
+              // a tab shown only while it has ads (draft, paused...) is gone once emptied, say by an edit that published
+              if (_status != null && !_always.contains(_status) && (res.statusCounts[_status] ?? 0) == 0) _status = null;
               _expiring = res.rows.where((a) => a.status == 'active' && a.steps.contains('renew')).firstOrNull;
             });
           }
           return (res.rows, res.total);
         },
-        itemBuilder: (context, ad) => _AdRow(key: ValueKey('my-ad-${ad.id}'), ad: ad, onChanged: _reload),
+        itemBuilder: (context, ad) => MyAdCard(key: ValueKey('my-ad-${ad.id}'), ad: ad, onChanged: _reload),
         empty: EmptyState(
           icon: QjIcons.tag,
           title: all > 0 ? context.l10n.adsNothingHere : context.l10n.adsNoneYet,
@@ -140,16 +149,20 @@ class _MyAdsScreenState extends ConsumerState<MyAdsScreen> {
   SellerAction.delete => (t.commonDelete, QjIcons.trash, t.adsActDeleteDone),
 };
 
-class _AdRow extends ConsumerStatefulWidget {
-  const _AdRow({super.key, required this.ad, required this.onChanged});
+/// One of the seller's ads with its stats and actions; also on the ad's own page for its owner ([ownPage]).
+class MyAdCard extends ConsumerStatefulWidget {
+  const MyAdCard({super.key, required this.ad, required this.onChanged, this.ownPage = false});
   final SellerAd ad;
-  final VoidCallback onChanged;
+  final void Function([String? status]) onChanged;
+
+  /// On the ad's page: no link to itself, and no delete (that is in My ads, where the list stays).
+  final bool ownPage;
 
   @override
-  ConsumerState<_AdRow> createState() => _AdRowState();
+  ConsumerState<MyAdCard> createState() => _MyAdCardState();
 }
 
-class _AdRowState extends ConsumerState<_AdRow> {
+class _MyAdCardState extends ConsumerState<MyAdCard> {
   SellerAction? _busy;
   var _answering = false;
 
@@ -253,10 +266,11 @@ class _AdRowState extends ConsumerState<_AdRow> {
     }
     setState(() => _busy = a);
     try {
-      await ref.read(myAdsRepositoryProvider).run(widget.ad.id, a, soldWhere: soldWhere, buyerId: buyerId);
+      final saved = await ref.read(myAdsRepositoryProvider).run(widget.ad.id, a, soldWhere: soldWhere, buyerId: buyerId);
       if (!mounted) return;
       showMessage(context, a == SellerAction.sold && _rent ? context.l10n.adsActRentedDone : _look(a, context.l10n).$3);
-      widget.onChanged();
+      // a sent draft leaves the Draft tab: follow it to live or in review
+      widget.onChanged(a == SellerAction.submit ? saved?.status : null);
     } on ApiException catch (e) {
       if (!mounted) return;
       // publishing an unfinished draft names what is missing, so the seller knows what to edit
@@ -315,7 +329,7 @@ class _AdRowState extends ConsumerState<_AdRow> {
           children: [
             InkWell(
               // the ad's page shows the owner a preview in every status
-              onTap: () => context.push('/ad/${card.slug}'),
+              onTap: widget.ownPage ? null : () => context.push('/ad/${card.slug}'),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -418,7 +432,7 @@ class _AdRowState extends ConsumerState<_AdRow> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final step in a.steps)
+                for (final step in a.steps.where((x) => !widget.ownPage || x != SellerAction.delete.name))
                   if (step == 'edit')
                     OutlinedButton.icon(
                       onPressed: _busy == null ? _edit : null,

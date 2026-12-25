@@ -16,6 +16,7 @@ import '../../core/ui/widgets.dart';
 import '../../core/validation/attributes.dart';
 import '../auth/session.dart';
 import '../notifications/reminders.dart';
+import '../onboarding/home_city.dart';
 import 'local_job_card.dart';
 import 'local_job_form_parts.dart';
 import 'local_job_form_rules.dart';
@@ -102,6 +103,13 @@ class _FormState extends ConsumerState<_Form> {
   /// Only drafts and posts that were not approved are sent; other edits are saved in place.
   bool get _canSend => _job == null || _job!.status == 'draft' || _job!.status == 'rejected';
 
+  /// A new post starts in the city the person picked for the app, as most hire where they live.
+  void _useHomeCity() {
+    final home = ref.read(homeCityProvider);
+    _v.cityId = home?.id;
+    _city = home == null ? null : Place(home.id, home.name, home.region, home.slug);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -129,6 +137,7 @@ class _FormState extends ConsumerState<_Form> {
       _step = LjStep.details;
     } else {
       _v.posterName = ref.read(sessionProvider).value?.name ?? '';
+      _useHomeCity();
     }
     _title.text = _v.title;
     _description.text = _v.description;
@@ -274,12 +283,11 @@ class _FormState extends ConsumerState<_Form> {
       ..payPeriod = 'month'
       ..payMin = ''
       ..payMax = ''
-      ..cityId = null
       ..localityId = null;
     for (final (c, t) in [(_title, ''), (_description, ''), (_vacancies, '1'), (_payMin, ''), (_payMax, '')]) {
       c.text = t;
     }
-    _city = null;
+    _useHomeCity();
     _locality = null;
     _step = LjStep.kind;
   });
@@ -729,6 +737,9 @@ class _FormState extends ConsumerState<_Form> {
       if (v is List) return v.map(label).join(', ');
       if (v is bool) return v ? context.l10n.ljYes : context.l10n.ljNo;
       if (v is Map) return [v['min'], v['max']].where((x) => x != null && '$x'.isNotEmpty).join(' – ');
+      // as the ad page shows them: "1 Jan 2027", "42,000 km"
+      if (f.type == 'date' && DateTime.tryParse('$v') != null) return Fmt.date(DateTime.parse('$v'));
+      if (f.type == 'number' && num.tryParse('$v') != null) return '${Fmt.grouped(num.parse('$v'))}${f.unit != null && f.unit!.isNotEmpty ? ' ${f.unit}' : ''}';
       return '${label(v)}${f.unit != null && f.unit!.isNotEmpty ? ' ${f.unit}' : ''}';
     }
 

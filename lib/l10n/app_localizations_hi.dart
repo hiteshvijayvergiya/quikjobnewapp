@@ -5779,6 +5779,196 @@ class AppLocalizationsHi extends AppLocalizations {
   String shopConfirmOn(String title) {
     return 'किस पर: $title';
   }
+
+  @override
+  String perfHead(int days) {
+    return 'पिछले $days दिन के आपके आँकड़े';
+  }
+
+  @override
+  String get perfLive => 'लाइव';
+
+  @override
+  String get perfViews => 'व्यू';
+
+  @override
+  String get perfChats => 'चैट';
+
+  @override
+  String get perfAnswered => 'जवाब दिए';
+
+  @override
+  String get perfReplyTime => 'जवाब का आम समय';
+
+  @override
+  String get perfNumbers => 'नंबर देखे गए';
+
+  @override
+  String get perfOffers => 'ऑफ़र';
+
+  @override
+  String get perfSold => 'यहाँ बिका';
+
+  @override
+  String get perfCalls => 'कॉल और WhatsApp';
+
+  @override
+  String get perfInterested => 'रुचि दिखाई';
+
+  @override
+  String get perfFilled => 'भर गई';
+
+  @override
+  String get perfMin => 'मिनट';
+
+  @override
+  String get perfHours => 'घंटे';
+
+  @override
+  String get perfTip => 'एक घंटे में जवाब देने से ज़्यादा लोग बात करते हैं।';
+
+  @override
+  String get gamesShare => 'शेयर करें';
+
+  @override
+  String gamesShareText(String game, String site, String link) {
+    return '$site पर मेरे साथ $game खेलें: $link';
+  }
+
+  @override
+  String get adsStepDetailsHeadProperty => 'अपनी प्रॉपर्टी के बारे में बताएं';
+
+  @override
+  String get adsTitleHintProperty => 'टाइप, साइज़ और इलाका, जैसे बानेर में 2 BHK फ्लैट';
+
+  @override
+  String get adsDescriptionHintProperty => 'साइज़, फ्लोर, दिशा, पार्किंग, पानी और आसपास क्या है';
+
+  @override
+  String get adsStepDetailsHeadService => 'अपनी सर्विस के बारे में बताएं';
+
+  @override
+  String get adsTitleHintService => 'सर्विस और आप किन इलाकों में काम करते हैं';
+
+  @override
+  String get adsDescriptionHintService => 'आप क्या करते हैं, आपका अनुभव, समय और चार्ज';
+
+  @override
+  String attrDateFrom(String label, String date) {
+    return '$label $date या उसके बाद की होनी चाहिए।';
+  }
+
+  @override
+  String attrDateUntil(String label, String date) {
+    return '$label $date या उससे पहले की होनी चाहिए।';
+  }
+
+  @override
+  String get adsShare => 'शेयर करें';
+
+  @override
+  String adsShareText(String title, String site, String link) {
+    return '$site पर $title: $link';
+  }
+
+  @override
+  String get adsCopyLink => 'लिंक कॉपी करें';
+
+  @override
+  String get adsFilters => 'फ़िल्टर';
+
+  @override
+  String adsFiltersOn(int count) {
+    return 'फ़िल्टर ($count)';
+  }
+
+  @override
+  String get adsFilterCategory => 'कैटेगरी';
+
+  @override
+  String adsFilterAllIn(String vertical) {
+    return 'सभी $vertical';
+  }
+
+  @override
+  String get adsFilterPrice => 'कीमत';
+
+  @override
+  String get adsFilterMin => 'कम से कम';
+
+  @override
+  String get adsFilterMax => 'ज़्यादा से ज़्यादा';
+
+  @override
+  String get adsFilterPostedBy => 'किसने डाला';
+
+  @override
+  String get adsFilterPosted => 'कब डाला';
+
+  @override
+  String get adsFilterAnyTime => 'कभी भी';
+
+  @override
+  String get adsFilterClear => 'सब हटाएं';
+
+  @override
+  String get adsFilterShow => 'नतीजे देखें';
+
+  @override
+  String get adsFilterRangeBad => 'सबसे कम, सबसे ज़्यादा से बड़ा नहीं हो सकता।';
+
+  @override
+  String get adsFilterPickSection => 'उसकी बातों से फ़िल्टर करने के लिए ऊपर एक सेक्शन चुनें।';
+
+  @override
+  String adsMoreNear(String city) {
+    return '$city के आस-पास और विज्ञापन';
+  }
+
+  @override
+  String get adsMoreNearBody => 'पहले पास के शहर, फिर पूरे भारत से।';
+
+  @override
+  String get adsTakePhoto => 'फ़ोटो खींचें';
+
+  @override
+  String adsSearchField(String field) {
+    return '$field खोजें';
+  }
+
+  @override
+  String get adsPickerNoMatch => 'कुछ नहीं मिला। दूसरी स्पेलिंग आज़माएं।';
+
+  @override
+  String get adsSellFaster => 'जल्दी बेचें';
+
+  @override
+  String get adsSellFasterBody => 'कॉइन से इस विज्ञापन को फ़ीचर करें: कुछ दिन यह बाकी विज्ञापनों से ऊपर दिखेगा।';
+
+  @override
+  String get adsBoostWithCoins => 'कॉइन से बूस्ट करें';
+
+  @override
+  String get adsYourAd => 'आपका विज्ञापन';
+
+  @override
+  String get adsPostJobsSub => 'नियोक्ताओं के लिए: स्टाफ़ रखें';
+
+  @override
+  String get adsPostLocalSub => 'रोज़ का, पार्ट-टाइम या घर का काम';
+
+  @override
+  String get adsNeedEmployer => 'नौकरी डालने के लिए नियोक्ता अकाउंट चाहिए';
+
+  @override
+  String get adsNeedEmployerBody =>
+      'आपका अकाउंट नियोक्ता अकाउंट नहीं है। नौकरी डालने और आवेदक देखने के लिए नियोक्ता अकाउंट से साइन अप करें। ड्राइवर या हेल्पर जैसे लोकल काम के लिए लोकल नौकरी डालें।';
+
+  @override
+  String get adsEmployerOnWeb => 'करियर नौकरियां वेबसाइट पर डाली जाती हैं, वहीं आवेदक भी दिखते हैं।';
+
+  @override
+  String get adsOpenWebsite => 'वेबसाइट खोलें';
 }
 
 /// The translations for Hindi, using the Latin script (`hi_Latn`).
@@ -11572,4 +11762,194 @@ class AppLocalizationsHiLatn extends AppLocalizationsHi {
   String shopConfirmOn(String title) {
     return 'Kis par: $title';
   }
+
+  @override
+  String perfHead(int days) {
+    return 'Pichhle $days din ke aapke numbers';
+  }
+
+  @override
+  String get perfLive => 'Live';
+
+  @override
+  String get perfViews => 'Views';
+
+  @override
+  String get perfChats => 'Chats';
+
+  @override
+  String get perfAnswered => 'Jawab diye';
+
+  @override
+  String get perfReplyTime => 'Jawab ka aam samay';
+
+  @override
+  String get perfNumbers => 'Number dekhe gaye';
+
+  @override
+  String get perfOffers => 'Offers';
+
+  @override
+  String get perfSold => 'Yahan bika';
+
+  @override
+  String get perfCalls => 'Call aur WhatsApp';
+
+  @override
+  String get perfInterested => 'Interested';
+
+  @override
+  String get perfFilled => 'Bhar gayi';
+
+  @override
+  String get perfMin => 'min';
+
+  @override
+  String get perfHours => 'ghante';
+
+  @override
+  String get perfTip => 'Ek ghante mein jawab dene se zyada log baat karte hain.';
+
+  @override
+  String get gamesShare => 'Share karein';
+
+  @override
+  String gamesShareText(String game, String site, String link) {
+    return '$site par mere saath $game kheliye: $link';
+  }
+
+  @override
+  String get adsStepDetailsHeadProperty => 'Apni property ke baare mein batayein';
+
+  @override
+  String get adsTitleHintProperty => 'Type, size aur area, jaise Baner mein 2 BHK flat';
+
+  @override
+  String get adsDescriptionHintProperty => 'Size, floor, facing, parking, paani aur aas-paas kya hai';
+
+  @override
+  String get adsStepDetailsHeadService => 'Apni service ke baare mein batayein';
+
+  @override
+  String get adsTitleHintService => 'Service aur aap kin areas mein kaam karte hain';
+
+  @override
+  String get adsDescriptionHintService => 'Aap kya karte hain, aapka experience, timing aur charges';
+
+  @override
+  String attrDateFrom(String label, String date) {
+    return '$label $date ya uske baad ki honi chahiye.';
+  }
+
+  @override
+  String attrDateUntil(String label, String date) {
+    return '$label $date ya usse pehle ki honi chahiye.';
+  }
+
+  @override
+  String get adsShare => 'Share karein';
+
+  @override
+  String adsShareText(String title, String site, String link) {
+    return '$site par $title: $link';
+  }
+
+  @override
+  String get adsCopyLink => 'Link copy karein';
+
+  @override
+  String get adsFilters => 'Filter';
+
+  @override
+  String adsFiltersOn(int count) {
+    return 'Filter ($count)';
+  }
+
+  @override
+  String get adsFilterCategory => 'Category';
+
+  @override
+  String adsFilterAllIn(String vertical) {
+    return 'Sabhi $vertical';
+  }
+
+  @override
+  String get adsFilterPrice => 'Keemat';
+
+  @override
+  String get adsFilterMin => 'Kam se kam';
+
+  @override
+  String get adsFilterMax => 'Zyada se zyada';
+
+  @override
+  String get adsFilterPostedBy => 'Kisne daala';
+
+  @override
+  String get adsFilterPosted => 'Kab daala';
+
+  @override
+  String get adsFilterAnyTime => 'Kabhi bhi';
+
+  @override
+  String get adsFilterClear => 'Sab hatayein';
+
+  @override
+  String get adsFilterShow => 'Nateeje dekhein';
+
+  @override
+  String get adsFilterRangeBad => 'Sabse kam, sabse zyada se bada nahi ho sakta.';
+
+  @override
+  String get adsFilterPickSection => 'Uski baaton se filter karne ke liye upar ek section chunein.';
+
+  @override
+  String adsMoreNear(String city) {
+    return '$city ke aas-paas aur ads';
+  }
+
+  @override
+  String get adsMoreNearBody => 'Pehle paas ke shehar, phir poore Bharat se.';
+
+  @override
+  String get adsTakePhoto => 'Photo kheenchein';
+
+  @override
+  String adsSearchField(String field) {
+    return '$field khojein';
+  }
+
+  @override
+  String get adsPickerNoMatch => 'Kuch nahi mila. Doosri spelling aazmayein.';
+
+  @override
+  String get adsSellFaster => 'Jaldi bechein';
+
+  @override
+  String get adsSellFasterBody => 'Coins se is ad ko feature karein: kuch din yeh baaki ads se upar dikhega.';
+
+  @override
+  String get adsBoostWithCoins => 'Coins se boost karein';
+
+  @override
+  String get adsYourAd => 'Aapka ad';
+
+  @override
+  String get adsPostJobsSub => 'Employers ke liye: staff rakhein';
+
+  @override
+  String get adsPostLocalSub => 'Roz ka, part-time ya ghar ka kaam';
+
+  @override
+  String get adsNeedEmployer => 'Job daalne ke liye employer account chahiye';
+
+  @override
+  String get adsNeedEmployerBody =>
+      'Aapka account employer account nahi hai. Jobs daalne aur applicants dekhne ke liye employer account se sign up karein. Driver ya helper jaise local kaam ke liye local job daalein.';
+
+  @override
+  String get adsEmployerOnWeb => 'Career jobs website par daali jaati hain, wahin applicants bhi dikhte hain.';
+
+  @override
+  String get adsOpenWebsite => 'Website kholein';
 }
