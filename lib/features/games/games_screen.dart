@@ -13,6 +13,7 @@ import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../account/rewards_repository.dart';
 import '../auth/session.dart';
+import '../tools/site_art.dart';
 import '../tools/site_page.dart';
 import '../tools/tools_screen.dart' show CategoryChips;
 import 'games_repository.dart';
@@ -231,7 +232,7 @@ class _DailyCard extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Text(g.emoji, style: const TextStyle(fontSize: 36)),
+            SiteArt(kind: 'games', slug: g.slug, size: 52, fallback: Text(g.emoji, style: const TextStyle(fontSize: 36))),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -272,11 +273,16 @@ class GameTile extends ConsumerWidget {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
-              child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 26))),
+            SiteArt(
+              kind: 'games',
+              slug: game.slug,
+              size: 48,
+              fallback: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
+                child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 26))),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(

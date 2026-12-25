@@ -14,6 +14,7 @@ import '../../l10n/l10n.dart';
 import '../account/rewards_repository.dart';
 import '../auth/session.dart';
 import '../info/gov_notice.dart';
+import '../tools/site_art.dart';
 import '../tools/site_page.dart';
 import '../tools/tool_screen.dart' show NotFoundState, isNotFound;
 import 'games_repository.dart';
@@ -68,7 +69,7 @@ class _Body extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    ExcludeSemantics(child: Text(g.emoji, style: const TextStyle(fontSize: 40))),
+                    SiteArt(kind: 'games', slug: g.slug, size: 56, fallback: ExcludeSemantics(child: Text(g.emoji, style: const TextStyle(fontSize: 40)))),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Semantics(header: true, child: Text(g.name, style: context.text.headlineSmall)),

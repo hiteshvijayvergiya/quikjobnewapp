@@ -13,6 +13,7 @@ import '../../core/ui/theme.dart';
 import '../../core/ui/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../games/games_repository.dart';
+import 'site_art.dart';
 import 'tools_repository.dart';
 
 /// A #rrggbb colour from the API, or null when it is not one.
@@ -226,15 +227,20 @@ class ToolTile extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (toolArt(tool.slug) case final art?)
-                Art('tools/$art', size: 52)
-              else
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(QjRadius.md)),
-                  child: Center(child: QjIcon(QjIcons.tools, size: 22, color: color)),
-                ),
+              SiteArt(
+                kind: 'tools',
+                slug: tool.slug,
+                size: 52,
+                fallback: switch (toolArt(tool.slug)) {
+                  final art? => Art('tools/$art', size: 52),
+                  null => Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(QjRadius.md)),
+                    child: Center(child: QjIcon(QjIcons.tools, size: 22, color: color)),
+                  ),
+                },
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
