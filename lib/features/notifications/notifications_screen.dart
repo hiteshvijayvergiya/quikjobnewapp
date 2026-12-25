@@ -18,7 +18,7 @@ import 'notifications_repository.dart';
 /// Icon and colour per NotificationType, as the web draws them (NOTIFICATION_UI in web/src/lib/notifications.ts).
 (String icon, Color fg, Color bg) notificationLook(String type, QjColors c) => switch (type) {
   'ad_approved' || 'local_job_approved' => (QjIcons.checkCircle, c.mint, c.mint50),
-  'ad_rejected' || 'local_job_rejected' => (QjIcons.alert, c.rose, c.rose50),
+  'ad_rejected' || 'local_job_rejected' || 'system_alert' => (QjIcons.alert, c.rose, c.rose50),
   'ad_expired' || 'local_job_expired' || 'reminder' => (QjIcons.clock, c.marigold, c.marigold50),
   'local_work' => (QjIcons.hand, c.cobalt, c.cobalt50),
   'support_reply' => (QjIcons.chat, c.cobalt, c.cobalt50),
